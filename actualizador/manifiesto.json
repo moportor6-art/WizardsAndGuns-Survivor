@@ -1,10 +1,14 @@
 {
- "version": "0.1",
+ "version": "0.2",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "0.1: prototipo jugable en el Imperium",
- "parche": null,
+ "notas": "Rendimiento para miles de balas, editor de HUD, Opciones completas (Guardado), vertical a buen tamaño, animaciones de disparar y daño, charcos de veneno",
+ "parche": {
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.2.pck",
+  "tam": 279232,
+  "sha256": "2067496b96d0eac84bfd37679280d0b1b9464a55be0f4dfa988c1563bdce9864"
+ },
  "apk": {
   "version": "0.1",
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/apk/WizardsAndGuns-Survivor-0.1.apk"

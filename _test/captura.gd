@@ -8,6 +8,27 @@ func _initialize() -> void:
 	await process_frame
 	root.get_node("Datos").sin_guardar = true
 	root.get_node("Opciones").v["buscar_al_iniciar"] = false
+	if args.has("investigacion"):
+		# 0.5: pantalla de investigación con parte del árbol de fuego investigado
+		var D = root.get_node("Datos")
+		D.progreso.arcana = 2400
+		var fuego: Dictionary = D.investigacion.arboles[1]
+		for k in 4:
+			D.progreso.arcana += 1000
+			D.investigar(fuego, D.nodo(fuego, 0))
+		D.investigar(fuego, D.nodo(fuego, 1))
+		D.investigar(fuego, D.nodo(fuego, 9))
+		change_scene_to_file("res://escenas/menu.tscn")
+		for i in 10: await process_frame
+		current_scene._investigacion()
+		for i in 5: await process_frame
+		var ui = current_scene.get_child(current_scene.get_child_count() - 1)
+		ui._elegir_arbol(1)
+		ui.nodo_sel = D.nodo(fuego, 1)
+		ui._refrescar()
+		for i in 20: await process_frame
+		root.get_viewport().get_texture().get_image().save_png(salida)
+		quit(); return
 	if args.has("menu"):
 		change_scene_to_file("res://escenas/menu.tscn")
 		for i in 30: await process_frame
@@ -25,7 +46,7 @@ func _initialize() -> void:
 			for c in p.hud.get_children():
 				if c.has_signal("elegido"):
 					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "curar"]
+					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "investigar", "polvora", "pasiva", "curar"]
 					for o in c.opciones:
 						if orden.find(o.tipo) < orden.find(mejor.tipo):
 							mejor = o

@@ -16,6 +16,8 @@ var v := {
 	"calidad": "alta",         # alta: brillo y estela en las balas / baja: solo el núcleo
 	"muertes": true,           # animación de muerte original de cada enemigo
 	"decorado": true,          # estatuas, pilares y escombros del Imperium
+	# 0.5
+	"bloqueos_investigacion": false,   # true: solo salen las balas y pólvoras investigadas (como en el original)
 }
 const ARCHIVO := "user://opciones.json"
 

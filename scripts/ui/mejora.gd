@@ -103,6 +103,17 @@ static func _jugador():
 			return n.jugador
 	return null
 
+static func _campo(d: Dictionary, ruta: String) -> float:
+	var x: Variant = d
+	for k in ruta.split("."):
+		if not x is Dictionary or not x.has(k):
+			return 0.0
+		x = x[k]
+	return float(x)
+
+static func _num(x: float) -> String:
+	return str(int(x)) if absf(x - roundf(x)) < 0.05 else "%.1f" % x
+
 static func ficha_arma(a: Dictionary) -> String:
 	var t := "Tambor %d · entre tiros %.2f s · recarga %.2f s · alcance %.1f" % [int(a.get("tambor", 12)), float(a.get("entre_tiros", 0.5)), float(a.get("recarga", 1.2)), float(a.get("alcance", 11))]
 	if int(a.get("balas_por_tiro", 1)) > 1:
@@ -134,6 +145,22 @@ static func describir(op: Dictionary) -> Dictionary:
 				r.desc += "\nDaño %d → %d" % [int(antes), int(ahora)]
 			r.icono = Datos.icono_bala(op.nuevo)
 			r.color = Datos.color_familia(str(b2.get("familia", "")))
+		"investigar":
+			# 0.5: el «+» siguiente de una bala que llevas (proyectil del original de ese nivel)
+			var mas := int(op.mas)
+			var b0: Dictionary = Datos.bala_nivel(str(op.id), mas - 1)
+			var b3: Dictionary = Datos.bala_nivel(str(op.id), mas)
+			r.tipo = "Investigación (+%d)" % mas
+			r.nombre = "%s +%d" % [str(Datos.balas.get(op.id, {}).get("nombre", op.id)), mas]
+			r.desc = "La bala pasa a su versión mejorada del original durante esta partida."
+			for c in [["Daño", "dano", ""], ["Rayo", "efectos.arco.dano", ""], ["Encanto", "efectos.encanto.potencia", ""], ["Charco", "efectos.charco_veneno.potencia", ""],
+					["Rotura", "efectos.congelar.rotura", ""], ["Calma", "efectos.calma.cantidad", ""], ["Curación", "efectos.curar.cantidad", ""]]:
+				var x0 := _campo(b0, str(c[1]))
+				var x1 := _campo(b3, str(c[1]))
+				if x1 != x0:
+					r.desc += "\n%s %s → %s" % [c[0], _num(x0), _num(x1)]
+			r.icono = Datos.icono_bala(str(op.id))
+			r.color = Color(0.75, 0.55, 1.0)
 		"recamara":
 			var jug = _jugador()
 			var a0 = jug.armas[int(op.get("indice", 0))] if jug else null

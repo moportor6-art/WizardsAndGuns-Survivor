@@ -61,6 +61,8 @@ var _oleada_t: Array = []
 var _decor_hechas: Dictionary = {}
 var _tex_suelo: Texture2D
 var _encantados := 0
+var jefes_vencidos := 0     # 0.5: para la arcana de la partida
+var arcana := 0             # 0.5: arcana ganada al terminar
 var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
@@ -295,6 +297,8 @@ func al_morir(e: Node2D) -> void:
 		"cabricornio": s = "muerte_bill"
 		"mecaguardian", "mecaguardian_endeble", "constructora": s = "muerte_robot"
 	Sonido.efecto(s, -8)
+	if e.jefe:
+		jefes_vencidos += 1
 	if e == jefe_actual:
 		jefe_actual = null
 		hud.jefe(null)
@@ -595,6 +599,7 @@ func opciones_mejora() -> Array:
 	var todas: Array = []
 	var j = jugador
 	var fams: Dictionary = Datos.mejoras.get("familias", {})
+	var bloqueos := bool(Opciones.v.get("bloqueos_investigacion", false))   # 0.5: modo con los bloqueos del original
 	# armas nuevas (hasta 3) y especiales a partir del nivel 18
 	if j.armas.size() < j.MAX_ARMAS:
 		for f in Datos.familias_armas:
@@ -620,13 +625,17 @@ func opciones_mejora() -> Array:
 		for f in fams:
 			if not tengo.has(f) and not f in BALAS_FUERA:
 				var id := Datos.id_bala(f, 1)
-				if Datos.balas.has(id):
+				if Datos.balas.has(id) and (not bloqueos or Datos.bala_desbloqueada(id)):
 					todas.append({"tipo": "bala", "id": id, "peso": 3})
 	for f in tengo:
 		var id: String = tengo[f]
 		var n := int(Datos.balas.get(id, {}).get("nivel", 1))
-		if n < Datos.nivel_max(f):
+		if n < Datos.nivel_max(f) and (not bloqueos or Datos.bala_desbloqueada(Datos.id_bala(f, n + 1))):
 			todas.append({"tipo": "subir", "id": id, "nuevo": Datos.id_bala(f, n + 1), "peso": 5})
+		# 0.5: investigación en la partida: la bala pasa a su nivel «+» siguiente (los proyectiles «+1..+4» del original)
+		var mas: int = j.nivel_mas(id)
+		if mas < Datos.mas_max(id):
+			todas.append({"tipo": "investigar", "id": id, "mas": mas + 1, "peso": int(Datos.b("investigacion", "peso_carta", 3))})
 	# pólvoras
 	var pol := {}
 	for pid in j.polvoras_cargadas():
@@ -639,7 +648,7 @@ func opciones_mejora() -> Array:
 			if pol.has(f) or ofrecidas >= 2:
 				continue
 			var pid := Datos.id_polvora(f, 1)
-			if pid == "":
+			if pid == "" or (bloqueos and not Datos.polvora_desbloqueada(pid)):
 				continue
 			# más peso si le va bien a alguna bala que llevas
 			var afin := 0
@@ -650,7 +659,7 @@ func opciones_mejora() -> Array:
 	for f in pol:
 		var pid: String = pol[f]
 		var n := int(Datos.polvoras.get(pid, {}).get("nivel", 1))
-		if n < Datos.nivel_max_polvora(f):
+		if n < Datos.nivel_max_polvora(f) and (not bloqueos or Datos.polvora_desbloqueada(Datos.id_polvora(f, n + 1))):
 			todas.append({"tipo": "subir_polvora", "id": pid, "nuevo": Datos.id_polvora(f, n + 1), "peso": 3})
 	for k in Datos.mejoras.get("pasivas", {}):
 		var pp: Dictionary = Datos.mejoras.pasivas[k]
@@ -695,6 +704,9 @@ func aplicar_mejora(op: Dictionary) -> void:
 				hud.aviso("Pólvora guardada en la mochila")
 		"subir_polvora":
 			j.subir_polvora(str(op.id), str(op.nuevo))
+		"investigar":
+			var fam := Datos.familia_de(str(op.id))
+			j.mas_partida[fam] = int(j.mas_partida.get(fam, 0)) + 1
 		"pasiva":
 			j.pasivas[op.id] = j.nivel_pasiva(op.id) + 1
 			if op.id == "vida":
@@ -858,6 +870,9 @@ func _terminar(gano: bool) -> void:
 	if not gano:
 		Sonido.efecto("caida", -2)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
+	arcana = Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano)
+	if not Datos.sin_guardar:
+		Datos.ganar_arcana(arcana)
 	var f := Fin.new()
 	f.partida = self
 	hud.add_child(f)

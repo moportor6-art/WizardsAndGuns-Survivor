@@ -2,9 +2,11 @@ extends Control
 ## Menú principal: Jugar, Opciones (con el actualizador) y récords. Busca actualización al abrir.
 
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
+const InvestigacionUI := preload("res://scripts/ui/investigacion.gd")
 const Animado := preload("res://scripts/juego/animado.gd")
 
 var _aviso: Button
+var _rec: Label
 var _gm: Animado
 
 func _ready() -> void:
@@ -48,7 +50,7 @@ func _ready() -> void:
 	sub.add_theme_color_override("font_outline_color", Color.BLACK)
 	sub.add_theme_constant_override("outline_size", 5)
 	v.add_child(sub)
-	for b in [["Jugar", _jugar], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
+	for b in [["Jugar", _jugar], ["Investigación", _investigacion], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
 		var bt := Button.new()
 		bt.text = b[0]
 		bt.custom_minimum_size = Vector2(0, 76)
@@ -57,10 +59,9 @@ func _ready() -> void:
 			Sonido.efecto("clic", -4)
 			b[1].call())
 		v.add_child(bt)
-	var p: Dictionary = Datos.progreso
 	var rec := Label.new()
-	var mt := int(p.mejor_tiempo)
-	rec.text = "Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas)]
+	_rec = rec
+	_refrescar_records()
 	rec.add_theme_font_size_override("font_size", 18)
 	rec.add_theme_color_override("font_outline_color", Color.BLACK)
 	rec.add_theme_constant_override("outline_size", 5)
@@ -103,6 +104,17 @@ func _mostrar_aviso(t: String) -> void:
 
 func _jugar() -> void:
 	get_tree().change_scene_to_file("res://escenas/partida.tscn")
+
+func _refrescar_records() -> void:
+	var p: Dictionary = Datos.progreso
+	var mt := int(p.mejor_tiempo)
+	_rec.text = "Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d\nArcana %d · Investigación %d/%d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas),
+		int(p.get("arcana", 0)), Datos.recetas_hechas(), Datos.recetas_total()]
+
+func _investigacion() -> void:
+	var i := InvestigacionUI.new()
+	i.cerrado.connect(_refrescar_records)
+	add_child(i)
 
 func _opciones(actualizador: bool = false) -> void:
 	var o := OpcionesUI.new()

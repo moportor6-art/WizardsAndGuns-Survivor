@@ -22,7 +22,7 @@ func _initialize():
 			for c in p.hud.get_children() + p.hud.raiz.get_children():
 				if c.has_signal("elegido"):
 					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "curar"]
+					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "investigar", "polvora", "pasiva", "curar"]
 					for o in c.opciones:
 						if orden.find(o.tipo) < orden.find(mejor.tipo):
 							mejor = o
@@ -59,5 +59,5 @@ func _initialize():
 	for k in jefes:
 		print("JEFE %s aparece %.0fs muere %s" % [jefes[k][2], jefes[k][0], ("%.0fs (dura %.0fs)" % [jefes[k][1], jefes[k][1] - jefes[k][0]]) if jefes[k][1] >= 0 else "no"])
 	print("DANO ", p.registro_dano)
-	print("FIN tiempo=%.0f victoria=%s muerto=%s nivel=%d bajas=%d oro=%d real=%.1fs" % [p.tiempo, p.victoria, not p.jugador.vivo, p.nivel, p.bajas, p.oro, (Time.get_ticks_msec() - t0) / 1000.0])
+	print("FIN tiempo=%.0f victoria=%s muerto=%s nivel=%d bajas=%d oro=%d arcana=%d real=%.1fs" % [p.tiempo, p.victoria, not p.jugador.vivo, p.nivel, p.bajas, p.oro, p.arcana, (Time.get_ticks_msec() - t0) / 1000.0])
 	quit()

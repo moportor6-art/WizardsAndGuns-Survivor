@@ -12,10 +12,12 @@ var balance: Dictionary = {}
 var textos: Dictionary = {}
 var polvoras: Dictionary = {}          # 0.4: las pólvoras del original
 var familias_armas: Dictionary = {}    # 0.3: niveles de cada familia de arma
+var investigacion: Dictionary = {}     # 0.5: los 11 árboles de investigación del original
 
 const ARCHIVO := "user://progreso.json"
 var sin_guardar := false   # las pruebas no tocan el progreso del jugador
-var progreso := {"partidas": 0, "victorias": 0, "mejor_tiempo": 0.0, "mas_bajas": 0, "oro_total": 0}
+const PROGRESO_NUEVO := {"partidas": 0, "victorias": 0, "mejor_tiempo": 0.0, "mas_bajas": 0, "oro_total": 0, "arcana": 0, "arcana_total": 0, "investigado": {}}
+var progreso := PROGRESO_NUEVO.duplicate(true)
 
 var _tex: Dictionary = {}
 var _hojas: Dictionary = {}
@@ -33,6 +35,7 @@ func _ready() -> void:
 	textos = _json("res://data/textos_originales.json")
 	polvoras = _json("res://data/polvoras.json")
 	familias_armas = _json("res://data/familias_armas.json")
+	investigacion = _json("res://data/investigacion.json")
 	_cargar_progreso()
 
 func _json(ruta: String) -> Dictionary:
@@ -173,7 +176,7 @@ func importar_progreso(t: String) -> bool:
 	return true
 
 func borrar_progreso() -> void:
-	progreso = {"partidas": 0, "victorias": 0, "mejor_tiempo": 0.0, "mas_bajas": 0, "oro_total": 0}
+	progreso = PROGRESO_NUEVO.duplicate(true)
 	guardar_progreso()
 
 func registrar_partida(tiempo: float, bajas: int, oro: int, victoria: bool) -> void:
@@ -184,3 +187,172 @@ func registrar_partida(tiempo: float, bajas: int, oro: int, victoria: bool) -> v
 	progreso.mas_bajas = maxi(int(progreso.mas_bajas), bajas)
 	progreso.oro_total = int(progreso.oro_total) + oro
 	guardar_progreso()
+
+# ---------------------------------------------------------------- 0.5: investigación (árboles del original)
+## Arcana de una partida: la moneda de investigación del original, por bajas, minutos, jefes y victoria (balance.json)
+func arcana_partida(tiempo: float, bajas: int, jefes_vencidos: int, victoria: bool) -> int:
+	var c: Dictionary = balance.get("investigacion", {})
+	var a := bajas * float(c.get("arcana_baja", 0.12)) + tiempo / 60.0 * float(c.get("arcana_minuto", 8.0))
+	a += jefes_vencidos * float(c.get("arcana_jefe", 60.0)) + (float(c.get("arcana_victoria", 250.0)) if victoria else 0.0)
+	return int(round(a * float(c.get("arcana_mult", 1.0))))
+
+func ganar_arcana(a: int) -> void:
+	progreso["arcana"] = int(progreso.get("arcana", 0)) + a
+	progreso["arcana_total"] = int(progreso.get("arcana_total", 0)) + a
+	guardar_progreso()
+
+func receta(rid: String) -> Dictionary:
+	return investigacion.get("recetas", {}).get(rid, {})
+
+func investigada(rid: String) -> bool:
+	return progreso.get("investigado", {}).has(rid) or _de_inicio(rid)
+
+func _de_inicio(rid: String) -> bool:
+	for a in investigacion.get("arboles", []):
+		for n in a.nodos:
+			if bool(n.inicio) and not n.recetas.is_empty() and n.recetas[0] == rid:
+				return true
+	return false
+
+## Coste en arcana: el del original (las que en el original cuestan solo recursos tienen un mínimo, balance.json)
+func coste_receta(rid: String) -> int:
+	return maxi(int(receta(rid).get("arcana", 0)), int(b("investigacion", "coste_minimo", 25)))
+
+## Nodo de un árbol por su id
+func nodo(arbol: Dictionary, id: int) -> Dictionary:
+	for n in arbol.nodos:
+		if int(n.id) == id:
+			return n
+	return {}
+
+## Regla del original: un nodo se abre cuando su padre tiene investigada su primera receta;
+## en los nodos «Upgradable» (balas con sus «+») las recetas van en orden.
+func nodo_abierto(arbol: Dictionary, n: Dictionary) -> bool:
+	if int(n.depende) < 0:
+		return true
+	var padre := nodo(arbol, int(n.depende))
+	return padre.is_empty() or padre.recetas.is_empty() or investigada(str(padre.recetas[0]))
+
+## Siguiente receta por investigar de un nodo ("" si ya está completo)
+func siguiente_receta(n: Dictionary) -> String:
+	for rid in n.recetas:
+		if not investigada(str(rid)):
+			return str(rid)
+	return ""
+
+func puede_investigar(arbol: Dictionary, n: Dictionary) -> bool:
+	var rid := siguiente_receta(n)
+	return rid != "" and nodo_abierto(arbol, n) and int(progreso.get("arcana", 0)) >= coste_receta(rid)
+
+func investigar(arbol: Dictionary, n: Dictionary) -> bool:
+	if not puede_investigar(arbol, n):
+		return false
+	var rid := siguiente_receta(n)
+	progreso["arcana"] = int(progreso.get("arcana", 0)) - coste_receta(rid)
+	if not progreso.has("investigado") or not progreso.investigado is Dictionary:
+		progreso["investigado"] = {}
+	progreso.investigado[rid] = true
+	_mas_cache.clear()
+	guardar_progreso()
+	return true
+
+func recetas_total() -> int:
+	return investigacion.get("recetas", {}).size()
+
+func recetas_hechas() -> int:
+	var n := 0
+	for rid in investigacion.get("recetas", {}):
+		if investigada(rid):
+			n += 1
+	return n
+
+func icono_receta(rid: String) -> Texture2D:
+	var t := textura("res://assets/iconos/investigacion/%s.png" % rid)
+	if t:
+		return t
+	var r := receta(rid)
+	match str(r.get("tipo", "")):
+		"polvora": return icono_polvora(str(r.objetivo))
+		"bala": return icono_bala(str(r.objetivo))
+		"mas": return icono_bala(str(r.bala))
+	return null
+
+# ---- niveles «+» de las balas
+var _mas_cache: Dictionary = {}
+
+## Nivel «+» investigado entre partidas de una bala (0..4)
+func mas_investigado(bid: String) -> int:
+	if _mas_cache.has(bid):
+		return _mas_cache[bid]
+	var n := 0
+	for rid in investigacion.get("recetas", {}):
+		var r: Dictionary = investigacion.recetas[rid]
+		if str(r.tipo) == "mas" and str(r.bala) == bid and investigada(rid):
+			n = maxi(n, int(r.nivel))
+	n = mini(n, mas_max(bid))
+	_mas_cache[bid] = n
+	return n
+
+func mas_max(bid: String) -> int:
+	return balas.get(bid, {}).get("mas", []).size()
+
+var _bala_mas: Dictionary = {}
+
+## Datos de una bala en su nivel «+»: el proyectil del original de ese nivel (más daño o potencia).
+## Guarda el valor base como <clave>0 para las reglas que escalan por la potencia.
+func bala_nivel(bid: String, mas: int) -> Dictionary:
+	if mas <= 0:
+		return balas.get(bid, {})
+	var k := "%s+%d" % [bid, mas]
+	if _bala_mas.has(k):
+		return _bala_mas[k]
+	var base: Dictionary = balas.get(bid, {})
+	var lista: Array = base.get("mas", [])
+	if lista.is_empty():
+		return base
+	var d := base.duplicate(true)
+	var cambio: Dictionary = lista[mini(mas, lista.size()) - 1]
+	for c in cambio:
+		if c == "efectos":
+			for e in cambio.efectos:
+				if not d.efectos.has(e):
+					continue
+				for kk in cambio.efectos[e]:
+					d.efectos[e][kk + "0"] = base.efectos[e].get(kk, cambio.efectos[e][kk])
+					d.efectos[e][kk] = cambio.efectos[e][kk]
+		else:
+			d[c] = cambio[c]
+	d["mas_nivel"] = mas
+	d["nombre"] = "%s +%d" % [str(base.get("nombre", bid)), mas]
+	_bala_mas[k] = d
+	return d
+
+## Modo «bloqueos del original» (Opciones): solo salen en la subida de nivel las balas y pólvoras investigadas.
+## Lo que no cuelga de ningún árbol sigue disponible siempre.
+var _desbloqueos: Dictionary = {}
+func _indice_desbloqueos() -> void:
+	if not _desbloqueos.is_empty():
+		return
+	_desbloqueos = {"bala": {}, "polvora": {}}
+	for rid in investigacion.get("recetas", {}):
+		var r: Dictionary = investigacion.recetas[rid]
+		if str(r.tipo) in ["bala", "polvora"]:
+			_desbloqueos[r.tipo][str(r.objetivo)] = _desbloqueos[r.tipo].get(str(r.objetivo), []) + [rid]
+
+func bala_desbloqueada(bid: String) -> bool:
+	_indice_desbloqueos()
+	if not _desbloqueos.bala.has(bid):
+		return true
+	for rid in _desbloqueos.bala[bid]:
+		if investigada(rid):
+			return true
+	return false
+
+func polvora_desbloqueada(pid: String) -> bool:
+	_indice_desbloqueos()
+	if not _desbloqueos.polvora.has(pid):
+		return true
+	for rid in _desbloqueos.polvora[pid]:
+		if investigada(rid):
+			return true
+	return false

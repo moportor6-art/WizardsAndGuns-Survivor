@@ -26,6 +26,8 @@ func _ready() -> void:
 	var est := Label.new()
 	est.text = "Tiempo %02d:%02d\nNivel %d · Bajas %d · Oro %d\nDaño total %d\nBalas: %s" % [s / 60, s % 60, partida.nivel, partida.bajas, partida.oro, int(partida.dano_total),
 		", ".join(partida.jugador.tambor.map(func(id): return str(Datos.balas.get(id, {}).get("nombre", id))))]
+	# 0.5: arcana ganada para los árboles de investigación
+	est.text += "\nArcana +%d (tienes %d) · Investigación en el menú" % [int(partida.arcana), int(Datos.progreso.get("arcana", 0))]
 	est.add_theme_font_size_override("font_size", 22)
 	est.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	est.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

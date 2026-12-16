@@ -1,0 +1,4655 @@
+{
+ "arboles": [
+  {
+   "id": "general",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": true,
+     "orden": 1,
+     "recetas": [
+      "damage-01"
+     ]
+    },
+    {
+     "depende": 4,
+     "id": 5,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "building-poison"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 6,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "building-life"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 7,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "building-fire"
+     ]
+    },
+    {
+     "depende": 3,
+     "id": 8,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "building-frost"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 9,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "building-lightning"
+     ]
+    },
+    {
+     "depende": 14,
+     "id": 10,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "building-force"
+     ]
+    },
+    {
+     "depende": 15,
+     "id": 11,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "building-fear"
+     ]
+    },
+    {
+     "depende": 16,
+     "id": 12,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "building-order"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "firebullet-01-0"
+     ]
+    },
+    {
+     "depende": 7,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "sparkbullet-01-0"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "coldbullet-01-0"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 4,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "poisonbullet-01-0"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 13,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "charmbullet-01-0"
+     ]
+    },
+    {
+     "depende": 8,
+     "id": 14,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "pushbullet-01-0"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 15,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fearbullet-01-0"
+     ]
+    },
+    {
+     "depende": 6,
+     "id": 16,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "orderbullet-01-0"
+     ]
+    }
+   ],
+   "nombre": "Investigación básica"
+  },
+  {
+   "id": "fire",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "firebullet-01-0",
+      "firebullet-01-1",
+      "firebullet-01-2",
+      "firebullet-01-3",
+      "firebullet-01-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "firebullet-02-0",
+      "firebullet-02-1",
+      "firebullet-02-2",
+      "firebullet-02-3",
+      "firebullet-02-4"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "firebullet-03-0",
+      "firebullet-03-1",
+      "firebullet-03-2",
+      "firebullet-03-3",
+      "firebullet-03-4"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "firebullet-04-0",
+      "firebullet-04-1",
+      "firebullet-04-2",
+      "firebullet-04-3",
+      "firebullet-04-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 9,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "oilbullet-01-0",
+      "oilbullet-01-1",
+      "oilbullet-01-2",
+      "oilbullet-01-3"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 4,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fire-trail"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 5,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "burning-homing"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 10,
+     "inicio": false,
+     "orden": -3,
+     "recetas": [
+      "oil-trail"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 11,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "oil-grounding"
+     ]
+    },
+    {
+     "depende": 15,
+     "id": 12,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "oil-consumption"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 13,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "oil-slow"
+     ]
+    },
+    {
+     "depende": 11,
+     "id": 14,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "oil-mortar"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 15,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "oil-fire-damage"
+     ]
+    },
+    {
+     "depende": 3,
+     "id": 16,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fire-mortar"
+     ]
+    }
+   ],
+   "nombre": "Investigación de fuego de hechicero"
+  },
+  {
+   "id": "lightning",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "sparkbullet-01-0",
+      "sparkbullet-01-1",
+      "sparkbullet-01-2",
+      "sparkbullet-01-3",
+      "sparkbullet-01-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "sparkbullet-02-0",
+      "sparkbullet-02-1",
+      "sparkbullet-02-2",
+      "sparkbullet-02-3",
+      "sparkbullet-02-4"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "sparkbullet-03-0",
+      "sparkbullet-03-1",
+      "sparkbullet-03-2",
+      "sparkbullet-03-3",
+      "sparkbullet-03-4"
+     ]
+    },
+    {
+     "depende": 3,
+     "id": 6,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "sparkbullet-04-0",
+      "sparkbullet-04-1",
+      "sparkbullet-04-2",
+      "sparkbullet-04-3",
+      "sparkbullet-04-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 8,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "stunningbullet-01-0",
+      "stunningbullet-01-1",
+      "stunningbullet-01-2",
+      "stunningbullet-01-3"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 9,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "powder-arcCount-01-1",
+      "powder-arcCount-01-2"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 10,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-arcLength-01-1",
+      "powder-arcLength-01-2"
+     ]
+    },
+    {
+     "depende": 8,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-critChanceOnStun"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 4,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "powder-critChance-01"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 5,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "powder-critDamage-01"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 7,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "powder-critChance-02"
+     ]
+    },
+    {
+     "depende": 14,
+     "id": 11,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "powder-critDamage-02"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 12,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "lightningbullet-01-0"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 13,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "lightningbullet-02-0"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 14,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "lightningbullet-03-0"
+     ]
+    },
+    {
+     "depende": 14,
+     "id": 16,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "lightningbullet-04-0"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 15,
+     "inicio": false,
+     "orden": -3,
+     "recetas": [
+      "building-lightningfurnace"
+     ]
+    }
+   ],
+   "nombre": "Investigación de electricidad de hechicero"
+  },
+  {
+   "id": "frost",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "coldbullet-01-0",
+      "coldbullet-01-1",
+      "coldbullet-01-2",
+      "coldbullet-01-3",
+      "coldbullet-01-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "coldbullet-02-0",
+      "coldbullet-02-1",
+      "coldbullet-02-2",
+      "coldbullet-02-3",
+      "coldbullet-02-4"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "coldbullet-03-0",
+      "coldbullet-03-1",
+      "coldbullet-03-2",
+      "coldbullet-03-3",
+      "coldbullet-03-4"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "coldbullet-04-0",
+      "coldbullet-04-1",
+      "coldbullet-04-2",
+      "coldbullet-04-3",
+      "coldbullet-04-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 5,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "freezingbullet-01-0",
+      "freezingbullet-01-1",
+      "freezingbullet-01-2",
+      "freezingbullet-01-3"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 20,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "building-evaporator"
+     ]
+    },
+    {
+     "depende": 20,
+     "id": 7,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "waterbullet-01"
+     ]
+    },
+    {
+     "depende": 7,
+     "id": 9,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-water-trail"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 10,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "summon-icewall-01"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 11,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "powder-freeze-duration-01"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 12,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-increase-shatter-damage-1"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 13,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-increase-shatter-damage-2"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 14,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "powder-cold-speed-01"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 16,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "powder-cold-trail-01"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 4,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-water-homing"
+     ]
+    },
+    {
+     "depende": 10,
+     "id": 6,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "homing-frozen"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 8,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "powder-increase-shatter-damage-force-1"
+     ]
+    },
+    {
+     "depende": 8,
+     "id": 15,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-increase-shatter-damage-force-2"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 17,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-cold-duration-01"
+     ]
+    }
+   ],
+   "nombre": "Investigación de escarcha de alquimista"
+  },
+  {
+   "id": "physics",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "pushbullet-01-0",
+      "pushbullet-01-1",
+      "pushbullet-01-2",
+      "pushbullet-01-3",
+      "pushbullet-01-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "pushbullet-02-0",
+      "pushbullet-02-1",
+      "pushbullet-02-2",
+      "pushbullet-02-3",
+      "pushbullet-02-4"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "pushbullet-03-0",
+      "pushbullet-03-1",
+      "pushbullet-03-2",
+      "pushbullet-03-3",
+      "pushbullet-03-4"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "pushbullet-04-0",
+      "pushbullet-04-1",
+      "pushbullet-04-2",
+      "pushbullet-04-3",
+      "pushbullet-04-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 5,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "stasis-01-0",
+      "stasis-01-1",
+      "stasis-01-2",
+      "stasis-01-3"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 6,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "powder-telekinesis"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 8,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "teleport-01"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 9,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "powder-reverse-force"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 4,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-increase-force-01"
+     ]
+    },
+    {
+     "depende": 16,
+     "id": 7,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "powder-stasis-on-summon"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 10,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "powder-homing-on-stasis"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 11,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-slow-01"
+     ]
+    },
+    {
+     "depende": 11,
+     "id": 12,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-fast-01"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 13,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-accelerate-01"
+     ]
+    },
+    {
+     "depende": 11,
+     "id": 14,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-decelerate-01"
+     ]
+    },
+    {
+     "depende": 16,
+     "id": 15,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "powder-apply-initial-force-01",
+      "powder-apply-initial-force-02"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 16,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "summon-boulder-01",
+      "summon-metal-sphere-01"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 17,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-damagetoforce"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 18,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-boomerang"
+     ]
+    }
+   ],
+   "nombre": "Investigación de física de alquimista"
+  },
+  {
+   "id": "poison",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "poisonbullet-01-0",
+      "poisonbullet-01-1",
+      "poisonbullet-01-2",
+      "poisonbullet-01-3",
+      "poisonbullet-01-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "poisonbullet-02-0",
+      "poisonbullet-02-1",
+      "poisonbullet-02-2",
+      "poisonbullet-02-3",
+      "poisonbullet-02-4"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "poisonbullet-03-0",
+      "poisonbullet-03-1",
+      "poisonbullet-03-2",
+      "poisonbullet-03-3",
+      "poisonbullet-03-4"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "poisonbullet-04-0",
+      "poisonbullet-04-1",
+      "poisonbullet-04-2",
+      "poisonbullet-04-3",
+      "poisonbullet-04-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 9,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "building-cauldron"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 11,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "poison-02"
+     ]
+    },
+    {
+     "depende": 11,
+     "id": 12,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "poison-03"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 13,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "poison-04"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 5,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "poison-dosage-1"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 6,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "mindpoison-01"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 4,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "poison-trail-1"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 8,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "poison-homing-1"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 10,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "poison-dense-1"
+     ]
+    },
+    {
+     "depende": 3,
+     "id": 14,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "poison-fast"
+     ]
+    },
+    {
+     "depende": 3,
+     "id": 15,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "poison-slow"
+     ]
+    }
+   ],
+   "nombre": "Investigación de veneno de brujo"
+  },
+  {
+   "id": "disease",
+   "nodos": [
+    {
+     "depende": 1,
+     "id": 0,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "toxicbreath-1"
+     ]
+    },
+    {
+     "depende": -1,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fearbullet-01-0",
+      "fearbullet-01-1",
+      "fearbullet-01-2",
+      "fearbullet-01-3"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "delirium-1"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "sepsis-1"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 4,
+     "inicio": false,
+     "orden": -3,
+     "recetas": [
+      "fear-duration-1"
+     ]
+    },
+    {
+     "depende": 10,
+     "id": 9,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fear-extend-if-poisoned"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 10,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "fear-prolong-poison"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 11,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fear-amplifyAllDamage-1"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 12,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "fear-reduce-speed-1"
+     ]
+    },
+    {
+     "depende": 4,
+     "id": 13,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fear-duration-2"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 5,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "fear-amplifyPoisonDamage-1"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 6,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "homing-enemies"
+     ]
+    }
+   ],
+   "nombre": "Investigación de enfermedad de brujo"
+  },
+  {
+   "id": "life",
+   "nodos": [
+    {
+     "depende": 5,
+     "id": 0,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "lifebullet-01-0",
+      "lifebullet-01-1",
+      "lifebullet-01-2",
+      "lifebullet-01-3"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 4,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "calmbullet-01-0",
+      "calmbullet-01-1",
+      "calmbullet-01-2",
+      "calmbullet-01-3"
+     ]
+    },
+    {
+     "depende": -1,
+     "id": 5,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "charmbullet-01-0",
+      "charmbullet-01-1",
+      "charmbullet-01-2",
+      "charmbullet-01-3",
+      "charmbullet-01-4"
+     ]
+    },
+    {
+     "depende": 7,
+     "id": 6,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "thorns-01"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 7,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "building-composter"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 10,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "resurrect-01"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 8,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "passthrough-enemy"
+     ]
+    },
+    {
+     "depende": 5,
+     "id": 12,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "charmbullet-02-0",
+      "charmbullet-02-1",
+      "charmbullet-02-2",
+      "charmbullet-02-3",
+      "charmbullet-02-4"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 13,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "charmbullet-03-0",
+      "charmbullet-03-1",
+      "charmbullet-03-2",
+      "charmbullet-03-3",
+      "charmbullet-03-4"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 14,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "charmbullet-04-0",
+      "charmbullet-04-1",
+      "charmbullet-04-2",
+      "charmbullet-04-3",
+      "charmbullet-04-4"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 16,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "homing-friendly"
+     ]
+    },
+    {
+     "depende": 12,
+     "id": 1,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "constitution-01",
+      "constitution-02"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "charmlevel"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "strength-01",
+      "strength-02"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 9,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "addhealovertime"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 15,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "max-charm"
+     ]
+    }
+   ],
+   "nombre": "Investigación de restauración de magus"
+  },
+  {
+   "id": "order",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "orderbullet-01-0",
+      "orderbullet-01-1",
+      "orderbullet-01-2",
+      "orderbullet-01-3",
+      "orderbullet-01-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "orderbullet-02-0",
+      "orderbullet-02-1",
+      "orderbullet-02-2",
+      "orderbullet-02-3",
+      "orderbullet-02-4"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "orderbullet-03-0",
+      "orderbullet-03-1",
+      "orderbullet-03-2",
+      "orderbullet-03-3",
+      "orderbullet-03-4"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "orderbullet-04-0",
+      "orderbullet-04-1",
+      "orderbullet-04-2",
+      "orderbullet-04-3",
+      "orderbullet-04-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 5,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "summoned-duration-01"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 6,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "summoned-health-01"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 10,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "bullet-summonground"
+     ]
+    },
+    {
+     "depende": 10,
+     "id": 11,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "powder-summonground"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 12,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "homing-chaos"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 4,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "order-trail"
+     ]
+    }
+   ],
+   "nombre": "Investigación de orden de magus"
+  },
+  {
+   "id": "npc-potion",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": true,
+     "orden": 0,
+     "recetas": [
+      "potion-healing-1"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "potion-healing-2"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 2,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "potion-healing-3"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 3,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "potion-healing-4"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 4,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "potion-coffee-2"
+     ]
+    },
+    {
+     "depende": 4,
+     "id": 5,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "potion-coffee-3"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 6,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "chaos-reducer-1"
+     ]
+    },
+    {
+     "depende": 6,
+     "id": 7,
+     "inicio": false,
+     "orden": 1,
+     "recetas": [
+      "chaos-reducer-2"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 8,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "potion-warming-1"
+     ]
+    },
+    {
+     "depende": 8,
+     "id": 9,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "potion-cooling-1"
+     ]
+    }
+   ],
+   "nombre": "Abuela Bogfen"
+  },
+  {
+   "id": "floors",
+   "nodos": [
+    {
+     "depende": -1,
+     "id": 0,
+     "inicio": true,
+     "orden": 0,
+     "recetas": [
+      "tile-gun"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 1,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "floor-wood"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 2,
+     "inicio": false,
+     "orden": -1,
+     "recetas": [
+      "floor-cobblestone"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 3,
+     "inicio": false,
+     "orden": 2,
+     "recetas": [
+      "floor-iron"
+     ]
+    },
+    {
+     "depende": 3,
+     "id": 4,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-lead"
+     ]
+    },
+    {
+     "depende": 4,
+     "id": 6,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-cobalt"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 7,
+     "inicio": false,
+     "orden": 3,
+     "recetas": [
+      "floor-water"
+     ]
+    },
+    {
+     "depende": 17,
+     "id": 8,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-sludge"
+     ]
+    },
+    {
+     "depende": 1,
+     "id": 9,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-wood-charred"
+     ]
+    },
+    {
+     "depende": 6,
+     "id": 5,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-steel"
+     ]
+    },
+    {
+     "depende": 2,
+     "id": 10,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-stonetile"
+     ]
+    },
+    {
+     "depende": 10,
+     "id": 11,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-basalt"
+     ]
+    },
+    {
+     "depende": 9,
+     "id": 12,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-wood-fell"
+     ]
+    },
+    {
+     "depende": 0,
+     "id": 13,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-grass"
+     ]
+    },
+    {
+     "depende": 13,
+     "id": 14,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-mud"
+     ]
+    },
+    {
+     "depende": 14,
+     "id": 15,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-moss"
+     ]
+    },
+    {
+     "depende": 19,
+     "id": 16,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-snow"
+     ]
+    },
+    {
+     "depende": 8,
+     "id": 18,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-sludge-deep"
+     ]
+    },
+    {
+     "depende": 17,
+     "id": 19,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-ice"
+     ]
+    },
+    {
+     "depende": 22,
+     "id": 20,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-sandstone"
+     ]
+    },
+    {
+     "depende": 11,
+     "id": 21,
+     "inicio": false,
+     "orden": -2,
+     "recetas": [
+      "floor-glass"
+     ]
+    },
+    {
+     "depende": 15,
+     "id": 23,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-sand"
+     ]
+    },
+    {
+     "depende": 23,
+     "id": 24,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-salt"
+     ]
+    },
+    {
+     "depende": 7,
+     "id": 17,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-water-deep"
+     ]
+    },
+    {
+     "depende": 11,
+     "id": 22,
+     "inicio": false,
+     "orden": 0,
+     "recetas": [
+      "floor-coldstone"
+     ]
+    }
+   ],
+   "nombre": "Banco de invest. de construcción terrestre"
+  }
+ ],
+ "recetas": {
+  "addhealovertime": {
+   "arcana": 400,
+   "desc": "Cuando se aplica a una bala curativa, añade curación progresiva.",
+   "icono": "0",
+   "id": "addhealovertime",
+   "nombre": "Curación progresiva adicional",
+   "objetivo": "addhealovertime",
+   "tipo": "polvora"
+  },
+  "building-cauldron": {
+   "arcana": 25,
+   "desc": "Mezcla diversos ingredientes para elaborar poderosas y útiles pociones.",
+   "icono": "-4571333651932542515",
+   "id": "building-cauldron",
+   "nombre": "Caldero",
+   "objetivo": "cauldron",
+   "tipo": "construccion"
+  },
+  "building-composter": {
+   "arcana": 0,
+   "desc": "El compostador descompone plantas y frutas y las transforma en vitae, un elemento básico para la vida.",
+   "icono": "2459430154909221804",
+   "id": "building-composter",
+   "nombre": "Compostador",
+   "objetivo": "furniture-composter",
+   "tipo": "construccion"
+  },
+  "building-evaporator": {
+   "arcana": 0,
+   "desc": "Purifica líquidos evaporándolos en frascos diferentes.",
+   "icono": "-1577615121618448182",
+   "id": "building-evaporator",
+   "nombre": "Evaporador",
+   "objetivo": "evaporator",
+   "tipo": "construccion"
+  },
+  "building-fear": {
+   "arcana": 100,
+   "desc": "Los brujos más crueles infligen enfermedades y trastornos antes de la muerte.\n• <indent=0.8em>Controla a los enemigos mediante el miedo</indent>\n• <indent=0.8em>Crea nubes de gas tóxico</indent>\n• <indent=0.8em>Aturde a los enemigos con delirio</indent>\n• <indent=0.8em>Acaba con los enemigos con infecciones</indent>",
+   "icono": "5456801662232409750",
+   "id": "building-fear",
+   "nombre": "Estación de investigación de enfermedades",
+   "objetivo": "skillBuilding-warlock-disease",
+   "tipo": "construccion"
+  },
+  "building-fire": {
+   "arcana": 0,
+   "desc": "Aquí aprenderás los secretos de los hechiceros, quienes estudian la llama indómita.\n• <indent=0.8em>Quema a los enemigos</indent>\n• <indent=0.8em>Prende charcos y rastros de aceite</indent>\n• <indent=0.8em>Genera morteros de aceite y fuego</indent>",
+   "icono": "1124915700459784821",
+   "id": "building-fire",
+   "nombre": "Estación de investigación de fuego",
+   "objetivo": "skillBuilding-sorcerer-fire",
+   "tipo": "construccion"
+  },
+  "building-force": {
+   "arcana": 100,
+   "desc": "A veces, a los magos les entran ganas de jugar a los bolos.\n• <indent=0.8em>Haz que los enemigos choquen entre sí</indent>\n• <indent=0.8em>Inmoviliza a los enemigos con estasis</indent>\n• <indent=0.8em>Teletranspórtate</indent>\n• <indent=0.8em>Recoge objetos a distancia</indent>\n• <indent=0.8em>Ajusta la velocidad de tus balas</indent>",
+   "icono": "2474212483761918107",
+   "id": "building-force",
+   "nombre": "Estación de investigación de física",
+   "objetivo": "skillBuilding-alchemist-force",
+   "tipo": "construccion"
+  },
+  "building-frost": {
+   "arcana": 0,
+   "desc": "Aquí puedes estudiar la escuela de la alquimia. Los alquimistas congelan a sus enemigos para someterlos.\n• <indent=0.8em>Frena a los enemigos con el frío</indent>\n• <indent=0.8em>Fragmenta a los enemigos congelados, infligiendo un daño descomunal</indent>",
+   "icono": "8326759131044590960",
+   "id": "building-frost",
+   "nombre": "Estación de investigación de escarcha",
+   "objetivo": "skillBuilding-alchemist-frost",
+   "tipo": "construccion"
+  },
+  "building-life": {
+   "arcana": 0,
+   "desc": "Aquí puedes estudiar la magia de los magi, cuya escuela de magia vive en armonía con la naturaleza.\n• <indent=0.8em>Cautiva a criaturas</indent>\n• <indent=0.8em>Cura a criaturas y a otros magos</indent>\n• <indent=0.8em>Invoca plantas</indent>\n• <indent=0.8em>Fabrica pólvoras buscadoras</indent>",
+   "icono": "8207054342926209753",
+   "id": "building-life",
+   "nombre": "Estación de investigación de vida",
+   "objetivo": "skillBuilding-magus-life",
+   "tipo": "construccion"
+  },
+  "building-lightning": {
+   "arcana": 100,
+   "desc": "Canaliza el poder de la electricidad, pero ten cuidado con los daños colaterales.\n• <indent=0.8em>Los arcos saltan de un enemigo a otro</indent>\n• <indent=0.8em>Hace que caigan relámpagos</indent>\n• <indent=0.8em>Aturde a los enemigos</indent>\n• <indent=0.8em>Añade daño crítico</indent>",
+   "icono": "5987103189437079856",
+   "id": "building-lightning",
+   "nombre": "Estación de investigación de electricidad",
+   "objetivo": "skillBuilding-sorceror-lightning",
+   "tipo": "construccion"
+  },
+  "building-lightningfurnace": {
+   "arcana": 0,
+   "desc": "Barras metálicas y chatarra cargados eléctricamente para elaborar metales cargados.",
+   "icono": "7630909575013032524",
+   "id": "building-lightningfurnace",
+   "nombre": "Horno eléctrico",
+   "objetivo": "furniture-lightningCoil",
+   "tipo": "construccion"
+  },
+  "building-order": {
+   "arcana": 100,
+   "desc": "El orden es lo contrario al caos, una manifestación arcana de la justicia.\n• <indent=0.8em>Inflige grandes daños al caos</indent>\n• <indent=0.8em>Elimina el caos de las baldosas de suelo</indent>\n• <indent=0.8em>Repara estructuras</indent>\n• <indent=0.8em>Crea baldosas de suelo temporales</indent>\n• <indent=0.8em>Invoca pedruscos rodantes</indent>",
+   "icono": "-2535390054392414107",
+   "id": "building-order",
+   "nombre": "Estación de investigación de orden",
+   "objetivo": "skillBuilding-magus-order",
+   "tipo": "construccion"
+  },
+  "building-poison": {
+   "arcana": 0,
+   "desc": "Aprende los secretos de los brujos, quienes matan lentamente con veneno.\n• <indent=0.8em>Inflige daño continuado con veneno</indent>\n• <indent=0.8em>Crea charcos de veneno</indent>",
+   "icono": "258129852355711948",
+   "id": "building-poison",
+   "nombre": "Estación de investigación de veneno",
+   "objetivo": "skillBuilding-warlock-poison",
+   "tipo": "construccion"
+  },
+  "bullet-summonground": {
+   "arcana": 150,
+   "desc": "Bala de invocación de suelo",
+   "icono": "15599380420410505",
+   "id": "bullet-summonground",
+   "nombre": "Bala de invocación de suelo",
+   "objetivo": "summon-ground",
+   "tipo": "bala"
+  },
+  "burning-homing": {
+   "arcana": 100,
+   "desc": "La bala busca objetos que estén ardiendo.",
+   "icono": "3855356654803779755",
+   "id": "burning-homing",
+   "nombre": "Búsqueda de ardientes",
+   "objetivo": "homing-burning",
+   "tipo": "polvora"
+  },
+  "calmbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que reduce la agresividad de los enemigos para que no quieran luchar contigo.",
+   "icono": "5713851075434101897",
+   "id": "calmbullet-01-0",
+   "nombre": "Bala tranquilizadora",
+   "objetivo": "calm-1",
+   "tipo": "bala"
+  },
+  "calmbullet-01-1": {
+   "arcana": 50,
+   "bala": "calm-1",
+   "desc": "Mejora Bala tranquilizadora a Bala tranquilizadora +1.",
+   "icono": "5713851075434101897",
+   "id": "calmbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala tranquilizadora +1",
+   "tipo": "mas"
+  },
+  "calmbullet-01-2": {
+   "arcana": 75,
+   "bala": "calm-1",
+   "desc": "Mejora Bala tranquilizadora a Bala tranquilizadora +2.",
+   "icono": "5713851075434101897",
+   "id": "calmbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala tranquilizadora +2",
+   "tipo": "mas"
+  },
+  "calmbullet-01-3": {
+   "arcana": 100,
+   "bala": "calm-1",
+   "desc": "Mejora Bala tranquilizadora a Bala tranquilizadora +3.",
+   "icono": "5713851075434101897",
+   "id": "calmbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala tranquilizadora +3",
+   "tipo": "mas"
+  },
+  "chaos-reducer-1": {
+   "arcana": 0,
+   "desc": "Una intrincada pieza de un puzle que extrae una pequeña cantidad de caos del mundo para hacerte ganar algo de tiempo.",
+   "icono": "-3619125456100922561",
+   "id": "chaos-reducer-1",
+   "nombre": "Sifón de caos pequeño",
+   "objetivo": "item-potion-reduce-chaos-weak",
+   "tipo": "pocion"
+  },
+  "chaos-reducer-2": {
+   "arcana": 0,
+   "desc": "Una intrincada pieza de un puzle que extrae una gran cantidad de caos del mundo para hacerte ganar algo de tiempo.",
+   "icono": "-5237387949876811157",
+   "id": "chaos-reducer-2",
+   "nombre": "Sifón de caos grande",
+   "objetivo": "item-potion-reduce-chaos-med",
+   "tipo": "pocion"
+  },
+  "charmbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+   "icono": "-6148728462907622263",
+   "id": "charmbullet-01-0",
+   "nombre": "Bala cautivadora I",
+   "objetivo": "charm-1",
+   "tipo": "bala"
+  },
+  "charmbullet-01-1": {
+   "arcana": 50,
+   "bala": "charm-1",
+   "desc": "Mejora Bala cautivadora I a Bala cautivadora I +1.",
+   "icono": "-6148728462907622263",
+   "id": "charmbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala cautivadora I +1",
+   "tipo": "mas"
+  },
+  "charmbullet-01-2": {
+   "arcana": 75,
+   "bala": "charm-1",
+   "desc": "Mejora Bala cautivadora I a Bala cautivadora I +2.",
+   "icono": "-6148728462907622263",
+   "id": "charmbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala cautivadora I +2",
+   "tipo": "mas"
+  },
+  "charmbullet-01-3": {
+   "arcana": 100,
+   "bala": "charm-1",
+   "desc": "Mejora Bala cautivadora I a Bala cautivadora I +3.",
+   "icono": "-6148728462907622263",
+   "id": "charmbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala cautivadora I +3",
+   "tipo": "mas"
+  },
+  "charmbullet-01-4": {
+   "arcana": 125,
+   "bala": "charm-1",
+   "desc": "Mejora Bala cautivadora I a Bala cautivadora I +4.",
+   "icono": "-6148728462907622263",
+   "id": "charmbullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala cautivadora I +4",
+   "tipo": "mas"
+  },
+  "charmbullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+   "icono": "-4830343813764629367",
+   "id": "charmbullet-02-0",
+   "nombre": "Bala cautivadora II",
+   "objetivo": "charm-2",
+   "tipo": "bala"
+  },
+  "charmbullet-02-1": {
+   "arcana": 150,
+   "bala": "charm-2",
+   "desc": "Mejora Bala cautivadora II a Bala cautivadora II +1.",
+   "icono": "-4830343813764629367",
+   "id": "charmbullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala cautivadora II +1",
+   "tipo": "mas"
+  },
+  "charmbullet-02-2": {
+   "arcana": 175,
+   "bala": "charm-2",
+   "desc": "Mejora Bala cautivadora II a Bala cautivadora II +2.",
+   "icono": "-4830343813764629367",
+   "id": "charmbullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala cautivadora II +2",
+   "tipo": "mas"
+  },
+  "charmbullet-02-3": {
+   "arcana": 200,
+   "bala": "charm-2",
+   "desc": "Mejora Bala cautivadora II a Bala cautivadora II +3.",
+   "icono": "-4830343813764629367",
+   "id": "charmbullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala cautivadora II +3",
+   "tipo": "mas"
+  },
+  "charmbullet-02-4": {
+   "arcana": 225,
+   "bala": "charm-2",
+   "desc": "Mejora Bala cautivadora II a Bala cautivadora II +4.",
+   "icono": "-4830343813764629367",
+   "id": "charmbullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala cautivadora II +4",
+   "tipo": "mas"
+  },
+  "charmbullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+   "icono": "-3301561043952878455",
+   "id": "charmbullet-03-0",
+   "nombre": "Bala cautivadora III",
+   "objetivo": "charm-3",
+   "tipo": "bala"
+  },
+  "charmbullet-03-1": {
+   "arcana": 275,
+   "bala": "charm-3",
+   "desc": "Mejora Bala cautivadora III a Bala cautivadora III +1.",
+   "icono": "-3301561043952878455",
+   "id": "charmbullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala cautivadora III +1",
+   "tipo": "mas"
+  },
+  "charmbullet-03-2": {
+   "arcana": 300,
+   "bala": "charm-3",
+   "desc": "Mejora Bala cautivadora III a Bala cautivadora III +2.",
+   "icono": "-3301561043952878455",
+   "id": "charmbullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala cautivadora III +2",
+   "tipo": "mas"
+  },
+  "charmbullet-03-3": {
+   "arcana": 325,
+   "bala": "charm-3",
+   "desc": "Mejora Bala cautivadora III a Bala cautivadora III +3.",
+   "icono": "-3301561043952878455",
+   "id": "charmbullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala cautivadora III +3",
+   "tipo": "mas"
+  },
+  "charmbullet-03-4": {
+   "arcana": 350,
+   "bala": "charm-3",
+   "desc": "Mejora Bala cautivadora III a Bala cautivadora III +4.",
+   "icono": "-3301561043952878455",
+   "id": "charmbullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala cautivadora III +4",
+   "tipo": "mas"
+  },
+  "charmbullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+   "icono": "1894479349136669833",
+   "id": "charmbullet-04-0",
+   "nombre": "Bala cautivadora IV",
+   "objetivo": "charm-4",
+   "tipo": "bala"
+  },
+  "charmbullet-04-1": {
+   "arcana": 425,
+   "bala": "charm-4",
+   "desc": "Mejora Bala cautivadora IV a Bala cautivadora IV +1.",
+   "icono": "1894479349136669833",
+   "id": "charmbullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala cautivadora IV +1",
+   "tipo": "mas"
+  },
+  "charmbullet-04-2": {
+   "arcana": 450,
+   "bala": "charm-4",
+   "desc": "Mejora Bala cautivadora IV a Bala cautivadora IV +2.",
+   "icono": "1894479349136669833",
+   "id": "charmbullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala cautivadora IV +2",
+   "tipo": "mas"
+  },
+  "charmbullet-04-3": {
+   "arcana": 475,
+   "bala": "charm-4",
+   "desc": "Mejora Bala cautivadora IV a Bala cautivadora IV +3.",
+   "icono": "1894479349136669833",
+   "id": "charmbullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala cautivadora IV +3",
+   "tipo": "mas"
+  },
+  "charmbullet-04-4": {
+   "arcana": 500,
+   "bala": "charm-4",
+   "desc": "Mejora Bala cautivadora IV a Bala cautivadora IV +4.",
+   "icono": "1894479349136669833",
+   "id": "charmbullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala cautivadora IV +4",
+   "tipo": "mas"
+  },
+  "charmlevel": {
+   "arcana": 100,
+   "desc": "Los hechizos cautivadores aumentan el nivel del objeto cautivado al nivel de la bala.",
+   "icono": "0",
+   "id": "charmlevel",
+   "nombre": "Pólvora de potenciador cautivador",
+   "objetivo": "charmlevel",
+   "tipo": "polvora"
+  },
+  "coldbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+   "icono": "-118749840655270775",
+   "id": "coldbullet-01-0",
+   "nombre": "Bala de frío I",
+   "objetivo": "cold-1",
+   "tipo": "bala"
+  },
+  "coldbullet-01-1": {
+   "arcana": 50,
+   "bala": "cold-1",
+   "desc": "Mejora Bala de frío I a Bala de frío I +1.",
+   "icono": "-118749840655270775",
+   "id": "coldbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala de frío I +1",
+   "tipo": "mas"
+  },
+  "coldbullet-01-2": {
+   "arcana": 75,
+   "bala": "cold-1",
+   "desc": "Mejora Bala de frío I a Bala de frío I +2.",
+   "icono": "-118749840655270775",
+   "id": "coldbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala de frío I +2",
+   "tipo": "mas"
+  },
+  "coldbullet-01-3": {
+   "arcana": 100,
+   "bala": "cold-1",
+   "desc": "Mejora Bala de frío I a Bala de frío I +3.",
+   "icono": "-118749840655270775",
+   "id": "coldbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala de frío I +3",
+   "tipo": "mas"
+  },
+  "coldbullet-01-4": {
+   "arcana": 125,
+   "bala": "cold-1",
+   "desc": "Mejora Bala de frío I a Bala de frío I +4.",
+   "icono": "-118749840655270775",
+   "id": "coldbullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala de frío I +4",
+   "tipo": "mas"
+  },
+  "coldbullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+   "icono": "-992146473834857335",
+   "id": "coldbullet-02-0",
+   "nombre": "Bala de frío II",
+   "objetivo": "cold-2",
+   "tipo": "bala"
+  },
+  "coldbullet-02-1": {
+   "arcana": 150,
+   "bala": "cold-2",
+   "desc": "Mejora Bala de frío II a Bala de frío II +1.",
+   "icono": "-992146473834857335",
+   "id": "coldbullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala de frío II +1",
+   "tipo": "mas"
+  },
+  "coldbullet-02-2": {
+   "arcana": 175,
+   "bala": "cold-2",
+   "desc": "Mejora Bala de frío II a Bala de frío II +2.",
+   "icono": "-992146473834857335",
+   "id": "coldbullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala de frío II +2",
+   "tipo": "mas"
+  },
+  "coldbullet-02-3": {
+   "arcana": 200,
+   "bala": "cold-2",
+   "desc": "Mejora Bala de frío II a Bala de frío II +3.",
+   "icono": "-992146473834857335",
+   "id": "coldbullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala de frío II +3",
+   "tipo": "mas"
+  },
+  "coldbullet-02-4": {
+   "arcana": 225,
+   "bala": "cold-2",
+   "desc": "Mejora Bala de frío II a Bala de frío II +4.",
+   "icono": "-992146473834857335",
+   "id": "coldbullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala de frío II +4",
+   "tipo": "mas"
+  },
+  "coldbullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+   "icono": "1128494864015539337",
+   "id": "coldbullet-03-0",
+   "nombre": "Bala de frío III",
+   "objetivo": "cold-3",
+   "tipo": "bala"
+  },
+  "coldbullet-03-1": {
+   "arcana": 275,
+   "bala": "cold-3",
+   "desc": "Mejora Bala de frío III a Bala de frío III +1.",
+   "icono": "1128494864015539337",
+   "id": "coldbullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala de frío III +1",
+   "tipo": "mas"
+  },
+  "coldbullet-03-2": {
+   "arcana": 300,
+   "bala": "cold-3",
+   "desc": "Mejora Bala de frío III a Bala de frío III +2.",
+   "icono": "1128494864015539337",
+   "id": "coldbullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala de frío III +2",
+   "tipo": "mas"
+  },
+  "coldbullet-03-3": {
+   "arcana": 325,
+   "bala": "cold-3",
+   "desc": "Mejora Bala de frío III a Bala de frío III +3.",
+   "icono": "1128494864015539337",
+   "id": "coldbullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala de frío III +3",
+   "tipo": "mas"
+  },
+  "coldbullet-03-4": {
+   "arcana": 350,
+   "bala": "cold-3",
+   "desc": "Mejora Bala de frío III a Bala de frío III +4.",
+   "icono": "1128494864015539337",
+   "id": "coldbullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala de frío III +4",
+   "tipo": "mas"
+  },
+  "coldbullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+   "icono": "4100816005324061833",
+   "id": "coldbullet-04-0",
+   "nombre": "Bala de frío IV",
+   "objetivo": "cold-4",
+   "tipo": "bala"
+  },
+  "coldbullet-04-1": {
+   "arcana": 425,
+   "bala": "cold-4",
+   "desc": "Mejora Bala de frío IV a Bala de frío IV +1.",
+   "icono": "4100816005324061833",
+   "id": "coldbullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala de frío IV +1",
+   "tipo": "mas"
+  },
+  "coldbullet-04-2": {
+   "arcana": 450,
+   "bala": "cold-4",
+   "desc": "Mejora Bala de frío IV a Bala de frío IV +2.",
+   "icono": "4100816005324061833",
+   "id": "coldbullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala de frío IV +2",
+   "tipo": "mas"
+  },
+  "coldbullet-04-3": {
+   "arcana": 475,
+   "bala": "cold-4",
+   "desc": "Mejora Bala de frío IV a Bala de frío IV +3.",
+   "icono": "4100816005324061833",
+   "id": "coldbullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala de frío IV +3",
+   "tipo": "mas"
+  },
+  "coldbullet-04-4": {
+   "arcana": 500,
+   "bala": "cold-4",
+   "desc": "Mejora Bala de frío IV a Bala de frío IV +4.",
+   "icono": "4100816005324061833",
+   "id": "coldbullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala de frío IV +4",
+   "tipo": "mas"
+  },
+  "constitution-01": {
+   "arcana": 100,
+   "desc": "Los objetos cautivados ganan una pequeña cantidad de salud.",
+   "icono": "0",
+   "id": "constitution-01",
+   "nombre": "Pólvora de constitución I",
+   "objetivo": "constitution1",
+   "tipo": "polvora"
+  },
+  "constitution-02": {
+   "arcana": 200,
+   "desc": "Los objetos cautivados ganan una cantidad moderada de salud.",
+   "icono": "0",
+   "id": "constitution-02",
+   "nombre": "Pólvora de constitución II",
+   "objetivo": "constitution2",
+   "tipo": "polvora"
+  },
+  "damage-01": {
+   "arcana": 0,
+   "desc": "Una bala que daña de manera directa a lo que impacta.",
+   "icono": "4238503973158698121",
+   "id": "damage-01",
+   "nombre": "Bala de destrucción I",
+   "objetivo": "damage-1",
+   "tipo": "bala"
+  },
+  "delirium-1": {
+   "arcana": 0,
+   "desc": "Una bala que consume dosis de veneno de un objetivo y lo aturde en base a las dosis consumidas.",
+   "icono": "-3451738605973095287",
+   "id": "delirium-1",
+   "nombre": "Bala del delirio",
+   "objetivo": "poison-finisher-delirium-1",
+   "tipo": "bala"
+  },
+  "fear-amplifyAllDamage-1": {
+   "arcana": 100,
+   "desc": "Los enemigos reciben un 25 % más de daño de todas las fuentes mientras padecen miedo provocado por este hechizo.",
+   "icono": "-7044919021793017685",
+   "id": "fear-amplifyAllDamage-1",
+   "nombre": "Pólvora de algofobia",
+   "objetivo": "fear-amplifyAllDamage-1",
+   "tipo": "polvora"
+  },
+  "fear-amplifyPoisonDamage-1": {
+   "arcana": 50,
+   "desc": "Los enemigos reciben un 25 % más de daño de veneno mientras padecen miedo provocado por este hechizo.",
+   "icono": "-134212109095239509",
+   "id": "fear-amplifyPoisonDamage-1",
+   "nombre": "Pólvora de iofobia",
+   "objetivo": "fear-amplifyPoisonDamage-1",
+   "tipo": "polvora"
+  },
+  "fear-duration-1": {
+   "arcana": 25,
+   "desc": "Aumenta la duración del efecto de miedo.",
+   "icono": "-3916213916947414869",
+   "id": "fear-duration-1",
+   "nombre": "Pólvora de duración de miedo I",
+   "objetivo": "fear-duration-1",
+   "tipo": "polvora"
+  },
+  "fear-duration-2": {
+   "arcana": 50,
+   "desc": "Aumenta la duración del efecto de miedo.",
+   "icono": "-3916213916947414869",
+   "id": "fear-duration-2",
+   "nombre": "Pólvora de duración de miedo II",
+   "objetivo": "fear-duration-2",
+   "tipo": "polvora"
+  },
+  "fear-extend-if-poisoned": {
+   "arcana": 50,
+   "desc": "El efecto de miedo dura más tiempo si el objetivo está envenenado.",
+   "icono": "8138514004505165995",
+   "id": "fear-extend-if-poisoned",
+   "nombre": "Pólvora de toxicofobia",
+   "objetivo": "fear-extendifpoisoned-1",
+   "tipo": "polvora"
+  },
+  "fear-prolong-poison": {
+   "arcana": 25,
+   "desc": "Las dosis de veneno no disminuyen con el miedo.",
+   "icono": "8025315668249510059",
+   "id": "fear-prolong-poison",
+   "nombre": "Pólvora de pensamientos tóxicos",
+   "objetivo": "fear-pausepoisonexpiry-1",
+   "tipo": "polvora"
+  },
+  "fear-reduce-speed-1": {
+   "arcana": 25,
+   "desc": "Los enemigos se mueven más despacio cuando tienen miedo.",
+   "icono": "6816558685516103851",
+   "id": "fear-reduce-speed-1",
+   "nombre": "Pólvora de tacofobia",
+   "objetivo": "fear-reducespeed-1",
+   "tipo": "polvora"
+  },
+  "fearbullet-01-0": {
+   "arcana": 0,
+   "desc": "Un hechizo que provoca que las criaturas sientan miedo y huyan.",
+   "icono": "5079317219647798409",
+   "id": "fearbullet-01-0",
+   "nombre": "Bala aterradora",
+   "objetivo": "fear-1",
+   "tipo": "bala"
+  },
+  "fearbullet-01-1": {
+   "arcana": 50,
+   "bala": "fear-1",
+   "desc": "Mejora Bala aterradora a Bala aterradora +1.",
+   "icono": "5079317219647798409",
+   "id": "fearbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala aterradora +1",
+   "tipo": "mas"
+  },
+  "fearbullet-01-2": {
+   "arcana": 75,
+   "bala": "fear-1",
+   "desc": "Mejora Bala aterradora a Bala aterradora +2.",
+   "icono": "5079317219647798409",
+   "id": "fearbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala aterradora +2",
+   "tipo": "mas"
+  },
+  "fearbullet-01-3": {
+   "arcana": 100,
+   "bala": "fear-1",
+   "desc": "Mejora Bala aterradora a Bala aterradora +3.",
+   "icono": "5079317219647798409",
+   "id": "fearbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala aterradora +3",
+   "tipo": "mas"
+  },
+  "fire-mortar": {
+   "arcana": 150,
+   "desc": "Un objeto ardiente propaga fuego a su alrededor.",
+   "icono": "-3123887226812268373",
+   "id": "fire-mortar",
+   "nombre": "Pólvora de propagación de fuego",
+   "objetivo": "fire-mortarspew-1",
+   "tipo": "polvora"
+  },
+  "fire-trail": {
+   "arcana": 50,
+   "desc": "El hechizo deja un rastro de fuego a su paso.",
+   "icono": "-2550622557928259413",
+   "id": "fire-trail",
+   "nombre": "Rastro de fuego",
+   "objetivo": "trail-fire-1",
+   "tipo": "polvora"
+  },
+  "firebullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que prende fuego a lo que impacta.",
+   "icono": "7610160643511205001",
+   "id": "firebullet-01-0",
+   "nombre": "Bala ardiente I",
+   "objetivo": "fire-1",
+   "tipo": "bala"
+  },
+  "firebullet-01-1": {
+   "arcana": 50,
+   "bala": "fire-1",
+   "desc": "Mejora Bala ardiente I a Bala ardiente I +1.",
+   "icono": "7610160643511205001",
+   "id": "firebullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala ardiente I +1",
+   "tipo": "mas"
+  },
+  "firebullet-01-2": {
+   "arcana": 75,
+   "bala": "fire-1",
+   "desc": "Mejora Bala ardiente I a Bala ardiente I +2.",
+   "icono": "7610160643511205001",
+   "id": "firebullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala ardiente I +2",
+   "tipo": "mas"
+  },
+  "firebullet-01-3": {
+   "arcana": 100,
+   "bala": "fire-1",
+   "desc": "Mejora Bala ardiente I a Bala ardiente I +3.",
+   "icono": "7610160643511205001",
+   "id": "firebullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala ardiente I +3",
+   "tipo": "mas"
+  },
+  "firebullet-01-4": {
+   "arcana": 125,
+   "bala": "fire-1",
+   "desc": "Mejora Bala ardiente I a Bala ardiente I +4.",
+   "icono": "7610160643511205001",
+   "id": "firebullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala ardiente I +4",
+   "tipo": "mas"
+  },
+  "firebullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala que prende fuego a lo que impacta.",
+   "icono": "-8057628640412451703",
+   "id": "firebullet-02-0",
+   "nombre": "Bala ardiente II",
+   "objetivo": "fire-2",
+   "tipo": "bala"
+  },
+  "firebullet-02-1": {
+   "arcana": 150,
+   "bala": "fire-2",
+   "desc": "Mejora Bala ardiente II a Bala ardiente II +1.",
+   "icono": "-8057628640412451703",
+   "id": "firebullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala ardiente II +1",
+   "tipo": "mas"
+  },
+  "firebullet-02-2": {
+   "arcana": 175,
+   "bala": "fire-2",
+   "desc": "Mejora Bala ardiente II a Bala ardiente II +2.",
+   "icono": "-8057628640412451703",
+   "id": "firebullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala ardiente II +2",
+   "tipo": "mas"
+  },
+  "firebullet-02-3": {
+   "arcana": 200,
+   "bala": "fire-2",
+   "desc": "Mejora Bala ardiente II a Bala ardiente II +3.",
+   "icono": "-8057628640412451703",
+   "id": "firebullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala ardiente II +3",
+   "tipo": "mas"
+  },
+  "firebullet-02-4": {
+   "arcana": 225,
+   "bala": "fire-2",
+   "desc": "Mejora Bala ardiente II a Bala ardiente II +4.",
+   "icono": "-8057628640412451703",
+   "id": "firebullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala ardiente II +4",
+   "tipo": "mas"
+  },
+  "firebullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala que prende fuego a lo que impacta.",
+   "icono": "8556421548550831241",
+   "id": "firebullet-03-0",
+   "nombre": "Bala ardiente III",
+   "objetivo": "fire-3",
+   "tipo": "bala"
+  },
+  "firebullet-03-1": {
+   "arcana": 275,
+   "bala": "fire-3",
+   "desc": "Mejora Bala ardiente III a Bala ardiente III +1.",
+   "icono": "8556421548550831241",
+   "id": "firebullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala ardiente III +1",
+   "tipo": "mas"
+  },
+  "firebullet-03-2": {
+   "arcana": 300,
+   "bala": "fire-3",
+   "desc": "Mejora Bala ardiente III a Bala ardiente III +2.",
+   "icono": "8556421548550831241",
+   "id": "firebullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala ardiente III +2",
+   "tipo": "mas"
+  },
+  "firebullet-03-3": {
+   "arcana": 325,
+   "bala": "fire-3",
+   "desc": "Mejora Bala ardiente III a Bala ardiente III +3.",
+   "icono": "8556421548550831241",
+   "id": "firebullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala ardiente III +3",
+   "tipo": "mas"
+  },
+  "firebullet-03-4": {
+   "arcana": 350,
+   "bala": "fire-3",
+   "desc": "Mejora Bala ardiente III a Bala ardiente III +4.",
+   "icono": "8556421548550831241",
+   "id": "firebullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala ardiente III +4",
+   "tipo": "mas"
+  },
+  "firebullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala que prende fuego a lo que impacta.",
+   "icono": "3496277003730009225",
+   "id": "firebullet-04-0",
+   "nombre": "Bala ardiente IV",
+   "objetivo": "fire-4",
+   "tipo": "bala"
+  },
+  "firebullet-04-1": {
+   "arcana": 425,
+   "bala": "fire-4",
+   "desc": "Mejora Bala ardiente IV a Bala ardiente IV +1.",
+   "icono": "3496277003730009225",
+   "id": "firebullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala ardiente IV +1",
+   "tipo": "mas"
+  },
+  "firebullet-04-2": {
+   "arcana": 450,
+   "bala": "fire-4",
+   "desc": "Mejora Bala ardiente IV a Bala ardiente IV +2.",
+   "icono": "3496277003730009225",
+   "id": "firebullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala ardiente IV +2",
+   "tipo": "mas"
+  },
+  "firebullet-04-3": {
+   "arcana": 475,
+   "bala": "fire-4",
+   "desc": "Mejora Bala ardiente IV a Bala ardiente IV +3.",
+   "icono": "3496277003730009225",
+   "id": "firebullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala ardiente IV +3",
+   "tipo": "mas"
+  },
+  "firebullet-04-4": {
+   "arcana": 500,
+   "bala": "fire-4",
+   "desc": "Mejora Bala ardiente IV a Bala ardiente IV +4.",
+   "icono": "3496277003730009225",
+   "id": "firebullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala ardiente IV +4",
+   "tipo": "mas"
+  },
+  "floor-basalt": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-3797447441904578609",
+   "id": "floor-basalt",
+   "nombre": "Basalto",
+   "objetivo": "tile-basalt",
+   "tipo": "construccion"
+  },
+  "floor-cobalt": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "2852969269469318870",
+   "id": "floor-cobalt",
+   "nombre": "Cobalto",
+   "objetivo": "tile-cobalt",
+   "tipo": "construccion"
+  },
+  "floor-cobblestone": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-8115154301133860913",
+   "id": "floor-cobblestone",
+   "nombre": "Adoquín",
+   "objetivo": "tile-cobblestones",
+   "tipo": "construccion"
+  },
+  "floor-coldstone": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "852301150894952150",
+   "id": "floor-coldstone",
+   "nombre": "Friedra",
+   "objetivo": "tile-wastes-rock",
+   "tipo": "construccion"
+  },
+  "floor-glass": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "3574773135972896470",
+   "id": "floor-glass",
+   "nombre": "Cristal",
+   "objetivo": "tile-glass",
+   "tipo": "construccion"
+  },
+  "floor-grass": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "2673085413797793494",
+   "id": "floor-grass",
+   "nombre": "Hierba",
+   "objetivo": "tile-grass",
+   "tipo": "construccion"
+  },
+  "floor-ice": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "8135791021328043734",
+   "id": "floor-ice",
+   "nombre": "Hielo",
+   "objetivo": "tile-ice",
+   "tipo": "construccion"
+  },
+  "floor-iron": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "257987894038367958",
+   "id": "floor-iron",
+   "nombre": "Hierro",
+   "objetivo": "tile-iron",
+   "tipo": "construccion"
+  },
+  "floor-lead": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-1746934408671064362",
+   "id": "floor-lead",
+   "nombre": "Plomo",
+   "objetivo": "tile-lead",
+   "tipo": "construccion"
+  },
+  "floor-moss": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-8917189407730446385",
+   "id": "floor-moss",
+   "nombre": "Musgo",
+   "objetivo": "tile-fell-moss",
+   "tipo": "construccion"
+  },
+  "floor-mud": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "6187720148540329686",
+   "id": "floor-mud",
+   "nombre": "Barro",
+   "objetivo": "tile-fell-mud",
+   "tipo": "construccion"
+  },
+  "floor-salt": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "4466577546732031951",
+   "id": "floor-salt",
+   "nombre": "Sal",
+   "objetivo": "tile-saltFlats",
+   "tipo": "construccion"
+  },
+  "floor-sand": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-6309420312373162282",
+   "id": "floor-sand",
+   "nombre": "Arena",
+   "objetivo": "tile-sand",
+   "tipo": "construccion"
+  },
+  "floor-sandstone": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "1628106243825061839",
+   "id": "floor-sandstone",
+   "nombre": "Arenisca",
+   "objetivo": "tile-sandstone",
+   "tipo": "construccion"
+  },
+  "floor-sludge": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "2304607764604194518",
+   "id": "floor-sludge",
+   "nombre": "Lodo",
+   "objetivo": "tile-sludge-shallow",
+   "tipo": "construccion"
+  },
+  "floor-sludge-deep": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "7760583772348616406",
+   "id": "floor-sludge-deep",
+   "nombre": "Lodo profundo",
+   "objetivo": "tile-sludge-deep",
+   "tipo": "construccion"
+  },
+  "floor-snow": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-3247346972854382890",
+   "id": "floor-snow",
+   "nombre": "Nieve",
+   "objetivo": "tile-wastes-snow",
+   "tipo": "construccion"
+  },
+  "floor-steel": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "7074590544763817686",
+   "id": "floor-steel",
+   "nombre": "Chatarra de acero",
+   "objetivo": "tile-steel",
+   "tipo": "construccion"
+  },
+  "floor-stonetile": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-4757245561931755818",
+   "id": "floor-stonetile",
+   "nombre": "Baldosa de piedra",
+   "objetivo": "tile-stonetile",
+   "tipo": "construccion"
+  },
+  "floor-water": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "3220506481273605846",
+   "id": "floor-water",
+   "nombre": "Agua",
+   "objetivo": "tile-water-shallow",
+   "tipo": "construccion"
+  },
+  "floor-water-deep": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "-2758747342488138026",
+   "id": "floor-water-deep",
+   "nombre": "Aguas profundas",
+   "objetivo": "tile-water-deep",
+   "tipo": "construccion"
+  },
+  "floor-wood": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "6849983526338170582",
+   "id": "floor-wood",
+   "nombre": "Suelo de madera",
+   "objetivo": "tile-wood",
+   "tipo": "construccion"
+  },
+  "floor-wood-charred": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "3269723702750416598",
+   "id": "floor-wood-charred",
+   "nombre": "Madera chamuscada",
+   "objetivo": "tile-charredwood",
+   "tipo": "construccion"
+  },
+  "floor-wood-fell": {
+   "arcana": 0,
+   "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+   "icono": "2663351630188515030",
+   "id": "floor-wood-fell",
+   "nombre": "Madera podrida",
+   "objetivo": "tile-rottenwood",
+   "tipo": "construccion"
+  },
+  "freezingbullet-01-0": {
+   "arcana": 15,
+   "desc": "Una bala que congela lo que impacta y lo convierte en un bloque de hielo. ¡Rompe el bloque de hielo para infligir un daño descomunal y soltar hielo! Los objetos fríos y mojados permanecen congelados por más tiempo.",
+   "icono": "-600150966356231031",
+   "id": "freezingbullet-01-0",
+   "nombre": "Bala congeladora",
+   "objetivo": "freeze",
+   "tipo": "bala"
+  },
+  "freezingbullet-01-1": {
+   "arcana": 0,
+   "bala": "freeze",
+   "desc": "Mejora Bala congeladora a Bala congeladora +1.",
+   "icono": "-600150966356231031",
+   "id": "freezingbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala congeladora +1",
+   "tipo": "mas"
+  },
+  "freezingbullet-01-2": {
+   "arcana": 0,
+   "bala": "freeze",
+   "desc": "Mejora Bala congeladora a Bala congeladora +2.",
+   "icono": "-600150966356231031",
+   "id": "freezingbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala congeladora +2",
+   "tipo": "mas"
+  },
+  "freezingbullet-01-3": {
+   "arcana": 0,
+   "bala": "freeze",
+   "desc": "Mejora Bala congeladora a Bala congeladora +3.",
+   "icono": "-600150966356231031",
+   "id": "freezingbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala congeladora +3",
+   "tipo": "mas"
+  },
+  "homing-chaos": {
+   "arcana": 50,
+   "desc": "La bala busca objetos que estén hechos de caos.",
+   "icono": "4514062316157501611",
+   "id": "homing-chaos",
+   "nombre": "Búsqueda de caos",
+   "objetivo": "homing-chaos",
+   "tipo": "polvora"
+  },
+  "homing-enemies": {
+   "arcana": 150,
+   "desc": "La bala busca a quienes quieran hacer daño al lanzador.",
+   "icono": "4514062316157501611",
+   "id": "homing-enemies",
+   "nombre": "Búsqueda de enemigos",
+   "objetivo": "homing-enemy",
+   "tipo": "polvora"
+  },
+  "homing-friendly": {
+   "arcana": 50,
+   "desc": "La bala busca a los aliados del lanzador.",
+   "icono": "-8905435042505129813",
+   "id": "homing-friendly",
+   "nombre": "Búsqueda de aliados",
+   "objetivo": "homing-friendly",
+   "tipo": "polvora"
+  },
+  "homing-frozen": {
+   "arcana": 100,
+   "desc": "La bala busca objetivos congelados.",
+   "icono": "-8020897254410452821",
+   "id": "homing-frozen",
+   "nombre": "Búsqueda de objetivos congelados",
+   "objetivo": "homing-frozen",
+   "tipo": "polvora"
+  },
+  "lifebullet-01-0": {
+   "arcana": 25,
+   "desc": "Una bala que cura a lo que impacta. Funciona con criaturas, mecanas y plantas.",
+   "icono": "8270512748956138633",
+   "id": "lifebullet-01-0",
+   "nombre": "Bala curativa",
+   "objetivo": "life",
+   "tipo": "bala"
+  },
+  "lifebullet-01-1": {
+   "arcana": 50,
+   "bala": "life",
+   "desc": "Mejora Bala curativa a Bala curativa +1.",
+   "icono": "8270512748956138633",
+   "id": "lifebullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala curativa +1",
+   "tipo": "mas"
+  },
+  "lifebullet-01-2": {
+   "arcana": 75,
+   "bala": "life",
+   "desc": "Mejora Bala curativa a Bala curativa +2.",
+   "icono": "8270512748956138633",
+   "id": "lifebullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala curativa +2",
+   "tipo": "mas"
+  },
+  "lifebullet-01-3": {
+   "arcana": 100,
+   "bala": "life",
+   "desc": "Mejora Bala curativa a Bala curativa +3.",
+   "icono": "8270512748956138633",
+   "id": "lifebullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala curativa +3",
+   "tipo": "mas"
+  },
+  "lightningbullet-01-0": {
+   "arcana": 20,
+   "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+   "icono": "-2387869915156005751",
+   "id": "lightningbullet-01-0",
+   "nombre": "Bala de relámpago I",
+   "objetivo": "lightning-1",
+   "tipo": "bala"
+  },
+  "lightningbullet-02-0": {
+   "arcana": 0,
+   "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+   "icono": "8715904783315549321",
+   "id": "lightningbullet-02-0",
+   "nombre": "Bala de relámpago II",
+   "objetivo": "lightning-2",
+   "tipo": "bala"
+  },
+  "lightningbullet-03-0": {
+   "arcana": 0,
+   "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+   "icono": "-83051202676278135",
+   "id": "lightningbullet-03-0",
+   "nombre": "Bala de relámpago III",
+   "objetivo": "lightning-3",
+   "tipo": "bala"
+  },
+  "lightningbullet-04-0": {
+   "arcana": 0,
+   "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+   "icono": "-8810638916296917879",
+   "id": "lightningbullet-04-0",
+   "nombre": "Bala de relámpago IV",
+   "objetivo": "lightning-4",
+   "tipo": "bala"
+  },
+  "max-charm": {
+   "arcana": 200,
+   "desc": "Los hechizos afectados por esta pólvora pueden cautivar a una criatura adicional.",
+   "icono": "0",
+   "id": "max-charm",
+   "nombre": "Pólvora de naturaleza amable",
+   "objetivo": "max-charm",
+   "tipo": "polvora"
+  },
+  "mindpoison-01": {
+   "arcana": 50,
+   "desc": "Un débil veneno que sirve para producir alucinaciones y visiones aterradoras.",
+   "icono": "7387123702593576206",
+   "id": "mindpoison-01",
+   "nombre": "Veneno mental débil",
+   "objetivo": "item-resource-poison-mind-1-weak",
+   "tipo": "objeto"
+  },
+  "oil-consumption": {
+   "arcana": 150,
+   "desc": "El aceite se quema un 50 % más despacio",
+   "icono": "2815079100557787307",
+   "id": "oil-consumption",
+   "nombre": "Pólvora de aceite denso",
+   "objetivo": "oil-slowburn-1",
+   "tipo": "polvora"
+  },
+  "oil-fire-damage": {
+   "arcana": 100,
+   "desc": "Los enemigos impregnados de aceite sufren más daño de fuego.",
+   "icono": "-4980619305589899093",
+   "id": "oil-fire-damage",
+   "nombre": "Pólvora de napalm",
+   "objetivo": "oil-amplifyfire-1",
+   "tipo": "polvora"
+  },
+  "oil-grounding": {
+   "arcana": 150,
+   "desc": "Siempre que un objeto esté impregnado de aceite, se otorga una probabilidad de crítico de daño eléctrico.\nLa electricidad no salta de los objetos impregnados de aceite.",
+   "icono": "-8631331078794084181",
+   "id": "oil-grounding",
+   "nombre": "Pólvora de aceite conductor",
+   "objetivo": "oil-grounding-1",
+   "tipo": "polvora"
+  },
+  "oil-mortar": {
+   "arcana": 200,
+   "desc": "El objeto impregnado de aceite derrama gotas de aceite sobre los objetos cercanos.",
+   "icono": "-5253582794426122069",
+   "id": "oil-mortar",
+   "nombre": "Pólvora de aceite goteante",
+   "objetivo": "oil-mortarspew-1",
+   "tipo": "polvora"
+  },
+  "oil-slow": {
+   "arcana": 100,
+   "desc": "Los enemigos impregnados de aceite se mueven más despacio.",
+   "icono": "-8013713948002516821",
+   "id": "oil-slow",
+   "nombre": "Pólvora de brea",
+   "objetivo": "oil-reducespeed-1",
+   "tipo": "polvora"
+  },
+  "oil-trail": {
+   "arcana": 0,
+   "desc": "El hechizo deja un rastro de aceite a su paso.",
+   "icono": "6292196734879695019",
+   "id": "oil-trail",
+   "nombre": "Rastro de aceite",
+   "objetivo": "trail-oil-1",
+   "tipo": "polvora"
+  },
+  "oilbullet-01-0": {
+   "arcana": 15,
+   "desc": "Una bala que cubre de aceite inflamable a lo que impacta.",
+   "icono": "-4162014011627029367",
+   "id": "oilbullet-01-0",
+   "nombre": "Bala aceitosa",
+   "objetivo": "oil-1",
+   "tipo": "bala"
+  },
+  "oilbullet-01-1": {
+   "arcana": 225,
+   "bala": "oil-1",
+   "desc": "Mejora Bala aceitosa a Bala aceitosa +1.",
+   "icono": "-4162014011627029367",
+   "id": "oilbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala aceitosa +1",
+   "tipo": "mas"
+  },
+  "oilbullet-01-2": {
+   "arcana": 250,
+   "bala": "oil-1",
+   "desc": "Mejora Bala aceitosa a Bala aceitosa +2.",
+   "icono": "-4162014011627029367",
+   "id": "oilbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala aceitosa +2",
+   "tipo": "mas"
+  },
+  "oilbullet-01-3": {
+   "arcana": 400,
+   "bala": "oil-1",
+   "desc": "Mejora Bala aceitosa a Bala aceitosa +3.",
+   "icono": "-4162014011627029367",
+   "id": "oilbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala aceitosa +3",
+   "tipo": "mas"
+  },
+  "order-trail": {
+   "arcana": 50,
+   "desc": "El hechizo repara las baldosas de suelo y elimina el caos del suelo por el que pasa.",
+   "icono": "0",
+   "id": "order-trail",
+   "nombre": "Pólvora de rastro de orden",
+   "objetivo": "trail-order-1",
+   "tipo": "polvora"
+  },
+  "orderbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+   "icono": "9052077818494827657",
+   "id": "orderbullet-01-0",
+   "nombre": "Bala de orden I",
+   "objetivo": "repair-1",
+   "tipo": "bala"
+  },
+  "orderbullet-01-1": {
+   "arcana": 50,
+   "bala": "repair-1",
+   "desc": "Mejora Bala de orden I a Bala de orden I +1.",
+   "icono": "9052077818494827657",
+   "id": "orderbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala de orden I +1",
+   "tipo": "mas"
+  },
+  "orderbullet-01-2": {
+   "arcana": 75,
+   "bala": "repair-1",
+   "desc": "Mejora Bala de orden I a Bala de orden I +2.",
+   "icono": "9052077818494827657",
+   "id": "orderbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala de orden I +2",
+   "tipo": "mas"
+  },
+  "orderbullet-01-3": {
+   "arcana": 100,
+   "bala": "repair-1",
+   "desc": "Mejora Bala de orden I a Bala de orden I +3.",
+   "icono": "9052077818494827657",
+   "id": "orderbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala de orden I +3",
+   "tipo": "mas"
+  },
+  "orderbullet-01-4": {
+   "arcana": 125,
+   "bala": "repair-1",
+   "desc": "Mejora Bala de orden I a Bala de orden I +4.",
+   "icono": "9052077818494827657",
+   "id": "orderbullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala de orden I +4",
+   "tipo": "mas"
+  },
+  "orderbullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+   "icono": "-2513264929488716663",
+   "id": "orderbullet-02-0",
+   "nombre": "Bala de orden II",
+   "objetivo": "repair-2",
+   "tipo": "bala"
+  },
+  "orderbullet-02-1": {
+   "arcana": 150,
+   "bala": "repair-2",
+   "desc": "Mejora Bala de orden II a Bala de orden II +1.",
+   "icono": "-2513264929488716663",
+   "id": "orderbullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala de orden II +1",
+   "tipo": "mas"
+  },
+  "orderbullet-02-2": {
+   "arcana": 175,
+   "bala": "repair-2",
+   "desc": "Mejora Bala de orden II a Bala de orden II +2.",
+   "icono": "-2513264929488716663",
+   "id": "orderbullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala de orden II +2",
+   "tipo": "mas"
+  },
+  "orderbullet-02-3": {
+   "arcana": 200,
+   "bala": "repair-2",
+   "desc": "Mejora Bala de orden II a Bala de orden II +3.",
+   "icono": "-2513264929488716663",
+   "id": "orderbullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala de orden II +3",
+   "tipo": "mas"
+  },
+  "orderbullet-02-4": {
+   "arcana": 225,
+   "bala": "repair-2",
+   "desc": "Mejora Bala de orden II a Bala de orden II +4.",
+   "icono": "-2513264929488716663",
+   "id": "orderbullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala de orden II +4",
+   "tipo": "mas"
+  },
+  "orderbullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+   "icono": "2941838587212709001",
+   "id": "orderbullet-03-0",
+   "nombre": "Bala de orden III",
+   "objetivo": "repair-3",
+   "tipo": "bala"
+  },
+  "orderbullet-03-1": {
+   "arcana": 275,
+   "bala": "repair-3",
+   "desc": "Mejora Bala de orden III a Bala de orden III +1.",
+   "icono": "2941838587212709001",
+   "id": "orderbullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala de orden III +1",
+   "tipo": "mas"
+  },
+  "orderbullet-03-2": {
+   "arcana": 300,
+   "bala": "repair-3",
+   "desc": "Mejora Bala de orden III a Bala de orden III +2.",
+   "icono": "2941838587212709001",
+   "id": "orderbullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala de orden III +2",
+   "tipo": "mas"
+  },
+  "orderbullet-03-3": {
+   "arcana": 325,
+   "bala": "repair-3",
+   "desc": "Mejora Bala de orden III a Bala de orden III +3.",
+   "icono": "2941838587212709001",
+   "id": "orderbullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala de orden III +3",
+   "tipo": "mas"
+  },
+  "orderbullet-03-4": {
+   "arcana": 350,
+   "bala": "repair-3",
+   "desc": "Mejora Bala de orden III a Bala de orden III +4.",
+   "icono": "2941838587212709001",
+   "id": "orderbullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala de orden III +4",
+   "tipo": "mas"
+  },
+  "orderbullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+   "icono": "3309945901612317833",
+   "id": "orderbullet-04-0",
+   "nombre": "Bala de orden IV",
+   "objetivo": "repair-4",
+   "tipo": "bala"
+  },
+  "orderbullet-04-1": {
+   "arcana": 425,
+   "bala": "repair-4",
+   "desc": "Mejora Bala de orden IV a Bala de orden IV +1.",
+   "icono": "3309945901612317833",
+   "id": "orderbullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala de orden IV +1",
+   "tipo": "mas"
+  },
+  "orderbullet-04-2": {
+   "arcana": 450,
+   "bala": "repair-4",
+   "desc": "Mejora Bala de orden IV a Bala de orden IV +2.",
+   "icono": "3309945901612317833",
+   "id": "orderbullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala de orden IV +2",
+   "tipo": "mas"
+  },
+  "orderbullet-04-3": {
+   "arcana": 475,
+   "bala": "repair-4",
+   "desc": "Mejora Bala de orden IV a Bala de orden IV +3.",
+   "icono": "3309945901612317833",
+   "id": "orderbullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala de orden IV +3",
+   "tipo": "mas"
+  },
+  "orderbullet-04-4": {
+   "arcana": 500,
+   "bala": "repair-4",
+   "desc": "Mejora Bala de orden IV a Bala de orden IV +4.",
+   "icono": "3309945901612317833",
+   "id": "orderbullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala de orden IV +4",
+   "tipo": "mas"
+  },
+  "passthrough-enemy": {
+   "arcana": 50,
+   "desc": "La bala se salta a los enemigos del lanzador.",
+   "icono": "-1697177020884614997",
+   "id": "passthrough-enemy",
+   "nombre": "Pólvora traspasaenemigos",
+   "objetivo": "passthrough-enemy",
+   "tipo": "polvora"
+  },
+  "poison-02": {
+   "arcana": 50,
+   "desc": "Un veneno que afecta al hígado. Puede ser letal.",
+   "icono": "2376101193977047260",
+   "id": "poison-02",
+   "nombre": "Veneno moderado",
+   "objetivo": "item-resource-poison-2-moderate",
+   "tipo": "objeto"
+  },
+  "poison-03": {
+   "arcana": 50,
+   "desc": "Un potente veneno que impide respirar.",
+   "icono": "755515620621184033",
+   "id": "poison-03",
+   "nombre": "Veneno potente",
+   "objetivo": "item-resource-poison-3-strong",
+   "tipo": "objeto"
+  },
+  "poison-04": {
+   "arcana": 50,
+   "desc": "Un potente veneno que para el corazón.",
+   "icono": "1778759896191882016",
+   "id": "poison-04",
+   "nombre": "Veneno letal",
+   "objetivo": "item-resource-poison-4-deadly",
+   "tipo": "objeto"
+  },
+  "poison-dense-1": {
+   "arcana": 100,
+   "desc": "Los subfusiles y las escopetas ganan una dosis de veneno adicional. Las pistolas y los fusiles aplican el doble de dosis. Este efecto se combina con otras pólvoras de dosis.",
+   "icono": "-5873627310485831509",
+   "id": "poison-dense-1",
+   "nombre": "Pólvora de veneno denso",
+   "objetivo": "poison-dense-1",
+   "tipo": "polvora"
+  },
+  "poison-dosage-1": {
+   "arcana": 50,
+   "desc": "Añade una dosis adicional de veneno al hechizo.",
+   "icono": "-5873627310485831509",
+   "id": "poison-dosage-1",
+   "nombre": "Pólvora de dosis de veneno",
+   "objetivo": "poison-addExtraStacks-1",
+   "tipo": "polvora"
+  },
+  "poison-fast": {
+   "arcana": 300,
+   "desc": "El hechizo aplica el doble de dosis de veneno, pero el veneno expira tres veces más rápido. Este efecto se combina con otras pólvoras de dosis.",
+   "icono": "-5873627310485831509",
+   "id": "poison-fast",
+   "nombre": "Pólvora de veneno concentrado",
+   "objetivo": "poison-fast-poison",
+   "tipo": "polvora"
+  },
+  "poison-homing-1": {
+   "arcana": 100,
+   "desc": "La bala busca objetivos que estén envenenados.",
+   "icono": "8879899555387703467",
+   "id": "poison-homing-1",
+   "nombre": "Búsqueda de objetivos envenenados",
+   "objetivo": "homing-poison",
+   "tipo": "polvora"
+  },
+  "poison-slow": {
+   "arcana": 300,
+   "desc": "El hechizo aplica una dosis de veneno menos, pero el veneno expira un 50 % más despacio. Este efecto se combina con otras pólvoras de dosis.",
+   "icono": "-5873627310485831509",
+   "id": "poison-slow",
+   "nombre": "Pólvora de veneno diluido",
+   "objetivo": "poison-slow-poison",
+   "tipo": "polvora"
+  },
+  "poison-trail-1": {
+   "arcana": 25,
+   "desc": "Añade un rastro de veneno.",
+   "icono": "-2454623168098303829",
+   "id": "poison-trail-1",
+   "nombre": "Rastro de veneno",
+   "objetivo": "trail-poison-1",
+   "tipo": "polvora"
+  },
+  "poisonbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+   "icono": "-5570216675166929783",
+   "id": "poisonbullet-01-0",
+   "nombre": "Bala venenosa I",
+   "objetivo": "poison-1",
+   "tipo": "bala"
+  },
+  "poisonbullet-01-1": {
+   "arcana": 50,
+   "bala": "poison-1",
+   "desc": "Mejora Bala venenosa I a Bala venenosa I +1.",
+   "icono": "-5570216675166929783",
+   "id": "poisonbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala venenosa I +1",
+   "tipo": "mas"
+  },
+  "poisonbullet-01-2": {
+   "arcana": 75,
+   "bala": "poison-1",
+   "desc": "Mejora Bala venenosa I a Bala venenosa I +2.",
+   "icono": "-5570216675166929783",
+   "id": "poisonbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala venenosa I +2",
+   "tipo": "mas"
+  },
+  "poisonbullet-01-3": {
+   "arcana": 100,
+   "bala": "poison-1",
+   "desc": "Mejora Bala venenosa I a Bala venenosa I +3.",
+   "icono": "-5570216675166929783",
+   "id": "poisonbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala venenosa I +3",
+   "tipo": "mas"
+  },
+  "poisonbullet-01-4": {
+   "arcana": 125,
+   "bala": "poison-1",
+   "desc": "Mejora Bala venenosa I a Bala venenosa I +4.",
+   "icono": "-5570216675166929783",
+   "id": "poisonbullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala venenosa I +4",
+   "tipo": "mas"
+  },
+  "poisonbullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+   "icono": "3284920408752110729",
+   "id": "poisonbullet-02-0",
+   "nombre": "Bala venenosa II",
+   "objetivo": "poison-2",
+   "tipo": "bala"
+  },
+  "poisonbullet-02-1": {
+   "arcana": 150,
+   "bala": "poison-2",
+   "desc": "Mejora Bala venenosa II a Bala venenosa II +1.",
+   "icono": "3284920408752110729",
+   "id": "poisonbullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala venenosa II +1",
+   "tipo": "mas"
+  },
+  "poisonbullet-02-2": {
+   "arcana": 175,
+   "bala": "poison-2",
+   "desc": "Mejora Bala venenosa II a Bala venenosa II +2.",
+   "icono": "3284920408752110729",
+   "id": "poisonbullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala venenosa II +2",
+   "tipo": "mas"
+  },
+  "poisonbullet-02-3": {
+   "arcana": 200,
+   "bala": "poison-2",
+   "desc": "Mejora Bala venenosa II a Bala venenosa II +3.",
+   "icono": "3284920408752110729",
+   "id": "poisonbullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala venenosa II +3",
+   "tipo": "mas"
+  },
+  "poisonbullet-02-4": {
+   "arcana": 225,
+   "bala": "poison-2",
+   "desc": "Mejora Bala venenosa II a Bala venenosa II +4.",
+   "icono": "3284920408752110729",
+   "id": "poisonbullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala venenosa II +4",
+   "tipo": "mas"
+  },
+  "poisonbullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+   "icono": "4783349697479294089",
+   "id": "poisonbullet-03-0",
+   "nombre": "Bala venenosa III",
+   "objetivo": "poison-3",
+   "tipo": "bala"
+  },
+  "poisonbullet-03-1": {
+   "arcana": 275,
+   "bala": "poison-3",
+   "desc": "Mejora Bala venenosa III a Bala venenosa III +1.",
+   "icono": "4783349697479294089",
+   "id": "poisonbullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala venenosa III +1",
+   "tipo": "mas"
+  },
+  "poisonbullet-03-2": {
+   "arcana": 300,
+   "bala": "poison-3",
+   "desc": "Mejora Bala venenosa III a Bala venenosa III +2.",
+   "icono": "4783349697479294089",
+   "id": "poisonbullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala venenosa III +2",
+   "tipo": "mas"
+  },
+  "poisonbullet-03-3": {
+   "arcana": 325,
+   "bala": "poison-3",
+   "desc": "Mejora Bala venenosa III a Bala venenosa III +3.",
+   "icono": "4783349697479294089",
+   "id": "poisonbullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala venenosa III +3",
+   "tipo": "mas"
+  },
+  "poisonbullet-03-4": {
+   "arcana": 350,
+   "bala": "poison-3",
+   "desc": "Mejora Bala venenosa III a Bala venenosa III +4.",
+   "icono": "4783349697479294089",
+   "id": "poisonbullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala venenosa III +4",
+   "tipo": "mas"
+  },
+  "poisonbullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+   "icono": "-4045504344774099831",
+   "id": "poisonbullet-04-0",
+   "nombre": "Bala venenosa IV",
+   "objetivo": "poison-4",
+   "tipo": "bala"
+  },
+  "poisonbullet-04-1": {
+   "arcana": 425,
+   "bala": "poison-4",
+   "desc": "Mejora Bala venenosa IV a Bala venenosa IV +1.",
+   "icono": "-4045504344774099831",
+   "id": "poisonbullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala venenosa IV +1",
+   "tipo": "mas"
+  },
+  "poisonbullet-04-2": {
+   "arcana": 450,
+   "bala": "poison-4",
+   "desc": "Mejora Bala venenosa IV a Bala venenosa IV +2.",
+   "icono": "-4045504344774099831",
+   "id": "poisonbullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala venenosa IV +2",
+   "tipo": "mas"
+  },
+  "poisonbullet-04-3": {
+   "arcana": 475,
+   "bala": "poison-4",
+   "desc": "Mejora Bala venenosa IV a Bala venenosa IV +3.",
+   "icono": "-4045504344774099831",
+   "id": "poisonbullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala venenosa IV +3",
+   "tipo": "mas"
+  },
+  "poisonbullet-04-4": {
+   "arcana": 500,
+   "bala": "poison-4",
+   "desc": "Mejora Bala venenosa IV a Bala venenosa IV +4.",
+   "icono": "-4045504344774099831",
+   "id": "poisonbullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala venenosa IV +4",
+   "tipo": "mas"
+  },
+  "potion-coffee-2": {
+   "arcana": 0,
+   "desc": "Una infusión moderadamente fuerte que te ayuda a ponerte en marcha.",
+   "icono": "2290422998563088956",
+   "id": "potion-coffee-2",
+   "nombre": "Taza de té",
+   "objetivo": "item-potion-coffee-2",
+   "tipo": "pocion"
+  },
+  "potion-coffee-3": {
+   "arcana": 0,
+   "desc": "Una infusión duradera tan potente que hará que te tiemble la coronilla. Después de beberte esto, podrías correr una maratón.",
+   "icono": "2290422998563088956",
+   "id": "potion-coffee-3",
+   "nombre": "Termo de té",
+   "objetivo": "item-potion-coffee-3",
+   "tipo": "pocion"
+  },
+  "potion-cooling-1": {
+   "arcana": 0,
+   "desc": "Reduce la temperatura de quien la bebe.",
+   "icono": "398664870589150165",
+   "id": "potion-cooling-1",
+   "nombre": "Poción refrigeradora",
+   "objetivo": "item-potion-cooling-weak",
+   "tipo": "pocion"
+  },
+  "potion-healing-1": {
+   "arcana": 0,
+   "desc": "Recupera una pequeña cantidad de salud.",
+   "icono": "6958246176065875148",
+   "id": "potion-healing-1",
+   "nombre": "Poción curativa débil",
+   "objetivo": "item-potion-healing-01",
+   "tipo": "pocion"
+  },
+  "potion-healing-2": {
+   "arcana": 0,
+   "desc": "Recupera una cantidad moderada de salud.",
+   "icono": "-2123283966539455419",
+   "id": "potion-healing-2",
+   "nombre": "Poción curativa media",
+   "objetivo": "item-potion-healing-02",
+   "tipo": "pocion"
+  },
+  "potion-healing-3": {
+   "arcana": 0,
+   "desc": "Recupera un montón de salud.",
+   "icono": "-2477605468556783333",
+   "id": "potion-healing-3",
+   "nombre": "Poción curativa fuerte",
+   "objetivo": "item-potion-healing-03",
+   "tipo": "pocion"
+  },
+  "potion-healing-4": {
+   "arcana": 0,
+   "desc": "Recupera una cantidad enorme de salud.",
+   "icono": "1681574686807203279",
+   "id": "potion-healing-4",
+   "nombre": "Gran poción curativa",
+   "objetivo": "item-potion-healing-04",
+   "tipo": "pocion"
+  },
+  "potion-warming-1": {
+   "arcana": 0,
+   "desc": "Aumenta la temperatura de quien la bebe.",
+   "icono": "1141248855620757496",
+   "id": "potion-warming-1",
+   "nombre": "Poción calentadora",
+   "objetivo": "item-potion-warming-weak",
+   "tipo": "pocion"
+  },
+  "powder-accelerate-01": {
+   "arcana": 100,
+   "desc": "El hechizo se mueve más rápido progresivamente.",
+   "icono": "-7441787605672230741",
+   "id": "powder-accelerate-01",
+   "nombre": "Aceleración",
+   "objetivo": "speedAccel-1",
+   "tipo": "polvora"
+  },
+  "powder-apply-initial-force-01": {
+   "arcana": 0,
+   "desc": "Aplica una fuerza leve a los objetos creados por esta bala. Reduce considerablemente el alcance de la bala.",
+   "icono": "1809013785700171947",
+   "id": "powder-apply-initial-force-01",
+   "nombre": "Pólvora de aplicación por inercia I",
+   "objetivo": "applyinitialforce-1",
+   "tipo": "polvora"
+  },
+  "powder-apply-initial-force-02": {
+   "arcana": 0,
+   "desc": "Aplica una fuerza moderada a los objetos creados por esta bala. Reduce considerablemente el alcance de la bala.",
+   "icono": "1809013785700171947",
+   "id": "powder-apply-initial-force-02",
+   "nombre": "Pólvora de aplicación por inercia II",
+   "objetivo": "applyinitialforce-2",
+   "tipo": "polvora"
+  },
+  "powder-arcCount-01-1": {
+   "arcana": 0,
+   "desc": "Aumenta el número de veces que la electricidad salta al impactar.",
+   "icono": "4177317276280848555",
+   "id": "powder-arcCount-01-1",
+   "nombre": "Arco eléctrico I",
+   "objetivo": "electricity-arcs-1",
+   "tipo": "polvora"
+  },
+  "powder-arcCount-01-2": {
+   "arcana": 0,
+   "desc": "Aumenta el número de veces que la electricidad salta al impactar.",
+   "icono": "4177317276280848555",
+   "id": "powder-arcCount-01-2",
+   "nombre": "Arco eléctrico II",
+   "objetivo": "electricity-arcs-2",
+   "tipo": "polvora"
+  },
+  "powder-arcLength-01-1": {
+   "arcana": 25,
+   "desc": "Los hechizos de electricidad pueden saltar más lejos del objetivo.",
+   "icono": "3223017079377068203",
+   "id": "powder-arcLength-01-1",
+   "nombre": "Distancia de arco eléctrico I",
+   "objetivo": "electricity-arcLength-1",
+   "tipo": "polvora"
+  },
+  "powder-arcLength-01-2": {
+   "arcana": 200,
+   "desc": "Los hechizos de electricidad pueden saltar más lejos del objetivo.",
+   "icono": "3223017079377068203",
+   "id": "powder-arcLength-01-2",
+   "nombre": "Distancia de arco eléctrico II",
+   "objetivo": "electricity-arcLength-2",
+   "tipo": "polvora"
+  },
+  "powder-boomerang": {
+   "arcana": 20,
+   "desc": "Tras alcanzar a su objetivo, el hechizo vuelve al sitio del que fue lanzado.",
+   "icono": "6348994585923649707",
+   "id": "powder-boomerang",
+   "nombre": "Pólvora bumerán",
+   "objetivo": "boomerang",
+   "tipo": "polvora"
+  },
+  "powder-cold-duration-01": {
+   "arcana": 25,
+   "desc": "Aumenta la duración del efecto de frío.",
+   "icono": "5484839455804653739",
+   "id": "powder-cold-duration-01",
+   "nombre": "Pólvora de duración de frío",
+   "objetivo": "cold-duration-01",
+   "tipo": "polvora"
+  },
+  "powder-cold-speed-01": {
+   "arcana": 100,
+   "desc": "Aumenta el grado en que un objeto se ralentiza a causa del frío.",
+   "icono": "-144380099517841237",
+   "id": "powder-cold-speed-01",
+   "nombre": "Pólvora de ralentización de frío",
+   "objetivo": "cold-speed-01",
+   "tipo": "polvora"
+  },
+  "powder-cold-trail-01": {
+   "arcana": 10,
+   "desc": "El hechizo deja un rastro de escarcha a su paso.",
+   "icono": "-2891166138190495573",
+   "id": "powder-cold-trail-01",
+   "nombre": "Rastro de escarcha",
+   "objetivo": "trail-cold-1",
+   "tipo": "polvora"
+  },
+  "powder-critChance-01": {
+   "arcana": 25,
+   "desc": "Aumenta la probabilidad de crítico del hechizo.",
+   "icono": "7722806051440525483",
+   "id": "powder-critChance-01",
+   "nombre": "Probabilidad de crítico I",
+   "objetivo": "critchance-1",
+   "tipo": "polvora"
+  },
+  "powder-critChance-02": {
+   "arcana": 100,
+   "desc": "Aumenta la probabilidad de crítico del hechizo.",
+   "icono": "-3145461175827464021",
+   "id": "powder-critChance-02",
+   "nombre": "Probabilidad de crítico II",
+   "objetivo": "critchance-2",
+   "tipo": "polvora"
+  },
+  "powder-critChanceOnStun": {
+   "arcana": 50,
+   "desc": "Aumenta la probabilidad de crítico contra enemigos aturdidos.",
+   "icono": "3699752651679170731",
+   "id": "powder-critChanceOnStun",
+   "nombre": "Pólvora de error fatal",
+   "objetivo": "critchancestunned-1",
+   "tipo": "polvora"
+  },
+  "powder-critDamage-01": {
+   "arcana": 50,
+   "desc": "Daño crítico.",
+   "icono": "-8662898753333395285",
+   "id": "powder-critDamage-01",
+   "nombre": "Daño crítico I",
+   "objetivo": "critdamage-1",
+   "tipo": "polvora"
+  },
+  "powder-critDamage-02": {
+   "arcana": 200,
+   "desc": "Daño crítico.",
+   "icono": "-5694234238301732693",
+   "id": "powder-critDamage-02",
+   "nombre": "Daño crítico II",
+   "objetivo": "critdamage-2",
+   "tipo": "polvora"
+  },
+  "powder-damagetoforce": {
+   "arcana": 25,
+   "desc": "Convierte todo el daño de la bala en fuerza adicional.",
+   "icono": "-2234600746487676757",
+   "id": "powder-damagetoforce",
+   "nombre": "Pólvora de transferencia cinética",
+   "objetivo": "damagetoforce",
+   "tipo": "polvora"
+  },
+  "powder-decelerate-01": {
+   "arcana": 100,
+   "desc": "El hechizo se mueve más despacio progresivamente.",
+   "icono": "7973456956513550507",
+   "id": "powder-decelerate-01",
+   "nombre": "Desaceleración",
+   "objetivo": "speedDecel-1",
+   "tipo": "polvora"
+  },
+  "powder-fast-01": {
+   "arcana": 40,
+   "desc": "El hechizo se mueve más rápido.",
+   "icono": "-8920951832124358485",
+   "id": "powder-fast-01",
+   "nombre": "Velocidad aumentada",
+   "objetivo": "speedFast-1",
+   "tipo": "polvora"
+  },
+  "powder-freeze-duration-01": {
+   "arcana": 20,
+   "desc": "Aumenta la duración de los efectos de congelación.",
+   "icono": "4380456141208191147",
+   "id": "powder-freeze-duration-01",
+   "nombre": "Pólvora de congelación prolongada",
+   "objetivo": "freeze-duration-01",
+   "tipo": "polvora"
+  },
+  "powder-homing-on-stasis": {
+   "arcana": 100,
+   "desc": "La bala busca objetivos que estén afectados por estasis.",
+   "icono": "3625361181422157995",
+   "id": "powder-homing-on-stasis",
+   "nombre": "Búsqueda de objetivos en estasis",
+   "objetivo": "homing-stasis",
+   "tipo": "polvora"
+  },
+  "powder-increase-force-01": {
+   "arcana": 0,
+   "desc": "Añade una cantidad pequeña de fuerza a lo que impacte el hechizo.",
+   "icono": "1809013785700171947",
+   "id": "powder-increase-force-01",
+   "nombre": "Impacto contundente",
+   "objetivo": "increase-force-1",
+   "tipo": "polvora"
+  },
+  "powder-increase-shatter-damage-1": {
+   "arcana": 0,
+   "desc": "Romper un objeto congelado inflige más daño.",
+   "icono": "12764938727555243",
+   "id": "powder-increase-shatter-damage-1",
+   "nombre": "Taladro de hielo I",
+   "objetivo": "increase-shatter-damage-1",
+   "tipo": "polvora"
+  },
+  "powder-increase-shatter-damage-2": {
+   "arcana": 0,
+   "desc": "Romper un objeto congelado inflige aún más daño.",
+   "icono": "247716980563738795",
+   "id": "powder-increase-shatter-damage-2",
+   "nombre": "Taladro de hielo II",
+   "objetivo": "increase-shatter-damage-2",
+   "tipo": "polvora"
+  },
+  "powder-increase-shatter-damage-force-1": {
+   "arcana": 0,
+   "desc": "Romper un objeto congelado con fuerza inflige más daño. Solo funciona con fuerza. Este efecto se combina con Taladro de hielo.",
+   "icono": "247716980563738795",
+   "id": "powder-increase-shatter-damage-force-1",
+   "nombre": "Fuerza fragmentadora I",
+   "objetivo": "increase-shatter-damage-force-1",
+   "tipo": "polvora"
+  },
+  "powder-increase-shatter-damage-force-2": {
+   "arcana": 0,
+   "desc": "Romper un objeto congelado con fuerza inflige aún más daño. Solo funciona con fuerza. Este efecto se combina con Taladro de hielo.",
+   "icono": "247716980563738795",
+   "id": "powder-increase-shatter-damage-force-2",
+   "nombre": "Fuerza fragmentadora II",
+   "objetivo": "increase-shatter-damage-force-2",
+   "tipo": "polvora"
+  },
+  "powder-reverse-force": {
+   "arcana": 25,
+   "desc": "Invierte la dirección de la fuerza aplicada por la bala.",
+   "icono": "-7776097637050515285",
+   "id": "powder-reverse-force",
+   "nombre": "Pólvora de inversión de fuerza",
+   "objetivo": "reverseForceDirection",
+   "tipo": "polvora"
+  },
+  "powder-slow-01": {
+   "arcana": 20,
+   "desc": "El hechizo se mueve más despacio.",
+   "icono": "-8331581682917605205",
+   "id": "powder-slow-01",
+   "nombre": "Velocidad de bala reducida I",
+   "objetivo": "speedSlow-1",
+   "tipo": "polvora"
+  },
+  "powder-stasis-on-summon": {
+   "arcana": 100,
+   "desc": "Aplica estasis a un objeto invocado por este hechizo.",
+   "icono": "-2292720332065308501",
+   "id": "powder-stasis-on-summon",
+   "nombre": "Pólvora de invocación de estasis",
+   "objetivo": "stasis-on-summoned",
+   "tipo": "polvora"
+  },
+  "powder-summonground": {
+   "arcana": 200,
+   "desc": "Añade un rastro de suelo invocado temporal.",
+   "icono": "-1096728968482422613",
+   "id": "powder-summonground",
+   "nombre": "Invocar rastro de tierra",
+   "objetivo": "trail-summon-ground-1",
+   "tipo": "polvora"
+  },
+  "powder-telekinesis": {
+   "arcana": 100,
+   "desc": "Cualquier objeto impactado por este hechizo vuela hasta el inventario del lanzador.",
+   "icono": "-4978218803148259157",
+   "id": "powder-telekinesis",
+   "nombre": "Pólvora de telequinesis",
+   "objetivo": "telekinesisArea",
+   "tipo": "polvora"
+  },
+  "powder-water-homing": {
+   "arcana": 0,
+   "desc": "La bala busca objetos que estén mojados.",
+   "icono": "6680747878734266539",
+   "id": "powder-water-homing",
+   "nombre": "Búsqueda de objetos mojados",
+   "objetivo": "homing-wet",
+   "tipo": "polvora"
+  },
+  "powder-water-trail": {
+   "arcana": 0,
+   "desc": "El hechizo deja un rastro de agua a su paso.",
+   "icono": "-2351637099633540949",
+   "id": "powder-water-trail",
+   "nombre": "Rastro de agua",
+   "objetivo": "trail-water-1",
+   "tipo": "polvora"
+  },
+  "pushbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala que empuja a lo que impacta.",
+   "icono": "-6029896535377265527",
+   "id": "pushbullet-01-0",
+   "nombre": "Bala de fuerza I",
+   "objetivo": "force-1",
+   "tipo": "bala"
+  },
+  "pushbullet-01-1": {
+   "arcana": 50,
+   "bala": "force-1",
+   "desc": "Mejora Bala de fuerza I a Bala de fuerza I +1.",
+   "icono": "-6029896535377265527",
+   "id": "pushbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala de fuerza I +1",
+   "tipo": "mas"
+  },
+  "pushbullet-01-2": {
+   "arcana": 75,
+   "bala": "force-1",
+   "desc": "Mejora Bala de fuerza I a Bala de fuerza I +2.",
+   "icono": "-6029896535377265527",
+   "id": "pushbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala de fuerza I +2",
+   "tipo": "mas"
+  },
+  "pushbullet-01-3": {
+   "arcana": 100,
+   "bala": "force-1",
+   "desc": "Mejora Bala de fuerza I a Bala de fuerza I +3.",
+   "icono": "-6029896535377265527",
+   "id": "pushbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala de fuerza I +3",
+   "tipo": "mas"
+  },
+  "pushbullet-01-4": {
+   "arcana": 125,
+   "bala": "force-1",
+   "desc": "Mejora Bala de fuerza I a Bala de fuerza I +4.",
+   "icono": "-6029896535377265527",
+   "id": "pushbullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala de fuerza I +4",
+   "tipo": "mas"
+  },
+  "pushbullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala que empuja a lo que impacta.",
+   "icono": "-5299899143535215479",
+   "id": "pushbullet-02-0",
+   "nombre": "Bala de fuerza II",
+   "objetivo": "force-2",
+   "tipo": "bala"
+  },
+  "pushbullet-02-1": {
+   "arcana": 150,
+   "bala": "force-2",
+   "desc": "Mejora Bala de fuerza II a Bala de fuerza II +1.",
+   "icono": "-5299899143535215479",
+   "id": "pushbullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala de fuerza II +1",
+   "tipo": "mas"
+  },
+  "pushbullet-02-2": {
+   "arcana": 175,
+   "bala": "force-2",
+   "desc": "Mejora Bala de fuerza II a Bala de fuerza II +2.",
+   "icono": "-5299899143535215479",
+   "id": "pushbullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala de fuerza II +2",
+   "tipo": "mas"
+  },
+  "pushbullet-02-3": {
+   "arcana": 200,
+   "bala": "force-2",
+   "desc": "Mejora Bala de fuerza II a Bala de fuerza II +3.",
+   "icono": "-5299899143535215479",
+   "id": "pushbullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala de fuerza II +3",
+   "tipo": "mas"
+  },
+  "pushbullet-02-4": {
+   "arcana": 225,
+   "bala": "force-2",
+   "desc": "Mejora Bala de fuerza II a Bala de fuerza II +4.",
+   "icono": "-5299899143535215479",
+   "id": "pushbullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala de fuerza II +4",
+   "tipo": "mas"
+  },
+  "pushbullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala que empuja a lo que impacta.",
+   "icono": "1158454138226064521",
+   "id": "pushbullet-03-0",
+   "nombre": "Bala de fuerza III",
+   "objetivo": "force-3",
+   "tipo": "bala"
+  },
+  "pushbullet-03-1": {
+   "arcana": 275,
+   "bala": "force-3",
+   "desc": "Mejora Bala de fuerza III a Bala de fuerza III +1.",
+   "icono": "1158454138226064521",
+   "id": "pushbullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala de fuerza III +1",
+   "tipo": "mas"
+  },
+  "pushbullet-03-2": {
+   "arcana": 300,
+   "bala": "force-3",
+   "desc": "Mejora Bala de fuerza III a Bala de fuerza III +2.",
+   "icono": "1158454138226064521",
+   "id": "pushbullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala de fuerza III +2",
+   "tipo": "mas"
+  },
+  "pushbullet-03-3": {
+   "arcana": 325,
+   "bala": "force-3",
+   "desc": "Mejora Bala de fuerza III a Bala de fuerza III +3.",
+   "icono": "1158454138226064521",
+   "id": "pushbullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala de fuerza III +3",
+   "tipo": "mas"
+  },
+  "pushbullet-03-4": {
+   "arcana": 350,
+   "bala": "force-3",
+   "desc": "Mejora Bala de fuerza III a Bala de fuerza III +4.",
+   "icono": "1158454138226064521",
+   "id": "pushbullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala de fuerza III +4",
+   "tipo": "mas"
+  },
+  "pushbullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala que empuja a lo que impacta.",
+   "icono": "5635822885971868809",
+   "id": "pushbullet-04-0",
+   "nombre": "Bala de fuerza IV",
+   "objetivo": "force-4",
+   "tipo": "bala"
+  },
+  "pushbullet-04-1": {
+   "arcana": 425,
+   "bala": "force-4",
+   "desc": "Mejora Bala de fuerza IV a Bala de fuerza IV +1.",
+   "icono": "5635822885971868809",
+   "id": "pushbullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala de fuerza IV +1",
+   "tipo": "mas"
+  },
+  "pushbullet-04-2": {
+   "arcana": 450,
+   "bala": "force-4",
+   "desc": "Mejora Bala de fuerza IV a Bala de fuerza IV +2.",
+   "icono": "5635822885971868809",
+   "id": "pushbullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala de fuerza IV +2",
+   "tipo": "mas"
+  },
+  "pushbullet-04-3": {
+   "arcana": 475,
+   "bala": "force-4",
+   "desc": "Mejora Bala de fuerza IV a Bala de fuerza IV +3.",
+   "icono": "5635822885971868809",
+   "id": "pushbullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala de fuerza IV +3",
+   "tipo": "mas"
+  },
+  "pushbullet-04-4": {
+   "arcana": 500,
+   "bala": "force-4",
+   "desc": "Mejora Bala de fuerza IV a Bala de fuerza IV +4.",
+   "icono": "5635822885971868809",
+   "id": "pushbullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala de fuerza IV +4",
+   "tipo": "mas"
+  },
+  "resurrect-01": {
+   "arcana": 0,
+   "desc": "Revive a un compañero caído con una pequeña cantidad de salud.",
+   "icono": "-4134988479329551223",
+   "id": "resurrect-01",
+   "nombre": "Bala de reanimación I",
+   "objetivo": "resurrection-1",
+   "tipo": "bala"
+  },
+  "sepsis-1": {
+   "arcana": 725,
+   "desc": "Una bala que consume todas las dosis de veneno de un objetivo y le inflige daño en base a las dosis consumidas.",
+   "icono": "6876049720116624521",
+   "id": "sepsis-1",
+   "nombre": "Bala infecciosa",
+   "objetivo": "poison-finisher-sepsis-1",
+   "tipo": "bala"
+  },
+  "sparkbullet-01-0": {
+   "arcana": 0,
+   "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+   "icono": "2747846304388791433",
+   "id": "sparkbullet-01-0",
+   "nombre": "Bala electrificante I",
+   "objetivo": "spark-1",
+   "tipo": "bala"
+  },
+  "sparkbullet-01-1": {
+   "arcana": 50,
+   "bala": "spark-1",
+   "desc": "Mejora Bala electrificante I a Bala electrificante I +1.",
+   "icono": "2747846304388791433",
+   "id": "sparkbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala electrificante I +1",
+   "tipo": "mas"
+  },
+  "sparkbullet-01-2": {
+   "arcana": 75,
+   "bala": "spark-1",
+   "desc": "Mejora Bala electrificante I a Bala electrificante I +2.",
+   "icono": "2747846304388791433",
+   "id": "sparkbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala electrificante I +2",
+   "tipo": "mas"
+  },
+  "sparkbullet-01-3": {
+   "arcana": 100,
+   "bala": "spark-1",
+   "desc": "Mejora Bala electrificante I a Bala electrificante I +3.",
+   "icono": "2747846304388791433",
+   "id": "sparkbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala electrificante I +3",
+   "tipo": "mas"
+  },
+  "sparkbullet-01-4": {
+   "arcana": 125,
+   "bala": "spark-1",
+   "desc": "Mejora Bala electrificante I a Bala electrificante I +4.",
+   "icono": "2747846304388791433",
+   "id": "sparkbullet-01-4",
+   "nivel": 4,
+   "nombre": "Bala electrificante I +4",
+   "tipo": "mas"
+  },
+  "sparkbullet-02-0": {
+   "arcana": 0,
+   "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+   "icono": "5025767162695302281",
+   "id": "sparkbullet-02-0",
+   "nombre": "Bala electrificante II",
+   "objetivo": "spark-2",
+   "tipo": "bala"
+  },
+  "sparkbullet-02-1": {
+   "arcana": 150,
+   "bala": "spark-2",
+   "desc": "Mejora Bala electrificante II a Bala electrificante II +1.",
+   "icono": "5025767162695302281",
+   "id": "sparkbullet-02-1",
+   "nivel": 1,
+   "nombre": "Bala electrificante II +1",
+   "tipo": "mas"
+  },
+  "sparkbullet-02-2": {
+   "arcana": 175,
+   "bala": "spark-2",
+   "desc": "Mejora Bala electrificante II a Bala electrificante II +2.",
+   "icono": "5025767162695302281",
+   "id": "sparkbullet-02-2",
+   "nivel": 2,
+   "nombre": "Bala electrificante II +2",
+   "tipo": "mas"
+  },
+  "sparkbullet-02-3": {
+   "arcana": 200,
+   "bala": "spark-2",
+   "desc": "Mejora Bala electrificante II a Bala electrificante II +3.",
+   "icono": "5025767162695302281",
+   "id": "sparkbullet-02-3",
+   "nivel": 3,
+   "nombre": "Bala electrificante II +3",
+   "tipo": "mas"
+  },
+  "sparkbullet-02-4": {
+   "arcana": 225,
+   "bala": "spark-2",
+   "desc": "Mejora Bala electrificante II a Bala electrificante II +4.",
+   "icono": "5025767162695302281",
+   "id": "sparkbullet-02-4",
+   "nivel": 4,
+   "nombre": "Bala electrificante II +4",
+   "tipo": "mas"
+  },
+  "sparkbullet-03-0": {
+   "arcana": 0,
+   "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+   "icono": "-4052533043916456823",
+   "id": "sparkbullet-03-0",
+   "nombre": "Bala electrificante III",
+   "objetivo": "spark-3",
+   "tipo": "bala"
+  },
+  "sparkbullet-03-1": {
+   "arcana": 275,
+   "bala": "spark-3",
+   "desc": "Mejora Bala electrificante III a Bala electrificante III +1.",
+   "icono": "-4052533043916456823",
+   "id": "sparkbullet-03-1",
+   "nivel": 1,
+   "nombre": "Bala electrificante III +1",
+   "tipo": "mas"
+  },
+  "sparkbullet-03-2": {
+   "arcana": 300,
+   "bala": "spark-3",
+   "desc": "Mejora Bala electrificante III a Bala electrificante III +2.",
+   "icono": "-4052533043916456823",
+   "id": "sparkbullet-03-2",
+   "nivel": 2,
+   "nombre": "Bala electrificante III +2",
+   "tipo": "mas"
+  },
+  "sparkbullet-03-3": {
+   "arcana": 325,
+   "bala": "spark-3",
+   "desc": "Mejora Bala electrificante III a Bala electrificante III +3.",
+   "icono": "-4052533043916456823",
+   "id": "sparkbullet-03-3",
+   "nivel": 3,
+   "nombre": "Bala electrificante III +3",
+   "tipo": "mas"
+  },
+  "sparkbullet-03-4": {
+   "arcana": 350,
+   "bala": "spark-3",
+   "desc": "Mejora Bala electrificante III a Bala electrificante III +4.",
+   "icono": "-4052533043916456823",
+   "id": "sparkbullet-03-4",
+   "nivel": 4,
+   "nombre": "Bala electrificante III +4",
+   "tipo": "mas"
+  },
+  "sparkbullet-04-0": {
+   "arcana": 0,
+   "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+   "icono": "7219215434231495817",
+   "id": "sparkbullet-04-0",
+   "nombre": "Bala electrificante IV",
+   "objetivo": "spark-4",
+   "tipo": "bala"
+  },
+  "sparkbullet-04-1": {
+   "arcana": 425,
+   "bala": "spark-4",
+   "desc": "Mejora Bala electrificante IV a Bala electrificante IV +1.",
+   "icono": "7219215434231495817",
+   "id": "sparkbullet-04-1",
+   "nivel": 1,
+   "nombre": "Bala electrificante IV +1",
+   "tipo": "mas"
+  },
+  "sparkbullet-04-2": {
+   "arcana": 450,
+   "bala": "spark-4",
+   "desc": "Mejora Bala electrificante IV a Bala electrificante IV +2.",
+   "icono": "7219215434231495817",
+   "id": "sparkbullet-04-2",
+   "nivel": 2,
+   "nombre": "Bala electrificante IV +2",
+   "tipo": "mas"
+  },
+  "sparkbullet-04-3": {
+   "arcana": 475,
+   "bala": "spark-4",
+   "desc": "Mejora Bala electrificante IV a Bala electrificante IV +3.",
+   "icono": "7219215434231495817",
+   "id": "sparkbullet-04-3",
+   "nivel": 3,
+   "nombre": "Bala electrificante IV +3",
+   "tipo": "mas"
+  },
+  "sparkbullet-04-4": {
+   "arcana": 500,
+   "bala": "spark-4",
+   "desc": "Mejora Bala electrificante IV a Bala electrificante IV +4.",
+   "icono": "7219215434231495817",
+   "id": "sparkbullet-04-4",
+   "nivel": 4,
+   "nombre": "Bala electrificante IV +4",
+   "tipo": "mas"
+  },
+  "stasis-01-0": {
+   "arcana": 10,
+   "desc": "Bloquea un objeto en el tiempo. El objeto no puede sufrir daño y sus otros estados no tienen efecto. Toda la fuerza que se añada al objeto se aplica cuando termine el efecto de estasis.",
+   "icono": "-3637444759582360439",
+   "id": "stasis-01-0",
+   "nombre": "Bala de estasis",
+   "objetivo": "stasis-1",
+   "tipo": "bala"
+  },
+  "stasis-01-1": {
+   "arcana": 0,
+   "bala": "stasis-1",
+   "desc": "Mejora Bala de estasis a Bala de estasis +1.",
+   "icono": "-3637444759582360439",
+   "id": "stasis-01-1",
+   "nivel": 1,
+   "nombre": "Bala de estasis +1",
+   "tipo": "mas"
+  },
+  "stasis-01-2": {
+   "arcana": 0,
+   "bala": "stasis-1",
+   "desc": "Mejora Bala de estasis a Bala de estasis +2.",
+   "icono": "-3637444759582360439",
+   "id": "stasis-01-2",
+   "nivel": 2,
+   "nombre": "Bala de estasis +2",
+   "tipo": "mas"
+  },
+  "stasis-01-3": {
+   "arcana": 0,
+   "bala": "stasis-1",
+   "desc": "Mejora Bala de estasis a Bala de estasis +3.",
+   "icono": "-3637444759582360439",
+   "id": "stasis-01-3",
+   "nivel": 3,
+   "nombre": "Bala de estasis +3",
+   "tipo": "mas"
+  },
+  "strength-01": {
+   "arcana": 200,
+   "desc": "Los objetos cautivados infligen un poco más de daño.",
+   "icono": "0",
+   "id": "strength-01",
+   "nombre": "Pólvora de fuerza I",
+   "objetivo": "strength1",
+   "tipo": "polvora"
+  },
+  "strength-02": {
+   "arcana": 400,
+   "desc": "Los objetos cautivados infligen mucho más daño.",
+   "icono": "0",
+   "id": "strength-02",
+   "nombre": "Pólvora de fuerza II",
+   "objetivo": "strength2",
+   "tipo": "polvora"
+  },
+  "stunningbullet-01-0": {
+   "arcana": 100,
+   "desc": "Una bala que incapacita temporalmente a los enemigos a los que impacta.",
+   "icono": "6856290797578730633",
+   "id": "stunningbullet-01-0",
+   "nombre": "Bala aturdidora",
+   "objetivo": "stunning-1",
+   "tipo": "bala"
+  },
+  "stunningbullet-01-1": {
+   "arcana": 225,
+   "bala": "stunning-1",
+   "desc": "Mejora Bala aturdidora a Bala aturdidora +1.",
+   "icono": "6856290797578730633",
+   "id": "stunningbullet-01-1",
+   "nivel": 1,
+   "nombre": "Bala aturdidora +1",
+   "tipo": "mas"
+  },
+  "stunningbullet-01-2": {
+   "arcana": 250,
+   "bala": "stunning-1",
+   "desc": "Mejora Bala aturdidora a Bala aturdidora +2.",
+   "icono": "6856290797578730633",
+   "id": "stunningbullet-01-2",
+   "nivel": 2,
+   "nombre": "Bala aturdidora +2",
+   "tipo": "mas"
+  },
+  "stunningbullet-01-3": {
+   "arcana": 400,
+   "bala": "stunning-1",
+   "desc": "Mejora Bala aturdidora a Bala aturdidora +3.",
+   "icono": "6856290797578730633",
+   "id": "stunningbullet-01-3",
+   "nivel": 3,
+   "nombre": "Bala aturdidora +3",
+   "tipo": "mas"
+  },
+  "summon-boulder-01": {
+   "arcana": 25,
+   "desc": "Invoca un pedrusco donde impacta la bala. El pedrusco se deteriora progresivamente.",
+   "icono": "-4495258696320566135",
+   "id": "summon-boulder-01",
+   "nombre": "Bala de piedra rodante",
+   "objetivo": "summon-boulder",
+   "tipo": "bala"
+  },
+  "summon-icewall-01": {
+   "arcana": 150,
+   "desc": "Una bala que invoca un muro de hielo donde cae.",
+   "icono": "8524803805333339273",
+   "id": "summon-icewall-01",
+   "nombre": "Bala de muro de hielo",
+   "objetivo": "summon-icewall-1",
+   "tipo": "bala"
+  },
+  "summon-metal-sphere-01": {
+   "arcana": 250,
+   "desc": "Una bala que invoca una esfera metálica que se puede mover.",
+   "icono": "-6624927199673467767",
+   "id": "summon-metal-sphere-01",
+   "nombre": "Bala de bola de metal",
+   "objetivo": "summon-metal-sphere",
+   "tipo": "bala"
+  },
+  "summoned-duration-01": {
+   "arcana": 50,
+   "desc": "Aumenta el tiempo que dura un objeto invocado.",
+   "icono": "-7094154603644485461",
+   "id": "summoned-duration-01",
+   "nombre": "Pólvora de duración de invocación",
+   "objetivo": "summonedEntityDuration-1",
+   "tipo": "polvora"
+  },
+  "summoned-health-01": {
+   "arcana": 100,
+   "desc": "Aumenta la salud de un objeto invocado.",
+   "icono": "5319788975809659051",
+   "id": "summoned-health-01",
+   "nombre": "Pólvora de salud de invocación",
+   "objetivo": "summonedEntityHealth-1",
+   "tipo": "polvora"
+  },
+  "teleport-01": {
+   "arcana": 125,
+   "desc": "Una bala que teletransporta a quien la usa a la ubicación donde cae.",
+   "icono": "-8165179008700793719",
+   "id": "teleport-01",
+   "nombre": "Bala teletransportadora",
+   "objetivo": "teleport",
+   "tipo": "bala"
+  },
+  "thorns-01": {
+   "arcana": 0,
+   "desc": "Una bala que invoca una planta enraizada y con espinas muy afiladas.",
+   "icono": "-2649848255780045687",
+   "id": "thorns-01",
+   "nombre": "Bala de espinas",
+   "objetivo": "summon-thornbush",
+   "tipo": "bala"
+  },
+  "tile-gun": {
+   "arcana": 0,
+   "desc": "Una bala que prende fuego a lo que impacta.",
+   "icono": "1813877116027461770",
+   "id": "tile-gun",
+   "nombre": "Bala ardiente I",
+   "objetivo": "fire-1",
+   "tipo": "bala"
+  },
+  "toxicbreath-1": {
+   "arcana": 0,
+   "desc": "Una bala que consume dosis de veneno de un objetivo y emite gas venenoso desde el objetivo en base a las dosis consumidas.",
+   "icono": "-8785668378522895223",
+   "id": "toxicbreath-1",
+   "nombre": "Bala de aliento tóxico",
+   "objetivo": "poison-finisher-toxicbreath-1",
+   "tipo": "bala"
+  },
+  "waterbullet-01": {
+   "arcana": 0,
+   "desc": "Una bala que salpica de agua todo lo que impacta.",
+   "icono": "-7555131985337074551",
+   "id": "waterbullet-01",
+   "nombre": "Bala de agua",
+   "objetivo": "water-1",
+   "tipo": "bala"
+  }
+ }
+}

@@ -1,5 +1,72 @@
 # Cambios
 
+## 0.5 — Árboles de investigación del original
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
+
+### Lo que hay en el cliente (corrige el plan)
+- Los «354 nodos» del plan son **11 árboles de investigación** (`SkillTreeData`) con **174 nodos** y **305 recetas**. No hay un árbol por familia de bala:
+  - Básica, Fuego de hechicero, Electricidad de hechicero, Escarcha de alquimista, Física de alquimista, Veneno de brujo, Enfermedad de brujo, Restauración de magus, Orden de magus, Abuela Bogfen (pociones) y Construcción terrestre (suelos);
+  - 133 recetas **«+»**: suben una bala a su versión **+1 a +4**. En el original cada bala trae hasta 5 proyectiles, uno por nivel, con más daño o potencia;
+  - 52 recetas de **balas**, 70 de **pólvoras**, 10 de **pociones**, 4 de **venenos** y 36 de **construcciones** de la Torre.
+- Hay 367 recetas «skilltree» en el cliente. Las 62 que no cuelgan de ningún árbol son de pruebas o versiones viejas y no entran.
+- Los 2 nodos «First Edition» (bonus de la edición especial) no traen recetas y no entran.
+
+### Funcionalidades
+- **Pantalla de Investigación** desde el menú principal:
+  - una pestaña por árbol, con los nodos, sus iconos originales y las líneas de dependencia;
+  - panel con el nombre y la descripción originales, el coste, las recetas del nodo y el botón *Investigar*;
+  - funciona en horizontal y en vertical (el detalle va a la derecha o abajo).
+- **Reglas del original**, sacadas del código (`UnlockSkillTreeChildrenCmd`):
+  - un nodo se abre cuando su padre tiene investigada su **primera** receta;
+  - en los nodos de bala las recetas van **en orden**: la bala y después sus «+1» a «+4».
+- **Arcana**: la moneda de investigación del original. Se gana al terminar cada partida, por bajas, minutos, jefes y victoria. Sale en la pantalla final y en el menú.
+  - Los costes son los del original. Las recetas que en el original solo piden recursos cuestan un mínimo de 25.
+  - Una victoria de 30 minutos da entre 1.500 y 1.700. El árbol completo cuesta 42.640, unas 27 victorias. Se ajusta en `balance.json` → `investigacion`.
+- **Niveles «+» de las balas**: lo investigado se aplica en todas las partidas, con los números del proyectil original de ese nivel:
+  - daño (100 niveles), daño del rayo (40), potencia de encanto (20), potencia del charco de veneno (20), rotura de lo congelado (3), calma y curación;
+  - el encanto dura más con más potencia, el charco de veneno dura más y la bala congeladora rompe el hielo con más daño.
+- **Investigación dentro de la partida**: nueva carta al subir de nivel, *Investigación (+N)*. Sube un «+» a una bala que llevas, solo en esa partida, hasta el máximo del original. Muestra el número que cambia, por ejemplo *Daño 30 → 33*.
+- **Opciones → Partida → Bloqueos de investigación del original**:
+  - activado: en la subida de nivel solo salen las balas y pólvoras ya investigadas, como en el original;
+  - desactivado (por defecto): sale todo, como en la 0.4. Así nadie pierde contenido con el parche.
+- **Pociones, venenos y construcciones**: se investigan ya y quedan guardados. Su efecto llega con las pociones (0.6) y la Torre (0.11). Lo dice el panel.
+- El progreso de investigación y la arcana van en el guardado, en *Exportar/Importar* y en *Borrar*.
+
+### Sistemas reutilizados
+- Volcado del cliente de `tools/auditoria`: typetrees, I2 en español y curvas `NumberTable`.
+- Pestañas de Opciones, ventana superpuesta y estilo de tarjetas de las versiones anteriores.
+
+### Herramientas nuevas
+- `tools/datos_05.py`: genera `data/investigacion.json` y añade a `data/balas.json` el campo `mas` con los niveles «+».
+- `tools/auditoria/iconos_investigacion.py`: 297 iconos originales de las recetas.
+
+### Pruebas
+- **`_test/investigacion.gd` (nueva)**:
+  - datos de los 11 árboles, con nombre e icono en cada receta;
+  - reglas del original y cobro de arcana;
+  - investigar los 11 árboles completos sin bloqueos;
+  - cada bala en cada «+» dispara e impacta;
+  - **combos**: 3.384 disparos de balas «+» con pares de pólvoras al azar, con un máximo de 264 balas en pantalla con tope de 900;
+  - cartas de investigación y modo con bloqueos;
+  - exportar/importar;
+  - la pantalla coloca los nodos de cada árbol.
+- Todo `_test/todas.sh` pasa. El bot de 36 minutos gana con 2.602 de arcana. Prueba de estrés: 2,44 ms por cuadro.
+- **Simulador de balance**, 3 partidas de 36 minutos: 2 victorias, nivel medio 69. Con el mismo simulador, la 0.4 da 1 victoria y nivel medio 40. Las cartas «+» hacen la partida algo más fácil; no se tocó la vida de los jefes.
+  - Duración media de los jefes: Madre de los aojatos 50 s, Bill 68 s y La Mecantadora 80 s.
+- Los bots (`bot.gd`, `simulador.gd`, `captura.gd`) conocen la carta nueva. Sin eso la elegían siempre y dejaban de coger recámaras y armas.
+- Capturas de la pantalla de investigación en horizontal y en vertical.
+
+### Simplificaciones (honestas)
+- **Recursos**: en el original las recetas piden arcana **y** materiales (vitae, cobalto…). Aquí solo arcana, porque los materiales llegan con la Torre (0.11).
+- **Arcana**: en el original sale de los enemigos y de escanear. Aquí se calcula al terminar la partida.
+- **«+» en la partida**: va por familia de bala. Si subes *Bala ardiente I* a *II*, conserva los «+» ganados en esa partida.
+- Las pólvoras de aliados, Caos e invocaciones (0.13–0.16) se investigan, pero aún no salen en la subida de nivel.
+- **Sonido**: el original tiene sonidos propios al abrir la pantalla y al investigar. Aquí se usan los de interfaz que ya había. El audio original llega en la 0.10.
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+- Los guardados de la 0.4 cargan sin cambios. Empiezan con 0 de arcana y los nodos iniciales del original.
+
 ## 0.3 + 0.4 — Armas completas, balas y pólvoras
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
 

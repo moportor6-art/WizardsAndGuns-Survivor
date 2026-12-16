@@ -51,5 +51,15 @@
   "max_voces": 14,
   "musica_db": -8,
   "efectos_db": -6
+ },
+ "investigacion": {
+  "_nota": "0.5: arcana por partida (bajas, minutos, jefes, victoria) y coste mínimo de las recetas que en el original solo piden recursos",
+  "arcana_baja": 0.06,
+  "arcana_minuto": 8.0,
+  "arcana_jefe": 80.0,
+  "arcana_victoria": 300.0,
+  "arcana_mult": 1.0,
+  "coste_minimo": 25,
+  "peso_carta": 3
  }
 }

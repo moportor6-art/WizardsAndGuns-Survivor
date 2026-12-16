@@ -195,8 +195,8 @@
   },
   {
    "v": "0.5",
-   "titulo": "Árboles de habilidad de las balas",
-   "desc": "Los 354 nodos del original, uno por familia de bala.",
+   "titulo": "Árboles de investigación del original",
+   "desc": "Los 11 árboles del cliente (174 nodos, 305 recetas): arcana, «+» de las balas y carta en la partida.",
    "issues": [
     {
      "t": "Árboles de habilidad",
@@ -205,9 +205,9 @@
       "meta"
      ],
      "b": [
-      "Los 354 nodos con sus efectos originales",
+      "Los 11 árboles (174 nodos, 305 recetas) con sus efectos originales",
       "Subirlos dentro de la partida y desbloquearlos entre partidas",
-      "Pantalla del árbol con el estilo del original",
+      "Pantalla de investigación con los iconos y textos originales",
       "Prueba de todos los nodos sin errores"
      ]
     }

@@ -15,6 +15,32 @@
   "hechizo": "primary-calm-1-0",
   "icono": "item-bullet-calm-1",
   "id": "calm-1",
+  "mas": [
+   {
+    "efectos": {
+     "calma": {
+      "cantidad": 133.0,
+      "frames": 900.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "calma": {
+      "cantidad": 200.0,
+      "frames": 1200.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "calma": {
+      "cantidad": 266.667,
+      "frames": 1500.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala tranquilizadora",
@@ -38,6 +64,36 @@
   "hechizo": "primary-charm-1-0",
   "icono": "item-bullet-charm-1",
   "id": "charm-1",
+  "mas": [
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 35.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 40.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 43.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 45.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala cautivadora I",
@@ -61,6 +117,36 @@
   "hechizo": "primary-charm-2-0",
   "icono": "item-bullet-charm-2",
   "id": "charm-2",
+  "mas": [
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 60.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 65.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 68.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 70.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala cautivadora II",
@@ -84,6 +170,36 @@
   "hechizo": "primary-charm-3-0",
   "icono": "item-bullet-charm-3",
   "id": "charm-3",
+  "mas": [
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 85.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 90.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 93.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 95.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala cautivadora III",
@@ -107,6 +223,36 @@
   "hechizo": "primary-charm-4-0",
   "icono": "item-bullet-charm-4",
   "id": "charm-4",
+  "mas": [
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 110.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 115.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 118.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 120.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala cautivadora IV",
@@ -130,6 +276,36 @@
   "hechizo": "primary-charm-5-0",
   "icono": "item-bullet-charm-5",
   "id": "charm-5",
+  "mas": [
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 135.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 140.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 143.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "encanto": {
+      "potencia": 145.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala cautivadora V",
@@ -154,6 +330,20 @@
   "hechizo": "primary-cold-1-0",
   "icono": "item-bullet-cold-1",
   "id": "cold-1",
+  "mas": [
+   {
+    "dano": 55.0
+   },
+   {
+    "dano": 58.0
+   },
+   {
+    "dano": 60.0
+   },
+   {
+    "dano": 60.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala de frío I",
@@ -178,6 +368,20 @@
   "hechizo": "primary-cold-2-0",
   "icono": "item-bullet-cold-2",
   "id": "cold-2",
+  "mas": [
+   {
+    "dano": 75.0
+   },
+   {
+    "dano": 78.0
+   },
+   {
+    "dano": 80.0
+   },
+   {
+    "dano": 80.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala de frío II",
@@ -202,6 +406,20 @@
   "hechizo": "primary-cold-3-0",
   "icono": "item-bullet-cold-3",
   "id": "cold-3",
+  "mas": [
+   {
+    "dano": 95.0
+   },
+   {
+    "dano": 98.0
+   },
+   {
+    "dano": 100.0
+   },
+   {
+    "dano": 100.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala de frío III",
@@ -226,6 +444,20 @@
   "hechizo": "primary-cold-4-0",
   "icono": "item-bullet-cold-4",
   "id": "cold-4",
+  "mas": [
+   {
+    "dano": 115.0
+   },
+   {
+    "dano": 118.0
+   },
+   {
+    "dano": 120.0
+   },
+   {
+    "dano": 120.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala de frío IV",
@@ -250,6 +482,20 @@
   "hechizo": "primary-cold-5-0",
   "icono": "item-bullet-cold-5",
   "id": "cold-5",
+  "mas": [
+   {
+    "dano": 135.0
+   },
+   {
+    "dano": 138.0
+   },
+   {
+    "dano": 140.0
+   },
+   {
+    "dano": 140.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala de frío V",
@@ -368,6 +614,11 @@
   "hechizo": "primary-fear-1-0",
   "icono": "item-bullet-fear-1",
   "id": "fear-1",
+  "mas": [
+   {},
+   {},
+   {}
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala aterradora",
@@ -396,6 +647,20 @@
   "hechizo": "spellPrimary-fire-1-0",
   "icono": "item-bullet-fire-1",
   "id": "fire-1",
+  "mas": [
+   {
+    "dano": 33.0
+   },
+   {
+    "dano": 34.8
+   },
+   {
+    "dano": 36.0
+   },
+   {
+    "dano": 36.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala ardiente I",
@@ -424,6 +689,20 @@
   "hechizo": "spellPrimary-fire-2-0",
   "icono": "item-bullet-fire-2",
   "id": "fire-2",
+  "mas": [
+   {
+    "dano": 45.0
+   },
+   {
+    "dano": 46.8
+   },
+   {
+    "dano": 48.0
+   },
+   {
+    "dano": 48.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala ardiente II",
@@ -452,6 +731,20 @@
   "hechizo": "spellPrimary-fire-3-0",
   "icono": "item-bullet-fire-3",
   "id": "fire-3",
+  "mas": [
+   {
+    "dano": 57.0
+   },
+   {
+    "dano": 58.8
+   },
+   {
+    "dano": 60.0
+   },
+   {
+    "dano": 60.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala ardiente III",
@@ -480,6 +773,20 @@
   "hechizo": "spellPrimary-fire-4-0",
   "icono": "item-bullet-fire-4",
   "id": "fire-4",
+  "mas": [
+   {
+    "dano": 69.0
+   },
+   {
+    "dano": 70.8
+   },
+   {
+    "dano": 72.0
+   },
+   {
+    "dano": 72.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala ardiente IV",
@@ -508,6 +815,20 @@
   "hechizo": "spellPrimary-fire-5-0",
   "icono": "item-bullet-fire-5",
   "id": "fire-5",
+  "mas": [
+   {
+    "dano": 81.0
+   },
+   {
+    "dano": 82.8
+   },
+   {
+    "dano": 84.0
+   },
+   {
+    "dano": 84.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala ardiente V",
@@ -531,6 +852,20 @@
   "hechizo": "primary-force-1-0",
   "icono": "item-bullet-force-1",
   "id": "force-1",
+  "mas": [
+   {
+    "dano": 66.0
+   },
+   {
+    "dano": 69.6
+   },
+   {
+    "dano": 72.0
+   },
+   {
+    "dano": 74.4
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala de fuerza I",
@@ -554,6 +889,20 @@
   "hechizo": "primary-force-2-0",
   "icono": "item-bullet-force-2",
   "id": "force-2",
+  "mas": [
+   {
+    "dano": 90.0
+   },
+   {
+    "dano": 93.6
+   },
+   {
+    "dano": 96.0
+   },
+   {
+    "dano": 98.4
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala de fuerza II",
@@ -577,6 +926,20 @@
   "hechizo": "primary-force-3-0",
   "icono": "item-bullet-force-3",
   "id": "force-3",
+  "mas": [
+   {
+    "dano": 114.0
+   },
+   {
+    "dano": 117.6
+   },
+   {
+    "dano": 120.0
+   },
+   {
+    "dano": 122.4
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala de fuerza III",
@@ -600,6 +963,20 @@
   "hechizo": "primary-force-4-0",
   "icono": "item-bullet-force-4",
   "id": "force-4",
+  "mas": [
+   {
+    "dano": 138.0
+   },
+   {
+    "dano": 141.6
+   },
+   {
+    "dano": 144.0
+   },
+   {
+    "dano": 146.4
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala de fuerza IV",
@@ -623,6 +1000,20 @@
   "hechizo": "primary-force-5-0",
   "icono": "item-bullet-force-5",
   "id": "force-5",
+  "mas": [
+   {
+    "dano": 162.0
+   },
+   {
+    "dano": 165.6
+   },
+   {
+    "dano": 168.0
+   },
+   {
+    "dano": 170.4
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala de fuerza V",
@@ -648,6 +1039,29 @@
   "hechizo": "primary-freeze-1-0",
   "icono": "item-bullet-freeze",
   "id": "freeze",
+  "mas": [
+   {
+    "efectos": {
+     "congelar": {
+      "rotura": 75.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "congelar": {
+      "rotura": 100.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "congelar": {
+      "rotura": 150.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala congeladora",
@@ -728,6 +1142,29 @@
   "hechizo": "spellPrimary-life-1-0",
   "icono": "item-bullet-life",
   "id": "life",
+  "mas": [
+   {
+    "efectos": {
+     "curar": {
+      "cantidad": 70.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "curar": {
+      "cantidad": 90.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "curar": {
+      "cantidad": 110.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala curativa",
@@ -754,6 +1191,36 @@
   "hechizo": "primary-lightning-1-0",
   "icono": "item-bullet-lightning-1",
   "id": "lightning-1",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 178.75
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 188.5
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 195.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 195.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala de relámpago I",
@@ -780,6 +1247,36 @@
   "hechizo": "primary-lightning-2-0",
   "icono": "item-bullet-lightning-2",
   "id": "lightning-2",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 243.75
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 253.5
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 260.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 260.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala de relámpago II",
@@ -806,6 +1303,36 @@
   "hechizo": "primary-lightning-3-0",
   "icono": "item-bullet-lightning-3",
   "id": "lightning-3",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 308.75
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 318.5
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 325.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 325.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala de relámpago III",
@@ -832,6 +1359,36 @@
   "hechizo": "primary-lightning-4-0",
   "icono": "item-bullet-lightning-4",
   "id": "lightning-4",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 373.75
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 383.5
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 390.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 390.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala de relámpago IV",
@@ -858,6 +1415,36 @@
   "hechizo": "primary-lightning-5-0",
   "icono": "item-bullet-lightning-5",
   "id": "lightning-5",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 438.75
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 448.5
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 455.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 455.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala de relámpago V",
@@ -881,6 +1468,11 @@
   "hechizo": "primary-oil-1",
   "icono": "item-bullet-oil-1",
   "id": "oil-1",
+  "mas": [
+   {},
+   {},
+   {}
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala aceitosa",
@@ -908,6 +1500,40 @@
   "hechizo": "primary-poison-1-0",
   "icono": "item-bullet-poison-1",
   "id": "poison-1",
+  "mas": [
+   {
+    "dano": 16.5,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 4.0
+     }
+    }
+   },
+   {
+    "dano": 17.4,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 5.0
+     }
+    }
+   },
+   {
+    "dano": 18.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 6.0
+     }
+    }
+   },
+   {
+    "dano": 18.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 6.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala venenosa I",
@@ -935,6 +1561,40 @@
   "hechizo": "primary-poison-2-0",
   "icono": "item-bullet-poison-2",
   "id": "poison-2",
+  "mas": [
+   {
+    "dano": 22.5,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 14.0
+     }
+    }
+   },
+   {
+    "dano": 23.4,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 15.0
+     }
+    }
+   },
+   {
+    "dano": 24.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 16.0
+     }
+    }
+   },
+   {
+    "dano": 24.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 16.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala venenosa II",
@@ -962,6 +1622,40 @@
   "hechizo": "primary-poison-3-0",
   "icono": "item-bullet-poison-3",
   "id": "poison-3",
+  "mas": [
+   {
+    "dano": 28.5,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 24.0
+     }
+    }
+   },
+   {
+    "dano": 29.4,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 25.0
+     }
+    }
+   },
+   {
+    "dano": 30.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 26.0
+     }
+    }
+   },
+   {
+    "dano": 30.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 26.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala venenosa III",
@@ -989,6 +1683,40 @@
   "hechizo": "primary-poison-4-0",
   "icono": "item-bullet-poison-4",
   "id": "poison-4",
+  "mas": [
+   {
+    "dano": 34.5,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 34.0
+     }
+    }
+   },
+   {
+    "dano": 35.4,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 35.0
+     }
+    }
+   },
+   {
+    "dano": 36.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 36.0
+     }
+    }
+   },
+   {
+    "dano": 36.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 36.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala venenosa IV",
@@ -1016,6 +1744,40 @@
   "hechizo": "primary-poison-5-0",
   "icono": "item-bullet-poison-5",
   "id": "poison-5",
+  "mas": [
+   {
+    "dano": 40.5,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 44.0
+     }
+    }
+   },
+   {
+    "dano": 41.4,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 45.0
+     }
+    }
+   },
+   {
+    "dano": 42.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 46.0
+     }
+    }
+   },
+   {
+    "dano": 42.0,
+    "efectos": {
+     "charco_veneno": {
+      "potencia": 46.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala venenosa V",
@@ -1136,6 +1898,20 @@
   "hechizo": "spellPrimary-repair-1-0",
   "icono": "item-bullet-repair-1",
   "id": "repair-1",
+  "mas": [
+   {
+    "dano": 79.2
+   },
+   {
+    "dano": 83.52
+   },
+   {
+    "dano": 86.4
+   },
+   {
+    "dano": 86.4
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala de orden I",
@@ -1160,6 +1936,20 @@
   "hechizo": "spellPrimary-repair-2-0",
   "icono": "item-bullet-repair-2",
   "id": "repair-2",
+  "mas": [
+   {
+    "dano": 108.0
+   },
+   {
+    "dano": 112.32
+   },
+   {
+    "dano": 115.2
+   },
+   {
+    "dano": 115.2
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala de orden II",
@@ -1184,6 +1974,20 @@
   "hechizo": "spellPrimary-repair-3-0",
   "icono": "item-bullet-repair-3",
   "id": "repair-3",
+  "mas": [
+   {
+    "dano": 136.8
+   },
+   {
+    "dano": 141.12
+   },
+   {
+    "dano": 144.0
+   },
+   {
+    "dano": 144.0
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala de orden III",
@@ -1208,6 +2012,20 @@
   "hechizo": "spellPrimary-repair-4-0",
   "icono": "item-bullet-repair-4",
   "id": "repair-4",
+  "mas": [
+   {
+    "dano": 165.6
+   },
+   {
+    "dano": 169.92
+   },
+   {
+    "dano": 172.8
+   },
+   {
+    "dano": 172.8
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala de orden IV",
@@ -1232,6 +2050,20 @@
   "hechizo": "spellPrimary-repair-5-0",
   "icono": "item-bullet-repair-5",
   "id": "repair-5",
+  "mas": [
+   {
+    "dano": 194.4
+   },
+   {
+    "dano": 198.72
+   },
+   {
+    "dano": 201.6
+   },
+   {
+    "dano": 201.6
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala de orden V",
@@ -1434,6 +2266,36 @@
   "hechizo": "primary-spark-1-0",
   "icono": "item-bullet-spark-1",
   "id": "spark-1",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 48.4
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 51.04
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 52.8
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 52.8
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala electrificante I",
@@ -1460,6 +2322,36 @@
   "hechizo": "primary-spark-2-0",
   "icono": "item-bullet-spark-2",
   "id": "spark-2",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 66.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 68.64
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 70.4
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 70.4
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 2,
   "nombre": "Bala electrificante II",
@@ -1486,6 +2378,36 @@
   "hechizo": "primary-spark-3-0",
   "icono": "item-bullet-spark-3",
   "id": "spark-3",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 83.6
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 86.24
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 88.0
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 88.0
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 3,
   "nombre": "Bala electrificante III",
@@ -1512,6 +2434,36 @@
   "hechizo": "primary-spark-4-0",
   "icono": "item-bullet-spark-4",
   "id": "spark-4",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 101.2
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 103.84
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 105.6
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 105.6
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 4,
   "nombre": "Bala electrificante IV",
@@ -1538,6 +2490,36 @@
   "hechizo": "primary-spark-5-0",
   "icono": "item-bullet-spark-5",
   "id": "spark-5",
+  "mas": [
+   {
+    "efectos": {
+     "arco": {
+      "dano": 118.8
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 121.44
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 123.2
+     }
+    }
+   },
+   {
+    "efectos": {
+     "arco": {
+      "dano": 123.2
+     }
+    }
+   }
+  ],
   "mult_critico": 1.5,
   "nivel": 5,
   "nombre": "Bala electrificante V",
@@ -1561,6 +2543,11 @@
   "hechizo": "primary-stasis-1-0",
   "icono": "item-bullet-stasis-1",
   "id": "stasis-1",
+  "mas": [
+   {},
+   {},
+   {}
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala de estasis",
@@ -1585,6 +2572,11 @@
   "hechizo": "primary-stunning-1-0",
   "icono": "item-bullet-stunning-1",
   "id": "stunning-1",
+  "mas": [
+   {},
+   {},
+   {}
+  ],
   "mult_critico": 1.5,
   "nivel": 1,
   "nombre": "Bala aturdidora",

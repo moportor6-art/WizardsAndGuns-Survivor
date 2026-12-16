@@ -27,7 +27,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.2** | **Arquitectura para miles de proyectiles + editor de HUD + Opciones completas**: enemigos y balas reciclados (pool), colisiones por lotes con la rejilla, separación de enemigos, tope de balas en Opciones, prueba de estrés y **simulador de balance**; **editor de HUD** con perfiles horizontal y vertical, joystick en toda la pantalla o en una mitad, interfaz a buen tamaño en vertical; Opciones con Gráficos, Sonido, **Guardado** (exportar/importar/borrar) y Actualizador; animaciones de disparar y de daño del Gunmancer y charcos de veneno | ✅ |
 | **0.3** | **Armas completas**: las 5 familias del original (pistola, trabuco, carabina, varitralladora y varita cañón) en sus 5 niveles con sus datos reales, más 4 especiales (La Corona Roja, Esquirol, Revientacultos de Fidrow y Wallace); **hasta 3 armas a la vez**, cada una con su tambor; la varita cañón cae y explota; **editor de tambor** (tocar y colocar, mochila y auto-cargar) | ✅ |
 | **0.4** | **Balas y pólvoras**: las balas que faltaban (madera, piedra rodante, muro de hielo, bola de metal, delirio, infecciosa y aliento tóxico), las **pólvoras del original** (59 familias jugables de las 89: área, crítico, arcos eléctricos, miedo, veneno, aceite, búsqueda, estelas, velocidad, bumerán, ondas, rotura de hielo, encanto…) con hasta 2 por recámara; **reacciones** del original (aceite + fuego, agua + frío, agua + electricidad, chispa + aceite, romper lo congelado) y estados visibles sobre los enemigos | ✅ |
-| **0.5** | **Árboles de habilidad de las balas**: los **354 nodos** del original, uno por familia de bala, que se suben en la partida y se desbloquean entre partidas; prueba automática de combos y tope de seguridad | ⬜ |
+| **0.5** | **Árboles de investigación del original**: los **11 árboles** del cliente (174 nodos, 305 recetas) con sus reglas, la **arcana** entre partidas, los niveles **«+1» a «+4»** de las balas con los proyectiles originales, la carta de investigación dentro de la partida, los bloqueos del original como opción y prueba de combos con tope de seguridad | ✅ |
 | **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ⬜ |
 | **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ⬜ |
 | **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ⬜ |
@@ -150,6 +150,20 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 - Los **estados** se ven sobre cada enemigo: fuego, veneno, frío, aceite, agua y miedo.
 - **Fuera por ahora**: las pólvoras de aliados, Caos e invocaciones (curación, orden, invocar suelo, estasis o vida de las invocaciones) y la bala teletransportadora. Llegan con el Caos, los aliados y el apuntado manual (0.13–0.16).
 
+## 0.5 en detalle: árboles de investigación (hecha)
+- **Corrección del plan**: el cliente no tiene un árbol por bala. Tiene **11 árboles** (`SkillTreeData`) con **174 nodos** y **305 recetas**:
+  - 133 «+» de balas;
+  - 52 balas, 70 pólvoras, 10 pociones, 4 venenos y 36 construcciones.
+- **Reglas del original** (código de `UnlockSkillTreeChildrenCmd`):
+  - un nodo se abre al investigar la primera receta de su padre;
+  - las recetas de un nodo de bala van en orden.
+- **«+»**: cada bala del original trae hasta 5 proyectiles (`primarySpells`). El «+N» usa el proyectil N, con más daño o potencia.
+- **Arcana** al terminar cada partida, gastada en la pantalla de **Investigación** del menú.
+- **Carta *Investigación (+N)*** al subir de nivel.
+- **Opciones → Partida → Bloqueos del original**: desactivado por defecto para no quitar nada de lo que había en la 0.4.
+- Pociones, venenos y construcciones quedan investigados para la 0.6 y la 0.11.
+- Materiales de las recetas: llegan con la Torre (0.11).
+
 ## Sistemas del original y dónde entran
 | Sistema original | Cómo entra en el survivor | Versión |
 |---|---|---|
@@ -157,7 +171,7 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 | Balas (64) y sus niveles | Se consiguen al subir de nivel, en cofres y en la tienda | 0.1 / 0.4 |
 | Pólvoras (89) | Modificadores que se aplican a las balas | 0.4 |
 | Elementos, estados y reacciones | Igual que en el original | 0.4 |
-| Árboles de habilidad de balas (354) | Mejoras en la partida y entre partidas | 0.5 |
+| Árboles de investigación (11 árboles, 305 recetas) | Arcana entre partidas, «+» de las balas y carta en la partida | 0.5 |
 | Encantamientos (43) | Mejoras pasivas | 0.6 |
 | Pociones (18) | Objetos activos con botón | 0.6 |
 | Armero y comercio | Tienda dentro de la partida | 0.6 |

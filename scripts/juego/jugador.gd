@@ -22,6 +22,8 @@ const MAX_MOCHILA := 12
 
 # encantamientos (niveles)
 var pasivas: Dictionary = {}
+# 0.5: investigación dentro de la partida: «+» extra por familia de bala, sobre lo investigado entre partidas
+var mas_partida: Dictionary = {}
 var _anim_especial := ""
 var _anim_t := 0.0
 
@@ -145,6 +147,10 @@ func subir_bala(viejo: String, nuevo: String) -> void:
 	for m in mochila:
 		if m.tipo == "bala" and m.id == viejo:
 			m.id = nuevo
+
+## 0.5: nivel «+» con el que dispara una bala: lo investigado entre partidas más lo investigado en esta, hasta el máximo del original
+func nivel_mas(bid: String) -> int:
+	return mini(Datos.mas_max(bid), Datos.mas_investigado(bid) + int(mas_partida.get(Datos.familia_de(bid), 0)))
 
 func subir_polvora(viejo: String, nuevo: String) -> void:
 	for a in armas:

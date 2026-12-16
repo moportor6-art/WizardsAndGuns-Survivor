@@ -126,7 +126,7 @@ func mods_de(polvoras: Array) -> Dictionary:
 func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras: Array = [], destino: Vector2 = Vector2.ZERO) -> void:
 	if balas.size() >= p.tope_balas():
 		return
-	var d: Dictionary = Datos.balas.get(id, {})
+	var d: Dictionary = Datos.bala_nivel(id, p.jugador.nivel_mas(id)) if p.jugador else Datos.balas.get(id, {})
 	var b: Bala = _pool.pop_back() if not _pool.is_empty() else Bala.new()
 	var px := float(Datos.b("mundo", "px_por_unidad", 32))
 	b.mods = mods_de(polvoras)
@@ -395,7 +395,7 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 	if ef.has("encanto") and not e.jefe and not e.elite:
 		var tope := int(ef.encanto.max) + b.nivel - 1 + int(m.get("encanto_max", 0))
 		if p._encantados < tope:
-			e.encantado = float(Datos.b("efectos", "encanto_seg", 14.0)) * b.nivel * (1.5 if m.get("encanto_nivel", false) else 1.0)
+			e.encantado = float(Datos.b("efectos", "encanto_seg", 14.0)) * b.nivel * (1.5 if m.get("encanto_nivel", false) else 1.0) * _ratio(ef.encanto, "potencia")
 			e.encanto_dano = 1.0 + float(m.get("encanto_dano", 0.0))
 			e.vida = minf(e.vida_max * (1.0 + float(m.get("encanto_vida", 0.0))), e.vida + e.vida_max * float(m.get("encanto_vida", 0.0)))
 			p._encantados += 1
@@ -413,6 +413,11 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 		if m.has("area"):
 			_area(b, e.position, float(m.area), e)
 		efectos_en_punto(b, e.position)
+
+## 0.5: cuánto sube un número con el nivel «+» (potencia del «+» / potencia base del original)
+static func _ratio(ef: Dictionary, k: String) -> float:
+	var v0 := float(ef.get(k + "0", 0.0))
+	return float(ef.get(k, 1.0)) / v0 if v0 > 0.0 else 1.0
 
 func _marcar(e: Node2D, m: Dictionary, claves: Array) -> void:
 	for k in claves:
@@ -515,7 +520,7 @@ func envenenar(e: Node2D, pilas: int, maximo: int, m) -> void:
 ## Romper un bloque de hielo: daño de rotura y 3 esquirlas a los de alrededor (pólvoras de taladro de hielo)
 func romper(e: Node2D, b: Bala, con_fuerza: bool) -> void:
 	e.congelado = 0.0
-	var dano := 50.0 * float(b.mods.get("rotura", 1.0))
+	var dano := float(b.datos.get("efectos", {}).get("congelar", {}).get("rotura", 50.0)) * float(b.mods.get("rotura", 1.0))
 	if con_fuerza:
 		dano *= 1.0 + float(b.mods.get("rotura_fuerza", 0.0))
 	e.herir(dano, Vector2.ZERO, "freeze", true)

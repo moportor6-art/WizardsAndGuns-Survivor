@@ -50,6 +50,7 @@ func _ready() -> void:
 	tabs.add_child(_pestana_sonido())
 	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
+	tabs.add_child(_pestana_partida())   # 0.5 (al final, para no mover la pestaña del actualizador)
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
 		tabs.current_tab = 3
 
@@ -132,6 +133,13 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_texto("El HUD se edita desde la pausa de la partida (Editar HUD): mueve y escala cada bloque, con un perfil para horizontal y otro para vertical."))
 	return c.get_parent()
+
+## 0.5: cómo se juega la investigación
+func _pestana_partida() -> Control:
+	var c := _caja("Partida")
+	c.add_child(_check("Bloqueos de investigación del original", "bloqueos_investigacion"))
+	c.add_child(_texto("Activado: en la subida de nivel solo salen las balas y pólvoras que ya investigaste en los árboles (como en el original). Desactivado: sale todo, como hasta la 0.4. Los niveles «+» de las balas cuentan siempre.", 18))
+	return c
 
 func _pestana_guardado() -> Control:
 	var c := _caja("Guardado")

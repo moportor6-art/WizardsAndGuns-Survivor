@@ -1,13 +1,13 @@
 {
- "version": "0.4",
+ "version": "0.5",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Armas completas (5 familias en 5 niveles y 4 especiales, hasta 3 a la vez), editor de tambor y mochila, balas nuevas, 59 familias de pólvoras y reacciones entre elementos",
+ "notas": "Árboles de investigación del original: 11 árboles, arcana entre partidas, niveles +1 a +4 de las balas, carta de investigación en la partida y bloqueos del original como opción",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.4.pck",
-  "tam": 1120992,
-  "sha256": "e6eb418c0cfae7bfc419d40f42c81e1495c13629ddb9e01a40dd9ef867891fa3"
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.5.pck",
+  "tam": 4022688,
+  "sha256": "c30ee0dfbbf9ce3cc3143af7c6e3c053b0779b2cc65c5b1e9ecc7e16804542fd"
  },
  "apk": {
   "version": "0.1",

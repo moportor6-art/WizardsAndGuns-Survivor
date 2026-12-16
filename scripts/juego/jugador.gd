@@ -25,6 +25,16 @@ var recargando := 0.0
 
 # encantamientos (niveles)
 var pasivas: Dictionary = {}
+var _anim_especial := ""
+var _anim_t := 0.0
+
+func _especial(nombre: String, seg: float, quieto: bool) -> void:
+	if quieto and _ultimo_mv.length() > 0.1:
+		return
+	_anim_especial = nombre
+	_anim_t = seg
+	spr.poner("gunmancer", nombre, true)
+var _ultimo_mv := Vector2.ZERO
 
 func iniciar(p: Node2D) -> void:
 	partida = p
@@ -62,13 +72,19 @@ func paso(dt: float, entrada: Vector2) -> void:
 		return
 	invulnerable = maxf(0.0, invulnerable - dt)
 	var mv := entrada.limit_length(1.0)
+	_ultimo_mv = mv
 	position += mv * velocidad * (1.0 + pasiva("movimiento")) * dt
 	var regen := pasiva("regen")
 	if regen > 0:
 		vida = minf(vida_max, vida + regen * dt)
-	# animación: de frente o de espaldas según hacia dónde apunta
+	# animación: de frente o de espaldas según hacia dónde apunta; 0.2: golpe y retroceso del disparo del original
 	var atras := mirando.y < -0.35
 	var nombre := ("mover" if mv.length() > 0.1 else "idle") + ("_atras" if atras else "")
+	_anim_t = maxf(0.0, _anim_t - dt)
+	if _anim_t > 0 and _anim_especial != "":
+		nombre = _anim_especial
+	elif _anim_especial != "":
+		_anim_especial = ""
 	spr.poner("gunmancer", nombre)
 	spr.velocidad = 1.0 + mv.length() * 0.3
 	if absf(mirando.x) > 0.1:
@@ -118,6 +134,8 @@ func _disparar(dt: float, mv: Vector2) -> void:
 		cad = 1.0 + (cad - 1.0) * float(Datos.b("survivor", "cadencia_lenta", 0.15))
 		_espera_recamara[i] = pulso * cad
 	_siguiente = listas[0] + 1
+	if _anim_especial != "dano" and not (mirando.y < -0.35):
+		_especial("disparar", 0.3, true)
 	_tiros -= 1
 	if _tiros <= 0:
 		recargando = float(arma.get("recarga", 1.2)) * (1.0 - pasiva("recarga"))
@@ -132,6 +150,8 @@ func herir(cant: float) -> bool:
 		return false
 	vida -= cant
 	invulnerable = float(Datos.b("jugador", "invulnerable", 0.45))
+	if cant >= vida_max * 0.04:
+		_especial("dano", 0.35, false)
 	if vida <= 0:
 		vida = 0
 		vivo = false

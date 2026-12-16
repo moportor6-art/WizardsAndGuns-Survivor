@@ -97,10 +97,12 @@
      ],
      "b": [
       "balance.json con todos los parámetros",
-      "Pooling de proyectiles y enemigos",
-      "Grid espacial y colisiones por lotes",
-      "Tope de proyectiles global y por arma",
-      "Perfil de rendimiento en Poco F8 Ultra"
+      "Pooling de enemigos y balas",
+      "Rejilla espacial con clave entera y choques sin crear listas",
+      "Separación de enemigos por celdas",
+      "Tope de balas configurable en Opciones",
+      "Prueba de estrés (_test/estres.gd)",
+      "Simulador de balance con el bot (_test/simulador.gd)"
      ]
     },
     {
@@ -109,10 +111,22 @@
       "hud"
      ],
      "b": [
-      "Editor de HUD con perfiles horizontal y vertical",
-      "Joystick libre en toda la pantalla",
-      "Opciones con pestañas: Gráficos, Sonido, Guardado y Actualizador",
-      "Límite de FPS, números de daño, sangre y vibración"
+      "Editor de HUD con perfiles horizontal y vertical y preajustes",
+      "Joystick en toda la pantalla, izquierda o derecha",
+      "Interfaz a buen tamaño en vertical",
+      "Opciones: Gráficos, Sonido, Guardado y Actualizador",
+      "Calidad de efectos, números de daño, animación de muerte, decorado y vibración"
+     ]
+    },
+    {
+     "t": "Arreglos de la 0.1",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Animaciones de disparar y recibir daño del Gunmancer",
+      "Charcos de la bala venenosa",
+      "Vida de los jefes ajustada con el simulador"
      ]
     }
    ]

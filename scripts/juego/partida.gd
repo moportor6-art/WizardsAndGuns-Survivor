@@ -132,8 +132,15 @@ func _process(dt: float) -> void:
 	_aparecer(dt)
 	_reubicar(dt)
 	_rehacer_grid()
-	for e in enemigos.duplicate():
-		e.paso(dt)
+	_separar(dt)
+	var n := enemigos.size()
+	for i in n:
+		var e = enemigos[i]
+		if not e.quitado:
+			e.paso(dt)
+	if _hay_quitados:
+		_hay_quitados = false
+		enemigos = enemigos.filter(func(x): return not x.quitado)
 	_mover_balas(dt)
 	_mover_balas_enemigas(dt)
 	_mover_zonas(dt)
@@ -161,6 +168,8 @@ func _mover_suelo() -> void:
 
 const DECOR := ["statue-broken", "godsmarble-pillar-01", "statue-magus", "statue-solus", "statue-alchemi", "foliage-rubble-1", "foliage-rubble-2", "foliage-rubble-3", "foliage-rubble-4", "foliage-rubble-5"]
 func _poner_decor(k: Vector2i) -> void:
+	if not bool(Opciones.v.get("decorado", true)):
+		return
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(k)
 	var n := r.randi_range(1, 4)
@@ -250,18 +259,29 @@ func aparecer(tipo: String, pos: Vector2, extra: Dictionary = {}) -> Node2D:
 		return null
 	for k in extra:
 		datos[k] = extra[k]
-	var e := Enemigo.new()
+	var e: Node2D
+	if not _pool_e.is_empty():
+		e = _pool_e.pop_back()
+	else:
+		e = Enemigo.new()
+		entidades.add_child(e)
 	e.position = pos
 	e.iniciar(self, tipo, datos, minuto())
-	entidades.add_child(e)
 	enemigos.append(e)
 	if e.jefe:
 		hud.jefe(e)
 	return e
 
+## 0.2: el enemigo no se borra: se esconde y vuelve al pool; la lista se compacta una vez por cuadro
+var _pool_e: Array = []
+var _hay_quitados := false
 func quitar_enemigo(e: Node2D) -> void:
-	enemigos.erase(e)
-	e.queue_free()
+	if e.quitado:
+		return
+	e.quitado = true
+	e.visible = false
+	_hay_quitados = true
+	_pool_e.append(e)
 
 func al_morir(e: Node2D) -> void:
 	bajas += 1
@@ -303,16 +323,43 @@ func _soltar(pos: Vector2, valor: int, tipo: int) -> void:
 			return
 	gemas.append([pos, valor, tipo])
 
+## 0.2: clave entera de celda (más rápida que Vector2i en el diccionario)
+static func _celda(x: int, y: int) -> int:
+	return (x + 32768) * 65536 + (y + 32768)
+
 func _rehacer_grid() -> void:
 	_grid.clear()
 	for e in enemigos:
-		if not e.vivo:
+		if not e.vivo or e.quitado:
 			continue
-		var k := Vector2i(int(floor(e.position.x / CELDA)), int(floor(e.position.y / CELDA)))
-		if _grid.has(k):
-			_grid[k].append(e)
+		var k := _celda(int(floor(e.position.x / CELDA)), int(floor(e.position.y / CELDA)))
+		var c = _grid.get(k)
+		if c != null:
+			c.append(e)
 		else:
 			_grid[k] = [e]
+
+## 0.2: separación por lotes: los enemigos de una misma celda se empujan para no apilarse en un punto
+func _separar(dt: float) -> void:
+	for c in _grid.values():
+		var m: int = mini(c.size(), 10)
+		if m < 2:
+			continue
+		for i in m:
+			var a = c[i]
+			if a.jefe:
+				continue
+			for j in range(i + 1, m):
+				var b = c[j]
+				var dd: Vector2 = a.position - b.position
+				var lim: float = (a.radio + b.radio) * 0.8
+				var l2 := dd.length_squared()
+				if l2 < lim * lim and l2 > 0.01:
+					var l := sqrt(l2)
+					var emp := dd / l * (lim - l) * 0.5 * minf(1.0, dt * 12.0)
+					a.position += emp
+					if not b.jefe:
+						b.position -= emp
 
 func vecinos(pos: Vector2, r: float) -> Array:
 	var res: Array = []
@@ -320,7 +367,7 @@ func vecinos(pos: Vector2, r: float) -> Array:
 	var b := Vector2i(int(floor((pos.x + r) / CELDA)), int(floor((pos.y + r) / CELDA)))
 	for x in range(a.x, b.x + 1):
 		for y in range(a.y, b.y + 1):
-			var c = _grid.get(Vector2i(x, y))
+			var c = _grid.get(_celda(x, y))
 			if c:
 				for e in c:
 					if e.position.distance_squared_to(pos) <= (r + e.radio) * (r + e.radio):
@@ -343,11 +390,16 @@ func enemigo_cercano(pos: Vector2, r: float, excluir = null, solo_hostiles: bool
 func mult_elemento(k: String) -> float:
 	return 1.0 + jugador.pasiva(k)
 
+var _pool_b: Array = []
+
+func tope_balas() -> int:
+	return int(Opciones.v.get("tope_proyectiles", Datos.b("mundo", "tope_proyectiles", 900)))
+
 func disparar_bala(pos: Vector2, dir: Vector2, id: String, arma: Dictionary) -> void:
-	if balas.size() >= int(Datos.b("mundo", "tope_proyectiles", 900)):
+	if balas.size() >= tope_balas():
 		return
 	var d: Dictionary = Datos.balas.get(id, {})
-	var b := Bala.new()
+	var b: Bala = _pool_b.pop_back() if not _pool_b.is_empty() else Bala.new()
 	var px := float(Datos.b("mundo", "px_por_unidad", 32))
 	b.pos = pos
 	var vel := float(d.get("velocidad", 34.0)) * px * 0.6 * float(arma.get("mult_velocidad", 1.0))
@@ -362,30 +414,64 @@ func disparar_bala(pos: Vector2, dir: Vector2, id: String, arma: Dictionary) -> 
 	b.color = Datos.color_familia(b.familia)
 	b.datos = d
 	b.critico = float(d.get("critico", 0.0))
+	b.golpeados.clear()
 	balas.append(b)
 	var sonido := str(Datos.mejoras.get("familias", {}).get(b.familia, {}).get("sonido", "disparo"))
 	Sonido.efecto(sonido, -10, 0.06)
 
+## Primer enemigo que toca la bala, recorriendo la rejilla sin crear listas (0.2)
+func _choque(b: Bala) -> Node2D:
+	# solo las celdas que puede tocar (radio de la bala + el enemigo más grande)
+	var alcance_c: float = b.radio + 50.0
+	var x0 := int(floor((b.pos.x - alcance_c) / CELDA))
+	var x1 := int(floor((b.pos.x + alcance_c) / CELDA))
+	var y0 := int(floor((b.pos.y - alcance_c + 40.0) / CELDA))
+	var y1 := int(floor((b.pos.y + alcance_c + 40.0) / CELDA))
+	for x in range(x0, x1 + 1):
+		for y in range(y0, y1 + 1):
+			var c = _grid.get(_celda(x, y))
+			if c == null:
+				continue
+			for e in c:
+				var r: float = b.radio + e.radio
+				var dx: float = e.position.x - b.pos.x
+				var dy: float = e.position.y - e.radio * 0.8 - b.pos.y
+				if dx * dx + dy * dy <= r * r and e.vivo and e.encantado <= 0 and not b.golpeados.has(e):
+					return e
+	return null
+
+var _cuadro := 0
 func _mover_balas(dt: float) -> void:
-	var quitar: Array = []
-	for b in balas:
+	var w := 0
+	_cuadro += 1
+	# 0.2: cada bala comprueba choques un cuadro sí y otro no (la mitad cada cuadro); a 60 FPS avanza ~11 px por cuadro,
+	# menos que el radio de choque más pequeño (24 px), así que no atraviesa a nadie
+	var mitad := dt < 1.0 / 40.0
+	for i in balas.size():
+		var b: Bala = balas[i]
 		b.pos += b.vel * dt
 		b.vida -= dt
+		var viva := true
 		if b.vida <= 0:
-			quitar.append(b)
 			_al_final(b)
-			continue
-		for e in vecinos(b.pos, b.radio):
-			if not e.vivo or e.encantado > 0 or b.golpeados.has(e):
-				continue
-			b.golpeados.append(e)
-			_impacto(b, e)
-			if b.perfora <= 0:
-				quitar.append(b)
-				break
-			b.perfora -= 1
-	for b in quitar:
-		balas.erase(b)
+			viva = false
+		elif not mitad or (i + _cuadro) % 2 == 0:
+			var e := _choque(b)
+			while e != null:
+				b.golpeados.append(e)
+				_impacto(b, e)
+				if b.perfora <= 0:
+					viva = false
+					break
+				b.perfora -= 1
+				e = _choque(b)
+		if viva:
+			balas[w] = b
+			w += 1
+		else:
+			b.datos = {}
+			_pool_b.append(b)
+	balas.resize(w)
 
 func _al_final(b: Bala) -> void:
 	# las balas de invocación y el relámpago actúan aunque no toquen a nadie
@@ -460,6 +546,8 @@ func _efectos_en_punto(b: Bala, pos: Vector2) -> void:
 		zonas.append({"pos": pos, "r": r, "t": 0.0, "dur": 0.3, "tipo": "destello", "color": Color(0.7, 0.8, 1.0, 0.5)})
 		Sonido.efecto("rayo", -6, 0.15)
 		b.datos = {}
+	elif ef.has("charco_veneno") and zonas.size() < 60:
+		zonas.append({"pos": pos, "r": 38.0 + 6.0 * b.nivel, "t": 0.0, "dur": 3.0, "tipo": "charco", "pilas": 1, "cada": 0.5, "acum": 0.0, "color": Color(0.45, 0.85, 0.2, 0.3)})
 	elif ef.has("invocar"):
 		zonas.append({"pos": pos, "r": float(Datos.b("efectos", "espinas_radio", 60)), "t": 0.0, "dur": float(Datos.b("efectos", "espinas_seg", 6.0)), "tipo": "espinas", "dano": float(Datos.b("efectos", "espinas_dano", 25)), "cada": 0.5, "acum": 0.0, "color": Color(0.3, 0.75, 0.35, 0.35)})
 		b.datos = {}
@@ -515,8 +603,11 @@ func bomba_enemiga(desde: Vector2, hacia: Vector2, dano: float, area: float) -> 
 	aviso_area(hacia, area, b.dur)
 
 func _mover_balas_enemigas(dt: float) -> void:
-	var quitar: Array = []
-	for b in balas_enemigas:
+	var w := 0
+	var centro := jugador.position + Vector2(0, -30)
+	for i in balas_enemigas.size():
+		var b: BalaEnemiga = balas_enemigas[i]
+		var viva := true
 		b.vida -= dt
 		if b.bomba:
 			b.t += dt
@@ -524,16 +615,18 @@ func _mover_balas_enemigas(dt: float) -> void:
 			b.pos = b.origen.lerp(b.destino, k) + Vector2(0, -sin(k * PI) * 140.0)
 			if k >= 1.0:
 				onda(b.destino, b.area, b.dano, Color(0.9, 0.6, 0.3))
-				quitar.append(b)
-			continue
-		b.pos += b.vel * dt
-		if b.vida <= 0:
-			quitar.append(b)
-		elif b.pos.distance_squared_to(jugador.position + Vector2(0, -30)) < (b.radio + jugador.radio) * (b.radio + jugador.radio):
-			herir_jugador(b.dano, b.pos, "bala")
-			quitar.append(b)
-	for b in quitar:
-		balas_enemigas.erase(b)
+				viva = false
+		else:
+			b.pos += b.vel * dt
+			if b.vida <= 0:
+				viva = false
+			elif b.pos.distance_squared_to(centro) < (b.radio + jugador.radio) * (b.radio + jugador.radio):
+				herir_jugador(b.dano, b.pos, "bala")
+				viva = false
+		if viva:
+			balas_enemigas[w] = b
+			w += 1
+	balas_enemigas.resize(w)
 
 ## Golpe en área (al jugador)
 func onda(pos: Vector2, r: float, dano: float, color: Color) -> void:
@@ -564,7 +657,15 @@ func _mover_zonas(dt: float) -> void:
 	var quitar: Array = []
 	for z in zonas:
 		z.t += dt
-		if z.tipo == "espinas":
+		if z.tipo == "charco":
+			z.acum += dt
+			if z.acum >= z.cada:
+				z.acum = 0.0
+				for e in vecinos(z.pos, z.r):
+					if e.vivo and e.encantado <= 0:
+						e.veneno = mini(70, e.veneno + int(z.pilas))
+						e.veneno_t = maxf(e.veneno_t, 1.0)
+		elif z.tipo == "espinas":
 			z.acum += dt
 			if z.acum >= z.cada:
 				z.acum = 0.0
@@ -731,7 +832,13 @@ func _dibujar() -> void:
 			c.draw_arc(a.pos, a.r * k, 0, TAU, 40, Color(1, 0.5, 0.3, 0.6), 2.0)
 	for z in zonas:
 		var k2: float = z.t / z.dur
-		if z.tipo == "espinas":
+		if z.tipo == "charco":
+			var a := 1.0 - maxf(0.0, (k2 - 0.7) / 0.3)
+			c.draw_set_transform(z.pos, 0.0, Vector2(1.0, 0.55))
+			c.draw_circle(Vector2.ZERO, z.r, Color(0.35, 0.75, 0.15, 0.35 * a))
+			c.draw_circle(Vector2(z.r * 0.3, -z.r * 0.2), z.r * 0.35, Color(0.6, 0.95, 0.3, 0.3 * a))
+			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		elif z.tipo == "espinas":
 			c.draw_circle(z.pos, z.r, Color(0.2, 0.55, 0.2, 0.32))
 			for i in 7:
 				var p: Vector2 = z.pos + Vector2(z.r * 0.65, 0).rotated(i * 0.9 + float(i))
@@ -752,12 +859,15 @@ func _dibujar() -> void:
 				c.draw_circle(g[0], 10.0, Color(1.0, 0.3, 0.35))
 				c.draw_rect(Rect2(g[0] - Vector2(2, 6), Vector2(4, 12)), Color.WHITE)
 				c.draw_rect(Rect2(g[0] - Vector2(6, 2), Vector2(12, 4)), Color.WHITE)
+	var alta := str(Opciones.v.get("calidad", "alta")) == "alta"
 	for b in balas:
 		var col: Color = b.color
-		c.draw_line(b.pos - b.vel.normalized() * b.radio * 2.6, b.pos, Color(col, 0.35), b.radio * 1.1)
-		c.draw_circle(b.pos, b.radio * 1.6, Color(col, 0.25))
+		if alta:
+			c.draw_line(b.pos - b.vel.normalized() * b.radio * 2.6, b.pos, Color(col, 0.35), b.radio * 1.1)
+			c.draw_circle(b.pos, b.radio * 1.6, Color(col, 0.25))
 		c.draw_circle(b.pos, b.radio, col)
-		c.draw_circle(b.pos, b.radio * 0.45, Color(1, 1, 1, 0.85))
+		if alta:
+			c.draw_circle(b.pos, b.radio * 0.45, Color(1, 1, 1, 0.85))
 	for b in balas_enemigas:
 		if b.bomba:
 			c.draw_circle(b.pos, b.radio, b.color)

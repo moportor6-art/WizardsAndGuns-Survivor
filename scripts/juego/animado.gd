@@ -55,10 +55,20 @@ func mirar(derecha: bool) -> void:
 		a_derecha = derecha
 		_aplicar()
 
+var _ult_i := -1
+var _ult_flip := false
+var _ult_hoja: Dictionary = {}
+
 func _aplicar() -> void:
 	if hoja.is_empty():
 		return
 	var i := int(cuadro)
+	# 0.2: solo se toca el sprite cuando cambia el cuadro (ahorra mucho con cientos de enemigos)
+	if i == _ult_i and a_derecha == _ult_flip and is_same(hoja, _ult_hoja):
+		return
+	_ult_i = i
+	_ult_flip = a_derecha
+	_ult_hoja = hoja
 	var cols := int(hoja.cols)
 	var w := float(hoja.w)
 	var h := float(hoja.h)

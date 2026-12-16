@@ -1,7 +1,9 @@
 extends CanvasLayer
-## HUD táctil: vida, experiencia, tiempo, tambor de la pistola con las balas cargadas, jefe, pausa y joystick libre.
+## HUD táctil: vida, experiencia, tiempo, tambor de la pistola con las balas cargadas, jefe, pausa y joystick.
+## 0.2: cada parte es un bloque que se mueve y escala con el editor de HUD (perfil horizontal y vertical).
 
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
+const EditorHud := preload("res://scripts/ui/editor_hud.gd")
 
 var partida: Node2D
 var raiz: Control
@@ -28,9 +30,80 @@ var _joy_punta: Control
 var _joy_dedo := -1
 var _joy_origen := Vector2.ZERO
 
+# ---------------------------------------------------------------- bloques editables (editor de HUD)
+const ARCHIVO_HUD := "user://hud.json"
+const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe"}
+const POR_DEFECTO := {
+	"horizontal": {"estado": [0.17, 0.07, 1.0], "tiempo": [0.5, 0.055, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.15, 1.0], "joystick": "libre"},
+	"vertical": {"estado": [0.3, 0.045, 1.0], "tiempo": [0.5, 0.1, 1.0], "datos": [0.72, 0.1, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.15, 1.0], "joystick": "libre"},
+}
+var bloques: Dictionary = {}
+var perfiles: Dictionary = {}
+var editor: Control = null
+
+func orientacion() -> String:
+	var s := get_viewport().get_visible_rect().size
+	return "vertical" if s.y > s.x else "horizontal"
+
+func perfil() -> Dictionary:
+	var o := orientacion()
+	if not perfiles.has(o):
+		perfiles[o] = POR_DEFECTO[o].duplicate(true)
+	return perfiles[o]
+
+func _cargar_perfiles() -> void:
+	perfiles = {}
+	if FileAccess.file_exists(ARCHIVO_HUD):
+		var d = JSON.parse_string(FileAccess.open(ARCHIVO_HUD, FileAccess.READ).get_as_text())
+		if d is Dictionary:
+			perfiles = d
+	for o in POR_DEFECTO:
+		if not perfiles.has(o):
+			perfiles[o] = POR_DEFECTO[o].duplicate(true)
+		for k in POR_DEFECTO[o]:
+			if not perfiles[o].has(k):
+				perfiles[o][k] = POR_DEFECTO[o][k]
+
+func guardar_perfiles() -> void:
+	var f := FileAccess.open(ARCHIVO_HUD, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(perfiles, " "))
+
+func tam_bloque(k: String) -> Vector2:
+	var b: Control = bloques[k]
+	var t := b.get_combined_minimum_size().max(b.custom_minimum_size)
+	for c in b.get_children():
+		if c is Control:
+			t = t.max((c as Control).position + (c as Control).get_combined_minimum_size().max((c as Control).size))
+	return t
+
+## Coloca cada bloque según el perfil (centro en fracción de pantalla + escala), sin salirse de la pantalla.
+func aplicar_perfil() -> void:
+	var vp := get_viewport().get_visible_rect().size
+	var pf := perfil()
+	for k in bloques:
+		var d: Array = pf.get(k, POR_DEFECTO[orientacion()][k])
+		var b: Control = bloques[k]
+		var esc := clampf(float(d[2]), 0.5, 2.0)
+		b.scale = Vector2(esc, esc)
+		var t := tam_bloque(k) * esc
+		var pos := Vector2(float(d[0]) * vp.x, float(d[1]) * vp.y) - t / 2.0
+		pos.x = clampf(pos.x, 4.0, maxf(4.0, vp.x - t.x - 4.0))
+		pos.y = clampf(pos.y, 4.0, maxf(4.0, vp.y - t.y - 4.0))
+		b.position = pos
+
+func _bloque(k: String) -> Control:
+	var b := Control.new()
+	b.name = k
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(b)
+	bloques[k] = b
+	return b
+
 func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_cargar_perfiles()
 	raiz = Control.new()
 	raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -40,11 +113,10 @@ func _ready() -> void:
 	_rojo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rojo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	raiz.add_child(_rojo)
-	# vida y experiencia (arriba a la izquierda)
+	# vida y experiencia
 	var est := VBoxContainer.new()
-	est.position = Vector2(20, 14)
 	est.add_theme_constant_override("separation", 4)
-	raiz.add_child(est)
+	_bloque("estado").add_child(est)
 	var fila := HBoxContainer.new()
 	est.add_child(fila)
 	_vida = _barra(Color(0.86, 0.22, 0.26), Color(0.15, 0.05, 0.07, 0.85), Vector2(300, 26))
@@ -57,44 +129,41 @@ func _ready() -> void:
 	_exp = _barra(Color(0.5, 0.8, 1.0), Color(0.05, 0.08, 0.15, 0.85), Vector2(300, 12))
 	fila2.add_child(_exp)
 	_lb_nivel = _texto(18)
+	_lb_nivel.custom_minimum_size = Vector2(110, 0)
 	fila2.add_child(_lb_nivel)
-	# tiempo (arriba al centro)
-	_lb_tiempo = _texto(34)
-	_lb_tiempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_lb_tiempo.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_lb_tiempo.offset_left = -100; _lb_tiempo.offset_right = 100; _lb_tiempo.offset_top = 10
-	raiz.add_child(_lb_tiempo)
-	# bajas y oro (arriba a la derecha)
-	_lb_datos = _texto(20)
-	_lb_datos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_lb_datos.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_lb_datos.offset_left = -330; _lb_datos.offset_right = -96; _lb_datos.offset_top = 16
-	raiz.add_child(_lb_datos)
 	_lb_fps = _texto(14)
-	_lb_fps.position = Vector2(20, 76)
-	raiz.add_child(_lb_fps)
+	est.add_child(_lb_fps)
+	# tiempo
+	_lb_tiempo = _texto(34)
+	_lb_tiempo.custom_minimum_size = Vector2(130, 46)
+	_lb_tiempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_bloque("tiempo").add_child(_lb_tiempo)
+	# bajas y oro
+	_lb_datos = _texto(20)
+	_lb_datos.custom_minimum_size = Vector2(230, 30)
+	_lb_datos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_bloque("datos").add_child(_lb_datos)
 	# pausa
 	var pausa := Button.new()
 	pausa.text = "II"
 	pausa.add_theme_font_size_override("font_size", 28)
-	pausa.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	pausa.offset_left = -84; pausa.offset_right = -16; pausa.offset_top = 12; pausa.offset_bottom = 76
+	pausa.custom_minimum_size = Vector2(68, 64)
+	pausa.size = Vector2(68, 64)
 	pausa.pressed.connect(abrir_pausa)
-	raiz.add_child(pausa)
-	# tambor de la pistola (abajo a la derecha)
+	_bloque("pausa").add_child(pausa)
+	# tambor de la pistola
 	_tambor = Control.new()
 	_tambor.set_script(preload("res://scripts/ui/tambor.gd"))
 	_tambor.set("hud", self)
-	_tambor.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_tambor.offset_left = -250; _tambor.offset_right = -20; _tambor.offset_top = -250; _tambor.offset_bottom = -20
+	_tambor.custom_minimum_size = Vector2(230, 270)
+	_tambor.size = Vector2(230, 270)
 	_tambor.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	raiz.add_child(_tambor)
+	_bloque("tambor").add_child(_tambor)
 	# jefe
 	_jefe_box = VBoxContainer.new()
-	_jefe_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	_jefe_box.offset_left = -300; _jefe_box.offset_right = 300; _jefe_box.offset_top = 58
+	_jefe_box.custom_minimum_size = Vector2(600, 0)
 	_jefe_box.visible = false
-	raiz.add_child(_jefe_box)
+	_bloque("jefe").add_child(_jefe_box)
 	_jefe_nombre = _texto(22)
 	_jefe_nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_jefe_box.add_child(_jefe_nombre)
@@ -103,8 +172,9 @@ func _ready() -> void:
 	# aviso
 	_aviso = _texto(40)
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.set_anchors_preset(Control.PRESET_CENTER)
-	_aviso.offset_left = -500; _aviso.offset_right = 500; _aviso.offset_top = -170; _aviso.offset_bottom = -110
+	_aviso.offset_left = -480; _aviso.offset_right = 480; _aviso.offset_top = -190; _aviso.offset_bottom = -110
 	_aviso.add_theme_color_override("font_color", Color(1, 0.85, 0.45))
 	raiz.add_child(_aviso)
 	# joystick
@@ -114,6 +184,8 @@ func _ready() -> void:
 	_joy_punta.visible = false
 	raiz.add_child(_joy_base)
 	raiz.add_child(_joy_punta)
+	get_viewport().size_changed.connect(aplicar_perfil)
+	aplicar_perfil.call_deferred()
 
 func _barra(fg: Color, bg: Color, tam: Vector2) -> ProgressBar:
 	var b := ProgressBar.new()
@@ -161,12 +233,12 @@ func _process(dt: float) -> void:
 	if _jefe and is_instance_valid(_jefe) and _jefe.vivo:
 		_jefe_barra.max_value = _jefe.vida_max
 		_jefe_barra.value = maxf(0.0, _jefe.vida)
-	elif _jefe_box.visible:
+	elif _jefe_box.visible and editor == null:
 		_jefe_box.visible = false
 	_aviso_t -= dt
 	_aviso.modulate.a = clampf(_aviso_t, 0.0, 1.0)
 	_rojo.color.a = maxf(0.0, _rojo.color.a - dt * 1.5)
-	if j.vida < j.vida_max * 0.25:
+	if j.vida < j.vida_max * 0.25 and j.vivo:
 		_rojo.color.a = maxf(_rojo.color.a, 0.08 + 0.06 * sin(partida.tiempo * 6.0))
 	_tambor.queue_redraw()
 
@@ -183,14 +255,14 @@ func jefe(e: Node2D) -> void:
 	if e:
 		_jefe_nombre.text = str(e.d.get("nombre", ""))
 
-# ---------------------------------------------------------------- joystick libre (toda la pantalla salvo los botones)
+# ---------------------------------------------------------------- joystick (toda la pantalla, o solo una mitad según el perfil)
 func _input(ev: InputEvent) -> void:
-	if partida == null or partida.en_pausa or partida.terminada:
+	if partida == null or partida.en_pausa or partida.terminada or editor != null:
 		if _joy_dedo != -1:
 			_soltar_joy()
 		return
 	if ev is InputEventScreenTouch:
-		if ev.pressed and _joy_dedo == -1 and ev.position.y > 90:
+		if ev.pressed and _joy_dedo == -1 and _en_zona(ev.position):
 			_joy_dedo = ev.index
 			_joy_origen = ev.position
 			_joy_base.visible = true
@@ -201,6 +273,16 @@ func _input(ev: InputEvent) -> void:
 			_soltar_joy()
 	elif ev is InputEventScreenDrag and ev.index == _joy_dedo:
 		_mover_joy(ev.position)
+
+func _en_zona(p: Vector2) -> bool:
+	var b: Control = bloques["pausa"]
+	if Rect2(b.position, tam_bloque("pausa") * b.scale).grow(10).has_point(p):
+		return false
+	var vp := get_viewport().get_visible_rect().size
+	match str(perfil().get("joystick", "libre")):
+		"izquierda": return p.x < vp.x * 0.55
+		"derecha": return p.x > vp.x * 0.45
+	return true
 
 func _mover_joy(p: Vector2) -> void:
 	var d := p - _joy_origen
@@ -219,7 +301,7 @@ func _soltar_joy() -> void:
 		partida.entrada_tactil = Vector2.ZERO
 
 func _unhandled_input(ev: InputEvent) -> void:
-	if ev.is_action_pressed("ui_cancel") and partida and not partida.terminada:
+	if ev.is_action_pressed("ui_cancel") and partida and not partida.terminada and editor == null:
 		if _pausa_menu:
 			cerrar_pausa()
 		elif not partida.en_pausa:
@@ -246,23 +328,27 @@ func abrir_pausa() -> void:
 	_pausa_menu.add_child(f)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_CENTER)
-	v.offset_left = -220; v.offset_right = 220; v.offset_top = -230; v.offset_bottom = 230
-	v.add_theme_constant_override("separation", 14)
+	v.offset_left = -230; v.offset_right = 230; v.offset_top = -290; v.offset_bottom = 290
+	v.add_theme_constant_override("separation", 12)
 	_pausa_menu.add_child(v)
 	var t := _texto(44)
 	t.text = "Pausa"
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
 	var info := _texto(18)
-	info.text = "Tambor: %s" % ", ".join(partida.jugador.tambor.map(func(id): return str(Datos.balas.get(id, {}).get("nombre", id))))
+	var j = partida.jugador
+	var pas: Array = []
+	for k in j.pasivas:
+		pas.append("%s %d" % [str(Datos.mejoras.pasivas[k].nombre), int(j.pasivas[k])])
+	info.text = "Tambor: %s\n%s" % [", ".join(j.tambor.map(func(id): return str(Datos.balas.get(id, {}).get("nombre", id)))), " · ".join(pas)]
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(info)
-	for b in [["Continuar", cerrar_pausa], ["Opciones", _opciones], ["Salir al menú", func(): partida.salir_al_menu()]]:
+	for b in [["Continuar", cerrar_pausa], ["Opciones", _opciones], ["Editar HUD", abrir_editor], ["Salir al menú", func(): partida.salir_al_menu()]]:
 		var bt := Button.new()
 		bt.text = b[0]
-		bt.custom_minimum_size = Vector2(0, 70)
-		bt.add_theme_font_size_override("font_size", 28)
+		bt.custom_minimum_size = Vector2(0, 64)
+		bt.add_theme_font_size_override("font_size", 26)
 		bt.pressed.connect(b[1])
 		v.add_child(bt)
 
@@ -275,4 +361,19 @@ func cerrar_pausa() -> void:
 
 func _opciones() -> void:
 	var o := OpcionesUI.new()
+	o.cerrada.connect(aplicar_perfil)
 	raiz.add_child(o)
+
+## Editor de HUD (desde la pausa o desde Opciones)
+func abrir_editor() -> void:
+	if editor:
+		return
+	if _pausa_menu:
+		_pausa_menu.visible = false
+	editor = EditorHud.new()
+	editor.hud = self
+	editor.tree_exited.connect(func():
+		editor = null
+		if _pausa_menu:
+			_pausa_menu.visible = true)
+	raiz.add_child(editor)

@@ -11,10 +11,18 @@ var v := {
 	"vibracion": true,
 	"buscar_al_iniciar": true,
 	"mostrar_fps": false,
+	# 0.2
+	"tope_proyectiles": 900,   # tope de seguridad de balas del jugador en pantalla
+	"calidad": "alta",         # alta: brillo y estela en las balas / baja: solo el núcleo
+	"muertes": true,           # animación de muerte original de cada enemigo
+	"decorado": true,          # estatuas, pilares y escombros del Imperium
 }
 const ARCHIVO := "user://opciones.json"
 
 func _ready() -> void:
+	# 0.2: en vertical la base de la interfaz pasa a 720x1280 (si no, todo sale a la mitad de tamaño)
+	get_tree().root.size_changed.connect(_ajustar_orientacion)
+	_ajustar_orientacion()
 	if FileAccess.file_exists(ARCHIVO):
 		var d = JSON.parse_string(FileAccess.open(ARCHIVO, FileAccess.READ).get_as_text())
 		if d is Dictionary:
@@ -36,6 +44,14 @@ func aplicar() -> void:
 	Sonido.volumen_musica = linear_to_db(maxf(0.001, float(v.musica))) + float(Datos.b("audio", "musica_db", -8))
 	Sonido.volumen_efectos = linear_to_db(maxf(0.001, float(v.efectos))) + float(Datos.b("audio", "efectos_db", -6))
 	Sonido.ajustar_musica()
+
+func _ajustar_orientacion() -> void:
+	var r := get_tree().root
+	var t := DisplayServer.window_get_size() if DisplayServer.get_name() != "headless" else Vector2i(r.size)
+	var vertical := t.y > t.x
+	var base := Vector2i(720, 1280) if vertical else Vector2i(1280, 720)
+	if r.content_scale_size != base:
+		r.content_scale_size = base
 
 func vibrar(ms: int) -> void:
 	if bool(v.vibracion) and OS.get_name() == "Android":

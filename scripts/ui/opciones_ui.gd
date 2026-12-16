@@ -1,5 +1,5 @@
 extends Control
-## Ventana de Opciones con pestañas: Gráficos, Sonido y Actualizador.
+## Ventana de Opciones con pestañas: Gráficos, Sonido, Guardado y Actualizador.
 
 signal cerrada
 
@@ -48,9 +48,10 @@ func _ready() -> void:
 	v.add_child(tabs)
 	tabs.add_child(_pestana_graficos())
 	tabs.add_child(_pestana_sonido())
+	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
-		tabs.current_tab = 2
+		tabs.current_tab = 3
 
 func _texto(s: String, t: int = 20) -> Label:
 	var l := Label.new()
@@ -99,9 +100,69 @@ func _pestana_graficos() -> Control:
 	fps.selected = maxi(0, valores.find(int(Opciones.v.fps_max)))
 	fps.item_selected.connect(func(i): Opciones.poner("fps_max", valores[i]))
 	c.add_child(fps)
+	c.add_child(_texto("Calidad de los efectos"))
+	var cal := OptionButton.new()
+	cal.add_theme_font_size_override("font_size", 22)
+	cal.custom_minimum_size = Vector2(0, 54)
+	var calidades := ["alta", "baja"]
+	for x in ["Alta: brillo y estela en las balas", "Baja: solo el núcleo (más FPS)"]:
+		cal.add_item(x)
+	cal.selected = maxi(0, calidades.find(str(Opciones.v.get("calidad", "alta"))))
+	cal.item_selected.connect(func(i): Opciones.poner("calidad", calidades[i]))
+	c.add_child(cal)
+	c.add_child(_texto("Tope de seguridad de balas en pantalla"))
+	var tope := HBoxContainer.new()
+	var sl := HSlider.new()
+	sl.min_value = 200; sl.max_value = 2000; sl.step = 50
+	sl.value = float(Opciones.v.get("tope_proyectiles", 900))
+	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sl.custom_minimum_size = Vector2(0, 44)
+	var lt := _texto(str(int(sl.value)))
+	lt.custom_minimum_size = Vector2(80, 0)
+	sl.value_changed.connect(func(x):
+		lt.text = str(int(x))
+		Opciones.poner("tope_proyectiles", int(x)))
+	tope.add_child(sl)
+	tope.add_child(lt)
+	c.add_child(tope)
 	c.add_child(_check("Números de daño", "numeros"))
+	c.add_child(_check("Animación de muerte de los enemigos", "muertes"))
+	c.add_child(_check("Decorado del mapa (estatuas, pilares y escombros)", "decorado"))
 	c.add_child(_check("Mostrar FPS", "mostrar_fps"))
 	c.add_child(_check("Vibración", "vibracion"))
+	c.add_child(_texto("El HUD se edita desde la pausa de la partida (Editar HUD): mueve y escala cada bloque, con un perfil para horizontal y otro para vertical."))
+	return c.get_parent()
+
+func _pestana_guardado() -> Control:
+	var c := _caja("Guardado")
+	var p: Dictionary = Datos.progreso
+	var mt := int(p.mejor_tiempo)
+	c.add_child(_texto("Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d · Oro total %d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas), int(p.oro_total)]))
+	var info := _texto("")
+	info.add_theme_color_override("font_color", Color(1, 0.85, 0.5))
+	c.add_child(_boton("Copiar el progreso al portapapeles", func():
+		DisplayServer.clipboard_set(Datos.exportar_progreso())
+		info.text = "Copiado. Pégalo en otro teléfono con «Importar»."))
+	c.add_child(_boton("Importar el progreso del portapapeles", func():
+		if Datos.importar_progreso(DisplayServer.clipboard_get()):
+			info.text = "Progreso importado."
+		else:
+			info.text = "El portapapeles no tiene un progreso válido (empieza por WAG1:)."))
+	var borrar := _boton("Borrar el progreso", func(): pass)
+	var confirmar := [false]
+	for cx in borrar.pressed.get_connections():
+		borrar.pressed.disconnect(cx.callable)
+	borrar.pressed.connect(func():
+		if not confirmar[0]:
+			confirmar[0] = true
+			borrar.text = "¿Seguro? Toca otra vez para borrar"
+		else:
+			Datos.borrar_progreso()
+			borrar.text = "Borrar el progreso"
+			confirmar[0] = false
+			info.text = "Progreso borrado.")
+	c.add_child(borrar)
+	c.add_child(info)
 	return c.get_parent()
 
 func _pestana_sonido() -> Control:

@@ -7,8 +7,8 @@ func _draw() -> void:
 	if hud == null or hud.partida == null:
 		return
 	var j = hud.partida.jugador
-	var c := size / 2
-	var r := minf(size.x, size.y) * 0.5 - 10
+	var r := size.x * 0.5 - 14
+	var c := Vector2(size.x / 2, r + 14)
 	draw_circle(c, r + 6, Color(0.08, 0.06, 0.05, 0.55))
 	draw_arc(c, r + 6, 0, TAU, 48, Color(0.55, 0.42, 0.3, 0.9), 3.0)
 	# recarga

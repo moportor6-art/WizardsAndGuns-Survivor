@@ -1,5 +1,49 @@
 # Cambios
 
+## 0.2 — Arquitectura para miles de proyectiles + editor de HUD + Opciones completas
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
+
+### Funcionalidades
+- **Rendimiento**:
+  - enemigos y balas reciclados (*pool*) y listas compactadas una vez por cuadro;
+  - choques de balas por la rejilla sin crear listas, con clave entera de celda y la mitad de comprobaciones por cuadro (no atraviesan a nadie a 60 FPS);
+  - sprites que solo se actualizan al cambiar de cuadro.
+  - **Prueba de estrés** (220 enemigos, ~620 balas, tambor de 6 balas de nivel V): de 3,06 a **2,24 ms por cuadro**, un 27 % menos.
+- **Separación de enemigos**: ya no se apilan en un mismo punto.
+- **Tope de seguridad de balas** en Opciones (200 a 2.000) y **calidad de efectos** alta o baja.
+- **Editor de HUD**, desde la pausa:
+  - mueve y escala cada bloque (vida y nivel, tiempo, bajas y oro, pausa, tambor, barra de jefe);
+  - preajustes Compacto, Grande, Zurdo y Mínimo;
+  - joystick en toda la pantalla, en la izquierda o en la derecha;
+  - un perfil para horizontal y otro para vertical.
+- **Vertical** a buen tamaño: la base de la interfaz cambia sola a 720x1280.
+- **Opciones completas**:
+  - Gráficos: FPS, calidad, tope de balas, números de daño, animación de muerte, decorado, mostrar FPS y vibración;
+  - Sonido;
+  - **Guardado**: copiar o importar el progreso con un texto `WAG1:` y borrar con confirmación;
+  - Actualizador.
+- La **pausa** muestra el tambor y los encantamientos que llevas, y tiene el botón **Editar HUD**.
+- **Gunmancer**: animaciones originales de **disparar** (retroceso de la pistola, cuando estás quieto) y de **recibir daño**.
+- **Bala venenosa**: deja su **charco de veneno**, que suma pilas a quien lo pisa.
+- **Balance**: la Madre de los aojatos tiene x3 de vida y Bill x1,6, ajustados con el simulador.
+
+### Pruebas
+- `_test/todas.sh`: compilación, datos, actualizador, **estrés** (falla si el cuadro medio pasa de 6 ms), bot de 36 minutos inmortal (gana) y bot de 8 minutos.
+- **Simulador de balance**, 3 partidas de 36 minutos: 3 victorias, nivel medio 91. Duración media de los jefes:
+  - Madre de los aojatos: 42 s;
+  - Bill: 85 s;
+  - La Mecantadora: 98 s.
+- Capturas de la partida en vertical, del editor de HUD y de las Opciones.
+
+### Pendiente o simplificado
+- El tope es global; el tope por arma llega cuando haya varias armas (0.3).
+- Las medidas de rendimiento son de CPU en el servidor, no en un móvil real.
+- El editor de HUD solo se abre durante la partida (desde la pausa).
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+
+
 ## 0.1 — Prototipo jugable grande + actualizador desde el primer día
 **Descarga**: APK en la rama [`builds`](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk). Desde aquí, las versiones siguientes llegan como parche desde **Opciones → Actualizador**.
 

@@ -119,6 +119,26 @@ func guardar_progreso() -> void:
 	if f:
 		f.store_string(JSON.stringify(progreso, " "))
 
+## 0.2: exportar / importar / borrar el progreso (texto para pasarlo a otro teléfono)
+func exportar_progreso() -> String:
+	return "WAG1:" + Marshalls.utf8_to_base64(JSON.stringify(progreso))
+
+func importar_progreso(t: String) -> bool:
+	t = t.strip_edges()
+	if not t.begins_with("WAG1:"):
+		return false
+	var d = JSON.parse_string(Marshalls.base64_to_utf8(t.substr(5)))
+	if not d is Dictionary or not d.has("partidas"):
+		return false
+	for k in d:
+		progreso[k] = d[k]
+	guardar_progreso()
+	return true
+
+func borrar_progreso() -> void:
+	progreso = {"partidas": 0, "victorias": 0, "mejor_tiempo": 0.0, "mas_bajas": 0, "oro_total": 0}
+	guardar_progreso()
+
 func registrar_partida(tiempo: float, bajas: int, oro: int, victoria: bool) -> void:
 	progreso.partidas = int(progreso.partidas) + 1
 	if victoria:

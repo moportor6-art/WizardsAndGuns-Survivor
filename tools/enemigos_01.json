@@ -227,7 +227,8 @@
    "radio": 34,
    "ia": "jefe_aojato",
    "dano_ataque": 100,
-   "velocidad": 140
+   "velocidad": 140,
+   "mult_vida": 3.0
   },
   {
    "minuto": 15,
@@ -250,7 +251,8 @@
    "radio": 40,
    "ia": "jefe_bill",
    "dano_ataque": 200,
-   "velocidad": 90
+   "velocidad": 90,
+   "mult_vida": 1.6
   },
   {
    "minuto": 25,

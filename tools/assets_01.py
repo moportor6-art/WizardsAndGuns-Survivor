@@ -8,9 +8,8 @@ A = os.path.join(RAIZ, "assets")
 def cp(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(src, dst)
 # sprites (tools/spine/lote.sh)
-if os.path.isdir(os.path.join(A, "sprites")):
-    shutil.rmtree(os.path.join(A, "sprites"))
-shutil.copytree(os.path.join(W, "sprites"), os.path.join(A, "sprites"))
+# se copia encima (sin borrar) para conservar los .import y que los parches solo lleven lo que cambió
+shutil.copytree(os.path.join(W, "sprites"), os.path.join(A, "sprites"), dirs_exist_ok=True)
 # iconos de balas
 for f in os.listdir(os.path.join(W, "iconos_items")):
     if f.startswith("item-bullet-"):

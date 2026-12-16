@@ -24,7 +24,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 |---|---|---|
 | **0.0** | **Auditoría** (detalle abajo): Unity 2020.3 **Mono** con el código completo (`WizGun.dll`, motor ECS propio GG*), contenido en Addressables, 64 esqueletos **Spine 4.1**, 19 bancos de audio **FMOD**, textos I2 con **español** | ✅ |
 | **0.1** | **Prototipo jugable grande + actualizador desde el primer día**: el Gunmancer original (Spine 4.1 pre-renderizado), **una pistola con tambor** que dispara sola las balas cargadas, con la cadencia, el tambor y la recarga de las 5 pistolas del original; **48 balas reales** de 16 familias con sus efectos; los 9 enemigos del **Imperium** (la primera región del original) con su vida y daño reales; EXP, oro y subida de nivel (bala, mejora de bala, recámara, pistola o encantamiento); élites y jefes a los min 10/20/30 (Madre de los aojatos, Bill y **La Mecantadora**); **actualizador por parches**, opciones básicas y APK firmada | ✅ |
-| **0.2** | **Arquitectura para miles de proyectiles + editor de HUD + Opciones completas**: pooling, colisiones por lotes, tope de proyectiles, perfil de rendimiento en móvil, editor de HUD con perfiles horizontal y vertical, joystick libre, pestañas de Gráficos, Sonido, Guardado y Actualizador | ⬜ |
+| **0.2** | **Arquitectura para miles de proyectiles + editor de HUD + Opciones completas**: enemigos y balas reciclados (pool), colisiones por lotes con la rejilla, separación de enemigos, tope de balas en Opciones, prueba de estrés y **simulador de balance**; **editor de HUD** con perfiles horizontal y vertical, joystick en toda la pantalla o en una mitad, interfaz a buen tamaño en vertical; Opciones con Gráficos, Sonido, **Guardado** (exportar/importar/borrar) y Actualizador; animaciones de disparar y de daño del Gunmancer y charcos de veneno | ✅ |
 | **0.3** | **Armas completas**: las 5 familias del original (pistola, escopeta, rifle, subfusil y mortero) en sus 4 niveles, más las especiales (Corona Roja y las de jefe); tambor, capacidad, cadencia, retroceso y recarga originales; **varias armas a la vez**; **editor de tambor** (arrastrar balas, auto-cargar) | ⬜ |
 | **0.4** | **Balas y pólvoras**: las 64 balas (fuego, frío y congelación, rayo y chispa, veneno y sus remates, fuerza, destrucción, encanto, miedo, calma, vida, reparación, resurrección, estasis, aturdimiento, invocaciones, teletransporte, agua y aceite) y las **89 pólvoras**; **elementos, estados y reacciones** del original (aceite + fuego, agua + rayo, frío + fuerza que rompe); 173 efectos de estado | ⬜ |
 | **0.5** | **Árboles de habilidad de las balas**: los **354 nodos** del original, uno por familia de bala, que se suben en la partida y se desbloquean entre partidas; prueba automática de combos y tope de seguridad | ⬜ |
@@ -92,6 +92,31 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 - Pantalla de victoria y derrota con estadísticas.
 - Pruebas automáticas y bot desde esta versión.
 - **Cambio respecto al plan**: la 0.1 usa el **Imperium** en vez de Frozen Wastes, porque es la **primera región del original** (los enemigos del Imperium son de nivel 1 a 5 y los de Frozen Wastes de 11 a 15). Frozen Wastes llega en la 0.8–0.9 con el resto de regiones.
+
+## 0.2 en detalle: rendimiento, HUD y Opciones (hecha)
+- **Rendimiento**:
+  - los enemigos y las balas se **reciclan** en lugar de crearse y borrarse;
+  - las listas se compactan una vez por cuadro;
+  - las balas buscan choques en la rejilla sin crear listas y con clave entera de celda, comprobando un cuadro sí y otro no (a 60 FPS no atraviesan a nadie);
+  - el sprite de cada enemigo solo se toca cuando cambia de cuadro;
+  - la separación entre enemigos va por celdas.
+  - **Resultado** en la prueba de estrés (220 enemigos, tambor de 6 balas nivel V y ~620 balas en pantalla): 3,06 ms por cuadro en la 0.1 y 2,24 ms en la 0.2 (CPU, sin dibujar).
+- **Tope de seguridad de balas** configurable en Opciones (200–2.000) y **calidad de efectos** alta o baja.
+- **Simulador de balance** (`_test/simulador.gd`): varias partidas con el bot, con victorias, minuto de muerte, duración de cada jefe y nivel final; los valores de `balance.json` se pueden cambiar desde la línea de comandos.
+- **Editor de HUD** (desde la pausa), con un perfil horizontal y otro vertical:
+  - mueve y escala vida y nivel, tiempo, bajas y oro, pausa, tambor y barra de jefe;
+  - preajustes: Compacto, Grande, Zurdo y Mínimo;
+  - joystick en toda la pantalla, solo a la izquierda o solo a la derecha.
+- En **vertical**, la interfaz usa una base de 720x1280 y ya no sale a la mitad de tamaño.
+- **Opciones**:
+  - Gráficos: FPS, calidad, tope de balas, números de daño, animación de muerte, decorado, mostrar FPS y vibración;
+  - Sonido;
+  - **Guardado**: copiar o importar el progreso con un texto `WAG1:`, y borrarlo con confirmación;
+  - Actualizador.
+- Arreglos de la 0.1:
+  - el Gunmancer tiene la animación de **disparar** (retroceso de pistola) y la de **recibir daño** del original;
+  - la bala venenosa deja su **charco de veneno**, que suma pilas;
+  - la vida de los jefes se ajustó con el simulador.
 
 ## Sistemas del original y dónde entran
 | Sistema original | Cómo entra en el survivor | Versión |

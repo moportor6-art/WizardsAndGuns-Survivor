@@ -40,6 +40,12 @@ func _initialize() -> void:
 	p.entrada_tactil = Vector2.ZERO
 	if args.has("pausa"):
 		p.hud.abrir_pausa()
+	if args.has("editor"):
+		p.hud.abrir_pausa()
+		p.hud.abrir_editor()
+	if args.has("opciones"):
+		p.hud.abrir_pausa()
+		p.hud._opciones()
 	for k in 8:
 		await process_frame
 	root.get_viewport().get_texture().get_image().save_png(salida)

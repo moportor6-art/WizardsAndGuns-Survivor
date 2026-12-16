@@ -46,7 +46,31 @@ var _fase := 1
 var _invoca := 0.0
 var _alt := 0
 
+func _init() -> void:
+	spr = Animado.new()
+	add_child(spr)
+
+## 0.2: los enemigos se reciclan (pool): aquí se deja todo como recién creado
+func _reiniciar() -> void:
+	vivo = true
+	muriendo = 0.0
+	quema = 0.0; quema_dps = 0.0; veneno = 0; veneno_t = 0.0; frio = 0.0
+	congelado = 0.0; estasis = 0.0; miedo = 0.0; aturdido = 0.0; calma = 0.0; encantado = 0.0
+	aceite = 0.0; mojado = 0.0; empuje = Vector2.ZERO; golpe_flash = 0.0
+	_toque = 0.0; _estado = ""; _estado_t = 0.0; _dir_carga = Vector2.ZERO; _rafaga = 0; _fase = 1; _alt = 0
+	quitado = false
+	modulate = Color.WHITE
+	z_index = 0
+	visible = true
+	spr.modulate = Color.WHITE
+	spr.self_modulate = Color.WHITE
+	spr.sprite_id = ""
+	spr.anim = ""
+
+var quitado := false
+
 func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
+	_reiniciar()
 	partida = p
 	id = tipo
 	d = datos
@@ -60,14 +84,12 @@ func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
 	radio = float(d.get("radio", 18))
 	velocidad = float(d.get("velocidad", 80))
 	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55))
-	spr = Animado.new()
 	spr.scale = Vector2.ONE * float(d.get("escala", 1.0))
 	if d.has("tinte"):
 		spr.modulate = Color(str(d.tinte)).lightened(0.35)
-	add_child(spr)
-	spr.poner(str(d.sprite), "mover" if velocidad > 0 else "idle")
+	spr.poner(str(d.sprite), "mover" if velocidad > 0 else "idle", true)
 	if not spr.tiene("mover"):
-		spr.poner(str(d.sprite), "idle")
+		spr.poner(str(d.sprite), "idle", true)
 	_cd = randf_range(0.5, float(d.get("cada", 3.0)))
 	_invoca = 12.0
 
@@ -354,7 +376,7 @@ func morir() -> void:
 		return
 	vivo = false
 	muriendo = 0.9
-	if spr.tiene("morir"):
+	if spr.tiene("morir") and bool(Opciones.v.get("muertes", true)):
 		spr.poner(spr.sprite_id, "morir")
 		muriendo = minf(float(spr.hoja.frames) / float(spr.hoja.fps), 1.6) + 0.4
 	z_index = -1

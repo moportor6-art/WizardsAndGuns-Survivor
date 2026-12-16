@@ -1,5 +1,4 @@
 extends SceneTree
-## Carga todos los scripts del juego (falla si alguno no compila)
 func _initialize():
 	for d in ["res://scripts/core", "res://scripts/juego", "res://scripts/ui"]:
 		for f in DirAccess.get_files_at(d):

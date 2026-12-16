@@ -1,0 +1,133 @@
+# Roadmap de Wizards and Guns Survivor
+
+Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digital) en formato *survivor* (Vampire Survivors). El mago pistolero no dispara a mano: **sus armas disparan solas** las balas que cargas en el tambor, en orden, como en el original (cargar el tambor, recargar, pólvoras que modifican las balas). Mismo formato y mismas reglas que MagicCraft Survivors.
+
+## Reglas de desarrollo
+- **Actualizador desde el minuto 1**: la 0.1 ya sale con el actualizador por parches (`.pck` desde la rama `builds`, SHA-256, huella nativa y vuelta atrás), ya optimizado con lo aprendido en MagicCraft:
+  - parches acumulados sobre la APK base;
+  - comprobación al iniciar;
+  - el aviso de APK nueva solo cuando cambia el motor.
+- Inspeccionar antes de modificar, conservar lo que funciona y no reconstruir desde cero.
+- Una versión a la vez, probada antes de seguir, con pruebas automáticas y bot desde la 0.1 (`_test/todas.sh`).
+- Todos los parámetros van en `data/balance.json`; los datos van separados del código.
+- Se usan los recursos originales del juego: sprites, esqueletos Spine, datos de armas, balas, pólvoras y enemigos, textos en español y audio. Si falta algo, se usa una alternativa compatible y se documenta.
+- **La lógica de las armas es la del original**: tambor con balas en orden, cadencia, recarga, pólvoras, elementos y reacciones. Si el survivor necesita cambiar un número, se cambia en `balance.json`.
+- **Tope de seguridad de proyectiles** configurable, para que el móvil no se congele.
+- Cada mapa dura 30 minutos (configurable) y es una de las 4 regiones del original. El **reloj del Caos** del original marca el tiempo de la partida.
+- **Puro Android** durante el desarrollo: Godot 4.3, APK, controles táctiles, pantalla horizontal y vertical, sin tope de 60 FPS. **El port a PC va al final** (2.1) y después el crossover con MagicCraft Survivors (2.2).
+- Actualizaciones **grandes**: cada versión mete varios sistemas completos, no un cambio suelto.
+- Los archivos originales del cliente (`.assets`, `.bundle`, `.bank`, ejecutables, artbook) **no** se suben al repo; sí los recursos convertidos que el juego usa.
+- Cada versión entrega su `CHANGELOG.md`: funcionalidades, sistemas reutilizados, pruebas, errores pendientes y compatibilidad.
+
+## Versiones
+| Versión | Contenido | Estado |
+|---|---|---|
+| **0.0** | **Auditoría** (detalle abajo): Unity 2020.3 **Mono** con el código completo (`WizGun.dll`, motor ECS propio GG*), contenido en Addressables, 64 esqueletos **Spine 4.1**, 19 bancos de audio **FMOD**, textos I2 con **español** | ✅ |
+| **0.1** | **Prototipo jugable grande + actualizador desde el primer día**: el Gunmancer original (piezas de ropa del original montadas), **una pistola con tambor** que dispara sola las balas cargadas en orden, con cadencia y recarga; 20+ balas elementales reales; enemigos de **Frozen Wastes** (Spine pre-renderizado); EXP y subida de nivel (bala, pólvora, arma o encantamiento); oro; élites y jefes a los min 10/20/30; **actualizador por parches**, opciones básicas y APK firmada | ⬜ |
+| **0.2** | **Arquitectura para miles de proyectiles + editor de HUD + Opciones completas**: pooling, colisiones por lotes, tope de proyectiles, perfil de rendimiento en móvil, editor de HUD con perfiles horizontal y vertical, joystick libre, pestañas de Gráficos, Sonido, Guardado y Actualizador | ⬜ |
+| **0.3** | **Armas completas**: las 5 familias del original (pistola, escopeta, rifle, subfusil y mortero) en sus 4 niveles, más las especiales (Corona Roja y las de jefe); tambor, capacidad, cadencia, retroceso y recarga originales; **varias armas a la vez**; **editor de tambor** (arrastrar balas, auto-cargar) | ⬜ |
+| **0.4** | **Balas y pólvoras**: las 64 balas (fuego, frío y congelación, rayo y chispa, veneno y sus remates, fuerza, destrucción, encanto, miedo, calma, vida, reparación, resurrección, estasis, aturdimiento, invocaciones, teletransporte, agua y aceite) y las **89 pólvoras**; **elementos, estados y reacciones** del original (aceite + fuego, agua + rayo, frío + fuerza que rompe); 173 efectos de estado | ⬜ |
+| **0.5** | **Árboles de habilidad de las balas**: los **354 nodos** del original, uno por familia de bala, que se suben en la partida y se desbloquean entre partidas; prueba automática de combos y tope de seguridad | ⬜ |
+| **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ⬜ |
+| **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ⬜ |
+| **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ⬜ |
+| **0.9** | **Mapas originales**: las 4 regiones (Frozen Wastes, Barren Sea, The Fell e Imperium) con sus tiles, decorados y biomas de `worldgen`; **eventos** del original: carteles de recompensas, fallas del Caos, fragmentos de mundo, altares de mapa, depósitos de recursos; minimapa con flecha al jefe y dificultad ★ → ★★★★★ | ⬜ |
+| **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz) y los efectos de partículas originales de balas e impactos (versión ligera para móvil) | ⬜ |
+| **0.11** | **La Torre y la progresión**: la base del original como pantalla de campamento (estaciones de fabricación: mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos | ⬜ |
+| **0.12** | **Guardado, recompensas y desafíos**: 3 ranuras, respaldo, exportar/importar, guardar a mitad de partida; el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ⬜ |
+| **0.13** | **Controles avanzados**: el original es *twin-stick*, así que llega el **apuntado manual** con un segundo joystick (opcional; si no, apuntan solas), esquiva y carrera con su recarga, cambio rápido de arma, botones de pociones, vibración y **mando Bluetooth** | ⬜ |
+| **0.14** | **El Caos**: el reloj del Caos y sus **niveles de dificultad por fragmento** (el mundo se acaba al llegar a cero y hay que volver a la Torre), las fallas de desafío y de emboscada, la baba del Caos y su resistencia, pociones para reducir el Caos | ⬜ |
+| **0.15** | **Jefes originales**: Mechantress (Isa), Orion (el Mago Desquiciado), Kolanna (la Heredera que Abdicó), la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**, cada uno con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; y los minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros, Gunslingers jefe y los jefes de evento del Caos) | ⬜ |
+| **0.16** | **NPC e historia**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar; las **16 misiones** y los **141 diálogos** en español; **cinemáticas** con botón Saltar; **jefes encantables** (bala de Encanto) y los finales bueno y malo | ⬜ |
+| **0.17** | **Libros y enciclopedia**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo) y la **wiki interna** (enemigos, jefes, aliados, edificios, Caos) como Grimorio con porcentaje descubierto y bonos | ⬜ |
+| **0.18** | **Todo el contenido restante** que falte tras comparar con el original: balas y pólvoras raras, recetas especiales, objetos de procesamiento (vitae, cobalto, carbón), armas de jefe y eventos | ⬜ |
+| **0.19** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ⬜ |
+| **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
+| 1.1 | **Modo clásico**: el original *twin-stick* por regiones (explorar, recoger, construir y volver a la Torre antes de que el Caos acabe con el mundo), con las armas y balas del survivor | ⬜ |
+| 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) y los **274 *glamours*** (aspectos de sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas) | ⬜ |
+| 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre | ⬜ |
+| **2.1** | **Port a PC (Windows)**, al final del desarrollo: teclado y ratón (apuntado con el ratón, como el original), mando, pantalla completa y resoluciones, opciones gráficas de PC, perfil de HUD de PC y el mismo actualizador; el progreso pasa entre Android y PC con exportar/importar | ⬜ |
+| 2.2 | **Crossover con MagicCraft Survivors**: el Gunmancer jugable allí (sus armas como varitas especiales, sus balas como hechizos) y el mago de Magicraft jugable aquí (sus varitas como armas especiales), con una región de cada juego como mapa extra y el mismo actualizador | ⬜ |
+
+## Plan de las próximas versiones
+
+También va en GitHub como hitos e issues (uno por versión).
+
+## 0.0 en detalle: auditoría (hecha)
+- **Compilación**: Unity **2020.3.48f1**, **Mono**, no IL2CPP.
+  - El código se lee completo con ILSpy: `WizGun.dll` (4.140 archivos) y el motor propio de Galvanic (`GGECS`, `GGAI`, `GGWorldGen`, `GGPhys`, `NetCode`).
+  - La lógica de armas, balas, IA y generación de mundo se puede copiar fiel.
+- **Datos**: en **Addressables** (`StreamingAssets/aa`, 22 bundles) como objetos de datos con nombre:
+  - `recipe-bullet-*` (64), `recipe-gun-*` (30), `recipe-powder-*` (89), `recipe-skilltree-*` (354), `recipe-enchantment-*` (43), `recipe-potion-*` (18), `recipe-glamour-*` (274), `recipe-build-*` (220).
+  - `bullet-table` y `powder-table` (las tablas de botín por nivel), `lootTable-*`.
+  - 173 efectos de estado, 141 diálogos, 16 misiones.
+  - `worldgen` (regiones, islas y biomas de las 4 zonas) y `chaos-entitytable` (oleadas del Caos).
+- **Enemigos y personajes**:
+  - 63 enemigos en la wiki del juego, 9 del Caos, 6 jefes y 14 aliados.
+  - 64 esqueletos **Spine 4.1** binarios (`.skel` + `.atlas`). Se **pre-renderizarán a hojas de sprites** con `render.mjs` (adaptado a Spine 4.1), como en MagicCraft.
+- **El mago** es un muñeco por piezas: sombrero, túnica, ojos, guantes, botas, máscara, amuleto, mochila y arma, con vista de frente y de espaldas. Hay **1.699 piezas** en `skins`. Se montará con sus piezas originales.
+- **Arte**: 3.700 texturas, 4.897 sprites, 209 clips de animación y miles de sistemas de partículas (CFXR).
+- **Audio**: 19 bancos **FMOD** (`.bank`, 982 MB) por categoría: música, jefes, armas, balas, enemigos de cada región, NPC e interfaz. Se convierten a `.ogg` comprimido para Android.
+- **Textos**: localización **I2** con **español** (y otros 10 idiomas).
+- **Móvil**: el original no tiene versión móvil (PC y consolas, con co-op en red). El HUD táctil se hace desde cero con la experiencia de MagicCraft. El co-op en red no entra en el survivor.
+- Inventario completo en [`docs/inventario.md`](docs/inventario.md).
+
+## 0.1 en detalle: prototipo jugable grande con actualizador
+- **Actualizador por parches desde el primer día**: el `.pck` sale de la rama `builds` con:
+  - manifiesto con SHA-256;
+  - huella nativa (motor y protocolo), para pedir APK nueva solo cuando hace falta;
+  - vuelta atrás si un parche no arranca dos veces;
+  - comprobación al iniciar.
+  - Pestaña **Actualizador** en Opciones, con descarga, progreso y reinicio.
+- APK firmada con su propia clave, guardada fuera del repo público.
+- El **Gunmancer** original montado con sus piezas, con animaciones de quieto, andar, disparar, daño y muerte, de frente y de espaldas.
+- **Una pistola con tambor**:
+  - dispara sola al enemigo más cercano las balas cargadas, en orden;
+  - cuando se vacía, recarga con el tiempo del original;
+  - retroceso y cadencia originales.
+- 20+ balas reales del primer tramo: fuego, frío, rayo, veneno y fuerza, con sus niveles 1 a 3 y sus efectos de estado.
+- Enemigos de **Frozen Wastes** (vulfs, snarls, carroñeros, bárbaros y guardias), pre-renderizados desde Spine, con su vida y ataques; oleadas que crecen con el tiempo.
+- **Subida de nivel**: eliges 1 de 3 entre bala nueva, pólvora, recámara extra o encantamiento.
+- Oro, élites desde el minuto 5, jefes en los minutos 10, 20 y 30.
+- Pantalla de victoria y derrota con estadísticas.
+- Pruebas automáticas y bot desde esta versión.
+
+## Sistemas del original y dónde entran
+| Sistema original | Cómo entra en el survivor | Versión |
+|---|---|---|
+| Armas con tambor, cadencia y recarga | El arma dispara sola las balas cargadas en orden | 0.1 / 0.3 |
+| Balas (64) y sus niveles | Se consiguen al subir de nivel, en cofres y en la tienda | 0.1 / 0.4 |
+| Pólvoras (89) | Modificadores que se aplican a las balas | 0.4 |
+| Elementos, estados y reacciones | Igual que en el original | 0.4 |
+| Árboles de habilidad de balas (354) | Mejoras en la partida y entre partidas | 0.5 |
+| Encantamientos (43) | Mejoras pasivas | 0.6 |
+| Pociones (18) | Objetos activos con botón | 0.6 |
+| Armero y comercio | Tienda dentro de la partida | 0.6 |
+| Regiones y biomas | Un mapa de 30 min por región | 0.9 |
+| Recompensas, fallas del Caos y fragmentos de mundo | Eventos dentro del mapa | 0.9 / 0.12 / 0.14 |
+| La Torre (base, fabricación, escaneo, construcción) | Campamento entre partidas y progresión | 0.11 |
+| Reloj y niveles del Caos | Tiempo de la partida y dificultad | 0.14 |
+| Jefes (6 + Caos verdadero) | Jefes de los minutos 10, 20 y 30 y final | 0.8 / 0.15 |
+| NPC, misiones y diálogos | Historia y cinemáticas | 0.16 |
+| Libros y wiki | Enciclopedia | 0.17 |
+| Oleadas del Caos | Modo Sin Fin | 0.19 |
+| Exploración por regiones | Modo clásico | 1.1 |
+| DLC, colaboraciones y *glamours* | Contenido extra | 1.2 |
+
+## Tomado de MagicCraft Survivors (y de Ragnarok y Animon)
+| Función | Versión |
+|---|---|
+| Actualizador con parches, huella nativa y vuelta atrás (optimizado) | **0.1** |
+| Pruebas automáticas (`_test/todas.sh`) y bot de balance que mide jefes | 0.1 |
+| Pooling, grid espacial y tope de proyectiles | 0.2 |
+| Opciones con pestañas y editor de HUD con perfiles | 0.2 |
+| Editor por ranuras (varitas → tambor) con auto-armar | 0.3 |
+| Debilitamiento de jefes si la pelea se alarga | 0.8 / 0.15 |
+| Minimapa, flecha guía y dificultad ★ → ★★★★★ | 0.9 |
+| Logros, desbloqueos y enciclopedia con porcentaje | 0.11 / 0.17 |
+| Guardado con ranuras, respaldo y exportar/importar | 0.12 |
+| Apuntado manual con segundo joystick y mando Bluetooth | 0.13 |
+| Cinemáticas con botón Saltar y opción solo la primera vez | 0.16 |
+| Modo Sin Fin con ranking local | 0.19 |
+| Mundo completo en orden, modo clásico y contenido extra | 1.0 / 1.1 / 1.2 |
+| Port a PC con teclado, ratón y cursor del original | 2.1 |

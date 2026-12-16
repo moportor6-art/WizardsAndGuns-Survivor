@@ -1,0 +1,16 @@
+# Nunca subir archivos originales del juego ni lo extraído
+cliente/
+wizardwithagun_Data/
+extraido/
+*.assets
+*.resS
+*.resource
+*.bundle
+*.bank
+*.rar
+*.exe
+*.dll
+*.pdf
+.godot/
+build/
+*.keystore

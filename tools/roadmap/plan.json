@@ -142,9 +142,9 @@
       "armas"
      ],
      "b": [
-      "Pistola, escopeta, rifle, subfusil y mortero en sus 4 niveles",
-      "Armas especiales (Corona Roja) y armas de jefe",
-      "Datos originales: capacidad del tambor, cadencia, dispersión, retroceso y recarga"
+      "Pistola, trabuco, carabina, varitralladora y varita cañón en sus 5 niveles con datos reales",
+      "Especiales: La Corona Roja, Esquirol, Revientacultos de Fidrow y Wallace",
+      "La varita cañón cae y explota en el sitio"
      ]
     },
     {
@@ -154,10 +154,11 @@
       "hud"
      ],
      "b": [
-      "Varias armas a la vez, cada una con su tambor",
-      "Editor de tambor: arrastrar balas entre recámaras, armas y la mochila",
-      "Auto-cargar balas nuevas en el mejor hueco",
-      "Armas como botín, en cofres y en la tienda"
+      "Hasta 3 armas a la vez, cada una con su tambor y su objetivo",
+      "Armas flotantes junto al Gunmancer",
+      "Editor de tambor: tocar y colocar balas y pólvoras entre recámaras y la mochila",
+      "Auto-cargar balas en los huecos",
+      "Mejoras: arma nueva, arma mejor y recámara de cada arma"
      ]
     }
    ]
@@ -173,22 +174,21 @@
       "balas"
      ],
      "b": [
-      "Fuego, frío y congelación, rayo y chispa, veneno y sus remates (delirio, sepsis, aliento tóxico)",
-      "Fuerza, destrucción, encanto, miedo, calma, vida, reparación y resurrección",
-      "Estasis, aturdimiento, teletransporte, agua y aceite",
-      "Invocaciones: roca, suelo, muro de hielo, esfera de metal y espinas"
+      "Madera, piedra rodante, muro de hielo, bola de metal",
+      "Remates de veneno: delirio, infecciosa y aliento tóxico",
+      "Estados visibles sobre los enemigos"
      ]
     },
     {
-     "t": "Pólvoras y estados",
+     "t": "Pólvoras y reacciones",
      "l": [
       "balas"
      ],
      "b": [
-      "Las 89 pólvoras con sus tablas por nivel",
-      "Elementos y reacciones del original (aceite + fuego, agua + rayo, frío + fuerza que rompe)",
-      "Los 173 efectos de estado",
-      "Prueba automática de combos con el tope de seguridad"
+      "59 familias de pólvoras jugables con nombre, icono y números del original",
+      "Hasta 2 pólvoras por recámara, cargadas solas en la bala que mejor les va",
+      "Reacciones: aceite + fuego, agua + frío, agua + electricidad, chispa + aceite, romper lo congelado",
+      "Prueba automática de todas las balas, pólvoras y reacciones (_test/polvoras.gd)"
      ]
     }
    ]

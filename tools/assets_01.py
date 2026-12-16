@@ -20,6 +20,18 @@ for f in os.listdir(os.path.join(W, "iconos_items")):
 for k, m in json.load(open(os.path.join(RAIZ, "tools", "mejoras_01.json")))["pasivas"].items():
     im = Image.open(os.path.join(W, "iconos_items", m["icono"] + ".png")).convert("RGBA"); im.thumbnail((96, 96))
     os.makedirs(os.path.join(A, "iconos/pasivas"), exist_ok=True); im.save(os.path.join(A, "iconos/pasivas", k + ".png"))
+# 0.3/0.4: iconos de todas las armas de las familias y de las pólvoras
+fams = json.load(open(os.path.join(RAIZ, "data", "familias_armas.json")))
+for f, v in fams.items():
+    for i, aid in enumerate(v["niveles"]):
+        src = os.path.join(W, "iconos_items", "item-gun-%s.png" % aid)
+        if os.path.exists(src):
+            im = Image.open(src).convert("RGBA"); im.thumbnail((128, 128))
+            os.makedirs(os.path.join(A, "iconos/armas"), exist_ok=True); im.save(os.path.join(A, "iconos/armas", "%s.png" % aid))
+for f in os.listdir(os.path.join(W, "iconos_items")):
+    if f.startswith("item-powder-"):
+        im = Image.open(os.path.join(W, "iconos_items", f)).convert("RGBA"); im.thumbnail((80, 80))
+        os.makedirs(os.path.join(A, "iconos/polvoras"), exist_ok=True); im.save(os.path.join(A, "iconos/polvoras", f[len("item-powder-"):]))
 # pistolas por nivel (el original comparte iconos entre variantes)
 PIST = {1: "item-gun-pistol-0-charm", 2: "item-gun-pistol-2-offensive", 3: "item-gun-pistol-3a-fire", 4: "item-gun-pistol-4-oil", 5: "item-gun-pistol-5-offensive"}
 for n, f in PIST.items():

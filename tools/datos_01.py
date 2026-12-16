@@ -192,7 +192,7 @@ jug = ent.get("player", {}).get("ECSHealthComponent", {}).get("sharedComponent",
 M = json.load(open(os.path.join(RAIZ, "tools", "mejoras_01.json")))
 for k, m in M["pasivas"].items():
     m["nombre"] = tr(m["termino"], k)
-mejoras = {"familias": M["familias"], "pasivas": M["pasivas"]}
+mejoras = {"familias": M["familias"], "pasivas": M["pasivas"], "polvoras": M.get("polvoras", {})}
 
 # textos de interfaz que usamos
 for t in E.get("terminos_ui", []):

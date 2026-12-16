@@ -12,9 +12,10 @@ func _initialize():
 	root.add_child(p)
 	await process_frame
 	var j = p.jugador
-	j.recamaras = 6
-	j.tambor = ["damage-5", "fire-5", "spark-5", "poison-5", "cold-5", "force-5"]
 	j.poner_arma(5)
+	j.armas[0].recamaras = []
+	for id in ["damage-5", "fire-5", "spark-5", "poison-5", "cold-5", "force-5"]:
+		j.armas[0].recamaras.append({"bala": id, "polvoras": []})
 	j.pasivas["cadencia"] = 5
 	p.tiempo = 60 * 12
 	var total := 0

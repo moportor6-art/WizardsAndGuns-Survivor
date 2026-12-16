@@ -4,6 +4,7 @@ extends CanvasLayer
 
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
 const EditorHud := preload("res://scripts/ui/editor_hud.gd")
+const EditorTambor := preload("res://scripts/ui/editor_tambor.gd")
 
 var partida: Node2D
 var raiz: Control
@@ -157,7 +158,7 @@ func _ready() -> void:
 	_tambor.set("hud", self)
 	_tambor.custom_minimum_size = Vector2(230, 270)
 	_tambor.size = Vector2(230, 270)
-	_tambor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tambor.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bloque("tambor").add_child(_tambor)
 	# jefe
 	_jefe_box = VBoxContainer.new()
@@ -275,9 +276,10 @@ func _input(ev: InputEvent) -> void:
 		_mover_joy(ev.position)
 
 func _en_zona(p: Vector2) -> bool:
-	var b: Control = bloques["pausa"]
-	if Rect2(b.position, tam_bloque("pausa") * b.scale).grow(10).has_point(p):
-		return false
+	for k in ["pausa", "tambor"]:
+		var b: Control = bloques[k]
+		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):
+			return false
 	var vp := get_viewport().get_visible_rect().size
 	match str(perfil().get("joystick", "libre")):
 		"izquierda": return p.x < vp.x * 0.55
@@ -328,7 +330,7 @@ func abrir_pausa() -> void:
 	_pausa_menu.add_child(f)
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_CENTER)
-	v.offset_left = -230; v.offset_right = 230; v.offset_top = -290; v.offset_bottom = 290
+	v.offset_left = -230; v.offset_right = 230; v.offset_top = -320; v.offset_bottom = 320
 	v.add_theme_constant_override("separation", 12)
 	_pausa_menu.add_child(v)
 	var t := _texto(44)
@@ -344,7 +346,7 @@ func abrir_pausa() -> void:
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(info)
-	for b in [["Continuar", cerrar_pausa], ["Opciones", _opciones], ["Editar HUD", abrir_editor], ["Salir al menú", func(): partida.salir_al_menu()]]:
+	for b in [["Continuar", cerrar_pausa], ["Tambor y mochila", abrir_editor_tambor], ["Opciones", _opciones], ["Editar HUD", abrir_editor], ["Salir al menú", func(): partida.salir_al_menu()]]:
 		var bt := Button.new()
 		bt.text = b[0]
 		bt.custom_minimum_size = Vector2(0, 64)
@@ -363,6 +365,29 @@ func _opciones() -> void:
 	var o := OpcionesUI.new()
 	o.cerrada.connect(aplicar_perfil)
 	raiz.add_child(o)
+
+## 0.3: editor de tambor (tocando el tambor del HUD o desde la pausa); la partida se para mientras está abierto
+var _ed_tambor: Control = null
+func abrir_editor_tambor() -> void:
+	if _ed_tambor or editor:
+		return
+	var desde_pausa := _pausa_menu != null
+	if not desde_pausa:
+		if partida.en_pausa:
+			return
+		partida.en_pausa = true
+		_soltar_joy()
+	else:
+		_pausa_menu.visible = false
+	_ed_tambor = EditorTambor.new()
+	_ed_tambor.jugador = partida.jugador
+	_ed_tambor.cerrado.connect(func():
+		_ed_tambor = null
+		if _pausa_menu:
+			_pausa_menu.visible = true
+		else:
+			partida.en_pausa = false)
+	raiz.add_child(_ed_tambor)
 
 ## Editor de HUD (desde la pausa o desde Opciones)
 func abrir_editor() -> void:

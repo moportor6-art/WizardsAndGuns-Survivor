@@ -1,0 +1,85 @@
+{
+ "pistol": {
+  "nombre": "Pistola",
+  "niveles": [
+   "pistol-1-crafted",
+   "pistol-2-crafted",
+   "pistol-3-crafted",
+   "pistol-4-crafted",
+   "pistol-5-offensive"
+  ],
+  "especial": false
+ },
+ "shotgun": {
+  "nombre": "Trabuco",
+  "niveles": [
+   "shotgun-1-crafted",
+   "shotgun-2-crafted",
+   "shotgun-3-crafted",
+   "shotgun-4-crafted",
+   "shotgun-5-offensive"
+  ],
+  "especial": false
+ },
+ "rifle": {
+  "nombre": "Carabina",
+  "niveles": [
+   "rifle-1-crafted",
+   "rifle-2-crafted",
+   "rifle-3-crafted",
+   "rifle-4-crafted",
+   "rifle-5-offensive"
+  ],
+  "especial": false
+ },
+ "smg": {
+  "nombre": "Varitralladora",
+  "niveles": [
+   "smg-1-crafted",
+   "smg-2-crafted",
+   "smg-3-crafted",
+   "smg-4-crafted",
+   "smg-5-offensive"
+  ],
+  "especial": false
+ },
+ "mortar": {
+  "nombre": "Varita cañón",
+  "niveles": [
+   "mortar-1",
+   "mortar-2",
+   "mortar-3",
+   "mortar-4",
+   "mortar-5"
+  ],
+  "especial": false
+ },
+ "redcrown": {
+  "nombre": "La Corona Roja",
+  "niveles": [
+   "shotgun-redcrown-1"
+  ],
+  "especial": true
+ },
+ "minigun": {
+  "nombre": "Esquirol",
+  "niveles": [
+   "minigun-1"
+  ],
+  "especial": true
+ },
+ "tommygun": {
+  "nombre": "Revientacultos de Fidrow",
+  "niveles": [
+   "smg2h-tommygun-1"
+  ],
+  "especial": true
+ },
+ "wallace": {
+  "nombre": "Wallace",
+  "niveles": [
+   "shotgun-mechantress-base"
+  ],
+  "especial": true
+ }
+}

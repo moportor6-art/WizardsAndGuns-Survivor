@@ -80,6 +80,46 @@
    "nombre_corto": "Espinas",
    "color": "4fbf5a",
    "sonido": "disparo"
+  },
+  "woodBullet": {
+   "nombre_corto": "Madera",
+   "color": "c8a070",
+   "sonido": "disparo"
+  },
+  "teleport": {
+   "nombre_corto": "Teletransporte",
+   "color": "7de0ff",
+   "sonido": "disparo"
+  },
+  "summon-boulder": {
+   "nombre_corto": "Piedra rodante",
+   "color": "a08870",
+   "sonido": "disparo"
+  },
+  "summon-icewall": {
+   "nombre_corto": "Muro de hielo",
+   "color": "b0f0ff",
+   "sonido": "disparo_hielo"
+  },
+  "summon-metal-sphere": {
+   "nombre_corto": "Bola de metal",
+   "color": "9aa4b0",
+   "sonido": "disparo"
+  },
+  "poison-finisher-delirium": {
+   "nombre_corto": "Delirio",
+   "color": "c070ff",
+   "sonido": "disparo_veneno"
+  },
+  "poison-finisher-sepsis": {
+   "nombre_corto": "Infecciosa",
+   "color": "6fbf2a",
+   "sonido": "disparo_veneno"
+  },
+  "poison-finisher-toxicbreath": {
+   "nombre_corto": "Aliento tóxico",
+   "color": "a8e04a",
+   "sonido": "disparo_veneno"
   }
  },
  "pasivas": {
@@ -142,6 +182,152 @@
    "icono": "item-enchantment-damage-force",
    "max": 5,
    "por_nivel": 0.15
+  }
+ },
+ "polvoras": {
+  "_nota": "Pólvoras que funcionan en la partida (0.4) y a qué balas se cargan solas. Las de aliados, Caos e invocaciones llegan en 0.14-0.16.",
+  "jugables": [
+   "aoe",
+   "critchance",
+   "critdamage",
+   "critchancestunned",
+   "electricity-arcLength",
+   "electricity-arcs",
+   "electricity-chance-of-fire",
+   "fear-amplifyAllDamage",
+   "fear-amplifyPoisonDamage",
+   "fear-duration",
+   "fear-extendifpoisoned",
+   "fear-pausepoisonexpiry",
+   "fear-reducespeed",
+   "fire-mortarspew",
+   "freeze-duration",
+   "cold-duration",
+   "cold-speed",
+   "homing-all",
+   "homing-burning",
+   "homing-enemy",
+   "homing-frozen",
+   "homing-poison",
+   "homing-stasis",
+   "homing-wet",
+   "increase-force",
+   "reverseForceDirection",
+   "damagetoforce",
+   "increase-shatter-damage",
+   "increase-shatter-damage-force",
+   "max-charm",
+   "charmlevel",
+   "constitution1",
+   "constitution2",
+   "strength1",
+   "strength2",
+   "oil-amplifyfire",
+   "oil-mortarspew",
+   "oil-reducespeed",
+   "oil-slowburn",
+   "passthrough-all",
+   "passthrough-enemy",
+   "poison-addExtraStacks",
+   "poison-addExtraStacksFear",
+   "poison-dense",
+   "poison-fast-poison",
+   "poison-slow-poison",
+   "speedAccel",
+   "speedDecel",
+   "speedFast",
+   "speedSlow",
+   "boomerang",
+   "randomDrift",
+   "wave",
+   "trail-cold",
+   "trail-fire",
+   "trail-lightning",
+   "trail-oil",
+   "trail-poison",
+   "trail-water",
+   "telekinesisArea"
+  ],
+  "afinidad": {
+   "electricity": [
+    "spark",
+    "lightning",
+    "shocker"
+   ],
+   "fear": [
+    "fear",
+    "poison"
+   ],
+   "fire-mortarspew": [
+    "fire"
+   ],
+   "freeze": [
+    "freeze",
+    "cold"
+   ],
+   "cold": [
+    "cold",
+    "freeze"
+   ],
+   "increase-shatter": [
+    "freeze",
+    "cold",
+    "force"
+   ],
+   "increase-force": [
+    "force",
+    "damage"
+   ],
+   "damagetoforce": [
+    "force"
+   ],
+   "reverseForceDirection": [
+    "force"
+   ],
+   "max-charm": [
+    "charm"
+   ],
+   "charmlevel": [
+    "charm"
+   ],
+   "constitution": [
+    "charm"
+   ],
+   "strength": [
+    "charm"
+   ],
+   "oil": [
+    "oil",
+    "fire"
+   ],
+   "poison": [
+    "poison",
+    "poison-finisher-sepsis",
+    "poison-finisher-toxicbreath",
+    "poison-finisher-delirium"
+   ],
+   "homing-burning": [
+    "fire"
+   ],
+   "homing-frozen": [
+    "cold",
+    "freeze"
+   ],
+   "homing-poison": [
+    "poison"
+   ],
+   "homing-wet": [
+    "water",
+    "spark",
+    "lightning"
+   ],
+   "homing-stasis": [
+    "stasis"
+   ],
+   "critchancestunned": [
+    "stunning",
+    "lightning"
+   ]
   }
  }
 }

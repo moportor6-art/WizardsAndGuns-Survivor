@@ -25,8 +25,8 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.0** | **Auditoría** (detalle abajo): Unity 2020.3 **Mono** con el código completo (`WizGun.dll`, motor ECS propio GG*), contenido en Addressables, 64 esqueletos **Spine 4.1**, 19 bancos de audio **FMOD**, textos I2 con **español** | ✅ |
 | **0.1** | **Prototipo jugable grande + actualizador desde el primer día**: el Gunmancer original (Spine 4.1 pre-renderizado), **una pistola con tambor** que dispara sola las balas cargadas, con la cadencia, el tambor y la recarga de las 5 pistolas del original; **48 balas reales** de 16 familias con sus efectos; los 9 enemigos del **Imperium** (la primera región del original) con su vida y daño reales; EXP, oro y subida de nivel (bala, mejora de bala, recámara, pistola o encantamiento); élites y jefes a los min 10/20/30 (Madre de los aojatos, Bill y **La Mecantadora**); **actualizador por parches**, opciones básicas y APK firmada | ✅ |
 | **0.2** | **Arquitectura para miles de proyectiles + editor de HUD + Opciones completas**: enemigos y balas reciclados (pool), colisiones por lotes con la rejilla, separación de enemigos, tope de balas en Opciones, prueba de estrés y **simulador de balance**; **editor de HUD** con perfiles horizontal y vertical, joystick en toda la pantalla o en una mitad, interfaz a buen tamaño en vertical; Opciones con Gráficos, Sonido, **Guardado** (exportar/importar/borrar) y Actualizador; animaciones de disparar y de daño del Gunmancer y charcos de veneno | ✅ |
-| **0.3** | **Armas completas**: las 5 familias del original (pistola, escopeta, rifle, subfusil y mortero) en sus 4 niveles, más las especiales (Corona Roja y las de jefe); tambor, capacidad, cadencia, retroceso y recarga originales; **varias armas a la vez**; **editor de tambor** (arrastrar balas, auto-cargar) | ⬜ |
-| **0.4** | **Balas y pólvoras**: las 64 balas (fuego, frío y congelación, rayo y chispa, veneno y sus remates, fuerza, destrucción, encanto, miedo, calma, vida, reparación, resurrección, estasis, aturdimiento, invocaciones, teletransporte, agua y aceite) y las **89 pólvoras**; **elementos, estados y reacciones** del original (aceite + fuego, agua + rayo, frío + fuerza que rompe); 173 efectos de estado | ⬜ |
+| **0.3** | **Armas completas**: las 5 familias del original (pistola, trabuco, carabina, varitralladora y varita cañón) en sus 5 niveles con sus datos reales, más 4 especiales (La Corona Roja, Esquirol, Revientacultos de Fidrow y Wallace); **hasta 3 armas a la vez**, cada una con su tambor; la varita cañón cae y explota; **editor de tambor** (tocar y colocar, mochila y auto-cargar) | ✅ |
+| **0.4** | **Balas y pólvoras**: las balas que faltaban (madera, piedra rodante, muro de hielo, bola de metal, delirio, infecciosa y aliento tóxico), las **pólvoras del original** (59 familias jugables de las 89: área, crítico, arcos eléctricos, miedo, veneno, aceite, búsqueda, estelas, velocidad, bumerán, ondas, rotura de hielo, encanto…) con hasta 2 por recámara; **reacciones** del original (aceite + fuego, agua + frío, agua + electricidad, chispa + aceite, romper lo congelado) y estados visibles sobre los enemigos | ✅ |
 | **0.5** | **Árboles de habilidad de las balas**: los **354 nodos** del original, uno por familia de bala, que se suben en la partida y se desbloquean entre partidas; prueba automática de combos y tope de seguridad | ⬜ |
 | **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ⬜ |
 | **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ⬜ |
@@ -117,6 +117,38 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - el Gunmancer tiene la animación de **disparar** (retroceso de pistola) y la de **recibir daño** del original;
   - la bala venenosa deja su **charco de veneno**, que suma pilas;
   - la vida de los jefes se ajustó con el simulador.
+
+## 0.3 y 0.4 en detalle: armas, balas y pólvoras (hechas)
+- **Armas** (datos reales del cliente):
+  - pistola, trabuco (5 perdigones, efecto x0,45), carabina (bala x2 de rápida, efecto x1,75), varitralladora (0,14 s entre tiros, efecto x0,3) y varita cañón (cae en el sitio y explota), cada una en 5 niveles;
+  - especiales desde el nivel 18: La Corona Roja, Esquirol, Revientacultos de Fidrow y Wallace.
+- **Hasta 3 armas a la vez**: la primera la lleva el Gunmancer en la mano y las demás flotan a su lado apuntando a su objetivo. Cada una tiene su tambor, su alcance, su recarga y su objetivo.
+- **Recámaras**: cada una lleva una bala y hasta 2 pólvoras.
+- **Mochila**: hasta 12 balas o pólvoras sueltas.
+- **Editor de tambor**: se abre tocando el tambor del HUD o desde la pausa. Se toca una bala o pólvora y después otra recámara o la mochila. El botón *Auto-cargar* llena las recámaras vacías.
+- **Balas nuevas**: madera, piedra rodante (bloquea el paso), muro de hielo (bloquea y enfría), bola de metal (rueda y rebota de enemigo en enemigo), delirio (aturde según el veneno), infecciosa (daño según el veneno) y aliento tóxico (nube de veneno).
+- **Pólvoras**: 59 familias jugables, con el nombre, el icono, la descripción y los números del original:
+  - área I–V, que además ralentiza la cadencia como en el original;
+  - probabilidad y daño crítico, y crítico contra aturdidos;
+  - número y distancia de los arcos eléctricos, y electricidad que prende;
+  - las 6 de miedo, las 5 de veneno y las 4 de aceite;
+  - fuego que se propaga;
+  - congelación y frío más largos o más fuertes;
+  - taladro de hielo y fuerza fragmentadora;
+  - las de encanto;
+  - búsqueda (de todo, enemigos, ardiendo, congelados, envenenados, en estasis o mojados);
+  - estelas de fuego, escarcha, electricidad, aceite, veneno y agua;
+  - velocidad, aceleración y desaceleración;
+  - bumerán, ondas y deriva;
+  - atravesar, transferencia cinética, inversión de fuerza y telequinesis (atrae gemas).
+- **Reacciones del original**:
+  - aceite + fuego: el doble de quemadura y salta a los aceitados de al lado;
+  - agua + frío: congela al momento;
+  - el agua apaga el fuego y el fuego descongela;
+  - la electricidad corre por los mojados y prende a los aceitados;
+  - lo congelado se rompe con fuerza o con 100 de daño, con daño de rotura y 3 esquirlas.
+- Los **estados** se ven sobre cada enemigo: fuego, veneno, frío, aceite, agua y miedo.
+- **Fuera por ahora**: las pólvoras de aliados, Caos e invocaciones (curación, orden, invocar suelo, estasis o vida de las invocaciones) y la bala teletransportadora. Llegan con el Caos, los aliados y el apuntado manual (0.13–0.16).
 
 ## Sistemas del original y dónde entran
 | Sistema original | Cómo entra en el survivor | Versión |

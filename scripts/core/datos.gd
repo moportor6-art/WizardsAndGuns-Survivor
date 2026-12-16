@@ -10,6 +10,8 @@ var vida_jugador := 1000.0
 var mejoras: Dictionary = {}
 var balance: Dictionary = {}
 var textos: Dictionary = {}
+var polvoras: Dictionary = {}          # 0.4: las pólvoras del original
+var familias_armas: Dictionary = {}    # 0.3: niveles de cada familia de arma
 
 const ARCHIVO := "user://progreso.json"
 var sin_guardar := false   # las pruebas no tocan el progreso del jugador
@@ -29,6 +31,8 @@ func _ready() -> void:
 	mejoras = _json("res://data/mejoras.json")
 	balance = _json("res://data/balance.json")
 	textos = _json("res://data/textos_originales.json")
+	polvoras = _json("res://data/polvoras.json")
+	familias_armas = _json("res://data/familias_armas.json")
 	_cargar_progreso()
 
 func _json(ruta: String) -> Dictionary:
@@ -98,6 +102,39 @@ func id_pistola(n: int) -> String:
 		if armas.has(id):
 			return id
 	return "pistol-1-crafted"
+
+# ---------------------------------------------------------------- 0.4: pólvoras
+func icono_polvora(id: String) -> Texture2D:
+	var t := textura("res://assets/iconos/polvoras/%s.png" % id)
+	# dos pólvoras del original no traen icono propio en el cliente: se usa el de la pólvora aleatoria
+	return t if t else textura("res://assets/iconos/polvoras/random.png")
+
+func familia_polvora(id: String) -> String:
+	return str(polvoras.get(id, {}).get("familia", id))
+
+func id_polvora(familia: String, nivel: int) -> String:
+	for c in ["%s-%d" % [familia, nivel], "%s-0%d" % [familia, nivel], familia]:
+		if polvoras.has(c) and int(polvoras[c].get("nivel", 1)) == nivel:
+			return c
+	return ""
+
+func nivel_max_polvora(familia: String) -> int:
+	var n := 1
+	for i in range(2, 6):
+		if id_polvora(familia, i) != "":
+			n = i
+	return n
+
+func polvora_jugable(familia: String) -> bool:
+	return familia in mejoras.get("polvoras", {}).get("jugables", [])
+
+## 0..1: cuánto le conviene una pólvora a una bala (para cargarla sola en la mejor recámara)
+func afinidad_polvora(pid: String, fam_bala: String) -> int:
+	var f := familia_polvora(pid)
+	for clave in mejoras.get("polvoras", {}).get("afinidad", {}):
+		if f.begins_with(clave):
+			return 1 if fam_bala in mejoras.polvoras.afinidad[clave] else 0
+	return 0
 
 func color_familia(familia: String) -> Color:
 	var f: Dictionary = mejoras.get("familias", {}).get(familia, {})

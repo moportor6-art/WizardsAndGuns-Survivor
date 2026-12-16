@@ -6,7 +6,7 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de *Wizard with a G
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
-**Versión actual: 0.2**: rendimiento para miles de balas, editor de HUD y Opciones completas, sobre el prototipo de 30 minutos en el Imperium con la pistola de tambor, 48 balas reales, 9 enemigos, jefes y La Mecantadora.
+**Versión actual: 0.4**: las 5 familias de armas y 4 especiales (hasta 3 a la vez), editor de tambor, balas nuevas, 59 familias de pólvoras y las reacciones entre elementos del original; sobre la partida de 30 minutos en el Imperium con 9 enemigos, jefes y La Mecantadora.
 
 **Descargar la APK**: [rama `builds` → `apk/`](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk). Después, las actualizaciones llegan como parche desde el propio juego.
 

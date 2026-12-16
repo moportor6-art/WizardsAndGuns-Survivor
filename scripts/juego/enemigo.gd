@@ -33,6 +33,12 @@ var aceite := 0.0
 var mojado := 0.0
 var empuje := Vector2.ZERO
 var golpe_flash := 0.0
+# 0.4: reacciones y marcas de las pólvoras
+var dano_hielo := 0.0          # daño recibido estando congelado (a 100 se rompe el bloque)
+var frio_t := 0.0              # segundos hasta que el frío empieza a irse
+var marcas: Dictionary = {}    # miedo_amp, aceite_lento, fuego_propaga...
+var encanto_dano := 1.0
+var _propaga_t := 0.0
 
 # IA
 var ia := "cuerpo"
@@ -57,6 +63,7 @@ func _reiniciar() -> void:
 	quema = 0.0; quema_dps = 0.0; veneno = 0; veneno_t = 0.0; frio = 0.0
 	congelado = 0.0; estasis = 0.0; miedo = 0.0; aturdido = 0.0; calma = 0.0; encantado = 0.0
 	aceite = 0.0; mojado = 0.0; empuje = Vector2.ZERO; golpe_flash = 0.0
+	dano_hielo = 0.0; frio_t = 0.0; marcas = {}; encanto_dano = 1.0; _propaga_t = 0.0
 	_toque = 0.0; _estado = ""; _estado_t = 0.0; _dir_carga = Vector2.ZERO; _rafaga = 0; _fase = 1; _alt = 0
 	quitado = false
 	modulate = Color.WHITE
@@ -109,12 +116,16 @@ func paso(dt: float) -> void:
 	if not vivo:
 		return
 	golpe_flash = maxf(0.0, golpe_flash - dt)
-	spr.self_modulate = Color(1, 0.55, 0.55) if golpe_flash > 0 else (Color(0.7, 0.9, 1.3) if congelado > 0 else (Color(1.2, 0.75, 1.15) if encantado > 0 else Color.WHITE))
+	spr.self_modulate = Color(1, 0.55, 0.55) if golpe_flash > 0 else (Color(0.7, 0.9, 1.3) if congelado > 0 else (Color(1.2, 0.75, 1.15) if encantado > 0 else (Color(0.75, 0.68, 0.55) if aceite > 0 else Color.WHITE)))
 	if frenado():
 		position += empuje * dt
 		empuje = empuje.move_toward(Vector2.ZERO, 900 * dt)
 		return
 	var lento := 1.0 - frio
+	if miedo > 0 and marcas.get("miedo_lento", false):
+		lento *= 0.6
+	if aceite > 0 and marcas.get("aceite_lento", false):
+		lento *= 0.7
 	spr.avanzar(dt * lento)
 	var objetivo: Vector2 = partida.jugador.position
 	if encantado > 0:
@@ -144,7 +155,7 @@ func paso(dt: float) -> void:
 		if encantado > 0:
 			var e = partida.enemigo_cercano(position, radio + 30, self)
 			if e:
-				e.herir(maxf(dano * 2.0, 40.0), Vector2.ZERO, "encanto")
+				e.herir(maxf(dano * 2.0, 40.0) * encanto_dano, Vector2.ZERO, "encanto")
 				_toque = 0.7
 		elif dist < radio + partida.jugador.radio and miedo <= 0:
 			partida.herir_jugador(dano * (1.0 if ia in ["cuerpo", "embestida", "jefe_aojato", "jefe_bill"] else 0.5), position, "toque_" + id)
@@ -346,18 +357,33 @@ func _estados(dt: float) -> void:
 		var x: float = get(k)
 		if x > 0:
 			set(k, maxf(0.0, x - dt))
-	frio = maxf(0.0, frio - dt * 0.12)
+	frio_t -= dt
+	if frio_t <= 0:
+		frio = maxf(0.0, frio - dt * 0.12)
 	if quema > 0:
 		quema -= dt
-		herir(quema_dps * dt * (2.0 if aceite > 0 else 1.0), Vector2.ZERO, "quemadura", false)
+		herir(quema_dps * dt, Vector2.ZERO, "quemadura", false)
 	if veneno > 0:
-		veneno_t -= dt
-		herir(veneno * float(Datos.b("efectos", "veneno_dps_pila", 4.0)) * partida.mult_elemento("veneno") * dt, Vector2.ZERO, "veneno", false)
+		var amp := 1.25 if miedo > 0 and marcas.get("miedo_amp_veneno", false) else 1.0
+		herir(veneno * float(Datos.b("efectos", "veneno_dps_pila", 4.0)) * partida.mult_elemento("veneno") * amp * dt, Vector2.ZERO, "veneno", false)
+		if not (miedo > 0 and marcas.get("miedo_pausa_veneno", false)):
+			veneno_t -= dt
 		if veneno_t <= 0:
 			veneno = maxi(0, veneno - 1)
 			veneno_t = 1.0
+	# 0.4: fuego que se propaga y aceite que gotea a los de alrededor (pólvoras)
+	_propaga_t -= dt
+	if _propaga_t <= 0 and ((quema > 0 and marcas.get("fuego_propaga", false)) or (aceite > 0 and marcas.get("aceite_gotea", false))):
+		_propaga_t = 1.0
+		for o in partida.vecinos(position, 80.0):
+			if o == self or not o.vivo:
+				continue
+			if quema > 0 and marcas.get("fuego_propaga", false) and o.quema <= 0:
+				partida.bal.prender(o, quema_dps * 0.6, 1, null)
+			if aceite > 0 and marcas.get("aceite_gotea", false):
+				o.aceite = maxf(o.aceite, 4.0)
 
-func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = true) -> void:
+func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = true, critico: bool = false) -> void:
 	if not vivo or cant <= 0 and empujon == Vector2.ZERO:
 		return
 	if cant > 0:
@@ -365,7 +391,7 @@ func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = t
 		golpe_flash = 0.08 if mostrar else golpe_flash
 		partida.contar_dano(cant)
 		if mostrar:
-			partida.numero(position + Vector2(randf_range(-10, 10), -radio * 2.2), cant, fuente)
+			partida.numero(position + Vector2(randf_range(-10, 10), -radio * 2.2), cant, fuente, critico)
 	if empujon != Vector2.ZERO and not jefe:
 		empuje += empujon
 	if vida <= 0:

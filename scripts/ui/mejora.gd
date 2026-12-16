@@ -94,6 +94,25 @@ func _tarjeta(op: Dictionary) -> Control:
 	v.add_child(d)
 	return b
 
+static func _jugador():
+	var ml = Engine.get_main_loop()
+	if ml and ml.current_scene and "jugador" in ml.current_scene:
+		return ml.current_scene.jugador
+	for n in ml.root.get_children():
+		if "jugador" in n:
+			return n.jugador
+	return null
+
+static func ficha_arma(a: Dictionary) -> String:
+	var t := "Tambor %d · entre tiros %.2f s · recarga %.2f s · alcance %.1f" % [int(a.get("tambor", 12)), float(a.get("entre_tiros", 0.5)), float(a.get("recarga", 1.2)), float(a.get("alcance", 11))]
+	if int(a.get("balas_por_tiro", 1)) > 1:
+		t += " · %d balas por tiro" % int(a.balas_por_tiro)
+	if float(a.get("mult_efecto", 1.0)) != 1.0:
+		t += " · efecto x%.2f" % float(a.mult_efecto)
+	if bool(a.get("mortero", false)):
+		t += " · cae y explota"
+	return t
+
 static func describir(op: Dictionary) -> Dictionary:
 	var r := {"tipo": "", "nombre": "", "desc": "", "icono": null, "color": Color(0.9, 0.75, 0.5)}
 	match str(op.tipo):
@@ -116,17 +135,44 @@ static func describir(op: Dictionary) -> Dictionary:
 			r.icono = Datos.icono_bala(op.nuevo)
 			r.color = Datos.color_familia(str(b2.get("familia", "")))
 		"recamara":
+			var jug = _jugador()
+			var a0 = jug.armas[int(op.get("indice", 0))] if jug else null
 			r.tipo = "Tambor"
-			r.nombre = "Recámara extra"
-			r.desc = "Una recámara más en el tambor para cargar otra bala. Las balas se disparan en orden, una tras otra."
+			r.nombre = "Recámara extra" + (" (%s)" % a0.nombre() if a0 else "")
+			r.desc = "Una recámara más para cargar otra bala con sus pólvoras. Cada pulso dispara las balas de todas las recámaras."
+			r.icono = a0.icono() if a0 else null
 			r.color = Color(1.0, 0.85, 0.45)
 		"arma":
-			var a: Dictionary = Datos.armas.get(Datos.id_pistola(int(op.nivel)), {})
-			r.tipo = "Pistola mejor"
-			r.nombre = str(a.get("nombre", "Pistola"))
-			r.desc = "%s\nTambor %d · recarga %.2f s · alcance %.1f" % [str(a.get("desc", "")), int(a.get("tambor", 12)), float(a.get("recarga", 1.2)), float(a.get("alcance", 11))]
-			r.icono = Datos.textura("res://assets/iconos/armas/pistola-%d.png" % int(op.nivel))
+			var jug2 = _jugador()
+			var fam := "pistol"
+			if jug2:
+				fam = jug2.armas[int(op.get("indice", 0))].familia
+			var niveles: Array = Datos.familias_armas.get(fam, {}).get("niveles", [])
+			var aid: String = str(niveles[int(op.nivel) - 1]) if niveles.size() >= int(op.nivel) else Datos.id_pistola(int(op.nivel))
+			var a: Dictionary = Datos.armas.get(aid, {})
+			r.tipo = "Arma mejor (nivel %d)" % int(op.nivel)
+			r.nombre = str(a.get("nombre", "Arma"))
+			r.desc = "%s\n%s" % [str(a.get("desc", "")), ficha_arma(a)]
+			r.icono = Datos.textura("res://assets/iconos/armas/%s.png" % aid)
 			r.color = Color(0.95, 0.7, 0.35)
+		"arma_nueva":
+			var niv: Array = Datos.familias_armas.get(op.familia, {}).get("niveles", [])
+			var a2: Dictionary = Datos.armas.get(str(niv[0]) if niv.size() > 0 else "", {})
+			r.tipo = "Arma nueva" + (" (especial)" if bool(Datos.familias_armas.get(op.familia, {}).get("especial", false)) else "")
+			r.nombre = str(a2.get("nombre", op.familia))
+			r.desc = "%s\n%s" % [str(a2.get("desc", "")), ficha_arma(a2)]
+			r.icono = Datos.textura("res://assets/iconos/armas/%s.png" % (str(niv[0]) if niv.size() > 0 else ""))
+			r.color = Color(1.0, 0.6, 0.3)
+		"polvora", "subir_polvora":
+			var pid: String = str(op.id if op.tipo == "polvora" else op.nuevo)
+			var pd: Dictionary = Datos.polvoras.get(pid, {})
+			r.tipo = "Pólvora nueva" if op.tipo == "polvora" else "Mejorar pólvora (nivel %d)" % int(pd.get("nivel", 2))
+			r.nombre = str(pd.get("nombre", pid))
+			r.desc = str(pd.get("desc", ""))
+			if float(pd.get("cadencia", 0.0)) > 0:
+				r.desc += "\nCadencia de esa recámara -%d %%" % int(float(pd.cadencia) * 100 / (1.0 + float(pd.cadencia)))
+			r.icono = Datos.icono_polvora(pid)
+			r.color = Color(0.9, 0.85, 0.6)
 		"pasiva":
 			var p: Dictionary = Datos.mejoras.get("pasivas", {}).get(op.id, {})
 			r.tipo = "Encantamiento (nivel %d)" % (int(op.get("actual", 0)) + 1)

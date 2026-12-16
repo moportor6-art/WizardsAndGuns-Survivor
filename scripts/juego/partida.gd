@@ -7,21 +7,7 @@ const Enemigo := preload("res://scripts/juego/enemigo.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const Mejora := preload("res://scripts/ui/mejora.gd")
 const Fin := preload("res://scripts/ui/fin.gd")
-
-class Bala:
-	var pos: Vector2
-	var vel: Vector2
-	var id: String
-	var familia: String
-	var nivel: int
-	var dano: float
-	var radio: float
-	var perfora: int
-	var vida: float
-	var color: Color
-	var golpeados: Array = []
-	var datos: Dictionary
-	var critico: float
+const Balistica := preload("res://scripts/juego/balistica.gd")
 
 class BalaEnemiga:
 	var pos: Vector2
@@ -46,7 +32,8 @@ var suelo: TextureRect
 var decor: Node2D
 
 var enemigos: Array = []
-var balas: Array = []
+var balas: Array = []          # las balas del jugador (las mueve Balistica)
+var bal                         # 0.3: Balistica
 var balas_enemigas: Array = []
 var gemas: Array = []        # [pos, valor, tipo] tipo 0 experiencia / 1 oro / 2 vida
 var zonas: Array = []        # {pos, r, t, dur, tipo, dano, color, cada, acum}
@@ -97,6 +84,8 @@ func _ready() -> void:
 	capa.z_index = 5
 	capa.draw.connect(_dibujar)
 	add_child(capa)
+	bal = Balistica.new(self)
+	balas = bal.balas
 	jugador = Jugador.new()
 	jugador.iniciar(self)
 	entidades.add_child(jugador)
@@ -141,7 +130,7 @@ func _process(dt: float) -> void:
 	if _hay_quitados:
 		_hay_quitados = false
 		enemigos = enemigos.filter(func(x): return not x.quitado)
-	_mover_balas(dt)
+	bal.mover(dt)
 	_mover_balas_enemigas(dt)
 	_mover_zonas(dt)
 	_gemas(dt)
@@ -390,189 +379,17 @@ func enemigo_cercano(pos: Vector2, r: float, excluir = null, solo_hostiles: bool
 func mult_elemento(k: String) -> float:
 	return 1.0 + jugador.pasiva(k)
 
-var _pool_b: Array = []
-
 func tope_balas() -> int:
 	return int(Opciones.v.get("tope_proyectiles", Datos.b("mundo", "tope_proyectiles", 900)))
 
-func disparar_bala(pos: Vector2, dir: Vector2, id: String, arma: Dictionary) -> void:
-	if balas.size() >= tope_balas():
-		return
-	var d: Dictionary = Datos.balas.get(id, {})
-	var b: Bala = _pool_b.pop_back() if not _pool_b.is_empty() else Bala.new()
-	var px := float(Datos.b("mundo", "px_por_unidad", 32))
-	b.pos = pos
-	var vel := float(d.get("velocidad", 34.0)) * px * 0.6 * float(arma.get("mult_velocidad", 1.0))
-	b.vel = dir * vel
-	b.id = id
-	b.familia = str(d.get("familia", id))
-	b.nivel = int(d.get("nivel", 1))
-	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0))
-	b.radio = maxf(6.0, float(d.get("tamano", 0.5)) * 16.0 * float(arma.get("mult_tamano", 1.0)))
-	b.perfora = int(d.get("perfora", 0))
-	b.vida = jugador.alcance() * 1.15 / vel
-	b.color = Datos.color_familia(b.familia)
-	b.datos = d
-	b.critico = float(d.get("critico", 0.0))
-	b.golpeados.clear()
-	balas.append(b)
-	var sonido := str(Datos.mejoras.get("familias", {}).get(b.familia, {}).get("sonido", "disparo"))
-	Sonido.efecto(sonido, -10, 0.06)
+func disparar_bala(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras: Array = [], destino: Vector2 = Vector2.ZERO) -> void:
+	bal.disparar(pos, dir, id, arma, polvoras, destino)
 
-## Primer enemigo que toca la bala, recorriendo la rejilla sin crear listas (0.2)
-func _choque(b: Bala) -> Node2D:
-	# solo las celdas que puede tocar (radio de la bala + el enemigo más grande)
-	var alcance_c: float = b.radio + 50.0
-	var x0 := int(floor((b.pos.x - alcance_c) / CELDA))
-	var x1 := int(floor((b.pos.x + alcance_c) / CELDA))
-	var y0 := int(floor((b.pos.y - alcance_c + 40.0) / CELDA))
-	var y1 := int(floor((b.pos.y + alcance_c + 40.0) / CELDA))
-	for x in range(x0, x1 + 1):
-		for y in range(y0, y1 + 1):
-			var c = _grid.get(_celda(x, y))
-			if c == null:
-				continue
-			for e in c:
-				var r: float = b.radio + e.radio
-				var dx: float = e.position.x - b.pos.x
-				var dy: float = e.position.y - e.radio * 0.8 - b.pos.y
-				if dx * dx + dy * dy <= r * r and e.vivo and e.encantado <= 0 and not b.golpeados.has(e):
-					return e
-	return null
-
-var _cuadro := 0
-func _mover_balas(dt: float) -> void:
-	var w := 0
-	_cuadro += 1
-	# 0.2: cada bala comprueba choques un cuadro sí y otro no (la mitad cada cuadro); a 60 FPS avanza ~11 px por cuadro,
-	# menos que el radio de choque más pequeño (24 px), así que no atraviesa a nadie
-	var mitad := dt < 1.0 / 40.0
-	for i in balas.size():
-		var b: Bala = balas[i]
-		b.pos += b.vel * dt
-		b.vida -= dt
-		var viva := true
-		if b.vida <= 0:
-			_al_final(b)
-			viva = false
-		elif not mitad or (i + _cuadro) % 2 == 0:
-			var e := _choque(b)
-			while e != null:
-				b.golpeados.append(e)
-				_impacto(b, e)
-				if b.perfora <= 0:
-					viva = false
-					break
-				b.perfora -= 1
-				e = _choque(b)
-		if viva:
-			balas[w] = b
-			w += 1
-		else:
-			b.datos = {}
-			_pool_b.append(b)
-	balas.resize(w)
-
-func _al_final(b: Bala) -> void:
-	# las balas de invocación y el relámpago actúan aunque no toquen a nadie
-	if b.datos.get("efectos", {}).has("invocar") or b.familia == "lightning":
-		_efectos_en_punto(b, b.pos)
-
-func _impacto(b: Bala, e: Node2D) -> void:
-	var ef: Dictionary = b.datos.get("efectos", {})
-	var dano := b.dano
-	if b.critico > 0 and _rng.randf() < b.critico:
-		dano *= float(b.datos.get("mult_critico", 1.5))
-	var emp := Vector2.ZERO
-	if ef.has("fuerza"):
-		dano *= mult_elemento("fuerza")
-		emp = b.vel.normalized() * float(ef.fuerza.velocidad) * 14.0 * mult_elemento("fuerza")
-	elif b.familia != "lightning":
-		emp = b.vel.normalized() * 40.0
-	if ef.has("fuego"):
-		dano *= mult_elemento("fuego")
-		e.quema = float(Datos.b("efectos", "quemadura_seg", 3.0))
-		e.quema_dps = maxf(e.quema_dps, b.dano * float(Datos.b("efectos", "quemadura_parte", 0.35)) * mult_elemento("fuego") * (1.0 + 0.5 * (int(ef.fuego.nivel) - 1)))
-		e.frio = 0.0
-		e.congelado = 0.0
-	if ef.has("temperatura") and float(ef.temperatura.potencia) < 0:
-		dano *= mult_elemento("frio")
-		var fm := float(Datos.b("efectos", "frio_max", 0.6))
-		e.frio = minf(fm, e.frio + float(Datos.b("efectos", "frio_por_golpe", 0.18)) * (1.0 + 0.15 * (b.nivel - 1)))
-		if e.frio >= fm and not e.jefe:
-			e.congelado = float(Datos.b("efectos", "congelar_seg", 1.5))
-			e.frio = fm * 0.5
-		e.quema = 0.0
-	if ef.has("veneno"):
-		dano *= mult_elemento("veneno")
-		e.veneno = mini(int(ef.veneno.max), e.veneno + int(ef.veneno.pilas) * b.nivel)
-		e.veneno_t = float(Datos.b("efectos", "veneno_seg", 4.0)) / 4.0
-	if ef.has("remate_veneno"):
-		dano += e.veneno * 8.0
-		e.veneno = 0
-	if ef.has("estasis"):
-		e.estasis = float(ef.estasis.frames) / 60.0 * (0.4 if e.jefe else 1.0)
-	if ef.has("miedo") and not e.jefe:
-		e.miedo = float(ef.miedo.frames) / 60.0
-	if ef.has("aturdir") and _rng.randf() < float(ef.aturdir.prob):
-		e.aturdido = float(ef.aturdir.seg) * (0.15 if e.jefe else 0.5)
-	if ef.has("calma"):
-		e.calma = float(ef.calma.frames) / 60.0 * (0.25 if e.jefe else 1.0)
-	if ef.has("congelar") and not e.jefe:
-		e.congelado = float(ef.congelar.frames) / 60.0
-	if ef.has("aceite"):
-		e.aceite = 8.0
-	if ef.has("agua"):
-		e.mojado = 8.0
-		e.quema = 0.0
-	if ef.has("encanto") and not e.jefe and not e.elite and _encantados < int(ef.encanto.max) + b.nivel - 1:
-		e.encantado = float(Datos.b("efectos", "encanto_seg", 14.0)) * b.nivel
-		_encantados += 1
-	if ef.has("arco") and b.familia != "lightning":
-		dano += float(ef.arco.dano) * 0.35 * mult_elemento("electrico") * (float(ef.arco.mojado) if e.mojado > 0 else 1.0)
-		_cadena(e, b, ef.arco)
-	e.herir(dano, emp, b.familia)
-	_efectos_en_punto(b, e.position)
-
-func _efectos_en_punto(b: Bala, pos: Vector2) -> void:
-	var ef: Dictionary = b.datos.get("efectos", {})
-	if b.familia == "lightning" and ef.has("arco"):
-		var r := float(Datos.b("efectos", "relampago_radio", 70))
-		for e in vecinos(pos, r):
-			if e.vivo and e.encantado <= 0:
-				e.herir(float(ef.arco.dano) * mult_elemento("electrico") * (float(ef.arco.mojado) if e.mojado > 0 else 1.0), Vector2.ZERO, "lightning")
-				e.aturdido = maxf(e.aturdido, 0.25)
-		rayos.append([pos + Vector2(_rng.randf_range(-30, 30), -520), pos, 0.25, Color(0.75, 0.85, 1.0)])
-		zonas.append({"pos": pos, "r": r, "t": 0.0, "dur": 0.3, "tipo": "destello", "color": Color(0.7, 0.8, 1.0, 0.5)})
-		Sonido.efecto("rayo", -6, 0.15)
-		b.datos = {}
-	elif ef.has("charco_veneno") and zonas.size() < 60:
-		zonas.append({"pos": pos, "r": 38.0 + 6.0 * b.nivel, "t": 0.0, "dur": 3.0, "tipo": "charco", "pilas": 1, "cada": 0.5, "acum": 0.0, "color": Color(0.45, 0.85, 0.2, 0.3)})
-	elif ef.has("invocar"):
-		zonas.append({"pos": pos, "r": float(Datos.b("efectos", "espinas_radio", 60)), "t": 0.0, "dur": float(Datos.b("efectos", "espinas_seg", 6.0)), "tipo": "espinas", "dano": float(Datos.b("efectos", "espinas_dano", 25)), "cada": 0.5, "acum": 0.0, "color": Color(0.3, 0.75, 0.35, 0.35)})
-		b.datos = {}
-
-func _cadena(desde: Node2D, b: Bala, arco: Dictionary) -> void:
-	var saltos := int(arco.saltos) + b.nivel - 1
-	var actual := desde
-	var tocados: Array = [desde]
-	var px := float(Datos.b("mundo", "px_por_unidad", 32))
-	for i in saltos:
-		var mejor: Node2D = null
-		var md := INF
-		for e in vecinos(actual.position, float(arco.distancia) * px):
-			if tocados.has(e) or not e.vivo or e.encantado > 0:
-				continue
-			var dd: float = e.position.distance_squared_to(actual.position)
-			if dd < md:
-				md = dd
-				mejor = e
-		if mejor == null:
-			break
-		rayos.append([actual.position + Vector2(0, -20), mejor.position + Vector2(0, -20), 0.15, Color(1.0, 0.95, 0.5)])
-		mejor.herir(float(arco.dano) * mult_elemento("electrico") * (float(arco.mojado) if mejor.mojado > 0 else 1.0), Vector2.ZERO, "spark")
-		tocados.append(mejor)
-		actual = mejor
+## Pólvora de telequinesis: las gemas de alrededor del impacto vuelan hacia ti
+func atraer_gemas(pos: Vector2, r: float) -> void:
+	for g in gemas:
+		if g[0].distance_squared_to(pos) < r * r:
+			g.append(true)
 
 # ---------------------------------------------------------------- ataques enemigos
 func disparo_enemigo(pos: Vector2, dir: Vector2, vel: float, dano: float, color: Color) -> void:
@@ -657,6 +474,45 @@ func _mover_zonas(dt: float) -> void:
 	var quitar: Array = []
 	for z in zonas:
 		z.t += dt
+		match str(z.tipo):
+			"estela":
+				z.acum += dt
+				if z.acum >= z.cada:
+					z.acum = 0.0
+					for e in vecinos(z.pos, z.r):
+						if e.vivo and e.encantado <= 0:
+							bal.efecto_estela(e, str(z.elemento))
+			"roca", "hielo":
+				# bloquean el paso: empujan fuera a los enemigos (el muro de hielo además los congela poco a poco)
+				var hielo: bool = z.tipo == "hielo"
+				var centro: Vector2 = z.pos
+				var r: float = z.r + (z.largo * 0.5 if hielo else 0.0)
+				for e in vecinos(centro, r):
+					if not e.vivo or e.jefe:
+						continue
+					var dd: Vector2
+					if hielo:
+						var rel: Vector2 = e.position - z.pos
+						var a: float = clampf(rel.dot(z.dir), -z.largo * 0.5, z.largo * 0.5)
+						dd = e.position - (z.pos + z.dir * a)
+					else:
+						dd = e.position - centro
+					var lim: float = z.r + e.radio
+					if dd.length() < lim:
+						e.position += dd.normalized() * (lim - dd.length())
+						if hielo:
+							e.frio = minf(float(Datos.b("efectos", "frio_max", 0.6)), e.frio + dt * 0.5)
+							e.frio_t = 2.0
+			"esfera":
+				# bola de metal: rueda, golpea y rebota hacia el siguiente enemigo
+				z.pos += z.vel * dt
+				z.vel = z.vel.move_toward(Vector2.ZERO, 60.0 * dt)
+				for e in vecinos(z.pos, z.r):
+					if e.vivo and e.encantado <= 0 and tiempo - float(z.golpes.get(e.get_instance_id(), -9.0)) > 0.5:
+						z.golpes[e.get_instance_id()] = tiempo
+						e.herir(z.dano, z.vel.normalized() * 220.0, "force")
+						var otro = enemigo_cercano(z.pos, 260.0, e, true)
+						z.vel = ((otro.position - z.pos).normalized() if otro else -z.vel.normalized()) * maxf(z.vel.length(), 220.0)
 		if z.tipo == "charco":
 			z.acum += dt
 			if z.acum >= z.cada:
@@ -691,7 +547,7 @@ func _gemas(dt: float) -> void:
 	for g in gemas:
 		var d: Vector2 = jugador.position - g[0]
 		var l := d.length()
-		if l < iman:
+		if l < iman or g.size() > 3:
 			g[0] += d / maxf(l, 1.0) * minf(l, 620.0 * dt)
 		if l < jugador.radio + 12:
 			quitar.append(g)
@@ -732,32 +588,74 @@ func _al_elegir(op: Dictionary, m: Node) -> void:
 	mejoras_pendientes -= 1
 	en_pausa = false
 
-## Opciones de subida de nivel: bala nueva, mejorar bala, recámara extra, pistola mejor o un encantamiento
+const BALAS_FUERA := ["teleport"]   # la teletransportadora llega con el apuntado manual (0.13)
+
+## Opciones de subida de nivel: armas, balas, recámaras, pólvoras o encantamientos (0.3/0.4)
 func opciones_mejora() -> Array:
 	var todas: Array = []
+	var j = jugador
 	var fams: Dictionary = Datos.mejoras.get("familias", {})
-	var en_tambor := {}
-	for id in jugador.tambor:
-		en_tambor[Datos.familia_de(id)] = id
-	if jugador.tambor.size() < jugador.recamaras:
+	# armas nuevas (hasta 3) y especiales a partir del nivel 18
+	if j.armas.size() < j.MAX_ARMAS:
+		for f in Datos.familias_armas:
+			var fa: Dictionary = Datos.familias_armas[f]
+			if j.tiene_arma(f):
+				continue
+			if bool(fa.especial):
+				if nivel >= 18:
+					todas.append({"tipo": "arma_nueva", "familia": f, "peso": 1})
+			else:
+				todas.append({"tipo": "arma_nueva", "familia": f, "peso": 3})
+	for i in j.armas.size():
+		var a = j.armas[i]
+		if a.nivel < a.max_nivel() and nivel >= a.nivel * 3:
+			todas.append({"tipo": "arma", "indice": i, "nivel": a.nivel + 1, "peso": 3})
+		if a.recamaras.size() < a.max_recamaras:
+			todas.append({"tipo": "recamara", "indice": i, "peso": 4 if not j.hay_recamara_vacia() else 1})
+	# balas
+	var tengo := {}
+	for id in j.balas_todas():
+		tengo[Datos.familia_de(id)] = id
+	if j.hay_recamara_vacia():
 		for f in fams:
-			if not en_tambor.has(f):
+			if not tengo.has(f) and not f in BALAS_FUERA:
 				var id := Datos.id_bala(f, 1)
 				if Datos.balas.has(id):
 					todas.append({"tipo": "bala", "id": id, "peso": 3})
-	for f in en_tambor:
-		var id: String = en_tambor[f]
-		var n := int(Datos.balas[id].get("nivel", 1))
+	for f in tengo:
+		var id: String = tengo[f]
+		var n := int(Datos.balas.get(id, {}).get("nivel", 1))
 		if n < Datos.nivel_max(f):
-			todas.append({"tipo": "subir", "id": id, "nuevo": Datos.id_bala(f, n + 1), "peso": 4})
-	if jugador.recamaras < int(Datos.b("jugador", "recamaras_max", 6)):
-		todas.append({"tipo": "recamara", "peso": 4 if jugador.tambor.size() >= jugador.recamaras else 1})
-	if jugador.arma_nivel < 5 and nivel >= jugador.arma_nivel * 4:
-		todas.append({"tipo": "arma", "nivel": jugador.arma_nivel + 1, "peso": 3})
+			todas.append({"tipo": "subir", "id": id, "nuevo": Datos.id_bala(f, n + 1), "peso": 5})
+	# pólvoras
+	var pol := {}
+	for pid in j.polvoras_cargadas():
+		pol[Datos.familia_polvora(pid)] = pid
+	if j.hay_hueco_polvora():
+		var ofrecidas := 0
+		var lista: Array = Datos.mejoras.get("polvoras", {}).get("jugables", []).duplicate()
+		lista.shuffle()
+		for f in lista:
+			if pol.has(f) or ofrecidas >= 2:
+				continue
+			var pid := Datos.id_polvora(f, 1)
+			if pid == "":
+				continue
+			# más peso si le va bien a alguna bala que llevas
+			var afin := 0
+			for bid in j.tambor:
+				afin = maxi(afin, Datos.afinidad_polvora(pid, Datos.familia_de(bid)))
+			todas.append({"tipo": "polvora", "id": pid, "peso": 2 + afin * 2})
+			ofrecidas += 1
+	for f in pol:
+		var pid: String = pol[f]
+		var n := int(Datos.polvoras.get(pid, {}).get("nivel", 1))
+		if n < Datos.nivel_max_polvora(f):
+			todas.append({"tipo": "subir_polvora", "id": pid, "nuevo": Datos.id_polvora(f, n + 1), "peso": 3})
 	for k in Datos.mejoras.get("pasivas", {}):
-		var p: Dictionary = Datos.mejoras.pasivas[k]
-		if jugador.nivel_pasiva(k) < int(p.max):
-			todas.append({"tipo": "pasiva", "id": k, "actual": jugador.nivel_pasiva(k), "peso": 2})
+		var pp: Dictionary = Datos.mejoras.pasivas[k]
+		if j.nivel_pasiva(k) < int(pp.max):
+			todas.append({"tipo": "pasiva", "id": k, "actual": j.nivel_pasiva(k), "peso": 2})
 	var res: Array = []
 	while res.size() < 3 and not todas.is_empty():
 		var total := 0
@@ -769,43 +667,57 @@ func opciones_mejora() -> Array:
 			if r <= 0:
 				res.append(o)
 				todas.erase(o)
+				# no dos ofertas del mismo arma/bala
+				todas = todas.filter(func(x): return not (x.tipo == o.tipo and x.get("id", x.get("familia", x.get("indice", -1))) == o.get("id", o.get("familia", o.get("indice", -2)))))
 				break
 	if res.is_empty():
 		res.append({"tipo": "curar", "peso": 1})
 	return res
 
 func aplicar_mejora(op: Dictionary) -> void:
+	var j = jugador
 	match str(op.tipo):
-		"bala":
-			jugador.tambor.append(op.id)
-		"subir":
-			var i: int = jugador.tambor.find(op.id)
-			if i >= 0:
-				jugador.tambor[i] = op.nuevo
-		"recamara":
-			jugador.recamaras += 1
+		"arma_nueva":
+			j.anadir_arma(str(op.familia))
+			hud.aviso("¡%s!" % j.armas[-1].nombre())
 		"arma":
-			jugador.poner_arma(int(op.nivel))
+			j.armas[int(op.indice)].poner_nivel(int(op.nivel))
+		"recamara":
+			j.armas[int(op.indice)].recamaras.append({"bala": "", "polvoras": []})
+			j.auto_cargar()
+		"bala":
+			if not j.cargar_bala(str(op.id)):
+				hud.aviso("Bala guardada en la mochila")
+		"subir":
+			j.subir_bala(str(op.id), str(op.nuevo))
+		"polvora":
+			if not j.cargar_polvora(str(op.id)):
+				hud.aviso("Pólvora guardada en la mochila")
+		"subir_polvora":
+			j.subir_polvora(str(op.id), str(op.nuevo))
 		"pasiva":
-			jugador.pasivas[op.id] = jugador.nivel_pasiva(op.id) + 1
+			j.pasivas[op.id] = j.nivel_pasiva(op.id) + 1
 			if op.id == "vida":
-				var antes: float = jugador.vida_max
-				jugador.vida_max = Datos.vida_jugador * (1.0 + jugador.pasiva("vida"))
-				jugador.vida += jugador.vida_max - antes
+				var antes: float = j.vida_max
+				j.vida_max = Datos.vida_jugador * (1.0 + j.pasiva("vida"))
+				j.vida += j.vida_max - antes
 		"curar":
-			jugador.curar(jugador.vida_max * 0.3)
+			j.curar(j.vida_max * 0.3)
 			oro += 25
 	Sonido.efecto("carga_bala", -6)
 
 func contar_dano(c: float) -> void:
 	dano_total += c
 
-func numero(pos: Vector2, cant: float, fuente: String) -> void:
+func numero(pos: Vector2, cant: float, fuente: String, critico: bool = false) -> void:
 	if not bool(Opciones.v.get("numeros", true)) or numeros.size() > 80:
 		return
 	var col := Color.WHITE
 	if fuente != "":
 		col = Datos.color_familia(fuente) if fuente in Datos.mejoras.get("familias", {}) else Color(1, 0.9, 0.7)
+	if critico:
+		numeros.append([pos, "%d!" % int(round(cant)), 0.9, Color(1, 0.9, 0.2)])
+		return
 	numeros.append([pos, str(int(round(cant))), 0.7, col])
 
 func _efimeros(dt: float) -> void:
@@ -832,7 +744,27 @@ func _dibujar() -> void:
 			c.draw_arc(a.pos, a.r * k, 0, TAU, 40, Color(1, 0.5, 0.3, 0.6), 2.0)
 	for z in zonas:
 		var k2: float = z.t / z.dur
-		if z.tipo == "charco":
+		if z.tipo == "estela":
+			c.draw_circle(z.pos, z.r * (1.0 - k2 * 0.4), Color(z.color, z.color.a * (1.0 - k2)))
+		elif z.tipo == "roca":
+			var desg: float = 1.0 - k2 * 0.35
+			c.draw_circle(z.pos + Vector2(4, 6), z.r * desg, Color(0, 0, 0, 0.3))
+			c.draw_circle(z.pos, z.r * desg, z.color)
+			c.draw_circle(z.pos + Vector2(-z.r * 0.3, -z.r * 0.3) * desg, z.r * 0.35 * desg, z.color.lightened(0.25))
+			c.draw_arc(z.pos, z.r * desg, 0, TAU, 24, Color(0.25, 0.2, 0.15), 3.0)
+		elif z.tipo == "hielo":
+			var a2 := 1.0 - maxf(0.0, (k2 - 0.8) / 0.2)
+			var n_bloques := 6
+			for bi in n_bloques:
+				var pp: Vector2 = z.pos + z.dir * (-z.largo * 0.5 + z.largo * (bi + 0.5) / n_bloques)
+				c.draw_rect(Rect2(pp - Vector2(16, 30), Vector2(32, 40)), Color(z.color, 0.8 * a2))
+				c.draw_rect(Rect2(pp - Vector2(16, 30), Vector2(32, 40)), Color(1, 1, 1, 0.6 * a2), false, 2.0)
+		elif z.tipo == "esfera":
+			c.draw_circle(z.pos + Vector2(3, 8), z.r, Color(0, 0, 0, 0.3))
+			c.draw_circle(z.pos, z.r, z.color)
+			c.draw_circle(z.pos + Vector2(-8, -8), z.r * 0.35, Color(1, 1, 1, 0.55))
+			c.draw_arc(z.pos, z.r, 0, TAU, 24, Color(0.3, 0.32, 0.36), 3.0)
+		elif z.tipo == "charco":
 			var a := 1.0 - maxf(0.0, (k2 - 0.7) / 0.3)
 			c.draw_set_transform(z.pos, 0.0, Vector2(1.0, 0.55))
 			c.draw_circle(Vector2.ZERO, z.r, Color(0.35, 0.75, 0.15, 0.35 * a))
@@ -886,6 +818,30 @@ func _dibujar() -> void:
 			pts.append(p)
 		c.draw_polyline(pts, r[3], 3.0)
 		c.draw_polyline(pts, Color(1, 1, 1, 0.8), 1.2)
+	# 0.3: las armas extra flotan junto al Gunmancer y apuntan a su objetivo
+	for i in range(1, jugador.armas.size()):
+		var a = jugador.armas[i]
+		var tx: Texture2D = a.icono()
+		if tx:
+			var pa: Vector2 = jugador.pos_arma(i)
+			var ang: float = a.mira.angle()
+			var flip := absf(ang) > PI / 2
+			c.draw_set_transform(pa, ang + (PI if flip else 0.0), Vector2(-0.5 if flip else 0.5, 0.5))
+			c.draw_texture(tx, -tx.get_size() / 2)
+			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			if a.recargando > 0:
+				c.draw_arc(pa, 26, -PI / 2, -PI / 2 + TAU * a.progreso_recarga(jugador), 20, Color(1, 0.85, 0.4, 0.8), 3.0)
+	# 0.4: estados visibles sobre los enemigos (fuego, veneno, frío, aceite, agua, miedo)
+	if str(Opciones.v.get("calidad", "alta")) == "alta":
+		for e in enemigos:
+			if not e.vivo or e.quitado or not vis.has_point(e.position):
+				continue
+			var x := -12.0
+			var y: float = e.position.y - e.radio * 2.6 - 10.0
+			for par in [[e.quema > 0, Color(1, 0.5, 0.1)], [e.veneno > 0, Color(0.5, 0.9, 0.2)], [e.frio > 0.05 or e.congelado > 0, Color(0.6, 0.9, 1)], [e.aceite > 0, Color(0.35, 0.28, 0.15)], [e.mojado > 0, Color(0.3, 0.6, 1)], [e.miedo > 0, Color(0.7, 0.45, 1)]]:
+				if par[0]:
+					c.draw_circle(Vector2(e.position.x + x, y), 4.0, par[1])
+					x += 9.0
 	var fuente := ThemeDB.fallback_font
 	for n in numeros:
 		var a: float = clampf(n[2] / 0.4, 0.0, 1.0)

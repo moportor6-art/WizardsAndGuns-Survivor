@@ -55,6 +55,21 @@
    "nombre_corto": "Veneno",
    "sonido": "disparo_veneno"
   },
+  "poison-finisher-delirium": {
+   "color": "c070ff",
+   "nombre_corto": "Delirio",
+   "sonido": "disparo_veneno"
+  },
+  "poison-finisher-sepsis": {
+   "color": "6fbf2a",
+   "nombre_corto": "Infecciosa",
+   "sonido": "disparo_veneno"
+  },
+  "poison-finisher-toxicbreath": {
+   "color": "a8e04a",
+   "nombre_corto": "Aliento tóxico",
+   "sonido": "disparo_veneno"
+  },
   "spark": {
    "color": "fff26a",
    "nombre_corto": "Chispa",
@@ -70,14 +85,39 @@
    "nombre_corto": "Aturdir",
    "sonido": "disparo"
   },
+  "summon-boulder": {
+   "color": "a08870",
+   "nombre_corto": "Piedra rodante",
+   "sonido": "disparo"
+  },
+  "summon-icewall": {
+   "color": "b0f0ff",
+   "nombre_corto": "Muro de hielo",
+   "sonido": "disparo_hielo"
+  },
+  "summon-metal-sphere": {
+   "color": "9aa4b0",
+   "nombre_corto": "Bola de metal",
+   "sonido": "disparo"
+  },
   "summon-thornbush": {
    "color": "4fbf5a",
    "nombre_corto": "Espinas",
    "sonido": "disparo"
   },
+  "teleport": {
+   "color": "7de0ff",
+   "nombre_corto": "Teletransporte",
+   "sonido": "disparo"
+  },
   "water": {
    "color": "4aa8ff",
    "nombre_corto": "Agua",
+   "sonido": "disparo"
+  },
+  "woodBullet": {
+   "color": "c8a070",
+   "nombre_corto": "Madera",
    "sonido": "disparo"
   }
  },
@@ -152,5 +192,151 @@
    "por_nivel": 0.15,
    "termino": "Name/Item/Enchantment/IncreaseMaxHealth01"
   }
+ },
+ "polvoras": {
+  "_nota": "Pólvoras que funcionan en la partida (0.4) y a qué balas se cargan solas. Las de aliados, Caos e invocaciones llegan en 0.14-0.16.",
+  "afinidad": {
+   "charmlevel": [
+    "charm"
+   ],
+   "cold": [
+    "cold",
+    "freeze"
+   ],
+   "constitution": [
+    "charm"
+   ],
+   "critchancestunned": [
+    "stunning",
+    "lightning"
+   ],
+   "damagetoforce": [
+    "force"
+   ],
+   "electricity": [
+    "spark",
+    "lightning",
+    "shocker"
+   ],
+   "fear": [
+    "fear",
+    "poison"
+   ],
+   "fire-mortarspew": [
+    "fire"
+   ],
+   "freeze": [
+    "freeze",
+    "cold"
+   ],
+   "homing-burning": [
+    "fire"
+   ],
+   "homing-frozen": [
+    "cold",
+    "freeze"
+   ],
+   "homing-poison": [
+    "poison"
+   ],
+   "homing-stasis": [
+    "stasis"
+   ],
+   "homing-wet": [
+    "water",
+    "spark",
+    "lightning"
+   ],
+   "increase-force": [
+    "force",
+    "damage"
+   ],
+   "increase-shatter": [
+    "freeze",
+    "cold",
+    "force"
+   ],
+   "max-charm": [
+    "charm"
+   ],
+   "oil": [
+    "oil",
+    "fire"
+   ],
+   "poison": [
+    "poison",
+    "poison-finisher-sepsis",
+    "poison-finisher-toxicbreath",
+    "poison-finisher-delirium"
+   ],
+   "reverseForceDirection": [
+    "force"
+   ],
+   "strength": [
+    "charm"
+   ]
+  },
+  "jugables": [
+   "aoe",
+   "critchance",
+   "critdamage",
+   "critchancestunned",
+   "electricity-arcLength",
+   "electricity-arcs",
+   "electricity-chance-of-fire",
+   "fear-amplifyAllDamage",
+   "fear-amplifyPoisonDamage",
+   "fear-duration",
+   "fear-extendifpoisoned",
+   "fear-pausepoisonexpiry",
+   "fear-reducespeed",
+   "fire-mortarspew",
+   "freeze-duration",
+   "cold-duration",
+   "cold-speed",
+   "homing-all",
+   "homing-burning",
+   "homing-enemy",
+   "homing-frozen",
+   "homing-poison",
+   "homing-stasis",
+   "homing-wet",
+   "increase-force",
+   "reverseForceDirection",
+   "damagetoforce",
+   "increase-shatter-damage",
+   "increase-shatter-damage-force",
+   "max-charm",
+   "charmlevel",
+   "constitution1",
+   "constitution2",
+   "strength1",
+   "strength2",
+   "oil-amplifyfire",
+   "oil-mortarspew",
+   "oil-reducespeed",
+   "oil-slowburn",
+   "passthrough-all",
+   "passthrough-enemy",
+   "poison-addExtraStacks",
+   "poison-addExtraStacksFear",
+   "poison-dense",
+   "poison-fast-poison",
+   "poison-slow-poison",
+   "speedAccel",
+   "speedDecel",
+   "speedFast",
+   "speedSlow",
+   "boomerang",
+   "randomDrift",
+   "wave",
+   "trail-cold",
+   "trail-fire",
+   "trail-lightning",
+   "trail-oil",
+   "trail-poison",
+   "trail-water",
+   "telekinesisArea"
+  ]
  }
 }

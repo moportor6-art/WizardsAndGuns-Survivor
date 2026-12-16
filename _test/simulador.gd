@@ -45,9 +45,10 @@ func _partida(minutos: float) -> Dictionary:
 			for c in p.hud.get_children():
 				if c.has_signal("elegido") and not c.is_queued_for_deletion():
 					var mejor = c.opciones[0]
+					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "curar"]
 					for o in c.opciones:
-						if o.tipo in ["subir", "arma", "bala", "recamara"]:
-							mejor = o; break
+						if orden.find(o.tipo) < orden.find(mejor.tipo):
+							mejor = o
 					c.elegido.emit(mejor); break
 		var cerca = p.enemigo_cercano(p.jugador.position, 220)
 		var dir := Vector2(cos(i * 0.004), sin(i * 0.004))

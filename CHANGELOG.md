@@ -1,5 +1,80 @@
 # Cambios
 
+## 0.3 + 0.4 — Armas completas, balas y pólvoras
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
+
+### 0.3: armas
+- **Las 5 familias de armas del original**, cada una en sus 5 niveles con nombre, icono y datos reales:
+  - Pistola de chispa;
+  - Trabuco: 5 perdigones en abanico, efecto x0,45, poco alcance;
+  - Carabina: bala al doble de velocidad, efecto x1,75, mucho alcance, recarga lenta;
+  - Varitralladora: 0,14 s entre tiros, efecto x0,3;
+  - Varita cañón: el proyectil cae en el sitio y explota.
+- **Especiales**, a partir del nivel 18: La Corona Roja, Esquirol, Revientacultos de Fidrow y Wallace (la escopeta de la Mecantadora).
+- **Hasta 3 armas a la vez**:
+  - la primera la lleva el Gunmancer en la mano y las demás flotan a su lado, apuntando a su objetivo;
+  - cada una tiene su tambor, su alcance, su recarga y su objetivo.
+- Un arma nueva llega cargada con una copia de tu primera bala.
+- **Mejoras al subir de nivel**: arma nueva, arma mejor, recámara extra de un arma concreta, bala nueva, mejorar bala, pólvora nueva, mejorar pólvora o encantamiento.
+- **Editor de tambor** (se abre tocando el tambor del HUD o desde la pausa):
+  - se toca una bala o una pólvora y luego otra recámara o la mochila para moverla o intercambiarla;
+  - *Auto-cargar* llena las recámaras vacías;
+  - debajo sale la descripción original de lo que eliges.
+- **Mochila** para 12 balas o pólvoras. Lo que no cabe en el tambor va ahí.
+- El HUD muestra el tambor del arma principal con las pólvoras de cada recámara; las otras armas salen en pequeño, con su recarga.
+
+### 0.4: balas y pólvoras
+- **Balas nuevas**:
+  - Bala de madera;
+  - Piedra rodante: un pedrusco que bloquea el paso y se desgasta;
+  - Muro de hielo: bloquea y enfría;
+  - Bola de metal: rueda y rebota de enemigo en enemigo;
+  - remates de veneno: **delirio** (aturde según las dosis), **infecciosa** (12,5 de daño por dosis) y **aliento tóxico** (nube de veneno).
+- **Pólvoras del original**: 59 familias jugables de las 89, con su nombre, icono, descripción y números. Van hasta 2 por recámara y se cargan solas en la bala que mejor les va; por ejemplo, las de arco eléctrico van en una bala de chispa.
+  - Área I–V: explosión al impactar, que ralentiza la cadencia como en el original.
+  - Crítico: probabilidad, daño y crítico contra aturdidos.
+  - Electricidad: más arcos, más distancia y electricidad que prende.
+  - Miedo (6): algofobia (+25 % de daño), iofobia, duración, toxicofobia, pensamientos tóxicos y tacofobia.
+  - Veneno (5): dosis extra, dosis con miedo, veneno denso, concentrado y diluido.
+  - Aceite (4): napalm, aceite goteante, brea y aceite denso.
+  - Fuego que se propaga; congelación prolongada; frío más largo y más fuerte.
+  - Taladro de hielo y fuerza fragmentadora.
+  - Encanto: constitución, fuerza, naturaleza amable y potenciador.
+  - **Búsqueda** de todo, enemigos, ardiendo, congelados, envenenados, en estasis o mojados.
+  - **Estelas** de fuego, escarcha, electricidad, aceite, veneno y agua.
+  - Velocidad aumentada y reducida I–III, aceleración, desaceleración, **bumerán**, serpenteo y bamboleo.
+  - Traspasatodo, traspasaenemigos, transferencia cinética, inversión de fuerza, impacto contundente y telequinesis (atrae las gemas).
+- **Reacciones del original**:
+  - aceite + fuego: quemadura doble que salta a los aceitados de alrededor;
+  - agua + frío: congela al momento;
+  - el agua apaga el fuego y el fuego descongela;
+  - la electricidad corre por los mojados (el doble de daño) y prende a los aceitados;
+  - **romper lo congelado** con fuerza o 100 de daño, con daño de rotura y 3 esquirlas.
+- Estados visibles sobre cada enemigo (fuego, veneno, frío, aceite, agua y miedo) y números de daño **crítico**.
+
+### Pruebas
+- **`_test/polvoras.gd` (nueva)**:
+  - todas las armas, balas y pólvoras jugables disparan sin errores y modifican la bala;
+  - área, aceite + fuego, agua + frío, romper con fuerza, rayo por el agua, búsqueda, estela, mortero, remate de veneno y las 4 invocaciones;
+  - 3 armas, mochila y auto-cargar.
+- Todo `_test/todas.sh` pasa: estrés en 3,3 ms por cuadro y el bot de 36 minutos gana.
+- **Simulador de balance**, 3 partidas: 3 victorias, nivel medio 60. Duración media de los jefes:
+  - Madre de los aojatos: 34 s (su vida bajó de x3 a x2);
+  - Bill: 57 s;
+  - La Mecantadora: 34 s.
+- Capturas de la partida con 2 armas y del editor de tambor.
+
+### Simplificaciones (honestas)
+- **Armas extra**: el Gunmancer sigue llevando en la mano su pistola del esqueleto. Las otras armas flotan con su icono original (la animación con cada arma en la mano necesita el muñeco de piezas, en la 1.2).
+- **Editor de tambor**: es de *tocar y colocar*, no de arrastrar; es más fiable en el móvil.
+- **Pólvoras y balas que aún no están**: 30 de las 89 pólvoras (aliados, Caos, invocaciones, repetidas y de prueba) y la bala teletransportadora. Llegan con el Caos, los aliados y el apuntado manual.
+- **Números de las pólvoras**: son los del original. Cómo se aplican es del port; por ejemplo, el área hace un 60 % del daño de la bala a los de alrededor.
+- **Iconos**: dos pólvoras (serpenteo y bamboleo) no traen icono en el cliente y usan el de la pólvora aleatoria.
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+
+
 ## 0.2 — Arquitectura para miles de proyectiles + editor de HUD + Opciones completas
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
 

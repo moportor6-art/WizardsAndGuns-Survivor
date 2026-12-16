@@ -22,9 +22,10 @@ func _initialize():
 			for c in p.hud.get_children() + p.hud.raiz.get_children():
 				if c.has_signal("elegido"):
 					var mejor = c.opciones[0]
+					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "curar"]
 					for o in c.opciones:
-						if o.tipo in ["subir", "arma", "bala", "recamara"]:
-							mejor = o; break
+						if orden.find(o.tipo) < orden.find(mejor.tipo):
+							mejor = o
 					c.elegido.emit(mejor); break
 		# huye de lo más cercano y orbita
 		var cerca = p.enemigo_cercano(p.jugador.position, 220)
@@ -51,7 +52,8 @@ func _initialize():
 					jefes[k][1] = p.tiempo
 		if int(p.minuto()) != ultimo_min:
 			ultimo_min = int(p.minuto())
-			print("min %d  nivel %d  vida %d/%d  enemigos %d  balas %d  bajas %d  tambor %s  pistola %d" % [ultimo_min, p.nivel, p.jugador.vida, p.jugador.vida_max, p.enemigos.size(), p.balas.size(), p.bajas, str(p.jugador.tambor), p.jugador.arma_nivel])
+			var armas := ", ".join(p.jugador.armas.map(func(a): return "%s%d:%s" % [a.familia, a.nivel, "/".join(a.recamaras.map(func(c): return str(c.bala) + ("+" + "+".join(c.polvoras) if c.polvoras.size() > 0 else "")))]))
+			print("min %d  nivel %d  vida %d/%d  enemigos %d  balas %d  bajas %d  armas [%s] mochila %d" % [ultimo_min, p.nivel, p.jugador.vida, p.jugador.vida_max, p.enemigos.size(), p.balas.size(), p.bajas, armas, p.jugador.mochila.size()])
 		if i % 200 == 0:
 			await process_frame
 	for k in jefes:

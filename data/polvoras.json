@@ -1,0 +1,1582 @@
+{
+ "addhealovertime": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Cuando se aplica a una bala curativa, añade curación progresiva.",
+  "efectos": {
+   "cura_tiempo": {
+    "parte": 0.5,
+    "seg": 6.0
+   }
+  },
+  "familia": "addhealovertime",
+  "icono": "item-powder-addhealovertime",
+  "id": "addhealovertime",
+  "nivel": 1,
+  "nombre": "Curación progresiva adicional"
+ },
+ "aoe-1": {
+  "cadencia": 0.2,
+  "coste": 1,
+  "desc": "Aumenta el área de impacto de la explosión del hechizo.",
+  "efectos": {
+   "area": {
+    "diametro": 1.5
+   }
+  },
+  "familia": "aoe",
+  "icono": "item-powder-aoe-1",
+  "id": "aoe-1",
+  "nivel": 1,
+  "nombre": "Pólvora de aumento de área I"
+ },
+ "aoe-2": {
+  "cadencia": 0.4,
+  "coste": 1,
+  "desc": "Aumenta el área de impacto de la explosión del hechizo.",
+  "efectos": {
+   "area": {
+    "diametro": 2.5
+   }
+  },
+  "familia": "aoe",
+  "icono": "item-powder-aoe-2",
+  "id": "aoe-2",
+  "nivel": 2,
+  "nombre": "Pólvora de aumento de área II"
+ },
+ "aoe-3": {
+  "cadencia": 0.6,
+  "coste": 1,
+  "desc": "Aumenta el área de impacto de la explosión del hechizo.",
+  "efectos": {
+   "area": {
+    "diametro": 3.5
+   }
+  },
+  "familia": "aoe",
+  "icono": "item-powder-aoe-3",
+  "id": "aoe-3",
+  "nivel": 3,
+  "nombre": "Pólvora de aumento de área III"
+ },
+ "aoe-4": {
+  "cadencia": 0.8,
+  "coste": 1,
+  "desc": "Aumenta el área de impacto de la explosión del hechizo.",
+  "efectos": {
+   "area": {
+    "diametro": 4.5
+   }
+  },
+  "familia": "aoe",
+  "icono": "item-powder-aoe-4",
+  "id": "aoe-4",
+  "nivel": 4,
+  "nombre": "Pólvora de aumento de área IV"
+ },
+ "aoe-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "desc": "Aumenta el área de impacto de la explosión del hechizo.",
+  "efectos": {
+   "area": {
+    "diametro": 5.5
+   }
+  },
+  "familia": "aoe",
+  "icono": "item-powder-aoe-5",
+  "id": "aoe-5",
+  "nivel": 5,
+  "nombre": "Pólvora de aumento de área V"
+ },
+ "applyinitialforce-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aplica una fuerza leve a los objetos creados por esta bala. Reduce considerablemente el alcance de la bala.",
+  "efectos": {
+   "fuerza_mod": "ApplyInitialForce"
+  },
+  "familia": "applyinitialforce",
+  "icono": "item-powder-applyinitialforce-1",
+  "id": "applyinitialforce-1",
+  "nivel": 1,
+  "nombre": "Pólvora de aplicación por inercia I"
+ },
+ "applyinitialforce-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aplica una fuerza moderada a los objetos creados por esta bala. Reduce considerablemente el alcance de la bala.",
+  "efectos": {
+   "fuerza_mod": "ApplyInitialForce"
+  },
+  "familia": "applyinitialforce",
+  "icono": "item-powder-applyinitialforce-2",
+  "id": "applyinitialforce-2",
+  "nivel": 2,
+  "nombre": "Pólvora de aplicación por inercia II"
+ },
+ "base": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "item-powder-base",
+  "efectos": {},
+  "familia": "base",
+  "icono": "item-powder-base",
+  "id": "base",
+  "nivel": 1,
+  "nombre": "item-powder-base"
+ },
+ "boomerang": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Tras alcanzar a su objetivo, el hechizo vuelve al sitio del que fue lanzado.",
+  "efectos": {
+   "movimiento": "bumeran"
+  },
+  "familia": "boomerang",
+  "icono": "item-powder-boomerang",
+  "id": "boomerang",
+  "nivel": 1,
+  "nombre": "Pólvora bumerán"
+ },
+ "charmlevel": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los hechizos cautivadores aumentan el nivel del objeto cautivado al nivel de la bala.",
+  "efectos": {
+   "encanto_nivel": true
+  },
+  "familia": "charmlevel",
+  "icono": "item-powder-charmlevel",
+  "id": "charmlevel",
+  "nivel": 1,
+  "nombre": "Pólvora de potenciador cautivador"
+ },
+ "cold-duration-01": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la duración del efecto de frío.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "cold-duration",
+  "icono": "item-powder-cold-duration-01",
+  "id": "cold-duration-01",
+  "nivel": 1,
+  "nombre": "Pólvora de duración de frío"
+ },
+ "cold-speed-01": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta el grado en que un objeto se ralentiza a causa del frío.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "cold-speed",
+  "icono": "item-powder-cold-speed-01",
+  "id": "cold-speed-01",
+  "nivel": 1,
+  "nombre": "Pólvora de ralentización de frío"
+ },
+ "constitution1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los objetos cautivados ganan una pequeña cantidad de salud.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.25,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "vida_encantados"
+    }
+   ]
+  },
+  "familia": "constitution1",
+  "icono": "item-powder-constitution1",
+  "id": "constitution1",
+  "nivel": 1,
+  "nombre": "Pólvora de constitución I"
+ },
+ "constitution2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los objetos cautivados ganan una cantidad moderada de salud.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.5,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "vida_encantados"
+    }
+   ]
+  },
+  "familia": "constitution2",
+  "icono": "item-powder-constitution2",
+  "id": "constitution2",
+  "nivel": 1,
+  "nombre": "Pólvora de constitución II"
+ },
+ "critchance-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la probabilidad de crítico del hechizo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.05000000074505806,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "critico"
+    }
+   ]
+  },
+  "familia": "critchance",
+  "icono": "item-powder-critchance-1",
+  "id": "critchance-1",
+  "nivel": 1,
+  "nombre": "Probabilidad de crítico I"
+ },
+ "critchance-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la probabilidad de crítico del hechizo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.10000000149011612,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "critico"
+    }
+   ]
+  },
+  "familia": "critchance",
+  "icono": "item-powder-critchance-2",
+  "id": "critchance-2",
+  "nivel": 2,
+  "nombre": "Probabilidad de crítico II"
+ },
+ "critchancestunned-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la probabilidad de crítico contra enemigos aturdidos.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.25,
+     "condicion": 2,
+     "requisito": [
+      {
+       "boolValue": 1,
+       "compare": 0,
+       "floatValue": 0.0,
+       "intEnumValue": 0,
+       "intValue": 0,
+       "name": "isStunned"
+      }
+     ],
+     "stat": "critico"
+    }
+   ]
+  },
+  "familia": "critchancestunned",
+  "icono": "item-powder-critchancestunned-1",
+  "id": "critchancestunned-1",
+  "nivel": 1,
+  "nombre": "Pólvora de error fatal"
+ },
+ "critchancestunned-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la probabilidad de crítico contra enemigos aturdidos.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.100000023841858,
+     "condicion": 2,
+     "requisito": [
+      {
+       "boolValue": 1,
+       "compare": 4,
+       "floatValue": 0.0,
+       "intEnumValue": 0,
+       "intValue": 0,
+       "name": "oilAmount"
+      }
+     ],
+     "stat": "dano"
+    }
+   ]
+  },
+  "familia": "critchancestunned",
+  "icono": "item-powder-critchancestunned-2",
+  "id": "critchancestunned-2",
+  "nivel": 2,
+  "nombre": "Pólvora de error fatal"
+ },
+ "critdamage-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Daño crítico.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.149999976158142,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "dano_critico"
+    }
+   ]
+  },
+  "familia": "critdamage",
+  "icono": "item-powder-critdamage-1",
+  "id": "critdamage-1",
+  "nivel": 1,
+  "nombre": "Daño crítico I"
+ },
+ "critdamage-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Daño crítico.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.2999999523162842,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "dano_critico"
+    }
+   ]
+  },
+  "familia": "critdamage",
+  "icono": "item-powder-critdamage-2",
+  "id": "critdamage-2",
+  "nivel": 2,
+  "nombre": "Daño crítico II"
+ },
+ "damagetoforce": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Convierte todo el daño de la bala en fuerza adicional.",
+  "efectos": {
+   "fuerza_mod": "ConvertDamageToForce"
+  },
+  "familia": "damagetoforce",
+  "icono": "item-powder-damagetoforce",
+  "id": "damagetoforce",
+  "nivel": 1,
+  "nombre": "Pólvora de transferencia cinética"
+ },
+ "electricity-arcLength-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los hechizos de electricidad pueden saltar más lejos del objetivo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.25,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "distancia_arco"
+    }
+   ]
+  },
+  "familia": "electricity-arcLength",
+  "icono": "item-powder-electricity-arcLength-1",
+  "id": "electricity-arcLength-1",
+  "nivel": 1,
+  "nombre": "Distancia de arco eléctrico I"
+ },
+ "electricity-arcLength-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los hechizos de electricidad pueden saltar más lejos del objetivo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.5,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "distancia_arco"
+    }
+   ]
+  },
+  "familia": "electricity-arcLength",
+  "icono": "item-powder-electricity-arcLength-2",
+  "id": "electricity-arcLength-2",
+  "nivel": 2,
+  "nombre": "Distancia de arco eléctrico II"
+ },
+ "electricity-arcs-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta el número de veces que la electricidad salta al impactar.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.0,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "arcos"
+    }
+   ]
+  },
+  "familia": "electricity-arcs",
+  "icono": "item-powder-electricity-arcs-1",
+  "id": "electricity-arcs-1",
+  "nivel": 1,
+  "nombre": "Arco eléctrico I"
+ },
+ "electricity-arcs-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta el número de veces que la electricidad salta al impactar.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 2.0,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "arcos"
+    }
+   ]
+  },
+  "familia": "electricity-arcs",
+  "icono": "item-powder-electricity-arcs-2",
+  "id": "electricity-arcs-2",
+  "nivel": 2,
+  "nombre": "Arco eléctrico II"
+ },
+ "electricity-chance-of-fire": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Electric arcs have a 50% chance of igniting the enemy with a Level 1 fire.",
+  "efectos": {
+   "anade": 1,
+   "impacto": [
+    "fire"
+   ]
+  },
+  "familia": "electricity-chance-of-fire",
+  "icono": "item-powder-electricity-chance-of-fire",
+  "id": "electricity-chance-of-fire",
+  "nivel": 1,
+  "nombre": "Electrical Ignition"
+ },
+ "fear-amplifyAllDamage-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los enemigos reciben un 25 % más de daño de todas las fuentes mientras padecen miedo provocado por este hechizo.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "fear-amplifyAllDamage",
+  "icono": "item-powder-fear-amplifyAllDamage-1",
+  "id": "fear-amplifyAllDamage-1",
+  "nivel": 1,
+  "nombre": "Pólvora de algofobia"
+ },
+ "fear-amplifyPoisonDamage-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los enemigos reciben un 25 % más de daño de veneno mientras padecen miedo provocado por este hechizo.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "fear-amplifyPoisonDamage",
+  "icono": "item-powder-fear-amplifyPoisonDamage-1",
+  "id": "fear-amplifyPoisonDamage-1",
+  "nivel": 1,
+  "nombre": "Pólvora de iofobia"
+ },
+ "fear-duration-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la duración del efecto de miedo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.399999976158142,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "duracion_miedo"
+    }
+   ]
+  },
+  "familia": "fear-duration",
+  "icono": "item-powder-fear-duration-1",
+  "id": "fear-duration-1",
+  "nivel": 1,
+  "nombre": "Pólvora de duración de miedo I"
+ },
+ "fear-duration-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la duración del efecto de miedo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.7999999523162842,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "duracion_miedo"
+    }
+   ]
+  },
+  "familia": "fear-duration",
+  "icono": "item-powder-fear-duration-2",
+  "id": "fear-duration-2",
+  "nivel": 2,
+  "nombre": "Pólvora de duración de miedo II"
+ },
+ "fear-extendifpoisoned-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El efecto de miedo dura más tiempo si el objetivo está envenenado.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.5,
+     "condicion": 2,
+     "requisito": [
+      {
+       "boolValue": 1,
+       "compare": 0,
+       "floatValue": 0.0,
+       "intEnumValue": 0,
+       "intValue": 0,
+       "name": "isPoisoned"
+      }
+     ],
+     "stat": "duracion_miedo"
+    }
+   ]
+  },
+  "familia": "fear-extendifpoisoned",
+  "icono": "item-powder-fear-extendifpoisoned-1",
+  "id": "fear-extendifpoisoned-1",
+  "nivel": 1,
+  "nombre": "Pólvora de toxicofobia"
+ },
+ "fear-pausepoisonexpiry-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Las dosis de veneno no disminuyen con el miedo.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "fear-pausepoisonexpiry",
+  "icono": "item-powder-fear-pausepoisonexpiry-1",
+  "id": "fear-pausepoisonexpiry-1",
+  "nivel": 1,
+  "nombre": "Pólvora de pensamientos tóxicos"
+ },
+ "fear-reducespeed-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los enemigos se mueven más despacio cuando tienen miedo.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "fear-reducespeed",
+  "icono": "item-powder-fear-reducespeed-1",
+  "id": "fear-reducespeed-1",
+  "nivel": 1,
+  "nombre": "Pólvora de tacofobia"
+ },
+ "fire-mortarspew-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Un objeto ardiente propaga fuego a su alrededor.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "fire-mortarspew",
+  "icono": "item-powder-fire-mortarspew-1",
+  "id": "fire-mortarspew-1",
+  "nivel": 1,
+  "nombre": "Pólvora de propagación de fuego"
+ },
+ "freeze-duration-01": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la duración de los efectos de congelación.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 3.0,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "duracion_congelar"
+    }
+   ]
+  },
+  "familia": "freeze-duration",
+  "icono": "item-powder-freeze-duration-01",
+  "id": "freeze-duration-01",
+  "nivel": 1,
+  "nombre": "Pólvora de congelación prolongada"
+ },
+ "homing-all": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo busca cualquier objeto cercano a medida que avanza. No es muy útil, salvo que te dé igual contra qué impacte.",
+  "efectos": {
+   "buscar": {
+    "filtro": 0,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-all",
+  "icono": "item-powder-homing-all",
+  "id": "homing-all",
+  "nivel": 1,
+  "nombre": "Búsqueda rudimentaria"
+ },
+ "homing-burning": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetos que estén ardiendo.",
+  "efectos": {
+   "buscar": {
+    "filtro": 3,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-burning",
+  "icono": "item-powder-homing-burning",
+  "id": "homing-burning",
+  "nivel": 1,
+  "nombre": "Búsqueda de ardientes"
+ },
+ "homing-chaos": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetos que estén hechos de caos.",
+  "efectos": {
+   "buscar": {
+    "filtro": 7,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-chaos",
+  "icono": "item-powder-homing-chaos",
+  "id": "homing-chaos",
+  "nivel": 1,
+  "nombre": "Búsqueda de caos"
+ },
+ "homing-enemy": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca a quienes quieran hacer daño al lanzador.",
+  "efectos": {
+   "buscar": {
+    "filtro": 8,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-enemy",
+  "icono": "item-powder-homing-enemy",
+  "id": "homing-enemy",
+  "nivel": 1,
+  "nombre": "Búsqueda de enemigos"
+ },
+ "homing-friendly": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca a los aliados del lanzador.",
+  "efectos": {
+   "buscar": {
+    "filtro": 6,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-friendly",
+  "icono": "item-powder-homing-friendly",
+  "id": "homing-friendly",
+  "nivel": 1,
+  "nombre": "Búsqueda de aliados"
+ },
+ "homing-frozen": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetivos congelados.",
+  "efectos": {
+   "buscar": {
+    "filtro": 1,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-frozen",
+  "icono": "item-powder-homing-frozen",
+  "id": "homing-frozen",
+  "nivel": 1,
+  "nombre": "Búsqueda de objetivos congelados"
+ },
+ "homing-poison": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetivos que estén envenenados.",
+  "efectos": {
+   "buscar": {
+    "filtro": 5,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-poison",
+  "icono": "item-powder-homing-poison",
+  "id": "homing-poison",
+  "nivel": 1,
+  "nombre": "Búsqueda de objetivos envenenados"
+ },
+ "homing-stasis": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetivos que estén afectados por estasis.",
+  "efectos": {
+   "buscar": {
+    "filtro": 2,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-stasis",
+  "icono": "item-powder-homing-stasis",
+  "id": "homing-stasis",
+  "nivel": 1,
+  "nombre": "Búsqueda de objetivos en estasis"
+ },
+ "homing-wavy": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetos que estén mojados.",
+  "efectos": {
+   "buscar": {
+    "filtro": 4,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-wavy",
+  "icono": "item-powder-homing-wavy",
+  "id": "homing-wavy",
+  "nivel": 1,
+  "nombre": "Búsqueda de objetos mojados"
+ },
+ "homing-wet": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala busca objetos que estén mojados.",
+  "efectos": {
+   "buscar": {
+    "filtro": 4,
+    "giro": 360.0,
+    "rango": 5.0
+   }
+  },
+  "familia": "homing-wet",
+  "icono": "item-powder-homing-wet",
+  "id": "homing-wet",
+  "nivel": 1,
+  "nombre": "Búsqueda de objetos mojados"
+ },
+ "increase-force-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Añade una cantidad pequeña de fuerza a lo que impacte el hechizo.",
+  "efectos": {
+   "anade": 0,
+   "impacto": [
+    "force"
+   ]
+  },
+  "familia": "increase-force",
+  "icono": "item-powder-increase-force-1",
+  "id": "increase-force-1",
+  "nivel": 1,
+  "nombre": "Impacto contundente"
+ },
+ "increase-shatter-damage-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Romper un objeto congelado inflige más daño.",
+  "efectos": {
+   "rotura": {
+    "mult": 1.5,
+    "solo_fuerza": false
+   }
+  },
+  "familia": "increase-shatter-damage",
+  "icono": "item-powder-increase-shatter-damage-1",
+  "id": "increase-shatter-damage-1",
+  "nivel": 1,
+  "nombre": "Taladro de hielo I"
+ },
+ "increase-shatter-damage-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Romper un objeto congelado inflige aún más daño.",
+  "efectos": {
+   "rotura": {
+    "mult": 3.0,
+    "solo_fuerza": false
+   }
+  },
+  "familia": "increase-shatter-damage",
+  "icono": "item-powder-increase-shatter-damage-2",
+  "id": "increase-shatter-damage-2",
+  "nivel": 2,
+  "nombre": "Taladro de hielo II"
+ },
+ "increase-shatter-damage-force-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Romper un objeto congelado con fuerza inflige más daño. Solo funciona con fuerza. Este efecto se combina con Taladro de hielo.",
+  "efectos": {
+   "rotura": {
+    "mult": 1.5,
+    "solo_fuerza": true
+   }
+  },
+  "familia": "increase-shatter-damage-force",
+  "icono": "item-powder-increase-shatter-damage-force-1",
+  "id": "increase-shatter-damage-force-1",
+  "nivel": 1,
+  "nombre": "Fuerza fragmentadora I"
+ },
+ "increase-shatter-damage-force-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Romper un objeto congelado con fuerza inflige aún más daño. Solo funciona con fuerza. Este efecto se combina con Taladro de hielo.",
+  "efectos": {
+   "rotura": {
+    "mult": 3.0,
+    "solo_fuerza": true
+   }
+  },
+  "familia": "increase-shatter-damage-force",
+  "icono": "item-powder-increase-shatter-damage-force-2",
+  "id": "increase-shatter-damage-force-2",
+  "nivel": 2,
+  "nombre": "Fuerza fragmentadora II"
+ },
+ "max-charm": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los hechizos afectados por esta pólvora pueden cautivar a una criatura adicional.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.0,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "max_encantados"
+    }
+   ]
+  },
+  "familia": "max-charm",
+  "icono": "item-powder-max-charm",
+  "id": "max-charm",
+  "nivel": 1,
+  "nombre": "Pólvora de naturaleza amable"
+ },
+ "oil-amplifyfire-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los enemigos impregnados de aceite sufren más daño de fuego.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "oil-amplifyfire",
+  "icono": "item-powder-oil-amplifyfire-1",
+  "id": "oil-amplifyfire-1",
+  "nivel": 1,
+  "nombre": "Pólvora de napalm"
+ },
+ "oil-grounding-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Siempre que un objeto esté impregnado de aceite, se otorga una probabilidad de crítico de daño eléctrico.\nLa electricidad no salta de los objetos impregnados de aceite.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "oil-grounding",
+  "icono": "item-powder-oil-grounding-1",
+  "id": "oil-grounding-1",
+  "nivel": 1,
+  "nombre": "Pólvora de aceite conductor"
+ },
+ "oil-mortarspew-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El objeto impregnado de aceite derrama gotas de aceite sobre los objetos cercanos.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "oil-mortarspew",
+  "icono": "item-powder-oil-mortarspew-1",
+  "id": "oil-mortarspew-1",
+  "nivel": 1,
+  "nombre": "Pólvora de aceite goteante"
+ },
+ "oil-reducespeed-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los enemigos impregnados de aceite se mueven más despacio.",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "oil-reducespeed",
+  "icono": "item-powder-oil-reducespeed-1",
+  "id": "oil-reducespeed-1",
+  "nivel": 1,
+  "nombre": "Pólvora de brea"
+ },
+ "oil-slowburn-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El aceite se quema un 50 % más despacio",
+  "efectos": {
+   "anade": 0,
+   "estado": true
+  },
+  "familia": "oil-slowburn",
+  "icono": "item-powder-oil-slowburn-1",
+  "id": "oil-slowburn-1",
+  "nivel": 1,
+  "nombre": "Pólvora de aceite denso"
+ },
+ "passthrough": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo atraviesa objetos.",
+  "efectos": {
+   "atraviesa": true
+  },
+  "familia": "passthrough",
+  "icono": "item-powder-passthrough",
+  "id": "passthrough",
+  "nivel": 1,
+  "nombre": "El hechizo atraviesa objetos"
+ },
+ "passthrough-all": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala traspasa los objetos. Algunos objetos no se pueden traspasar.",
+  "efectos": {
+   "atraviesa": true
+  },
+  "familia": "passthrough-all",
+  "icono": "item-powder-passthrough-all",
+  "id": "passthrough-all",
+  "nivel": 1,
+  "nombre": "Pólvora traspasatodo"
+ },
+ "passthrough-enemy": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "La bala se salta a los enemigos del lanzador.",
+  "efectos": {
+   "atraviesa": true
+  },
+  "familia": "passthrough-enemy",
+  "icono": "item-powder-passthrough-enemy",
+  "id": "passthrough-enemy",
+  "nivel": 1,
+  "nombre": "Pólvora traspasaenemigos"
+ },
+ "poison-addExtraStacks-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Añade una dosis adicional de veneno al hechizo.",
+  "efectos": {
+   "veneno": {
+    "denso": false,
+    "mult_duracion": 0.9375,
+    "mult_pilas": 0.9375,
+    "pilas": 1
+   }
+  },
+  "familia": "poison-addExtraStacks",
+  "icono": "item-powder-poison-addExtraStacks-1",
+  "id": "poison-addExtraStacks-1",
+  "nivel": 1,
+  "nombre": "Pólvora de dosis de veneno"
+ },
+ "poison-addExtraStacksFear-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Añade una dosis adicional de veneno a un enemigo que tenga miedo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.0,
+     "condicion": 2,
+     "requisito": [
+      {
+       "boolValue": 1,
+       "compare": 0,
+       "floatValue": 0.0,
+       "intEnumValue": 0,
+       "intValue": 0,
+       "name": "isFeared"
+      }
+     ],
+     "stat": "pilas_veneno"
+    }
+   ]
+  },
+  "familia": "poison-addExtraStacksFear",
+  "icono": "item-powder-poison-addExtraStacksFear-1",
+  "id": "poison-addExtraStacksFear-1",
+  "nivel": 1,
+  "nombre": "Pólvora de podredumbre mental"
+ },
+ "poison-dense-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los subfusiles y las escopetas ganan una dosis de veneno adicional. Las pistolas y los fusiles aplican el doble de dosis. Este efecto se combina con otras pólvoras de dosis.",
+  "efectos": {
+   "veneno": {
+    "denso": true,
+    "mult_duracion": 0.9375,
+    "mult_pilas": 0.9375,
+    "pilas": 0
+   }
+  },
+  "familia": "poison-dense",
+  "icono": "item-powder-poison-dense-1",
+  "id": "poison-dense-1",
+  "nivel": 1,
+  "nombre": "Pólvora de veneno denso"
+ },
+ "poison-fast-poison": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo aplica el doble de dosis de veneno, pero el veneno expira tres veces más rápido. Este efecto se combina con otras pólvoras de dosis.",
+  "efectos": {
+   "veneno": {
+    "denso": false,
+    "mult_duracion": 0.83331298828125,
+    "mult_pilas": 1.0,
+    "pilas": 0
+   }
+  },
+  "familia": "poison-fast-poison",
+  "icono": "item-powder-poison-fast-poison",
+  "id": "poison-fast-poison",
+  "nivel": 1,
+  "nombre": "Pólvora de veneno concentrado"
+ },
+ "poison-slow-poison": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo aplica una dosis de veneno menos, pero el veneno expira un 50 % más despacio. Este efecto se combina con otras pólvoras de dosis.",
+  "efectos": {
+   "veneno": {
+    "denso": false,
+    "mult_duracion": 0.96875,
+    "mult_pilas": 0.9375,
+    "pilas": -1
+   }
+  },
+  "familia": "poison-slow-poison",
+  "icono": "item-powder-poison-slow-poison",
+  "id": "poison-slow-poison",
+  "nivel": 1,
+  "nombre": "Pólvora de veneno diluido"
+ },
+ "random": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "random",
+  "efectos": {
+   "movimiento": "deriva"
+  },
+  "familia": "random",
+  "icono": "item-powder-random",
+  "id": "random",
+  "nivel": 1,
+  "nombre": "Random"
+ },
+ "randomDrift": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo va a la deriva de manera aleatoria.",
+  "efectos": {
+   "movimiento": "deriva"
+  },
+  "familia": "randomDrift",
+  "icono": "item-powder-randomDrift",
+  "id": "randomDrift",
+  "nivel": 1,
+  "nombre": "Bamboleo I"
+ },
+ "removedamage": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "remove damage",
+  "efectos": {
+   "sin_dano": true
+  },
+  "familia": "removedamage",
+  "icono": "item-powder-removedamage",
+  "id": "removedamage",
+  "nivel": 1,
+  "nombre": "Eliminar daño"
+ },
+ "removefear": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Elimina el efecto de miedo del objetivo.",
+  "efectos": {
+   "anade": 0,
+   "quitar_estado": 256
+  },
+  "familia": "removefear",
+  "icono": "item-powder-removefear",
+  "id": "removefear",
+  "nivel": 1,
+  "nombre": "Elimina el efecto de miedo del objetivo"
+ },
+ "removefire": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Elimina fuego del objetivo.",
+  "efectos": {
+   "anade": 0,
+   "quitar_estado": 1
+  },
+  "familia": "removefire",
+  "icono": "item-powder-removefire",
+  "id": "removefire",
+  "nivel": 1,
+  "nombre": "Elimina fuego del objetivo"
+ },
+ "removepoison": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Elimina veneno del objetivo.",
+  "efectos": {
+   "anade": 0,
+   "quitar_estado": 4
+  },
+  "familia": "removepoison",
+  "icono": "item-powder-removepoison",
+  "id": "removepoison",
+  "nivel": 1,
+  "nombre": "Elimina veneno del objetivo"
+ },
+ "reverseForceDirection": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Invierte la dirección de la fuerza aplicada por la bala.",
+  "efectos": {
+   "fuerza_mod": "ReverseForceDirection"
+  },
+  "familia": "reverseForceDirection",
+  "icono": "item-powder-reverseForceDirection",
+  "id": "reverseForceDirection",
+  "nivel": 1,
+  "nombre": "Pólvora de inversión de fuerza"
+ },
+ "speedAccel-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve más rápido progresivamente.",
+  "efectos": {
+   "acelera": [
+    0.75,
+    2.0
+   ]
+  },
+  "familia": "speedAccel",
+  "icono": "item-powder-speedAccel-1",
+  "id": "speedAccel-1",
+  "nivel": 1,
+  "nombre": "Aceleración"
+ },
+ "speedDecel-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve más despacio progresivamente.",
+  "efectos": {
+   "acelera": [
+    1.25,
+    0.009999999776482582
+   ]
+  },
+  "familia": "speedDecel",
+  "icono": "item-powder-speedDecel-1",
+  "id": "speedDecel-1",
+  "nivel": 1,
+  "nombre": "Desaceleración"
+ },
+ "speedFast-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve más rápido.",
+  "efectos": {
+   "velocidad": 1.2000000476837158
+  },
+  "familia": "speedFast",
+  "icono": "item-powder-speedFast-1",
+  "id": "speedFast-1",
+  "nivel": 1,
+  "nombre": "Velocidad aumentada"
+ },
+ "speedSlow-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve más despacio.",
+  "efectos": {
+   "velocidad": 0.75
+  },
+  "familia": "speedSlow",
+  "icono": "item-powder-speedSlow-1",
+  "id": "speedSlow-1",
+  "nivel": 1,
+  "nombre": "Velocidad de bala reducida I"
+ },
+ "speedSlow-2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve más despacio.",
+  "efectos": {
+   "velocidad": 0.5
+  },
+  "familia": "speedSlow",
+  "icono": "item-powder-speedSlow-2",
+  "id": "speedSlow-2",
+  "nivel": 2,
+  "nombre": "Velocidad de bala reducida II"
+ },
+ "speedSlow-3": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve más despacio.",
+  "efectos": {
+   "velocidad": 0.25
+  },
+  "familia": "speedSlow",
+  "icono": "item-powder-speedSlow-3",
+  "id": "speedSlow-3",
+  "nivel": 3,
+  "nombre": "Velocidad de bala reducida III"
+ },
+ "stasis-on-summoned": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aplica estasis a un objeto invocado por este hechizo.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 3.0,
+     "condicion": 0,
+     "requisito": [
+      {
+       "boolValue": 0,
+       "compare": 4,
+       "floatValue": 0.0,
+       "intEnumValue": 0,
+       "intValue": 0,
+       "name": ""
+      }
+     ],
+     "stat": "estasis"
+    }
+   ]
+  },
+  "familia": "stasis-on-summoned",
+  "icono": "item-powder-stasis-on-summoned",
+  "id": "stasis-on-summoned",
+  "nivel": 1,
+  "nombre": "Pólvora de invocación de estasis"
+ },
+ "strength1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los objetos cautivados infligen un poco más de daño.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.25,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "dano_encantados"
+    }
+   ]
+  },
+  "familia": "strength1",
+  "icono": "item-powder-strength1",
+  "id": "strength1",
+  "nivel": 1,
+  "nombre": "Pólvora de fuerza I"
+ },
+ "strength2": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Los objetos cautivados infligen mucho más daño.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 0.5,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "dano_encantados"
+    }
+   ]
+  },
+  "familia": "strength2",
+  "icono": "item-powder-strength2",
+  "id": "strength2",
+  "nivel": 1,
+  "nombre": "Pólvora de fuerza II"
+ },
+ "summonedEntityDuration-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta el tiempo que dura un objeto invocado.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 5.0,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "tiempo_invocacion"
+    }
+   ]
+  },
+  "familia": "summonedEntityDuration",
+  "icono": "item-powder-summonedEntityDuration-1",
+  "id": "summonedEntityDuration-1",
+  "nivel": 1,
+  "nombre": "Pólvora de duración de invocación"
+ },
+ "summonedEntityHealth-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Aumenta la salud de un objeto invocado.",
+  "efectos": {
+   "stats": [
+    {
+     "cantidad": 1.25,
+     "condicion": 0,
+     "requisito": [],
+     "stat": "vida_invocacion"
+    }
+   ]
+  },
+  "familia": "summonedEntityHealth",
+  "icono": "item-powder-summonedEntityHealth-1",
+  "id": "summonedEntityHealth-1",
+  "nivel": 1,
+  "nombre": "Pólvora de salud de invocación"
+ },
+ "telekinesisArea": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Cualquier objeto impactado por este hechizo vuela hasta el inventario del lanzador.",
+  "efectos": {
+   "fuerza_mod": "TelekinesisArea"
+  },
+  "familia": "telekinesisArea",
+  "icono": "item-powder-telekinesisArea",
+  "id": "telekinesisArea",
+  "nivel": 1,
+  "nombre": "Pólvora de telequinesis"
+ },
+ "trail-cold-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo deja un rastro de escarcha a su paso.",
+  "efectos": {
+   "estela": {
+    "ancho": 2.5
+   },
+   "impacto": [
+    "temperature"
+   ]
+  },
+  "familia": "trail-cold",
+  "icono": "item-powder-trail-cold-1",
+  "id": "trail-cold-1",
+  "nivel": 1,
+  "nombre": "Rastro de escarcha"
+ },
+ "trail-fire-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo deja un rastro de fuego a su paso.",
+  "efectos": {
+   "estela": {
+    "ancho": 2.5
+   },
+   "impacto": [
+    "fire",
+    "temperature"
+   ]
+  },
+  "familia": "trail-fire",
+  "icono": "item-powder-trail-fire-1",
+  "id": "trail-fire-1",
+  "nivel": 1,
+  "nombre": "Rastro de fuego"
+ },
+ "trail-lightning-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo deja un rastro de electricidad a su paso.",
+  "efectos": {
+   "estela": {
+    "ancho": 2.5
+   },
+   "impacto": [
+    "electricityarc"
+   ]
+  },
+  "familia": "trail-lightning",
+  "icono": "item-powder-trail-lightning-1",
+  "id": "trail-lightning-1",
+  "nivel": 1,
+  "nombre": "Rastro eléctrico"
+ },
+ "trail-oil-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo deja un rastro de aceite a su paso.",
+  "efectos": {
+   "estela": {
+    "ancho": 2.5
+   },
+   "impacto": [
+    "oil"
+   ]
+  },
+  "familia": "trail-oil",
+  "icono": "item-powder-trail-oil-1",
+  "id": "trail-oil-1",
+  "nivel": 1,
+  "nombre": "Rastro de aceite"
+ },
+ "trail-order-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo repara las baldosas de suelo y elimina el caos del suelo por el que pasa.",
+  "efectos": {
+   "estela": {
+    "ancho": 0.0
+   },
+   "impacto": [
+    "heal",
+    "life"
+   ]
+  },
+  "familia": "trail-order",
+  "icono": "item-powder-trail-order-1",
+  "id": "trail-order-1",
+  "nivel": 1,
+  "nombre": "Pólvora de rastro de orden"
+ },
+ "trail-poison-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Añade un rastro de veneno.",
+  "efectos": {
+   "estela": {
+    "ancho": 2.5
+   },
+   "impacto": [
+    "poisonliquid"
+   ]
+  },
+  "familia": "trail-poison",
+  "icono": "item-powder-trail-poison-1",
+  "id": "trail-poison-1",
+  "nivel": 1,
+  "nombre": "Rastro de veneno"
+ },
+ "trail-summon-ground-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "Añade un rastro de suelo invocado temporal.",
+  "efectos": {
+   "estela": {
+    "ancho": 2.5
+   },
+   "impacto": [
+    "createground"
+   ]
+  },
+  "familia": "trail-summon-ground",
+  "icono": "item-powder-trail-summon-ground-1",
+  "id": "trail-summon-ground-1",
+  "nivel": 1,
+  "nombre": "Invocar rastro de tierra"
+ },
+ "trail-water-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo deja un rastro de agua a su paso.",
+  "efectos": {
+   "estela": {
+    "ancho": 0.0
+   },
+   "impacto": [
+    "water"
+   ]
+  },
+  "familia": "trail-water",
+  "icono": "item-powder-trail-water-1",
+  "id": "trail-water-1",
+  "nivel": 1,
+  "nombre": "Rastro de agua"
+ },
+ "wave-1": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "El hechizo se mueve en oleadas.",
+  "efectos": {
+   "movimiento": "ondas"
+  },
+  "familia": "wave",
+  "icono": "item-powder-wave-1",
+  "id": "wave-1",
+  "nivel": 1,
+  "nombre": "Serpenteo I"
+ },
+ "wavy": {
+  "cadencia": 0.0,
+  "coste": 1,
+  "desc": "wavy",
+  "efectos": {
+   "movimiento": "ondas"
+  },
+  "familia": "wavy",
+  "icono": "item-powder-wavy",
+  "id": "wavy",
+  "nivel": 1,
+  "nombre": "wavy"
+ }
+}

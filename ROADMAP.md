@@ -51,7 +51,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 
 ## Plan de las próximas versiones
 
-También va en GitHub como hitos e issues (uno por versión).
+El plan completo también está en GitHub: un **hito por versión** y, dentro, **issues por bloque de trabajo con su lista de tareas** (etiquetas: armas, balas, objetos, hud, mapas, enemigos, audio, historia, meta, sistema, estabilidad). Se genera desde `tools/roadmap/plan.json` con `python3 tools/roadmap/publicar.py`; al marcar una versión con ✅ en la tabla, el script cierra su hito.
 
 ## 0.0 en detalle: auditoría (hecha)
 - **Compilación**: Unity **2020.3.48f1**, **Mono**, no IL2CPP.

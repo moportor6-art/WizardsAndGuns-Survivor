@@ -1,0 +1,98 @@
+{
+ "comun_capitulo": [],
+ "versiones": [
+  {"v": "0.1", "titulo": "Prototipo jugable grande + actualizador desde el primer día", "desc": "Primera partida completa de 30 minutos con el Gunmancer, una pistola con tambor que dispara sola y el actualizador por parches ya funcionando.",
+   "issues": [
+    {"t": "Actualizador por parches desde el día 1", "l": ["estabilidad"], "b": ["Autoload del actualizador que carga el parche activo antes que el resto", "Manifiesto en la rama builds con SHA-256, huella nativa y base de APK", "Parches .pck acumulados sobre la APK base (tools/hacer_parche.py)", "Vuelta atrás automática si un parche no arranca dos veces", "Comprobación al iniciar y pestaña Actualizador con progreso y reinicio", "Optimizado con lo aprendido en MagicCraft: aviso de APK nueva solo si cambia el motor"]},
+    {"t": "Extracción del primer tramo", "l": ["sistema"], "b": ["Datos de balas, armas y pólvoras desde los bundles (UnityPy)", "Textos en español desde I2Languages", "Spine 4.1 binario pre-renderizado a hojas de sprites (render.mjs adaptado)", "Enemigos de Frozen Wastes convertidos", "Primer banco FMOD convertido a .ogg"]},
+    {"t": "Gunmancer y pistola automática", "l": ["armas"], "b": ["Gunmancer montado con sus piezas originales (sombrero, túnica, ojos, guantes, botas)", "Animaciones de quieto, andar, disparar, daño y muerte de frente y de espaldas", "Pistola con tambor que dispara sola al enemigo más cercano las balas en orden", "Cadencia, retroceso y recarga originales"]},
+    {"t": "Balas y mejoras", "l": ["balas"], "b": ["20+ balas reales (fuego, frío, rayo, veneno, fuerza) con niveles 1 a 3", "Efectos de estado básicos (quemar, enfriar, electrocutar, envenenar)", "Subida de nivel con 3 opciones: bala, pólvora, recámara extra o encantamiento", "Gemas de EXP y oro"]},
+    {"t": "Enemigos y jefes de Frozen Wastes", "l": ["enemigos"], "b": ["Vulfs, snarls, carroñeros, bárbaros y guardias con su vida y ataques", "Oleadas que crecen con el tiempo", "Élites desde el minuto 5", "Jefes en los minutos 10, 20 y 30", "Pantalla de victoria y derrota con estadísticas"]},
+    {"t": "Primera APK y pruebas", "l": ["estabilidad"], "b": ["Joystick táctil en pantalla horizontal y vertical", "APK firmada (clave fuera del repo público)", "Pruebas automáticas (_test/todas.sh) y bot de balance", "Prueba en Poco F8 Ultra sin tope de FPS"]}]},
+  {"v": "0.2", "titulo": "Arquitectura para miles de proyectiles + editor de HUD + Opciones completas", "desc": "Que el móvil aguante cualquier combo y que el HUD se pueda colocar a gusto.",
+   "issues": [
+    {"t": "Rendimiento", "l": ["estabilidad"], "b": ["balance.json con todos los parámetros", "Pooling de proyectiles y enemigos", "Grid espacial y colisiones por lotes", "Tope de proyectiles global y por arma", "Perfil de rendimiento en Poco F8 Ultra"]},
+    {"t": "Editor de HUD y Opciones", "l": ["hud"], "b": ["Editor de HUD con perfiles horizontal y vertical", "Joystick libre en toda la pantalla", "Opciones con pestañas: Gráficos, Sonido, Guardado y Actualizador", "Límite de FPS, números de daño, sangre y vibración"]}]},
+  {"v": "0.3", "titulo": "Armas completas", "desc": "Todas las armas del original con su tambor, cadencia y recarga.",
+   "issues": [
+    {"t": "Familias de armas", "l": ["armas"], "b": ["Pistola, escopeta, rifle, subfusil y mortero en sus 4 niveles", "Armas especiales (Corona Roja) y armas de jefe", "Datos originales: capacidad del tambor, cadencia, dispersión, retroceso y recarga"]},
+    {"t": "Varias armas y editor de tambor", "l": ["armas", "hud"], "b": ["Varias armas a la vez, cada una con su tambor", "Editor de tambor: arrastrar balas entre recámaras, armas y la mochila", "Auto-cargar balas nuevas en el mejor hueco", "Armas como botín, en cofres y en la tienda"]}]},
+  {"v": "0.4", "titulo": "Balas y pólvoras", "desc": "Las 64 balas y las 89 pólvoras del original con sus elementos y reacciones.",
+   "issues": [
+    {"t": "Balas", "l": ["balas"], "b": ["Fuego, frío y congelación, rayo y chispa, veneno y sus remates (delirio, sepsis, aliento tóxico)", "Fuerza, destrucción, encanto, miedo, calma, vida, reparación y resurrección", "Estasis, aturdimiento, teletransporte, agua y aceite", "Invocaciones: roca, suelo, muro de hielo, esfera de metal y espinas"]},
+    {"t": "Pólvoras y estados", "l": ["balas"], "b": ["Las 89 pólvoras con sus tablas por nivel", "Elementos y reacciones del original (aceite + fuego, agua + rayo, frío + fuerza que rompe)", "Los 173 efectos de estado", "Prueba automática de combos con el tope de seguridad"]}]},
+  {"v": "0.5", "titulo": "Árboles de habilidad de las balas", "desc": "Los 354 nodos del original, uno por familia de bala.",
+   "issues": [
+    {"t": "Árboles de habilidad", "l": ["balas", "meta"], "b": ["Los 354 nodos con sus efectos originales", "Subirlos dentro de la partida y desbloquearlos entre partidas", "Pantalla del árbol con el estilo del original", "Prueba de todos los nodos sin errores"]}]},
+  {"v": "0.6", "titulo": "Objetos", "desc": "Pociones, encantamientos, cofres y la tienda del Armero.",
+   "issues": [
+    {"t": "Pociones y encantamientos", "l": ["objetos"], "b": ["Las 18 pociones con botón (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte)", "Los 43 encantamientos de sombrero, túnica, guantes, botas, amuleto y mochila como mejoras pasivas"]},
+    {"t": "Cofres y tienda", "l": ["objetos"], "b": ["Cofres y objetos de un uso", "Tienda del Armero dentro de la partida con venta y recompra", "Tablas de botín originales (lootTable)"]}]},
+  {"v": "0.7", "titulo": "HUD e interfaz originales de Wizard with a Gun", "desc": "Que se vea como el original.",
+   "issues": [
+    {"t": "HUD e interfaz", "l": ["hud"], "b": ["Barras de vida y del Caos, tambor visible con las balas cargadas", "Iconos de balas, pólvoras y encantamientos con sus descripciones originales", "Barra de jefe", "Pantallas de mejora, pausa, victoria y derrota con su estilo", "Menú principal con margen seguro"]}]},
+  {"v": "0.8", "titulo": "Enemigos", "desc": "Los 63 enemigos del original y los 9 del Caos.",
+   "issues": [
+    {"t": "Enemigos por región", "l": ["enemigos"], "b": ["Frozen Wastes, Barren Sea, The Fell, Imperium y Gunslingers con sus datos y ataques", "Ataques: melé, a distancia, granadas, embestidas, aliento helado", "Comportamientos: manadas, los que huyen, ladrones", "Los 9 del Caos (mite, ojo, babosa, emisario, testigo, acechadores)"]},
+    {"t": "Élites", "l": ["enemigos"], "b": ["Modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros)", "Debilitamiento de jefes si la pelea se alarga"]}]},
+  {"v": "0.9", "titulo": "Mapas originales", "desc": "Las 4 regiones con sus biomas, decorados y eventos.",
+   "issues": [
+    {"t": "Regiones", "l": ["mapas"], "b": ["Frozen Wastes, Barren Sea, The Fell e Imperium con sus tiles y decorados", "Biomas y regiones de worldgen", "Minimapa con flecha al jefe", "Dificultad ★ → ★★★★★"]},
+    {"t": "Eventos del mapa", "l": ["mapas"], "b": ["Carteles de recompensas", "Fallas del Caos", "Fragmentos de mundo y altares de mapa", "Depósitos de recursos"]}]},
+  {"v": "0.10", "titulo": "Audio y efectos originales", "desc": "El sonido y los efectos del original.",
+   "issues": [
+    {"t": "Audio FMOD", "l": ["audio"], "b": ["Los 19 bancos FMOD convertidos a .ogg ligero", "Música de cada región y de jefes", "Sonidos de armas, balas, enemigos, NPC e interfaz"]},
+    {"t": "Efectos", "l": ["audio"], "b": ["Partículas originales de balas e impactos (CFXR)", "Calidad de efectos para móvil"]}]},
+  {"v": "0.11", "titulo": "La Torre y la progresión", "desc": "La base del original entre partidas.",
+   "issues": [
+    {"t": "La Torre", "l": ["meta"], "b": ["Campamento entre partidas", "Estaciones: mesa de carga, mortero, mesa de encantamiento y estación de pociones", "Escanear enemigos y edificios para investigar", "Construir y decorar la Torre (versión ligera)"]},
+    {"t": "Progresión", "l": ["meta"], "b": ["Recursos de la partida", "Logros y desbloqueos", "Tienda permanente"]}]},
+  {"v": "0.12", "titulo": "Guardado, recompensas y desafíos", "desc": "Guardado completo y el tablón de recompensas.",
+   "issues": [
+    {"t": "Guardado", "l": ["estabilidad"], "b": ["3 ranuras, respaldo y exportar/importar", "Guardar y salir a mitad de partida"]},
+    {"t": "Recompensas y desafíos", "l": ["meta"], "b": ["Tablón de recompensas con objetivos, modificadores y botín", "Desafíos con multiplicador", "Misiones por mapa"]}]},
+  {"v": "0.13", "titulo": "Controles avanzados", "desc": "El original es twin-stick: apuntado manual opcional, esquiva y mando.",
+   "issues": [
+    {"t": "Controles", "l": ["hud"], "b": ["Apuntado manual con segundo joystick (opcional)", "Esquiva y carrera con su recarga", "Cambio rápido de arma y botones de pociones", "Vibración", "Mando Bluetooth"]}]},
+  {"v": "0.14", "titulo": "El Caos", "desc": "El reloj y los niveles del Caos del original.",
+   "issues": [
+    {"t": "Reloj y niveles del Caos", "l": ["sistema"], "b": ["Reloj del Caos como tiempo de la partida", "Niveles de dificultad por fragmento", "Fallas de desafío y de emboscada", "Baba del Caos y su resistencia", "Pociones para reducir el Caos"]}]},
+  {"v": "0.15", "titulo": "Jefes originales", "desc": "Los jefes del original con sus fases.",
+   "issues": [
+    {"t": "Jefes", "l": ["enemigos"], "b": ["Mechantress (Isa)", "Orion, el Mago Desquiciado", "Kolanna, la Heredera que Abdicó", "La Cazadora (Talia)", "Man-o-War", "El jefe del Caos y el Caos verdadero", "Qué jefe va en cada región, confirmado con worldgen y las misiones"]},
+    {"t": "Minijefes", "l": ["enemigos"], "b": ["Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb y Gallows", "Constructos y Mechana oscuros, Gunslingers jefe", "Jefes de evento del Caos (Testigo y Ojo)"]}]},
+  {"v": "0.16", "titulo": "NPC e historia", "desc": "Los aliados, las misiones y los diálogos del original con cinemáticas.",
+   "issues": [
+    {"t": "NPC y misiones", "l": ["historia"], "b": ["Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby, Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar", "Las 16 misiones", "Los 141 diálogos en español"]},
+    {"t": "Cinemáticas y finales", "l": ["historia"], "b": ["Cinemáticas con botón Saltar y opción solo la primera vez", "Jefes encantables con la bala de Encanto", "Finales bueno y malo"]}]},
+  {"v": "0.17", "titulo": "Libros y enciclopedia", "desc": "Los libros y la wiki del original.",
+   "issues": [
+    {"t": "Enciclopedia", "l": ["meta"], "b": ["Los 58 libros (alquimista, mago, nigromante, hechicero, brujo)", "Wiki interna: enemigos, jefes, aliados, edificios y Caos", "Porcentaje descubierto y bonos"]}]},
+  {"v": "0.18", "titulo": "Todo el contenido restante", "desc": "Lo que falte tras comparar con el original.",
+   "issues": [
+    {"t": "Contenido restante", "l": ["sistema"], "b": ["Balas y pólvoras raras", "Recetas especiales y objetos de procesado (vitae, cobalto, carbón)", "Armas de jefe y eventos que falten"]}]},
+  {"v": "0.19", "titulo": "Modo Sin Fin", "desc": "Oleadas del Caos sin fin.",
+   "issues": [
+    {"t": "Sin Fin", "l": ["sistema"], "b": ["Oleadas con los grupos del original (chaos-entitytable)", "Jefe cada 5 oleadas", "Récord y ranking local"]}]},
+  {"v": "1.0", "titulo": "Versión estable", "desc": "El juego completo en orden, el final y el balance.",
+   "issues": [
+    {"t": "Contenido final", "l": ["sistema"], "b": ["Las 4 regiones en orden con la Torre entre medias", "El Oculus y el combate final del original"]},
+    {"t": "Versión estable", "l": ["estabilidad"], "b": ["Balance revisado con el bot (jefes de 20 a 90 s)", "Pruebas automáticas sin fallos"]}]},
+  {"v": "1.1", "titulo": "Modo clásico", "desc": "El original twin-stick por regiones.",
+   "issues": [
+    {"t": "Modo clásico", "l": ["sistema"], "b": ["Explorar las regiones, recoger y construir", "Volver a la Torre antes de que el Caos acabe con el mundo", "Con las armas y balas del survivor"]}]},
+  {"v": "1.2", "titulo": "Contenido extra del cliente", "desc": "Los DLC, colaboraciones y glamours que trae el juego.",
+   "issues": [
+    {"t": "DLC y colaboraciones", "l": ["meta"], "b": ["Cult of the Lamb, Don't Starve, Invierno", "Twitch 2023 y 2024, Bounty of Guns", "Gunmancer de lanzamiento y pack de reserva"]},
+    {"t": "Glamours", "l": ["meta"], "b": ["Los 274 glamours (sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas)"]}]},
+  {"v": "2.0", "titulo": "Juego completo en Android", "desc": "Revisión de 0 a 100 contra el original.",
+   "issues": [
+    {"t": "Revisión completa", "l": ["estabilidad"], "b": ["Comparar todo el contenido con el original y añadir lo que falte", "Todos los logros", "Enciclopedia al 100 %", "Modo libre"]}]},
+  {"v": "2.1", "titulo": "Port a PC (Windows)", "desc": "Al final del desarrollo.",
+   "issues": [
+    {"t": "PC", "l": ["sistema"], "b": ["Teclado y ratón, con apuntado con el ratón como el original", "Mando, pantalla completa y resoluciones", "Opciones gráficas de PC y perfil de HUD de PC", "Mismo actualizador", "Progreso compartido con Android (exportar/importar)"]}]},
+  {"v": "2.2", "titulo": "Crossover con MagicCraft Survivors", "desc": "Los dos ports se visitan.",
+   "issues": [
+    {"t": "Crossover", "l": ["sistema"], "b": ["El Gunmancer jugable en MagicCraft Survivors (armas como varitas especiales, balas como hechizos)", "El mago de Magicraft jugable aquí (varitas como armas especiales)", "Una región de cada juego como mapa extra", "Mismo actualizador"]}]}
+ ]
+}

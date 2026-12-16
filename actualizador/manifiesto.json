@@ -1,0 +1,15 @@
+{
+ "version": "0.1",
+ "base_apk": "0.1",
+ "nativo": "4.3-stable (official)|p1",
+ "fecha": "2026-12-16",
+ "notas": "0.1: prototipo jugable en el Imperium",
+ "parche": null,
+ "apk": {
+  "version": "0.1",
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/apk/WizardsAndGuns-Survivor-0.1.apk"
+ },
+ "windows": {
+  "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
+ }
+}

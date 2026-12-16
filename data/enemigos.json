@@ -1,0 +1,350 @@
+{
+ "enemigos": {
+  "aojato": {
+   "aceleracion": 90.0,
+   "dano_ataque": 60,
+   "entidad": "imperium-jynx-T01",
+   "escala": 0.75,
+   "exp": 1,
+   "ia": "cuerpo",
+   "nombre": "Aojato",
+   "oro": 1,
+   "radio": 18,
+   "sprite": "jynx",
+   "termino": "Name/NPC/Jynx",
+   "velocidad": 120,
+   "vida": 150
+  },
+  "cabricornio": {
+   "aceleracion": 60.0,
+   "cada": 4.0,
+   "dano_ataque": 150,
+   "entidad": "imperium-billycorn-T04",
+   "escala": 0.8,
+   "exp": 4,
+   "ia": "embestida",
+   "nombre": "Cabricornio",
+   "oro": 4,
+   "radio": 28,
+   "sprite": "billycorn",
+   "termino": "Name/NPC/Billycorn",
+   "velocidad": 80,
+   "vida": 700
+  },
+  "constructora": {
+   "aceleracion": 110.0,
+   "area": 110,
+   "ataque_entidad": "construct-ground-pound-impacts",
+   "cada": 4.5,
+   "dano_ataque": 35.0,
+   "entidad": "imperium-mechanaConstruct-T05",
+   "escala": 0.72,
+   "exp": 8,
+   "ia": "golpe",
+   "nombre": "Mecana constructora",
+   "oro": 6,
+   "radio": 40,
+   "sprite": "constructo",
+   "termino": "Name/NPC/ConstructMechana",
+   "velocidad": 55,
+   "vida": 1725
+  },
+  "cria_cabricornio": {
+   "aceleracion": 90.0,
+   "dano_ataque": 50,
+   "entidad": "imperium-billycornKid-T02",
+   "escala": 0.75,
+   "exp": 1,
+   "ia": "cuerpo",
+   "nombre": "Cría de cabricornio",
+   "oro": 1,
+   "radio": 16,
+   "sprite": "billycorn_kid",
+   "termino": "Name/NPC/BillycornKid",
+   "velocidad": 150,
+   "vida": 150
+  },
+  "mecaguardian": {
+   "aceleracion": 80.0,
+   "ataque_entidad": "attack-mechLander-shoot1",
+   "bala_vel": 240,
+   "cada": 4.0,
+   "dano_ataque": 50.0,
+   "distancia": 280,
+   "entidad": "imperium-mechLander-T04",
+   "escala": 0.82,
+   "exp": 3,
+   "ia": "tirador",
+   "nombre": "Mecaguardián",
+   "oro": 3,
+   "radio": 26,
+   "rafaga": 3,
+   "sprite": "mechlander",
+   "termino": "Name/NPC/Mechlander",
+   "velocidad": 70,
+   "vida": 1000
+  },
+  "mecaguardian_endeble": {
+   "aceleracion": 80.0,
+   "ataque_entidad": "attack-mechLander-shoot1",
+   "bala_vel": 220,
+   "cada": 4.8,
+   "dano_ataque": 50.0,
+   "distancia": 260,
+   "entidad": "imperium-mechLanderWeak-T02",
+   "escala": 0.7,
+   "exp": 2,
+   "ia": "tirador",
+   "nombre": "Mecaguardián endeble",
+   "oro": 2,
+   "radio": 24,
+   "rafaga": 2,
+   "sprite": "mechlander",
+   "termino": "Name/NPC/ShabbyMechlander",
+   "velocidad": 60,
+   "vida": 516
+  },
+  "mecana": {
+   "aceleracion": 80.0,
+   "ataque_entidad": "attack-lilMechana-shoot1",
+   "bala_vel": 190,
+   "cada": 4.5,
+   "dano_ataque": 75.0,
+   "distancia": 230,
+   "entidad": "imperium-lilMechana-T01",
+   "escala": 0.8,
+   "exp": 1,
+   "ia": "tirador",
+   "nombre": "Pequeña mecana",
+   "oro": 1,
+   "radio": 16,
+   "sprite": "mechana",
+   "termino": "Name/NPC/LittleMechana",
+   "velocidad": 70,
+   "vida": 281
+  },
+  "saqueador": {
+   "aceleracion": 90.0,
+   "ataque_entidad": "attack-scavenger-shoot1",
+   "bala_vel": 220,
+   "cada": 4.6,
+   "dano_ataque": 100.0,
+   "distancia": 280,
+   "entidad": "imperium-scavenger-T02",
+   "escala": 0.7,
+   "exp": 2,
+   "ia": "lanzador",
+   "nombre": "Saqueador",
+   "oro": 3,
+   "radio": 22,
+   "sprite": "carronero",
+   "termino": "Name/NPC/Scavenger",
+   "velocidad": 95,
+   "vida": 338
+  },
+  "torreta": {
+   "aceleracion": 80.0,
+   "ataque_entidad": "attack-mechanaTurret-shoot1",
+   "bala_vel": 200,
+   "cada": 3.4,
+   "dano_ataque": 75.0,
+   "entidad": "imperium-mechanaTurret-T01",
+   "escala": 0.75,
+   "exp": 3,
+   "ia": "torreta",
+   "nombre": "Mecana",
+   "oro": 3,
+   "radio": 20,
+   "rafaga": 3,
+   "sprite": "torreta",
+   "termino": "Name/NPC/Mechana",
+   "velocidad": 0,
+   "vida": 225
+  }
+ },
+ "jefes": [
+  {
+   "aceleracion": 90.0,
+   "base": "aojato",
+   "dano_ataque": 100,
+   "entidad": "imperium-jynx-T02-BOSS",
+   "escala": 1.4,
+   "exp": 1,
+   "ia": "jefe_aojato",
+   "minuto": 10,
+   "nombre": "Madre de todos los aojatos",
+   "oro": 1,
+   "radio": 34,
+   "sprite": "jynx_sable",
+   "termino": "Name/NPC/JynxMother",
+   "velocidad": 140,
+   "vida": 400
+  },
+  {
+   "aceleracion": 90.0,
+   "ataque_entidad": "attack-scavenger-shoot1",
+   "bala_vel": 220,
+   "base": "saqueador",
+   "cada": 4.6,
+   "dano_ataque": 100.0,
+   "distancia": 280,
+   "elite": true,
+   "entidad": "imperium-scavenger-T04-gangBoss",
+   "escala": 1.05,
+   "exp": 2,
+   "ia": "lanzador",
+   "minuto": 15,
+   "nombre": "Saqueador",
+   "oro": 3,
+   "radio": 30,
+   "sprite": "carronero",
+   "termino": "Name/NPC/GangbossScavenger",
+   "velocidad": 95,
+   "vida": 2625
+  },
+  {
+   "aceleracion": 60.0,
+   "base": "cabricornio",
+   "cada": 4.0,
+   "dano_ataque": 200,
+   "entidad": "imperium-billycorn-T5-BOSS-Bill",
+   "escala": 1.0,
+   "exp": 4,
+   "ia": "jefe_bill",
+   "minuto": 20,
+   "nombre": "Bill",
+   "oro": 4,
+   "radio": 40,
+   "sprite": "billycorn_rey",
+   "termino": "Name/NPC/Billycorn",
+   "velocidad": 90,
+   "vida": 1750
+  },
+  {
+   "aceleracion": 80.0,
+   "ataque_entidad": "attack-lilMechana-shoot1-darkMechana",
+   "bala_vel": 190,
+   "base": "mecana",
+   "cada": 4.5,
+   "dano_ataque": 200.0,
+   "distancia": 230,
+   "elite": true,
+   "entidad": "imperium-lilMechana-T05-BOSS-darkMechana",
+   "escala": 1.4,
+   "exp": 1,
+   "ia": "tirador",
+   "minuto": 25,
+   "nombre": "Mecana de la archimaga",
+   "oro": 1,
+   "radio": 26,
+   "sprite": "mechana",
+   "termino": "Name/NPC/ArchmagesMechana",
+   "tinte": "6a4cff",
+   "velocidad": 70,
+   "vida": 2200
+  },
+  {
+   "aceleracion": 80.0,
+   "ataque_entidad": "attack-mechantress-shoot1",
+   "bala_vel": 190,
+   "base": "mecana",
+   "cada": 4.5,
+   "dano_ataque": 100.0,
+   "distancia": 230,
+   "entidad": "boss-mechantress",
+   "escala": 1.0,
+   "exp": 1,
+   "final": true,
+   "ia": "jefe_mecantadora",
+   "minuto": 30,
+   "mult_vida": 0.55,
+   "nombre": "La Mecantadora",
+   "oro": 1,
+   "radio": 46,
+   "sprite": "mechantress",
+   "termino": "Name/NPC/Mechantress",
+   "velocidad": 95,
+   "vida": 4812
+  }
+ ],
+ "jugador_vida": 1000,
+ "oleadas": [
+  {
+   "cada": 2.0,
+   "desde": 0,
+   "grupo": 2,
+   "hasta": 30,
+   "tipos": {
+    "aojato": 3,
+    "mecana": 1
+   }
+  },
+  {
+   "cada": 5.0,
+   "desde": 3,
+   "grupo": 1,
+   "hasta": 30,
+   "tipos": {
+    "mecaguardian_endeble": 1
+   }
+  },
+  {
+   "cada": 3.0,
+   "desde": 5,
+   "grupo": 4,
+   "hasta": 30,
+   "tipos": {
+    "aojato": 1,
+    "cria_cabricornio": 2
+   }
+  },
+  {
+   "cada": 14.0,
+   "desde": 6,
+   "grupo": 1,
+   "hasta": 30,
+   "tipos": {
+    "torreta": 1
+   }
+  },
+  {
+   "cada": 4.0,
+   "desde": 8,
+   "grupo": 1,
+   "hasta": 30,
+   "tipos": {
+    "mecaguardian": 1,
+    "saqueador": 1
+   }
+  },
+  {
+   "cada": 6.0,
+   "desde": 12,
+   "grupo": 1,
+   "hasta": 30,
+   "tipos": {
+    "cabricornio": 1
+   }
+  },
+  {
+   "cada": 12.0,
+   "desde": 16,
+   "grupo": 1,
+   "hasta": 30,
+   "tipos": {
+    "constructora": 1
+   }
+  },
+  {
+   "cada": 1.0,
+   "desde": 22,
+   "grupo": 3,
+   "hasta": 30,
+   "tipos": {
+    "aojato": 2,
+    "cria_cabricornio": 2,
+    "mecana": 2
+   }
+  }
+ ]
+}

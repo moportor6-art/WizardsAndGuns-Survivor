@@ -1,0 +1,1774 @@
+{
+ "calm-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que reduce la agresividad de los enemigos para que no quieran luchar contigo.",
+  "efectos": {
+   "calma": {
+    "cantidad": 66.0,
+    "frames": 600
+   }
+  },
+  "familia": "calm",
+  "hechizo": "primary-calm-1-0",
+  "icono": "item-bullet-calm-1",
+  "id": "calm-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala tranquilizadora",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "charm-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+  "efectos": {
+   "encanto": {
+    "max": 1
+   }
+  },
+  "familia": "charm",
+  "hechizo": "primary-charm-1-0",
+  "icono": "item-bullet-charm-1",
+  "id": "charm-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala cautivadora I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "charm-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+  "efectos": {
+   "encanto": {
+    "max": 1
+   }
+  },
+  "familia": "charm",
+  "hechizo": "primary-charm-2-0",
+  "icono": "item-bullet-charm-2",
+  "id": "charm-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala cautivadora II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "charm-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+  "efectos": {
+   "encanto": {
+    "max": 1
+   }
+  },
+  "familia": "charm",
+  "hechizo": "primary-charm-3-0",
+  "icono": "item-bullet-charm-3",
+  "id": "charm-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala cautivadora III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "charm-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+  "efectos": {
+   "encanto": {
+    "max": 1
+   }
+  },
+  "familia": "charm",
+  "hechizo": "primary-charm-4-0",
+  "icono": "item-bullet-charm-4",
+  "id": "charm-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala cautivadora IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "charm-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+  "efectos": {
+   "encanto": {
+    "max": 1
+   }
+  },
+  "familia": "charm",
+  "hechizo": "primary-charm-5-0",
+  "icono": "item-bullet-charm-5",
+  "id": "charm-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala cautivadora V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "cold-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 50.0,
+  "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+  "efectos": {
+   "temperatura": {
+    "maximo": -9.899999618530273,
+    "potencia": -3.0
+   }
+  },
+  "familia": "cold",
+  "hechizo": "primary-cold-1-0",
+  "icono": "item-bullet-cold-1",
+  "id": "cold-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de frío I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "cold-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 70.0,
+  "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+  "efectos": {
+   "temperatura": {
+    "maximo": -19.899999618530273,
+    "potencia": -13.0
+   }
+  },
+  "familia": "cold",
+  "hechizo": "primary-cold-2-0",
+  "icono": "item-bullet-cold-2",
+  "id": "cold-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala de frío II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "cold-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 90.0,
+  "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+  "efectos": {
+   "temperatura": {
+    "maximo": -29.899999618530273,
+    "potencia": -23.0
+   }
+  },
+  "familia": "cold",
+  "hechizo": "primary-cold-3-0",
+  "icono": "item-bullet-cold-3",
+  "id": "cold-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala de frío III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "cold-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 110.0,
+  "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+  "efectos": {
+   "temperatura": {
+    "maximo": -39.900001525878906,
+    "potencia": -33.0
+   }
+  },
+  "familia": "cold",
+  "hechizo": "primary-cold-4-0",
+  "icono": "item-bullet-cold-4",
+  "id": "cold-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala de frío IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "cold-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 130.0,
+  "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+  "efectos": {
+   "temperatura": {
+    "maximo": -49.900001525878906,
+    "potencia": -43.0
+   }
+  },
+  "familia": "cold",
+  "hechizo": "primary-cold-5-0",
+  "icono": "item-bullet-cold-5",
+  "id": "cold-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala de frío V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "damage-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 30.0,
+  "desc": "Una bala que daña de manera directa a lo que impacta.",
+  "efectos": {},
+  "familia": "damage",
+  "hechizo": "primary-damage-1",
+  "icono": "item-bullet-damage-1",
+  "id": "damage-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de destrucción I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "damage-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 64.0,
+  "desc": "Una bala que daña de manera directa a lo que impacta.",
+  "efectos": {},
+  "familia": "damage",
+  "hechizo": "primary-damage-2",
+  "icono": "item-bullet-damage-2",
+  "id": "damage-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala de destrucción II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "damage-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 98.0,
+  "desc": "Una bala que daña de manera directa a lo que impacta.",
+  "efectos": {},
+  "familia": "damage",
+  "hechizo": "primary-damage-3",
+  "icono": "item-bullet-damage-3",
+  "id": "damage-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala de destrucción III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "damage-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 132.0,
+  "desc": "Una bala que daña de manera directa a lo que impacta.",
+  "efectos": {},
+  "familia": "damage",
+  "hechizo": "primary-damage-4",
+  "icono": "item-bullet-damage-4",
+  "id": "damage-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala de destrucción IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "damage-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 166.0,
+  "desc": "Una bala que daña de manera directa a lo que impacta.",
+  "efectos": {},
+  "familia": "damage",
+  "hechizo": "primary-damage-5",
+  "icono": "item-bullet-damage-5",
+  "id": "damage-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala de destrucción V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "fear-1": {
+  "cadencia": 2.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Un hechizo que provoca que las criaturas sientan miedo y huyan.",
+  "efectos": {
+   "miedo": {
+    "frames": 105
+   }
+  },
+  "familia": "fear",
+  "hechizo": "primary-fear-1-0",
+  "icono": "item-bullet-fear-1",
+  "id": "fear-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala aterradora",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "fire-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 30.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 2.0,
+    "nivel": 1
+   },
+   "temperatura": {
+    "maximo": 10.0,
+    "potencia": 5.0
+   }
+  },
+  "familia": "fire",
+  "hechizo": "spellPrimary-fire-1-0",
+  "icono": "item-bullet-fire-1",
+  "id": "fire-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala ardiente I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "fire-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 42.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 2.0,
+    "nivel": 2
+   },
+   "temperatura": {
+    "maximo": 20.0,
+    "potencia": 5.0
+   }
+  },
+  "familia": "fire",
+  "hechizo": "spellPrimary-fire-2-0",
+  "icono": "item-bullet-fire-2",
+  "id": "fire-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala ardiente II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "fire-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 54.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 2.0,
+    "nivel": 3
+   },
+   "temperatura": {
+    "maximo": 30.0,
+    "potencia": 5.0
+   }
+  },
+  "familia": "fire",
+  "hechizo": "spellPrimary-fire-3-0",
+  "icono": "item-bullet-fire-3",
+  "id": "fire-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala ardiente III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "fire-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 66.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 2.0,
+    "nivel": 4
+   },
+   "temperatura": {
+    "maximo": 40.0,
+    "potencia": 5.0
+   }
+  },
+  "familia": "fire",
+  "hechizo": "spellPrimary-fire-4-0",
+  "icono": "item-bullet-fire-4",
+  "id": "fire-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala ardiente IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "fire-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 78.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 2.0,
+    "nivel": 5
+   },
+   "temperatura": {
+    "maximo": 50.0,
+    "potencia": 5.0
+   }
+  },
+  "familia": "fire",
+  "hechizo": "spellPrimary-fire-5-0",
+  "icono": "item-bullet-fire-5",
+  "id": "fire-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala ardiente V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "force-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 60.0,
+  "desc": "Una bala que empuja a lo que impacta.",
+  "efectos": {
+   "fuerza": {
+    "velocidad": 25.0
+   }
+  },
+  "familia": "force",
+  "hechizo": "primary-force-1-0",
+  "icono": "item-bullet-force-1",
+  "id": "force-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de fuerza I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "force-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 84.0,
+  "desc": "Una bala que empuja a lo que impacta.",
+  "efectos": {
+   "fuerza": {
+    "velocidad": 27.5
+   }
+  },
+  "familia": "force",
+  "hechizo": "primary-force-2-0",
+  "icono": "item-bullet-force-2",
+  "id": "force-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala de fuerza II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "force-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 108.0,
+  "desc": "Una bala que empuja a lo que impacta.",
+  "efectos": {
+   "fuerza": {
+    "velocidad": 30.0
+   }
+  },
+  "familia": "force",
+  "hechizo": "primary-force-3-0",
+  "icono": "item-bullet-force-3",
+  "id": "force-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala de fuerza III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "force-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 132.0,
+  "desc": "Una bala que empuja a lo que impacta.",
+  "efectos": {
+   "fuerza": {
+    "velocidad": 32.5
+   }
+  },
+  "familia": "force",
+  "hechizo": "primary-force-4-0",
+  "icono": "item-bullet-force-4",
+  "id": "force-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala de fuerza IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "force-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 156.0,
+  "desc": "Una bala que empuja a lo que impacta.",
+  "efectos": {
+   "fuerza": {
+    "velocidad": 35.0
+   }
+  },
+  "familia": "force",
+  "hechizo": "primary-force-5-0",
+  "icono": "item-bullet-force-5",
+  "id": "force-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala de fuerza V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "freeze": {
+  "cadencia": 3.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que congela lo que impacta y lo convierte en un bloque de hielo. ¡Rompe el bloque de hielo para infligir un daño descomunal y soltar hielo! Los objetos fríos y mojados permanecen congelados por más tiempo.",
+  "efectos": {
+   "congelar": {
+    "esquirlas": 3,
+    "frames": 180,
+    "rotura": 50.0
+   }
+  },
+  "familia": "freeze",
+  "hechizo": "primary-freeze-1-0",
+  "icono": "item-bullet-freeze",
+  "id": "freeze",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala congeladora",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "gun-fire-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 66.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 0.5,
+    "nivel": 1
+   },
+   "temperatura": {
+    "maximo": 0.0,
+    "potencia": 0.0
+   }
+  },
+  "familia": "gun-fire",
+  "hechizo": "spellPrimary-gun-fire-4",
+  "icono": "item-bullet-gun-fire-4",
+  "id": "gun-fire-4",
+  "mult_critico": 2.0,
+  "nivel": 4,
+  "nombre": "Bala ardiente IV",
+  "perfora": 0,
+  "tamano": 1.0,
+  "tiros_max": 100,
+  "velocidad": 10.0
+ },
+ "gun-fire-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 78.0,
+  "desc": "Una bala que prende fuego a lo que impacta.",
+  "efectos": {
+   "fuego": {
+    "cantidad": 0.5,
+    "nivel": 1
+   },
+   "temperatura": {
+    "maximo": 0.0,
+    "potencia": 0.0
+   }
+  },
+  "familia": "gun-fire",
+  "hechizo": "spellPrimary-gun-fire-5",
+  "icono": "item-bullet-gun-fire-5",
+  "id": "gun-fire-5",
+  "mult_critico": 2.0,
+  "nivel": 5,
+  "nombre": "Bala ardiente V",
+  "perfora": 0,
+  "tamano": 1.0,
+  "tiros_max": 100,
+  "velocidad": 10.0
+ },
+ "life": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cura a lo que impacta. Funciona con criaturas, mecanas y plantas.",
+  "efectos": {
+   "curar": {
+    "cantidad": 50.0,
+    "tipo": 1
+   }
+  },
+  "familia": "life",
+  "hechizo": "spellPrimary-life-1-0",
+  "icono": "item-bullet-life",
+  "id": "life",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala curativa",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "lightning-1": {
+  "cadencia": 22.5,
+  "coste": 1,
+  "critico": 0.20000000298023224,
+  "dano": 0.0,
+  "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+  "efectos": {
+   "arco": {
+    "dano": 162.5,
+    "distancia": 0.009999999776482582,
+    "mojado": 2.0,
+    "saltos": 0
+   }
+  },
+  "familia": "lightning",
+  "hechizo": "primary-lightning-1-0",
+  "icono": "item-bullet-lightning-1",
+  "id": "lightning-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de relámpago I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "lightning-2": {
+  "cadencia": 22.5,
+  "coste": 1,
+  "critico": 0.20000000298023224,
+  "dano": 0.0,
+  "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+  "efectos": {
+   "arco": {
+    "dano": 227.5,
+    "distancia": 0.009999999776482582,
+    "mojado": 2.0,
+    "saltos": 0
+   }
+  },
+  "familia": "lightning",
+  "hechizo": "primary-lightning-2-0",
+  "icono": "item-bullet-lightning-2",
+  "id": "lightning-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala de relámpago II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "lightning-3": {
+  "cadencia": 22.5,
+  "coste": 1,
+  "critico": 0.20000000298023224,
+  "dano": 0.0,
+  "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+  "efectos": {
+   "arco": {
+    "dano": 292.50000000000006,
+    "distancia": 0.009999999776482582,
+    "mojado": 2.0,
+    "saltos": 0
+   }
+  },
+  "familia": "lightning",
+  "hechizo": "primary-lightning-3-0",
+  "icono": "item-bullet-lightning-3",
+  "id": "lightning-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala de relámpago III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "lightning-4": {
+  "cadencia": 22.5,
+  "coste": 1,
+  "critico": 0.20000000298023224,
+  "dano": 0.0,
+  "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+  "efectos": {
+   "arco": {
+    "dano": 357.50000000000006,
+    "distancia": 0.009999999776482582,
+    "mojado": 2.0,
+    "saltos": 0
+   }
+  },
+  "familia": "lightning",
+  "hechizo": "primary-lightning-4-0",
+  "icono": "item-bullet-lightning-4",
+  "id": "lightning-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala de relámpago IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "lightning-5": {
+  "cadencia": 22.5,
+  "coste": 1,
+  "critico": 0.20000000298023224,
+  "dano": 0.0,
+  "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+  "efectos": {
+   "arco": {
+    "dano": 422.5,
+    "distancia": 0.009999999776482582,
+    "mojado": 2.0,
+    "saltos": 0
+   }
+  },
+  "familia": "lightning",
+  "hechizo": "primary-lightning-5-0",
+  "icono": "item-bullet-lightning-5",
+  "id": "lightning-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala de relámpago V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "oil-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que cubre de aceite inflamable a lo que impacta.",
+  "efectos": {
+   "aceite": {
+    "potencia": 3.0
+   }
+  },
+  "familia": "oil",
+  "hechizo": "primary-oil-1",
+  "icono": "item-bullet-oil-1",
+  "id": "oil-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala aceitosa",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 15.0,
+  "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+  "efectos": {
+   "charco_veneno": {
+    "potencia": 3.0
+   },
+   "veneno": {
+    "max": 10,
+    "pilas": 1
+   }
+  },
+  "familia": "poison",
+  "hechizo": "primary-poison-1-0",
+  "icono": "item-bullet-poison-1",
+  "id": "poison-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala venenosa I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 21.0,
+  "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+  "efectos": {
+   "charco_veneno": {
+    "potencia": 13.0
+   },
+   "veneno": {
+    "max": 20,
+    "pilas": 1
+   }
+  },
+  "familia": "poison",
+  "hechizo": "primary-poison-2-0",
+  "icono": "item-bullet-poison-2",
+  "id": "poison-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala venenosa II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 27.0,
+  "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+  "efectos": {
+   "charco_veneno": {
+    "potencia": 23.0
+   },
+   "veneno": {
+    "max": 35,
+    "pilas": 1
+   }
+  },
+  "familia": "poison",
+  "hechizo": "primary-poison-3-0",
+  "icono": "item-bullet-poison-3",
+  "id": "poison-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala venenosa III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 33.0,
+  "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+  "efectos": {
+   "charco_veneno": {
+    "potencia": 33.0
+   },
+   "veneno": {
+    "max": 50,
+    "pilas": 1
+   }
+  },
+  "familia": "poison",
+  "hechizo": "primary-poison-4-0",
+  "icono": "item-bullet-poison-4",
+  "id": "poison-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala venenosa IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 39.0,
+  "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+  "efectos": {
+   "charco_veneno": {
+    "potencia": 43.0
+   },
+   "veneno": {
+    "max": 70,
+    "pilas": 1
+   }
+  },
+  "familia": "poison",
+  "hechizo": "primary-poison-5-0",
+  "icono": "item-bullet-poison-5",
+  "id": "poison-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala venenosa V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-finisher-delirium-1": {
+  "cadencia": 15.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que consume dosis de veneno de un objetivo y lo aturde en base a las dosis consumidas.",
+  "efectos": {
+   "remate_veneno": {
+    "cantidad": 0.15000000596046448,
+    "tipo": 1
+   }
+  },
+  "familia": "poison-finisher-delirium",
+  "hechizo": "primary-finisher-delirium-1",
+  "icono": "item-bullet-poison-finisher-delirium-1",
+  "id": "poison-finisher-delirium-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala del delirio",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-finisher-sepsis-1": {
+  "cadencia": 10.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que consume todas las dosis de veneno de un objetivo y le inflige daño en base a las dosis consumidas.",
+  "efectos": {
+   "remate_veneno": {
+    "cantidad": 12.5,
+    "tipo": 0
+   }
+  },
+  "familia": "poison-finisher-sepsis",
+  "hechizo": "primary-finisher-sepsis-1",
+  "icono": "item-bullet-poison-finisher-sepsis-1",
+  "id": "poison-finisher-sepsis-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala infecciosa",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "poison-finisher-toxicbreath-1": {
+  "cadencia": 10.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que consume dosis de veneno de un objetivo y emite gas venenoso desde el objetivo en base a las dosis consumidas.",
+  "efectos": {
+   "remate_veneno": {
+    "cantidad": 0.33000001311302185,
+    "tipo": 2
+   }
+  },
+  "familia": "poison-finisher-toxicbreath",
+  "hechizo": "primary-finisher-toxicbreath-1",
+  "icono": "item-bullet-poison-finisher-toxicbreath-1",
+  "id": "poison-finisher-toxicbreath-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de aliento tóxico",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "repair": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 50.0,
+  "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+  "efectos": {
+   "curar": {
+    "cantidad": 72.0,
+    "tipo": 2
+   }
+  },
+  "familia": "repair",
+  "hechizo": "spellPrimary-repair",
+  "icono": "item-bullet-repair",
+  "id": "repair",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de orden I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "repair-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 72.0,
+  "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+  "efectos": {
+   "curar": {
+    "cantidad": 72.0,
+    "tipo": 2
+   }
+  },
+  "familia": "repair",
+  "hechizo": "spellPrimary-repair-1-0",
+  "icono": "item-bullet-repair-1",
+  "id": "repair-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de orden I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "repair-2": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 100.8,
+  "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+  "efectos": {
+   "curar": {
+    "cantidad": 100.79999963378906,
+    "tipo": 2
+   }
+  },
+  "familia": "repair",
+  "hechizo": "spellPrimary-repair-2-0",
+  "icono": "item-bullet-repair-2",
+  "id": "repair-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala de orden II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "repair-3": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 129.6,
+  "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+  "efectos": {
+   "curar": {
+    "cantidad": 129.59999981689452,
+    "tipo": 2
+   }
+  },
+  "familia": "repair",
+  "hechizo": "spellPrimary-repair-3-0",
+  "icono": "item-bullet-repair-3",
+  "id": "repair-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala de orden III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "repair-4": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 158.4,
+  "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+  "efectos": {
+   "curar": {
+    "cantidad": 158.40000018310548,
+    "tipo": 2
+   }
+  },
+  "familia": "repair",
+  "hechizo": "spellPrimary-repair-4-0",
+  "icono": "item-bullet-repair-4",
+  "id": "repair-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala de orden IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "repair-5": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 187.2,
+  "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+  "efectos": {
+   "curar": {
+    "cantidad": 187.20000036621096,
+    "tipo": 2
+   }
+  },
+  "familia": "repair",
+  "hechizo": "spellPrimary-repair-5-0",
+  "icono": "item-bullet-repair-5",
+  "id": "repair-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala de orden V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "resurrection-1": {
+  "cadencia": 40.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Revive a un compañero caído con una pequeña cantidad de salud.",
+  "efectos": {
+   "resucitar": {
+    "vida": 0.25
+   }
+  },
+  "familia": "resurrection",
+  "hechizo": "spellPrimary-resurrection-1",
+  "icono": "item-bullet-resurrection-1",
+  "id": "resurrection-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de reanimación I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "resurrection-2": {
+  "cadencia": 40.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Revive a un compañero caído y le aplica una curación moderada.",
+  "efectos": {
+   "resucitar": {
+    "vida": 0.5
+   }
+  },
+  "familia": "resurrection",
+  "hechizo": "spellPrimary-resurrection-2",
+  "icono": "item-bullet-resurrection-2",
+  "id": "resurrection-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala de reanimación II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "shocker-1": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 44.0,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "shocker",
+  "hechizo": "primary-gun-shocker-1",
+  "icono": "item-bullet-shocker-1",
+  "id": "shocker-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala electrificante I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "shocker-2": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 61.60000018310548,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "shocker",
+  "hechizo": "primary-gun-shocker-2",
+  "icono": "item-bullet-shocker-2",
+  "id": "shocker-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala electrificante I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "shocker-3": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 79.20000009155274,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "shocker",
+  "hechizo": "primary-gun-shocker-3",
+  "icono": "item-bullet-shocker-3",
+  "id": "shocker-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala electrificante I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "shocker-4": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 96.79999990844728,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "shocker",
+  "hechizo": "primary-gun-shocker-4",
+  "icono": "item-bullet-shocker-4",
+  "id": "shocker-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala electrificante I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "shocker-5": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 114.39999981689454,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "shocker",
+  "hechizo": "primary-gun-shocker-5",
+  "icono": "item-bullet-shocker-5",
+  "id": "shocker-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala electrificante I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "spark-1": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 44.0,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "spark",
+  "hechizo": "primary-spark-1-0",
+  "icono": "item-bullet-spark-1",
+  "id": "spark-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala electrificante I",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "spark-2": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 61.60000018310548,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "spark",
+  "hechizo": "primary-spark-2-0",
+  "icono": "item-bullet-spark-2",
+  "id": "spark-2",
+  "mult_critico": 1.5,
+  "nivel": 2,
+  "nombre": "Bala electrificante II",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "spark-3": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 79.20000009155274,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "spark",
+  "hechizo": "primary-spark-3-0",
+  "icono": "item-bullet-spark-3",
+  "id": "spark-3",
+  "mult_critico": 1.5,
+  "nivel": 3,
+  "nombre": "Bala electrificante III",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "spark-4": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 96.79999990844728,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "spark",
+  "hechizo": "primary-spark-4-0",
+  "icono": "item-bullet-spark-4",
+  "id": "spark-4",
+  "mult_critico": 1.5,
+  "nivel": 4,
+  "nombre": "Bala electrificante IV",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "spark-5": {
+  "cadencia": 1.25,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+  "efectos": {
+   "arco": {
+    "dano": 114.39999981689454,
+    "distancia": 5.0,
+    "mojado": 2.0,
+    "saltos": 2
+   }
+  },
+  "familia": "spark",
+  "hechizo": "primary-spark-5-0",
+  "icono": "item-bullet-spark-5",
+  "id": "spark-5",
+  "mult_critico": 1.5,
+  "nivel": 5,
+  "nombre": "Bala electrificante V",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "stasis-1": {
+  "cadencia": 3.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 60.0,
+  "desc": "Bloquea un objeto en el tiempo. El objeto no puede sufrir daño y sus otros estados no tienen efecto. Toda la fuerza que se añada al objeto se aplica cuando termine el efecto de estasis.",
+  "efectos": {
+   "estasis": {
+    "frames": 105
+   }
+  },
+  "familia": "stasis",
+  "hechizo": "primary-stasis-1-0",
+  "icono": "item-bullet-stasis-1",
+  "id": "stasis-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de estasis",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "stunning-1": {
+  "cadencia": 3.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que incapacita temporalmente a los enemigos a los que impacta.",
+  "efectos": {
+   "aturdir": {
+    "prob": 1.0,
+    "seg": 4.0
+   }
+  },
+  "familia": "stunning",
+  "hechizo": "primary-stunning-1-0",
+  "icono": "item-bullet-stunning-1",
+  "id": "stunning-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala aturdidora",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "summon-boulder": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Invoca un pedrusco donde impacta la bala. El pedrusco se deteriora progresivamente.",
+  "efectos": {
+   "invocar": {
+    "que": "boulder"
+   }
+  },
+  "familia": "summon-boulder",
+  "hechizo": "primary-summon-boulder-1",
+  "icono": "item-bullet-summon-boulder",
+  "id": "summon-boulder",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de piedra rodante",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "summon-ground": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Bala de invocación de suelo",
+  "efectos": {
+   "invocar": {
+    "que": "ground"
+   }
+  },
+  "familia": "summon-ground",
+  "hechizo": "primary-summon-ground",
+  "icono": "item-bullet-summon-ground",
+  "id": "summon-ground",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de invocación de suelo",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "summon-icewall-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que invoca un muro de hielo donde cae.",
+  "efectos": {
+   "invocar": {
+    "que": "icewall"
+   }
+  },
+  "familia": "summon-icewall",
+  "hechizo": "primary-summon-icewall-1",
+  "icono": "item-bullet-summon-icewall-1",
+  "id": "summon-icewall-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de muro de hielo",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "summon-metal-sphere": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que invoca una esfera metálica que se puede mover.",
+  "efectos": {
+   "invocar": {
+    "que": "metal-sphere"
+   }
+  },
+  "familia": "summon-metal-sphere",
+  "hechizo": "primary-summon-metal-sphere",
+  "icono": "item-bullet-summon-metal-sphere",
+  "id": "summon-metal-sphere",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de bola de metal",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "summon-thornbush": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que invoca una planta enraizada y con espinas muy afiladas.",
+  "efectos": {
+   "invocar": {
+    "que": "thornbush"
+   }
+  },
+  "familia": "summon-thornbush",
+  "hechizo": "spellPrimary-summon-thornbush",
+  "icono": "item-bullet-summon-thornbush",
+  "id": "summon-thornbush",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de espinas",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "teleport": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que teletransporta a quien la usa a la ubicación donde cae.",
+  "efectos": {
+   "teletransporte": {}
+  },
+  "familia": "teleport",
+  "hechizo": "primary-teleport",
+  "icono": "item-bullet-teleport",
+  "id": "teleport",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala teletransportadora",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "water-1": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 0.0,
+  "desc": "Una bala que salpica de agua todo lo que impacta.",
+  "efectos": {
+   "agua": {
+    "potencia": 3.0
+   }
+  },
+  "familia": "water",
+  "hechizo": "primary-water-1",
+  "icono": "item-bullet-water-1",
+  "id": "water-1",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de agua",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ },
+ "woodBullet": {
+  "cadencia": 1.0,
+  "coste": 1,
+  "critico": 0.0,
+  "dano": 30.0,
+  "desc": "Wooden Bullet",
+  "efectos": {},
+  "familia": "woodBullet",
+  "hechizo": "primary-woodBullet",
+  "icono": "item-bullet-woodBullet",
+  "id": "woodBullet",
+  "mult_critico": 1.5,
+  "nivel": 1,
+  "nombre": "Bala de madera",
+  "perfora": 0,
+  "tamano": 0.5,
+  "tiros_max": 100,
+  "velocidad": 34.0
+ }
+}

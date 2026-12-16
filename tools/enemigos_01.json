@@ -1,0 +1,283 @@
+{
+ "_nota": "0.1: el Imperium (la primera región del original). Vida y daño se leen del cliente (entidad / ataque_entidad); IA, velocidades en px/s y aparición son del port.",
+ "terminos_ui": [
+  "UI/Controls/Reload",
+  "UI/Header/BulletLevel",
+  "UI/Button/Quit",
+  "UI/Header/TimePlayed",
+  "Name/NPC/IsaGladwell"
+ ],
+ "enemigos": {
+  "mecana": {
+   "entidad": "imperium-lilMechana-T01",
+   "ataque_entidad": "attack-lilMechana-shoot1",
+   "termino": "Name/NPC/LittleMechana",
+   "sprite": "mechana",
+   "ia": "tirador",
+   "velocidad": 70,
+   "radio": 16,
+   "escala": 0.8,
+   "distancia": 230,
+   "cada": 4.5,
+   "bala_vel": 190,
+   "exp": 1,
+   "oro": 1
+  },
+  "aojato": {
+   "entidad": "imperium-jynx-T01",
+   "termino": "Name/NPC/Jynx",
+   "sprite": "jynx",
+   "ia": "cuerpo",
+   "dano_ataque": 60,
+   "velocidad": 120,
+   "radio": 18,
+   "escala": 0.75,
+   "exp": 1,
+   "oro": 1
+  },
+  "mecaguardian_endeble": {
+   "entidad": "imperium-mechLanderWeak-T02",
+   "ataque_entidad": "attack-mechLander-shoot1",
+   "termino": "Name/NPC/ShabbyMechlander",
+   "sprite": "mechlander",
+   "ia": "tirador",
+   "velocidad": 60,
+   "radio": 24,
+   "escala": 0.7,
+   "distancia": 260,
+   "cada": 4.8,
+   "bala_vel": 220,
+   "rafaga": 2,
+   "exp": 2,
+   "oro": 2
+  },
+  "cria_cabricornio": {
+   "entidad": "imperium-billycornKid-T02",
+   "termino": "Name/NPC/BillycornKid",
+   "sprite": "billycorn_kid",
+   "ia": "cuerpo",
+   "dano_ataque": 50,
+   "velocidad": 150,
+   "radio": 16,
+   "escala": 0.75,
+   "exp": 1,
+   "oro": 1
+  },
+  "torreta": {
+   "entidad": "imperium-mechanaTurret-T01",
+   "ataque_entidad": "attack-mechanaTurret-shoot1",
+   "termino": "Name/NPC/Mechana",
+   "sprite": "torreta",
+   "ia": "torreta",
+   "velocidad": 0,
+   "radio": 20,
+   "escala": 0.75,
+   "cada": 3.4,
+   "bala_vel": 200,
+   "rafaga": 3,
+   "exp": 3,
+   "oro": 3
+  },
+  "saqueador": {
+   "entidad": "imperium-scavenger-T02",
+   "ataque_entidad": "attack-scavenger-shoot1",
+   "termino": "Name/NPC/Scavenger",
+   "sprite": "carronero",
+   "ia": "lanzador",
+   "velocidad": 95,
+   "radio": 22,
+   "escala": 0.7,
+   "distancia": 280,
+   "cada": 4.6,
+   "bala_vel": 220,
+   "exp": 2,
+   "oro": 3
+  },
+  "mecaguardian": {
+   "entidad": "imperium-mechLander-T04",
+   "ataque_entidad": "attack-mechLander-shoot1",
+   "termino": "Name/NPC/Mechlander",
+   "sprite": "mechlander",
+   "ia": "tirador",
+   "velocidad": 70,
+   "radio": 26,
+   "escala": 0.82,
+   "distancia": 280,
+   "cada": 4.0,
+   "bala_vel": 240,
+   "rafaga": 3,
+   "exp": 3,
+   "oro": 3
+  },
+  "cabricornio": {
+   "entidad": "imperium-billycorn-T04",
+   "termino": "Name/NPC/Billycorn",
+   "sprite": "billycorn",
+   "ia": "embestida",
+   "dano_ataque": 150,
+   "velocidad": 80,
+   "radio": 28,
+   "escala": 0.8,
+   "cada": 4.0,
+   "exp": 4,
+   "oro": 4
+  },
+  "constructora": {
+   "entidad": "imperium-mechanaConstruct-T05",
+   "ataque_entidad": "construct-ground-pound-impacts",
+   "termino": "Name/NPC/ConstructMechana",
+   "sprite": "constructo",
+   "ia": "golpe",
+   "velocidad": 55,
+   "radio": 40,
+   "escala": 0.72,
+   "cada": 4.5,
+   "area": 110,
+   "exp": 8,
+   "oro": 6
+  }
+ },
+ "oleadas": [
+  {
+   "desde": 0,
+   "hasta": 30,
+   "tipos": {
+    "mecana": 1,
+    "aojato": 3
+   },
+   "cada": 2.0,
+   "grupo": 2
+  },
+  {
+   "desde": 3,
+   "hasta": 30,
+   "tipos": {
+    "mecaguardian_endeble": 1
+   },
+   "cada": 5.0,
+   "grupo": 1
+  },
+  {
+   "desde": 5,
+   "hasta": 30,
+   "tipos": {
+    "cria_cabricornio": 2,
+    "aojato": 1
+   },
+   "cada": 3.0,
+   "grupo": 4
+  },
+  {
+   "desde": 6,
+   "hasta": 30,
+   "tipos": {
+    "torreta": 1
+   },
+   "cada": 14.0,
+   "grupo": 1
+  },
+  {
+   "desde": 8,
+   "hasta": 30,
+   "tipos": {
+    "saqueador": 1,
+    "mecaguardian": 1
+   },
+   "cada": 4.0,
+   "grupo": 1
+  },
+  {
+   "desde": 12,
+   "hasta": 30,
+   "tipos": {
+    "cabricornio": 1
+   },
+   "cada": 6.0,
+   "grupo": 1
+  },
+  {
+   "desde": 16,
+   "hasta": 30,
+   "tipos": {
+    "constructora": 1
+   },
+   "cada": 12.0,
+   "grupo": 1
+  },
+  {
+   "desde": 22,
+   "hasta": 30,
+   "tipos": {
+    "mecana": 2,
+    "cria_cabricornio": 2,
+    "aojato": 2
+   },
+   "cada": 1.0,
+   "grupo": 3
+  }
+ ],
+ "jefes": [
+  {
+   "minuto": 10,
+   "base": "aojato",
+   "entidad": "imperium-jynx-T02-BOSS",
+   "termino": "Name/NPC/JynxMother",
+   "sprite": "jynx_sable",
+   "escala": 1.4,
+   "radio": 34,
+   "ia": "jefe_aojato",
+   "dano_ataque": 100,
+   "velocidad": 140
+  },
+  {
+   "minuto": 15,
+   "base": "saqueador",
+   "entidad": "imperium-scavenger-T04-gangBoss",
+   "termino": "Name/NPC/GangbossScavenger",
+   "sprite": "carronero",
+   "escala": 1.05,
+   "radio": 30,
+   "ia": "lanzador",
+   "elite": true
+  },
+  {
+   "minuto": 20,
+   "base": "cabricornio",
+   "entidad": "imperium-billycorn-T5-BOSS-Bill",
+   "nombre": "Bill",
+   "sprite": "billycorn_rey",
+   "escala": 1.0,
+   "radio": 40,
+   "ia": "jefe_bill",
+   "dano_ataque": 200,
+   "velocidad": 90
+  },
+  {
+   "minuto": 25,
+   "base": "mecana",
+   "entidad": "imperium-lilMechana-T05-BOSS-darkMechana",
+   "termino": "Name/NPC/ArchmagesMechana",
+   "sprite": "mechana",
+   "escala": 1.4,
+   "radio": 26,
+   "ia": "tirador",
+   "ataque_entidad": "attack-lilMechana-shoot1-darkMechana",
+   "elite": true,
+   "tinte": "6a4cff"
+  },
+  {
+   "minuto": 30,
+   "base": "mecana",
+   "entidad": "boss-mechantress",
+   "termino": "Name/NPC/Mechantress",
+   "sprite": "mechantress",
+   "escala": 1.0,
+   "radio": 46,
+   "ia": "jefe_mecantadora",
+   "ataque_entidad": "attack-mechantress-shoot1",
+   "velocidad": 95,
+   "final": true,
+   "mult_vida": 0.55
+  }
+ ]
+}

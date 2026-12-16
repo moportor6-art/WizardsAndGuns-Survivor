@@ -1,0 +1,147 @@
+{
+ "_nota": "Mejoras pasivas del survivor con los encantamientos del original (nombre e icono reales; el efecto por nivel es del port).",
+ "familias": {
+  "damage": {
+   "nombre_corto": "Destrucción",
+   "color": "f0e6d0",
+   "sonido": "disparo"
+  },
+  "fire": {
+   "nombre_corto": "Fuego",
+   "color": "ff7a2a",
+   "sonido": "disparo_fuego"
+  },
+  "cold": {
+   "nombre_corto": "Frío",
+   "color": "8fd6ff",
+   "sonido": "disparo_hielo"
+  },
+  "force": {
+   "nombre_corto": "Fuerza",
+   "color": "c890ff",
+   "sonido": "disparo_fuerza"
+  },
+  "poison": {
+   "nombre_corto": "Veneno",
+   "color": "8bdc3a",
+   "sonido": "disparo_veneno"
+  },
+  "spark": {
+   "nombre_corto": "Chispa",
+   "color": "fff26a",
+   "sonido": "disparo_chispa"
+  },
+  "lightning": {
+   "nombre_corto": "Relámpago",
+   "color": "a8c8ff",
+   "sonido": "disparo_chispa"
+  },
+  "charm": {
+   "nombre_corto": "Encanto",
+   "color": "ff8ad8",
+   "sonido": "disparo"
+  },
+  "freeze": {
+   "nombre_corto": "Congelar",
+   "color": "c8f4ff",
+   "sonido": "disparo_hielo"
+  },
+  "stasis": {
+   "nombre_corto": "Estasis",
+   "color": "e8d8ff",
+   "sonido": "disparo"
+  },
+  "fear": {
+   "nombre_corto": "Miedo",
+   "color": "b07cff",
+   "sonido": "disparo"
+  },
+  "stunning": {
+   "nombre_corto": "Aturdir",
+   "color": "ffe08a",
+   "sonido": "disparo"
+  },
+  "oil": {
+   "nombre_corto": "Aceite",
+   "color": "6b5a3a",
+   "sonido": "disparo"
+  },
+  "water": {
+   "nombre_corto": "Agua",
+   "color": "4aa8ff",
+   "sonido": "disparo"
+  },
+  "calm": {
+   "nombre_corto": "Calma",
+   "color": "9ff0d8",
+   "sonido": "disparo"
+  },
+  "summon-thornbush": {
+   "nombre_corto": "Espinas",
+   "color": "4fbf5a",
+   "sonido": "disparo"
+  }
+ },
+ "pasivas": {
+  "vida": {
+   "termino": "Name/Item/Enchantment/IncreaseMaxHealth01",
+   "icono": "item-enchantment-robe-maxHealth-2",
+   "max": 5,
+   "por_nivel": 0.15
+  },
+  "regen": {
+   "termino": "Name/Item/Enchantment/Regen01",
+   "icono": "item-enchantment-amulet-regen-1",
+   "max": 4,
+   "por_nivel": 3.0
+  },
+  "cadencia": {
+   "termino": "Name/Item/Enchantment/GunCooldown01",
+   "icono": "item-enchantment-gunCooldown",
+   "max": 5,
+   "por_nivel": 0.1
+  },
+  "recarga": {
+   "termino": "Name/Item/Enchantment/DecreaseReloadTime01",
+   "icono": "item-enchantment-gunRecoilReduction",
+   "max": 5,
+   "por_nivel": 0.12
+  },
+  "movimiento": {
+   "termino": "Name/Item/Enchantment/MovementSpeed",
+   "icono": "item-enchantment-movementSpeed-1",
+   "max": 5,
+   "por_nivel": 0.08
+  },
+  "fuego": {
+   "termino": "Name/Item/Enchantment/FireDamage",
+   "icono": "item-enchantment-damage-fire",
+   "max": 5,
+   "por_nivel": 0.15
+  },
+  "frio": {
+   "termino": "Name/Item/Enchantment/ColdDamage",
+   "icono": "item-enchantment-damage-cold",
+   "max": 5,
+   "por_nivel": 0.15
+  },
+  "electrico": {
+   "termino": "Name/Item/Enchantment/ElectricalDamage",
+   "icono": "item-enchantment-damage-lightning",
+   "max": 5,
+   "por_nivel": 0.15
+  },
+  "veneno": {
+   "termino": "Name/Item/Enchantment/PoisonDamage",
+   "icono": "item-enchantment-damage-poison",
+   "max": 5,
+   "por_nivel": 0.15
+  },
+  "fuerza": {
+   "termino": "Name/Item/Enchantment/ForceDamage",
+   "icono": "item-enchantment-damage-force",
+   "max": 5,
+   "por_nivel": 0.15
+  }
+ }
+}

@@ -23,7 +23,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | Versión | Contenido | Estado |
 |---|---|---|
 | **0.0** | **Auditoría** (detalle abajo): Unity 2020.3 **Mono** con el código completo (`WizGun.dll`, motor ECS propio GG*), contenido en Addressables, 64 esqueletos **Spine 4.1**, 19 bancos de audio **FMOD**, textos I2 con **español** | ✅ |
-| **0.1** | **Prototipo jugable grande + actualizador desde el primer día**: el Gunmancer original (piezas de ropa del original montadas), **una pistola con tambor** que dispara sola las balas cargadas en orden, con cadencia y recarga; 20+ balas elementales reales; enemigos de **Frozen Wastes** (Spine pre-renderizado); EXP y subida de nivel (bala, pólvora, arma o encantamiento); oro; élites y jefes a los min 10/20/30; **actualizador por parches**, opciones básicas y APK firmada | ⬜ |
+| **0.1** | **Prototipo jugable grande + actualizador desde el primer día**: el Gunmancer original (Spine 4.1 pre-renderizado), **una pistola con tambor** que dispara sola las balas cargadas, con la cadencia, el tambor y la recarga de las 5 pistolas del original; **48 balas reales** de 16 familias con sus efectos; los 9 enemigos del **Imperium** (la primera región del original) con su vida y daño reales; EXP, oro y subida de nivel (bala, mejora de bala, recámara, pistola o encantamiento); élites y jefes a los min 10/20/30 (Madre de los aojatos, Bill y **La Mecantadora**); **actualizador por parches**, opciones básicas y APK firmada | ✅ |
 | **0.2** | **Arquitectura para miles de proyectiles + editor de HUD + Opciones completas**: pooling, colisiones por lotes, tope de proyectiles, perfil de rendimiento en móvil, editor de HUD con perfiles horizontal y vertical, joystick libre, pestañas de Gráficos, Sonido, Guardado y Actualizador | ⬜ |
 | **0.3** | **Armas completas**: las 5 familias del original (pistola, escopeta, rifle, subfusil y mortero) en sus 4 niveles, más las especiales (Corona Roja y las de jefe); tambor, capacidad, cadencia, retroceso y recarga originales; **varias armas a la vez**; **editor de tambor** (arrastrar balas, auto-cargar) | ⬜ |
 | **0.4** | **Balas y pólvoras**: las 64 balas (fuego, frío y congelación, rayo y chispa, veneno y sus remates, fuerza, destrucción, encanto, miedo, calma, vida, reparación, resurrección, estasis, aturdimiento, invocaciones, teletransporte, agua y aceite) y las **89 pólvoras**; **elementos, estados y reacciones** del original (aceite + fuego, agua + rayo, frío + fuerza que rompe); 173 efectos de estado | ⬜ |
@@ -72,7 +72,7 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 - **Móvil**: el original no tiene versión móvil (PC y consolas, con co-op en red). El HUD táctil se hace desde cero con la experiencia de MagicCraft. El co-op en red no entra en el survivor.
 - Inventario completo en [`docs/inventario.md`](docs/inventario.md).
 
-## 0.1 en detalle: prototipo jugable grande con actualizador
+## 0.1 en detalle: prototipo jugable grande con actualizador (hecha)
 - **Actualizador por parches desde el primer día**: el `.pck` sale de la rama `builds` con:
   - manifiesto con SHA-256;
   - huella nativa (motor y protocolo), para pedir APK nueva solo cuando hace falta;
@@ -80,17 +80,18 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - comprobación al iniciar.
   - Pestaña **Actualizador** en Opciones, con descarga, progreso y reinicio.
 - APK firmada con su propia clave, guardada fuera del repo público.
-- El **Gunmancer** original montado con sus piezas, con animaciones de quieto, andar, disparar, daño y muerte, de frente y de espaldas.
+- El **Gunmancer** original (esqueleto `base-wizard` con su ropa por defecto), con quieto y correr de frente y de espaldas, y muerte.
 - **Una pistola con tambor**:
-  - dispara sola al enemigo más cercano las balas cargadas, en orden;
-  - cuando se vacía, recarga con el tiempo del original;
-  - retroceso y cadencia originales.
-- 20+ balas reales del primer tramo: fuego, frío, rayo, veneno y fuerza, con sus niveles 1 a 3 y sus efectos de estado.
-- Enemigos de **Frozen Wastes** (vulfs, snarls, carroñeros, bárbaros y guardias), pre-renderizados desde Spine, con su vida y ataques; oleadas que crecen con el tiempo.
-- **Subida de nivel**: eliges 1 de 3 entre bala nueva, pólvora, recámara extra o encantamiento.
-- Oro, élites desde el minuto 5, jefes en los minutos 10, 20 y 30.
+  - dispara sola al enemigo más cercano; cada pulso suelta las balas de todas las recámaras cargadas, en abanico;
+  - las balas lentas del original (relámpago, miedo, congelar) se saltan pulsos según su multiplicador de cadencia;
+  - tambor, tiempo entre tiros, recarga y alcance de las 5 pistolas del original.
+- **48 balas reales** de 16 familias: destrucción, fuego, frío, fuerza, veneno, chispa, relámpago y encanto (niveles I a V), y congeladora, estasis, aterradora, aturdidora, aceite, agua, calma y espinas. Daño sacado de las curvas `NumberTable` del original.
+- Los 9 enemigos del **Imperium** (pequeña mecana, aojato, mecaguardián endeble, cría de cabricornio, mecana torreta, saqueador, mecaguardián, cabricornio y mecana constructora), pre-renderizados desde Spine, con su vida y el daño de sus ataques del original; oleadas que crecen con el tiempo.
+- **Subida de nivel**: eliges 1 de 3 entre bala nueva, mejora de bala, recámara extra, pistola mejor o encantamiento (10 encantamientos del original).
+- Oro, élites (Saqueador jefe de banda y la Mecana de la archimaga) y jefes en los minutos 10, 20 y 30 (Madre de todos los aojatos, Bill y La Mecantadora).
 - Pantalla de victoria y derrota con estadísticas.
 - Pruebas automáticas y bot desde esta versión.
+- **Cambio respecto al plan**: la 0.1 usa el **Imperium** en vez de Frozen Wastes, porque es la **primera región del original** (los enemigos del Imperium son de nivel 1 a 5 y los de Frozen Wastes de 11 a 15). Frozen Wastes llega en la 0.8–0.9 con el resto de regiones.
 
 ## Sistemas del original y dónde entran
 | Sistema original | Cómo entra en el survivor | Versión |

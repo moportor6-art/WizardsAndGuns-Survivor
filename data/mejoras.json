@@ -1,0 +1,156 @@
+{
+ "familias": {
+  "calm": {
+   "color": "9ff0d8",
+   "nombre_corto": "Calma",
+   "sonido": "disparo"
+  },
+  "charm": {
+   "color": "ff8ad8",
+   "nombre_corto": "Encanto",
+   "sonido": "disparo"
+  },
+  "cold": {
+   "color": "8fd6ff",
+   "nombre_corto": "Frío",
+   "sonido": "disparo_hielo"
+  },
+  "damage": {
+   "color": "f0e6d0",
+   "nombre_corto": "Destrucción",
+   "sonido": "disparo"
+  },
+  "fear": {
+   "color": "b07cff",
+   "nombre_corto": "Miedo",
+   "sonido": "disparo"
+  },
+  "fire": {
+   "color": "ff7a2a",
+   "nombre_corto": "Fuego",
+   "sonido": "disparo_fuego"
+  },
+  "force": {
+   "color": "c890ff",
+   "nombre_corto": "Fuerza",
+   "sonido": "disparo_fuerza"
+  },
+  "freeze": {
+   "color": "c8f4ff",
+   "nombre_corto": "Congelar",
+   "sonido": "disparo_hielo"
+  },
+  "lightning": {
+   "color": "a8c8ff",
+   "nombre_corto": "Relámpago",
+   "sonido": "disparo_chispa"
+  },
+  "oil": {
+   "color": "6b5a3a",
+   "nombre_corto": "Aceite",
+   "sonido": "disparo"
+  },
+  "poison": {
+   "color": "8bdc3a",
+   "nombre_corto": "Veneno",
+   "sonido": "disparo_veneno"
+  },
+  "spark": {
+   "color": "fff26a",
+   "nombre_corto": "Chispa",
+   "sonido": "disparo_chispa"
+  },
+  "stasis": {
+   "color": "e8d8ff",
+   "nombre_corto": "Estasis",
+   "sonido": "disparo"
+  },
+  "stunning": {
+   "color": "ffe08a",
+   "nombre_corto": "Aturdir",
+   "sonido": "disparo"
+  },
+  "summon-thornbush": {
+   "color": "4fbf5a",
+   "nombre_corto": "Espinas",
+   "sonido": "disparo"
+  },
+  "water": {
+   "color": "4aa8ff",
+   "nombre_corto": "Agua",
+   "sonido": "disparo"
+  }
+ },
+ "pasivas": {
+  "cadencia": {
+   "icono": "item-enchantment-gunCooldown",
+   "max": 5,
+   "nombre": "Reducción de tiempo de recuperación de armas I",
+   "por_nivel": 0.1,
+   "termino": "Name/Item/Enchantment/GunCooldown01"
+  },
+  "electrico": {
+   "icono": "item-enchantment-damage-lightning",
+   "max": 5,
+   "nombre": "Aumento de daño eléctrico de balas",
+   "por_nivel": 0.15,
+   "termino": "Name/Item/Enchantment/ElectricalDamage"
+  },
+  "frio": {
+   "icono": "item-enchantment-damage-cold",
+   "max": 5,
+   "nombre": "Aumento de daño de frío de balas",
+   "por_nivel": 0.15,
+   "termino": "Name/Item/Enchantment/ColdDamage"
+  },
+  "fuego": {
+   "icono": "item-enchantment-damage-fire",
+   "max": 5,
+   "nombre": "Aumento de daño de fuego de balas",
+   "por_nivel": 0.15,
+   "termino": "Name/Item/Enchantment/FireDamage"
+  },
+  "fuerza": {
+   "icono": "item-enchantment-damage-force",
+   "max": 5,
+   "nombre": "Aumento de fuerza de balas",
+   "por_nivel": 0.15,
+   "termino": "Name/Item/Enchantment/ForceDamage"
+  },
+  "movimiento": {
+   "icono": "item-enchantment-movementSpeed-1",
+   "max": 5,
+   "nombre": "Aumento de velocidad de movimiento",
+   "por_nivel": 0.08,
+   "termino": "Name/Item/Enchantment/MovementSpeed"
+  },
+  "recarga": {
+   "icono": "item-enchantment-gunRecoilReduction",
+   "max": 5,
+   "nombre": "Recargas más rápidas I",
+   "por_nivel": 0.12,
+   "termino": "Name/Item/Enchantment/DecreaseReloadTime01"
+  },
+  "regen": {
+   "icono": "item-enchantment-amulet-regen-1",
+   "max": 4,
+   "nombre": "Regeneración de salud I",
+   "por_nivel": 3.0,
+   "termino": "Name/Item/Enchantment/Regen01"
+  },
+  "veneno": {
+   "icono": "item-enchantment-damage-poison",
+   "max": 5,
+   "nombre": "Aumento de daño de balas venenosas",
+   "por_nivel": 0.15,
+   "termino": "Name/Item/Enchantment/PoisonDamage"
+  },
+  "vida": {
+   "icono": "item-enchantment-robe-maxHealth-2",
+   "max": 5,
+   "nombre": "Aumento de salud máxima I",
+   "por_nivel": 0.15,
+   "termino": "Name/Item/Enchantment/IncreaseMaxHealth01"
+  }
+ }
+}

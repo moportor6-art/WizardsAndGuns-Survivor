@@ -1,0 +1,38 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Wizards and Guns Survivor"
+config/version="0.1"
+run/main_scene="res://escenas/menu.tscn"
+run/max_fps=0
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.png"
+
+[autoload]
+
+Actualizador="*res://scripts/core/actualizador.gd"
+Datos="*res://scripts/core/datos.gd"
+Sonido="*res://scripts/core/sonido.gd"
+Opciones="*res://scripts/core/opciones.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=6
+window/vsync/vsync_mode=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.1, 0.09, 0.12, 1)

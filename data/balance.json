@@ -1,0 +1,55 @@
+{
+ "_nota": "Parámetros del port (unidad del original = px_por_unidad píxeles). Los datos de balas, armas y enemigos vienen del cliente.",
+ "mundo": {
+  "px_por_unidad": 32,
+  "duracion_min": 30,
+  "tope_enemigos": 220,
+  "tope_proyectiles": 900,
+  "tope_balas_enemigas": 260,
+  "radio_aparicion": 760
+ },
+ "jugador": {
+  "velocidad": 230,
+  "radio": 18,
+  "invulnerable": 0.6,
+  "iman": 90,
+  "recamaras_inicio": 1,
+  "recamaras_max": 6,
+  "bala_inicio": "damage-1",
+  "arma_inicio": "pistol-1-crafted"
+ },
+ "survivor": {
+  "vida_enemigos": 0.25,
+  "vida_jefes": 3.0,
+  "dano_enemigos": 0.32,
+  "vida_por_minuto": 0.08,
+  "cadencia_lenta": 0.15,
+  "exp_base": 6,
+  "exp_crece": 1.12,
+  "exp_suma": 2,
+  "entre_tiros": 0.6,
+  "exp_tope_base": 10,
+  "exp_tope_nivel": 4,
+  "exp_por_minuto": 0.08,
+  "dano_balas": 0.6
+ },
+ "efectos": {
+  "quemadura_seg": 3.0,
+  "quemadura_parte": 0.35,
+  "veneno_dps_pila": 4.0,
+  "veneno_seg": 4.0,
+  "frio_por_golpe": 0.18,
+  "frio_max": 0.6,
+  "congelar_seg": 1.5,
+  "relampago_radio": 70,
+  "espinas_seg": 6.0,
+  "espinas_dano": 25,
+  "espinas_radio": 60,
+  "encanto_seg": 14.0
+ },
+ "audio": {
+  "max_voces": 14,
+  "musica_db": -8,
+  "efectos_db": -6
+ }
+}

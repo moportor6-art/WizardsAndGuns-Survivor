@@ -58,14 +58,35 @@ def main():
 
     # versiones hechas: tabla del ROADMAP.md
     filas = [l for l in open(os.path.join(RAIZ, "ROADMAP.md")).read().split("\n") if re.match(r"\| \**\d+\.\d+", l)]
+    hechas = set()
     for f in filas:
         c = [x.strip() for x in f.strip("|").split("|")]
         if len(c) >= 3 and "✅" in c[2]:
             v = limpiar(c[0])
-            m = hito("v%s" % v, "✅ Hecha. " + limpiar(c[1]) + " (detalle en CHANGELOG.md)", True)
+            hechas.add(v)
+            # el hito de la versión (con o sin título) se cierra; sus issues también
+            tit = next((t for t in hitos if t == "v" + v or t.startswith("v%s — " % v)), "v" + v)
+            m = hito(tit, "✅ Hecha. " + limpiar(c[1])[:900] + " (detalle en CHANGELOG.md)", True)
+            for i in issues.values():
+                if (i.get("milestone") or {}).get("number") == m.get("number") and i.get("state") != "closed":
+                    api("PATCH", "issues/%d" % i["number"], {"state": "closed", "state_reason": "completed"})
             print("hecha", v, m.get("number"))
     # versiones futuras
     for ver in plan["versiones"]:
+        if ver["v"] in hechas:
+            # actualiza el texto de sus bloques y los deja cerrados
+            m = next((h for t, h in hitos.items() if t == "v" + ver["v"] or t.startswith("v%s — " % ver["v"])), None)
+            if m:
+                for b in ver.get("issues", []):
+                    t = "%s: %s" % (ver["v"], b["t"])
+                    cuerpo = "Parte de **v%s — %s**.\n\n" % (ver["v"], ver["titulo"]) + "\n".join("- [x] " + x for x in b["b"])
+                    if t in issues:
+                        api("PATCH", "issues/%d" % issues[t]["number"], {"body": cuerpo, "labels": b["l"] + ["version"], "state": "closed", "state_reason": "completed"})
+                    else:
+                        n = api("POST", "issues", {"title": t, "body": cuerpo, "labels": b["l"] + ["version"], "milestone": m["number"]})
+                        if n.get("number"):
+                            api("PATCH", "issues/%d" % n["number"], {"state": "closed", "state_reason": "completed"})
+            continue
         desc = ver["desc"]
         m = hito("v%s — %s" % (ver["v"], ver["titulo"]), desc, False)
         bloques = ver.get("issues")

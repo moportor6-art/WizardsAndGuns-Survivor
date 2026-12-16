@@ -1,16 +1,18 @@
-# Nunca subir archivos originales del juego ni lo extraído
-cliente/
-wizardwithagun_Data/
-extraido/
+.godot/
+build/
+*.keystore
+*.jks
+*.apk
+*.pck
+*.rar
 *.assets
 *.resS
 *.resource
 *.bundle
 *.bank
-*.rar
 *.exe
 *.dll
-*.pdf
-.godot/
-build/
-*.keystore
+_test/salida/
+node_modules/
+tools/spine/node_modules/
+export_presets.cfg.respaldo

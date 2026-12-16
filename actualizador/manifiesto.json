@@ -1,13 +1,13 @@
 {
- "version": "0.5",
+ "version": "0.7",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Árboles de investigación del original: 11 árboles, arcana entre partidas, niveles +1 a +4 de las balas, carta de investigación en la partida y bloqueos del original como opción",
+ "notas": "Objetos del original (18 pociones, 43 encantamientos en 6 ranuras, cofres y la tienda del Armero Joven Joshua) e interfaz original (fuente, corazón, reloj del Caos, barra de jefe, ventanas y botones del cliente)",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.5.pck",
-  "tam": 4022688,
-  "sha256": "c30ee0dfbbf9ce3cc3143af7c6e3c053b0779b2cc65c5b1e9ecc7e16804542fd"
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.7.pck",
+  "tam": 5862384,
+  "sha256": "433de534e1ada723457454228af5a5ef7eb48c83e2d6193a4f9ba9aa6420877c"
  },
  "apk": {
   "version": "0.1",

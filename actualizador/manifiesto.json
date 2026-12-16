@@ -1,13 +1,13 @@
 {
- "version": "0.2",
+ "version": "0.4",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "Rendimiento para miles de balas, editor de HUD, Opciones completas (Guardado), vertical a buen tamaño, animaciones de disparar y daño, charcos de veneno",
+ "notas": "Armas completas (5 familias en 5 niveles y 4 especiales, hasta 3 a la vez), editor de tambor y mochila, balas nuevas, 59 familias de pólvoras y reacciones entre elementos",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.2.pck",
-  "tam": 279232,
-  "sha256": "2067496b96d0eac84bfd37679280d0b1b9464a55be0f4dfa988c1563bdce9864"
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.4.pck",
+  "tam": 1120992,
+  "sha256": "e6eb418c0cfae7bfc419d40f42c81e1495c13629ddb9e01a40dd9ef867891fa3"
  },
  "apk": {
   "version": "0.1",

@@ -1,4 +1,5 @@
 extends SceneTree
+const Comun := preload("res://_test/bot_comun.gd")
 ## Simulador de balance: juega varias partidas con el bot (sin ser inmortal) y resume victorias, minuto de muerte,
 ## duración de cada jefe y nivel final. Uso: -- [partidas=4] [minutos=36] [clave=valor de balance...] (p. ej. survivor.vida_jefes=2.5)
 func _initialize():
@@ -41,15 +42,7 @@ func _partida(minutos: float) -> Dictionary:
 	var dura := {}
 	while p.tiempo < minutos * 60.0 and not p.terminada:
 		i += 1
-		if p.en_pausa:
-			for c in p.hud.get_children():
-				if c.has_signal("elegido") and not c.is_queued_for_deletion():
-					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "investigar", "polvora", "pasiva", "curar"]
-					for o in c.opciones:
-						if orden.find(o.tipo) < orden.find(mejor.tipo):
-							mejor = o
-					c.elegido.emit(mejor); break
+		Comun.turno(p)
 		var cerca = p.enemigo_cercano(p.jugador.position, 220)
 		var dir := Vector2(cos(i * 0.004), sin(i * 0.004))
 		if cerca:
@@ -58,7 +51,7 @@ func _partida(minutos: float) -> Dictionary:
 			if not b.bomba and b.pos.distance_to(p.jugador.position) < 120 and randf() < 0.5:
 				dir = (dir + b.vel.normalized().orthogonal()).normalized()
 				break
-		p.entrada_tactil = dir
+		p.entrada_tactil = Comun.rumbo(p, dir)
 		p._process(1.0 / 30.0)
 		for e in p.enemigos:
 			if e.jefe and e.vivo and not aparece.has(str(e.d.nombre)):

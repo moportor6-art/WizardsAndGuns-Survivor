@@ -8,6 +8,7 @@ const Hud := preload("res://scripts/ui/hud.gd")
 const Mejora := preload("res://scripts/ui/mejora.gd")
 const Fin := preload("res://scripts/ui/fin.gd")
 const Balistica := preload("res://scripts/juego/balistica.gd")
+const Objetos := preload("res://scripts/juego/objetos.gd")
 
 class BalaEnemiga:
 	var pos: Vector2
@@ -34,6 +35,7 @@ var decor: Node2D
 var enemigos: Array = []
 var balas: Array = []          # las balas del jugador (las mueve Balistica)
 var bal                         # 0.3: Balistica
+var obj                         # 0.6: cofres, Armero y pociones de área
 var balas_enemigas: Array = []
 var gemas: Array = []        # [pos, valor, tipo] tipo 0 experiencia / 1 oro / 2 vida
 var zonas: Array = []        # {pos, r, t, dur, tipo, dano, color, cada, acum}
@@ -88,6 +90,7 @@ func _ready() -> void:
 	add_child(capa)
 	bal = Balistica.new(self)
 	balas = bal.balas
+	obj = Objetos.new(self)
 	jugador = Jugador.new()
 	jugador.iniciar(self)
 	entidades.add_child(jugador)
@@ -136,6 +139,7 @@ func _process(dt: float) -> void:
 	_mover_balas_enemigas(dt)
 	_mover_zonas(dt)
 	_gemas(dt)
+	obj.paso(dt)
 	_efimeros(dt)
 	capa.queue_redraw()
 	if not jugador.vivo and not terminada:
@@ -297,6 +301,7 @@ func al_morir(e: Node2D) -> void:
 		"cabricornio": s = "muerte_bill"
 		"mecaguardian", "mecaguardian_endeble", "constructora": s = "muerte_robot"
 	Sonido.efecto(s, -8)
+	obj.al_morir(e)
 	if e.jefe:
 		jefes_vencidos += 1
 	if e == jefe_actual:
@@ -592,6 +597,20 @@ func _al_elegir(op: Dictionary, m: Node) -> void:
 	mejoras_pendientes -= 1
 	en_pausa = false
 
+## 0.6: elegir 1 de varias cosas fuera de la subida de nivel (cofres de hierro y piedra)
+func abrir_eleccion(ops: Array, titulo: String) -> void:
+	if ops.is_empty():
+		return
+	en_pausa = true
+	var m := Mejora.new()
+	m.opciones = ops
+	m.titulo = titulo
+	m.elegido.connect(func(op):
+		aplicar_mejora(op)
+		m.queue_free()
+		en_pausa = false)
+	hud.add_child(m)
+
 const BALAS_FUERA := ["teleport"]   # la teletransportadora llega con el apuntado manual (0.13)
 
 ## Opciones de subida de nivel: armas, balas, recámaras, pólvoras o encantamientos (0.3/0.4)
@@ -704,15 +723,15 @@ func aplicar_mejora(op: Dictionary) -> void:
 				hud.aviso("Pólvora guardada en la mochila")
 		"subir_polvora":
 			j.subir_polvora(str(op.id), str(op.nuevo))
+		"encantamiento", "pocion":
+			obj.dar(op)
 		"investigar":
 			var fam := Datos.familia_de(str(op.id))
 			j.mas_partida[fam] = int(j.mas_partida.get(fam, 0)) + 1
 		"pasiva":
 			j.pasivas[op.id] = j.nivel_pasiva(op.id) + 1
 			if op.id == "vida":
-				var antes: float = j.vida_max
-				j.vida_max = Datos.vida_jugador * (1.0 + j.pasiva("vida"))
-				j.vida += j.vida_max - antes
+				j.recalcular_vida()   # 0.6: suma también la salud del equipo
 		"curar":
 			j.curar(j.vida_max * 0.3)
 			oro += 25
@@ -789,6 +808,7 @@ func _dibujar() -> void:
 				c.draw_colored_polygon(PackedVector2Array([p + Vector2(-6, 4), p + Vector2(0, -16), p + Vector2(6, 4)]), Color(0.35, 0.7, 0.3))
 		else:
 			c.draw_circle(z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
+	obj.dibujar(c)
 	for g in gemas:
 		if not vis.has_point(g[0]):
 			continue

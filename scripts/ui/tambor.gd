@@ -3,6 +3,7 @@ extends Control
 ## la siguiente resaltada y la recarga. 0.3: las otras armas salen en pequeño arriba. Tocarlo abre el editor de tambor.
 
 var hud: Node
+const Estilo := preload("res://scripts/ui/estilo.gd")   # 0.7: piezas y fuente del original
 
 func _gui_input(ev: InputEvent) -> void:
 	if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed and hud and hud.partida and not hud.partida.terminada:
@@ -18,15 +19,23 @@ func _draw() -> void:
 	var a = j.armas[0]
 	var r := size.x * 0.5 - 14
 	var c := Vector2(size.x / 2, r + 14)
-	draw_circle(c, r + 6, Color(0.08, 0.06, 0.05, 0.55))
-	draw_arc(c, r + 6, 0, TAU, 48, Color(0.55, 0.42, 0.3, 0.9), 3.0)
-	if a.recargando > 0:
-		draw_arc(c, r + 12, -PI / 2, -PI / 2 + TAU * a.progreso_recarga(j), 48, Color(1, 0.85, 0.4), 6.0)
+	draw_circle(c, r + 6, Color(0.09, 0.06, 0.05, 0.78))
+	draw_arc(c, r + 6, 0, TAU, 48, Color(0.55, 0.32, 0.14, 0.95), 4.0)
+	draw_arc(c, r - 2, 0, TAU, 48, Color(0.3, 0.18, 0.1, 0.8), 2.0)
 	_dibujar_tambor(a, c, r)
-	var f := ThemeDB.fallback_font
+	# 0.7: barra de recarga del original (marco y relleno) y balas que quedan
+	var f := Estilo.fuente(true)
+	var br := Rect2(c + Vector2(-80, r + 14), Vector2(160, 32))
+	var marco: Texture2D = Estilo.tex("reloadbar-normal")
+	var lleno: Texture2D = Estilo.tex("reloadbar-success")
+	var frac: float = a.progreso_recarga(j) if a.recargando > 0 else float(a.tiros) / maxf(1.0, float(a.tam_tambor()))
+	if lleno:
+		draw_texture_rect_region(lleno, Rect2(br.position, Vector2(br.size.x * clampf(frac, 0.0, 1.0), br.size.y)), Rect2(0, 0, lleno.get_width() * clampf(frac, 0.0, 1.0), lleno.get_height()), Color(1, 1, 1, 0.9) if a.recargando > 0 else Color(1, 0.75, 0.4, 0.9))
+	if marco:
+		draw_texture_rect(marco, br, false)
 	var txt := "Recargando" if a.recargando > 0 else "%d/%d" % [a.tiros, a.tam_tambor()]
-	draw_string_outline(f, c + Vector2(-70, r + 32), txt, HORIZONTAL_ALIGNMENT_CENTER, 140, 18, 5, Color.BLACK)
-	draw_string(f, c + Vector2(-70, r + 32), txt, HORIZONTAL_ALIGNMENT_CENTER, 140, 18, Color(1, 0.92, 0.75))
+	draw_string_outline(f, br.position + Vector2(0, 58), txt, HORIZONTAL_ALIGNMENT_CENTER, br.size.x, 22, 6, Color.BLACK)
+	draw_string(f, br.position + Vector2(0, 58), txt, HORIZONTAL_ALIGNMENT_CENTER, br.size.x, 22, Color(1, 0.92, 0.75))
 	# las otras armas, en pequeño
 	for i in range(1, j.armas.size()):
 		var o = j.armas[i]
@@ -63,4 +72,8 @@ func _dibujar_tambor(a, c: Vector2, r: float) -> void:
 				if tp:
 					draw_texture_rect(tp, Rect2(pp - Vector2(ic, ic) * 0.22, Vector2(ic, ic) * 0.44), false)
 			if i == a.siguiente % maxi(1, n) and a.recargando <= 0:
-				draw_arc(p, ic * 0.7, 0, TAU, 24, Color(1, 0.9, 0.5), 3.0)
+				var anillo: Texture2D = Estilo.tex("equipped-gun")
+				if anillo:
+					draw_texture_rect(anillo, Rect2(p - Vector2(ic, ic) * 0.82, Vector2(ic, ic) * 1.64), false)
+				else:
+					draw_arc(p, ic * 0.7, 0, TAU, 24, Color(1, 0.9, 0.5), 3.0)

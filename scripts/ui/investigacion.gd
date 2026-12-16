@@ -4,6 +4,7 @@ extends Control
 ## en los nodos de bala las recetas van en orden: la bala y después sus «+1..+4».
 
 signal cerrado
+const Estilo := preload("res://scripts/ui/estilo.gd")
 
 const TAM := 92.0        # lado de cada nodo
 const PASO_X := 150.0    # distancia entre generaciones
@@ -44,7 +45,7 @@ func _ready() -> void:
 	var cab := HBoxContainer.new()
 	cab.add_theme_constant_override("separation", 18)
 	raiz.add_child(cab)
-	var t := _label("Investigación", 34, ORO, false)
+	var t := Estilo.titulo("Investigación", 36)
 	cab.add_child(t)
 	_arcana = _label("", 26, Color(0.75, 0.6, 1.0), false)
 	cab.add_child(_arcana)
@@ -241,22 +242,19 @@ func _refrescar() -> void:
 	for n in a.nodos:
 		var b: Button = _botones[int(n.id)]
 		var e := _estado(n)
-		var st := StyleBoxFlat.new()
-		st.set_corner_radius_all(14)
-		st.set_border_width_all(4 if n == nodo_sel else 2)
-		match e:
-			2:
-				st.bg_color = Color(0.32, 0.24, 0.1)
-				st.border_color = ORO
-			1:
-				var alcanza := Datos.puede_investigar(a, n)
-				st.bg_color = Color(0.16, 0.22, 0.2) if alcanza else Color(0.14, 0.12, 0.2)
-				st.border_color = Color(0.5, 1.0, 0.7) if alcanza else Color(0.62, 0.55, 0.85)
-			_:
-				st.bg_color = Color(0.08, 0.07, 0.1)
-				st.border_color = Color(0.3, 0.28, 0.34)
+		# 0.7: cajas de nodo del árbol original (completo, a medias, abierto o cerrado)
+		var hechas0 := 0
+		for rid0 in n.recetas:
+			if Datos.investigada(str(rid0)):
+				hechas0 += 1
+		var caja: String = "skill-box-container-" + (["locked", "unlearned", "complete"][e] if not (e == 1 and hechas0 > 0) else "partial")
+		var st := StyleBoxTexture.new()
+		st.texture = Estilo.tex(caja)
+		st.content_margin_left = 10; st.content_margin_right = 10; st.content_margin_top = 10; st.content_margin_bottom = 10
 		if n == nodo_sel:
-			st.border_color = Color(1, 1, 1)
+			st.modulate_color = Color(1.5, 1.3, 1.0)
+		elif e == 1 and Datos.puede_investigar(a, n):
+			st.modulate_color = Color(1.0, 1.25, 1.0)
 		for s in ["normal", "hover", "pressed", "focus"]:
 			b.add_theme_stylebox_override(s, st)
 		b.modulate = Color(1, 1, 1) if e > 0 else Color(0.45, 0.45, 0.5)

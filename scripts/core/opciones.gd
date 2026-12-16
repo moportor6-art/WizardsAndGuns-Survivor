@@ -24,6 +24,8 @@ const ARCHIVO := "user://opciones.json"
 func _ready() -> void:
 	# 0.2: en vertical la base de la interfaz pasa a 720x1280 (si no, todo sale a la mitad de tamaño)
 	get_tree().root.size_changed.connect(_ajustar_orientacion)
+	# 0.7: estilo de la interfaz original (fuente y marcos del cliente) para todo el juego
+	get_tree().root.theme = load("res://scripts/ui/estilo.gd").tema()
 	_ajustar_orientacion()
 	if FileAccess.file_exists(ARCHIVO):
 		var d = JSON.parse_string(FileAccess.open(ARCHIVO, FileAccess.READ).get_as_text())

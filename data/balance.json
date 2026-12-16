@@ -61,5 +61,63 @@
   "arcana_mult": 1.0,
   "coste_minimo": 25,
   "peso_carta": 3
+ },
+ "objetos": {
+  "_nota": "0.6: cofres, pociones y tienda del Armero (el Joven Joshua). Los efectos de pociones y encantamientos son los del cliente (data/objetos.json)",
+  "mult_curar": 1.0,
+  "cofre_primero": 60,
+  "cofre_cada": 110,
+  "cofre_hierro_prob": 0.25,
+  "cofre_dist": [
+   450,
+   750
+  ],
+  "cofres_max": 6,
+  "radio_abrir": 60,
+  "cofre_oro": [
+   15,
+   30
+  ],
+  "cofre_piedra_oro": 100,
+  "cofre_piedra_pocion": "healing-03",
+  "venta_pocion_llena": 20,
+  "peso_pociones": {
+   "healing-01": 4,
+   "healing-02": 3,
+   "healing-03": 1.5,
+   "healing-04": 0.6,
+   "regen-weak": 2,
+   "coffee-1": 2,
+   "coffee-2": 1.2,
+   "coffee-3": 0.6,
+   "speedUp-1": 1.5,
+   "water-burst-1": 1.5
+  },
+  "armero_minutos": [
+   5,
+   15,
+   25
+  ],
+  "armero_seg": 75,
+  "armero_dist": 380,
+  "stock_pociones": 3,
+  "stock_encantamientos": 2,
+  "stock_mejoras": 3,
+  "precios": {
+   "pocion": 20,
+   "pocion_por_valor": 1.5,
+   "encantamiento": 90,
+   "bala": 60,
+   "subir": 80,
+   "polvora": 70,
+   "subir_polvora": 60,
+   "arma_nueva": 150,
+   "arma": 120,
+   "investigar": 90,
+   "bala_suelta": 50,
+   "polvora_suelta": 50
+  },
+  "venta": 0.4,
+  "inflacion_minuto": 0.03
  }
 }

@@ -28,8 +28,8 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.3** | **Armas completas**: las 5 familias del original (pistola, trabuco, carabina, varitralladora y varita cañón) en sus 5 niveles con sus datos reales, más 4 especiales (La Corona Roja, Esquirol, Revientacultos de Fidrow y Wallace); **hasta 3 armas a la vez**, cada una con su tambor; la varita cañón cae y explota; **editor de tambor** (tocar y colocar, mochila y auto-cargar) | ✅ |
 | **0.4** | **Balas y pólvoras**: las balas que faltaban (madera, piedra rodante, muro de hielo, bola de metal, delirio, infecciosa y aliento tóxico), las **pólvoras del original** (59 familias jugables de las 89: área, crítico, arcos eléctricos, miedo, veneno, aceite, búsqueda, estelas, velocidad, bumerán, ondas, rotura de hielo, encanto…) con hasta 2 por recámara; **reacciones** del original (aceite + fuego, agua + frío, agua + electricidad, chispa + aceite, romper lo congelado) y estados visibles sobre los enemigos | ✅ |
 | **0.5** | **Árboles de investigación del original**: los **11 árboles** del cliente (174 nodos, 305 recetas) con sus reglas, la **arcana** entre partidas, los niveles **«+1» a «+4»** de las balas con los proyectiles originales, la carta de investigación dentro de la partida, los bloqueos del original como opción y prueba de combos con tope de seguridad | ✅ |
-| **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ⬜ |
-| **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ⬜ |
+| **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ✅ |
+| **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ✅ |
 | **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ⬜ |
 | **0.9** | **Mapas originales**: las 4 regiones (Frozen Wastes, Barren Sea, The Fell e Imperium) con sus tiles, decorados y biomas de `worldgen`; **eventos** del original: carteles de recompensas, fallas del Caos, fragmentos de mundo, altares de mapa, depósitos de recursos; minimapa con flecha al jefe y dificultad ★ → ★★★★★ | ⬜ |
 | **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz) y los efectos de partículas originales de balas e impactos (versión ligera para móvil) | ⬜ |
@@ -164,6 +164,18 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 - Pociones, venenos y construcciones quedan investigados para la 0.6 y la 0.11.
 - Materiales de las recetas: llegan con la Torre (0.11).
 
+## 0.6 y 0.7 en detalle: objetos e interfaz original (hechas, salen juntas)
+- **Pociones**: 18, con su curación, regeneración, velocidad y agua del cliente, en un cinturón de 4 huecos.
+  - 10 se usan ya. Las de frío y calor, Caos y Torre llegan con su sistema (0.9, 0.14 y 0.11).
+- **Encantamientos**: 43, en las 6 ranuras del original, según la máscara `validEquipmentTypes` del cliente.
+  - 24 se usan ya. Resistencias e inmunidades llegan en la 0.8; esquiva en la 0.13; seguridad de mochila en la 0.11; curación de vida en la 0.16.
+- **Cofres** de madera, hierro y piedra, con los sprites del original.
+- **Armero**: el Joven Joshua, con sus diálogos originales, en los minutos 5, 15 y 25, con compra, venta y recompra.
+- **Interfaz**: fuente Londrina Solid y 76 piezas del cliente:
+  - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
+  - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
+- El editor de HUD gana el bloque *Pociones*.
+
 ## Sistemas del original y dónde entran
 | Sistema original | Cómo entra en el survivor | Versión |
 |---|---|---|
@@ -172,9 +184,10 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 | Pólvoras (89) | Modificadores que se aplican a las balas | 0.4 |
 | Elementos, estados y reacciones | Igual que en el original | 0.4 |
 | Árboles de investigación (11 árboles, 305 recetas) | Arcana entre partidas, «+» de las balas y carta en la partida | 0.5 |
-| Encantamientos (43) | Mejoras pasivas | 0.6 |
-| Pociones (18) | Objetos activos con botón | 0.6 |
-| Armero y comercio | Tienda dentro de la partida | 0.6 |
+| Encantamientos (43) | Equipo en 6 ranuras + mejoras pasivas | 0.6 |
+| Pociones (18) | Cinturón de pociones en el HUD | 0.6 |
+| Armero y comercio | Tienda del Joven Joshua dentro de la partida | 0.6 |
+| HUD y menús originales | Corazón, reloj del Caos, barra de jefe, ventanas y fuente | 0.7 |
 | Regiones y biomas | Un mapa de 30 min por región | 0.9 |
 | Recompensas, fallas del Caos y fragmentos de mundo | Eventos dentro del mapa | 0.9 / 0.12 / 0.14 |
 | La Torre (base, fabricación, escaneo, construcción) | Campamento entre partidas y progresión | 0.11 |

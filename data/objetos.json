@@ -1,0 +1,1087 @@
+{
+ "_iconos": {
+  "-1217023683763836606": [
+   "encantamiento-robe-maxHealth-3"
+  ],
+  "-2026062509713331902": [
+   "encantamiento-inventorySecure-2"
+  ],
+  "-2123283966539455419": [
+   "pocion-healing-02"
+  ],
+  "-2255803176853706430": [
+   "encantamiento-dodgeCooldown"
+  ],
+  "-2450235664962688702": [
+   "encantamiento-inventorySize-4"
+  ],
+  "-2477605468556783333": [
+   "pocion-healing-03"
+  ],
+  "-2485375424288758033": [
+   "pocion-coffee-3"
+  ],
+  "-3619125456100922561": [
+   "pocion-reduce-chaos-weak"
+  ],
+  "-3624765739318515390": [
+   "encantamiento-resistChaos"
+  ],
+  "-3891689572838741694": [
+   "encantamiento-damage-fire"
+  ],
+  "-4190172062699099838": [
+   "encantamiento-gunCooldown"
+  ],
+  "-4278212257259919038": [
+   "encantamiento-resistForce"
+  ],
+  "-4874838769445902014": [
+   "encantamiento-inventorySecure-1"
+  ],
+  "-4991895739494176446": [
+   "encantamiento-amulet-regen-3"
+  ],
+  "-5237387949876811157": [
+   "pocion-reduce-chaos-med"
+  ],
+  "-5787048130047383230": [
+   "encantamiento-robe-maxHealth-4"
+  ],
+  "-6128613192605177534": [
+   "encantamiento-immuneBurning"
+  ],
+  "-6639383795967137470": [
+   "encantamiento-damage-poison"
+  ],
+  "-7286703933093320382": [
+   "encantamiento-temporaryGround"
+  ],
+  "-7331774443247703742": [
+   "encantamiento-immuneChill"
+  ],
+  "-7610802983762597566": [
+   "encantamiento-immunePoison"
+  ],
+  "-7779161724479018686": [
+   "encantamiento-amulet-regen-1"
+  ],
+  "-7958566971647668310": [
+   "pocion-resistPoison-weak"
+  ],
+  "-8236636855714584254": [
+   "encantamiento-dashForce"
+  ],
+  "-846952525053105854": [
+   "encantamiento-damage-cold"
+  ],
+  "-8633114211802683070": [
+   "encantamiento-damage-life"
+  ],
+  "-8648249495417591486": [
+   "encantamiento-amulet-regen-2"
+  ],
+  "-9048992407309129406": [
+   "encantamiento-resistElectricity"
+  ],
+  "0": [
+   "pocion-reduce-chaos-strong"
+  ],
+  "1141248855620757496": [
+   "pocion-warming-weak"
+  ],
+  "1187834497011870018": [
+   "encantamiento-inventorySize-2"
+  ],
+  "1311203227794336066": [
+   "encantamiento-damage-force"
+  ],
+  "1320085642356123970": [
+   "encantamiento-waterwalking"
+  ],
+  "1681574686807203279": [
+   "pocion-healing-04"
+  ],
+  "1755153309813041474": [
+   "encantamiento-inventorySize-3"
+  ],
+  "1808682323705850178": [
+   "encantamiento-resistFire"
+  ],
+  "1826567413078878530": [
+   "encantamiento-robe-maxHealth-5"
+  ],
+  "2290422998563088956": [
+   "pocion-coffee-2"
+  ],
+  "2583978070551423298": [
+   "encantamiento-robe-maxHealth-2"
+  ],
+  "3514178674586116367": [
+   "pocion-water-burst-1"
+  ],
+  "3530096930019338562": [
+   "encantamiento-all-maxHealth-1",
+   "encantamiento-robe-maxHealth-1"
+  ],
+  "3965548727138904386": [
+   "encantamiento-damage-order"
+  ],
+  "398664870589150165": [
+   "pocion-cooling-weak"
+  ],
+  "4475711200369773287": [
+   "pocion-regen-weak"
+  ],
+  "4809112513834314050": [
+   "encantamiento-inventorySize-1"
+  ],
+  "525370932396812610": [
+   "encantamiento-gunRecoilReduction",
+   "encantamiento-reloadTime"
+  ],
+  "5417661332012857707": [
+   "pocion-teleport-to-tower"
+  ],
+  "6025350368376044518": [
+   "pocion-coffee-1",
+   "pocion-speedUp-1"
+  ],
+  "6512541349521844546": [
+   "encantamiento-immuneFreeze"
+  ],
+  "655468741352876354": [
+   "encantamiento-immuneArcs"
+  ],
+  "6740024112839715138": [
+   "encantamiento-swampwalking"
+  ],
+  "6958246176065875148": [
+   "pocion-healing-01"
+  ],
+  "7144178609060473420": [
+   "pocion-end-the-world"
+  ],
+  "7384633461755078978": [
+   "encantamiento-movementSpeed-1"
+  ],
+  "7712703069932415298": [
+   "encantamiento-resistPoison"
+  ],
+  "7862747541745756482": [
+   "encantamiento-amulet-regen-4"
+  ],
+  "906338045820397890": [
+   "encantamiento-damage-lightning"
+  ],
+  "9093351244302510402": [
+   "encantamiento-resistCold"
+  ]
+ },
+ "encantamientos": {
+  "all-maxHealth-1": {
+   "desc": "Aumenta la salud máxima del portador.",
+   "efecto": {
+    "cantidad": 50,
+    "tipo": "vida_max"
+   },
+   "id": "all-maxHealth-1",
+   "nombre": "Salud máxima adicional",
+   "ranuras": [
+    "sombrero",
+    "amuleto",
+    "guantes",
+    "botas"
+   ]
+  },
+  "amulet-regen-1": {
+   "desc": "Objeto encantado que regenera tu salud lentamente.",
+   "efecto": {
+    "cada": 5.0,
+    "cantidad": 10,
+    "tipo": "regen"
+   },
+   "id": "amulet-regen-1",
+   "nombre": "Regeneración de salud I",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "amulet-regen-2": {
+   "desc": "Regenera lentamente la salud del jugador.",
+   "efecto": {
+    "cada": 5.0,
+    "cantidad": 20,
+    "tipo": "regen"
+   },
+   "id": "amulet-regen-2",
+   "nombre": "Regeneración de salud II",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "amulet-regen-3": {
+   "desc": "Regenera lentamente la salud del jugador.",
+   "efecto": {
+    "cada": 5.0,
+    "cantidad": 30,
+    "tipo": "regen"
+   },
+   "id": "amulet-regen-3",
+   "nombre": "Regeneración de salud III",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "amulet-regen-4": {
+   "desc": "Regenera lentamente la salud del jugador.",
+   "efecto": {
+    "cada": 5.0,
+    "cantidad": 40,
+    "tipo": "regen"
+   },
+   "id": "amulet-regen-4",
+   "nombre": "Regeneración de salud IV",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "damage-cold": {
+   "desc": "Aumenta el daño de frío que infligen las balas.",
+   "efecto": {
+    "elemento": "frio",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-cold",
+   "nombre": "Aumento de daño de frío de balas",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "damage-fire": {
+   "desc": "Aumenta el daño de fuego que infligen las balas.",
+   "efecto": {
+    "elemento": "fuego",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-fire",
+   "nombre": "Aumento de daño de fuego de balas",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "damage-force": {
+   "desc": "Aumenta la cantidad de fuerza que transmiten las balas.",
+   "efecto": {
+    "elemento": "fuerza",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-force",
+   "nombre": "Aumento de fuerza de balas",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "damage-life": {
+   "desc": "Aumenta la curación que otorgan las balas de vida.",
+   "efecto": {
+    "elemento": "vida",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-life",
+   "llega": "0.16",
+   "nombre": "Aumento de curación de balas de vida",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "damage-lightning": {
+   "desc": "Aumenta el daño eléctrico que infligen las balas.",
+   "efecto": {
+    "elemento": "electrico",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-lightning",
+   "nombre": "Aumento de daño eléctrico de balas",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "damage-order": {
+   "desc": "Aumenta la curación y el daño infligidos por las balas de orden.",
+   "efecto": {
+    "elemento": "orden",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-order",
+   "nombre": "Aumento de daño de balas de orden",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "damage-poison": {
+   "desc": "Aumenta el daño de veneno que infligen las balas.",
+   "efecto": {
+    "elemento": "veneno",
+    "mult": 1.1,
+    "tipo": "dano_elemento"
+   },
+   "id": "damage-poison",
+   "nombre": "Aumento de daño de balas venenosas",
+   "ranuras": [
+    "sombrero",
+    "guantes"
+   ]
+  },
+  "dashForce": {
+   "desc": "Aumenta la distancia que el portador se mueve al esquivar.",
+   "efecto": {
+    "cantidad": 0.43,
+    "tipo": "esquiva_distancia"
+   },
+   "id": "dashForce",
+   "llega": "0.13",
+   "nombre": "Aumento de distancia al esquivar",
+   "ranuras": [
+    "botas"
+   ]
+  },
+  "dodgeCooldown": {
+   "desc": "Esquiva con más frecuencia.",
+   "efecto": {
+    "cantidad": 0.2,
+    "tipo": "esquiva_recarga"
+   },
+   "id": "dodgeCooldown",
+   "llega": "0.13",
+   "nombre": "Reducción de tiempo de recuperación de esquivar",
+   "ranuras": [
+    "botas"
+   ]
+  },
+  "gunCooldown": {
+   "desc": "Aumenta la cadencia de disparo de las armas.",
+   "efecto": {
+    "cantidad": 0.2,
+    "tipo": "cadencia"
+   },
+   "id": "gunCooldown",
+   "nombre": "Reducción de tiempo de recuperación de armas I",
+   "ranuras": [
+    "guantes"
+   ]
+  },
+  "gunRecoilReduction": {
+   "desc": "Reduce el retroceso que se produce al disparar una arma.",
+   "efecto": {
+    "cantidad": 0.5,
+    "tipo": "retroceso"
+   },
+   "id": "gunRecoilReduction",
+   "nombre": "Reducción de retroceso de arma",
+   "ranuras": [
+    "guantes"
+   ]
+  },
+  "immuneArcs": {
+   "desc": "Hace que el portador sea inmune a los arcos eléctricos.",
+   "efecto": {
+    "estado": "arcos",
+    "tipo": "inmunidad"
+   },
+   "id": "immuneArcs",
+   "llega": "0.8",
+   "nombre": "Inmunidad a arcos eléctricos",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "immuneBurning": {
+   "desc": "Hace que el portador sea inmune a prenderse fuego.",
+   "efecto": {
+    "estado": "fuego",
+    "tipo": "inmunidad"
+   },
+   "id": "immuneBurning",
+   "llega": "0.8",
+   "nombre": "Inmunidad a quemaduras",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "immuneChill": {
+   "desc": "Hace que el portador sea inmune a que el frío lo ralentice.",
+   "efecto": {
+    "estado": "frio",
+    "tipo": "inmunidad"
+   },
+   "id": "immuneChill",
+   "llega": "0.8",
+   "nombre": "Inmunidad a enfriamiento",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "immuneFreeze": {
+   "desc": "Hace que el portador sea inmune a quedar congelado en un bloque de hielo.",
+   "efecto": {
+    "estado": "congelar",
+    "tipo": "inmunidad"
+   },
+   "id": "immuneFreeze",
+   "llega": "0.8",
+   "nombre": "Inmunidad a la congelación",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "immunePoison": {
+   "desc": "Hace que el portador sea inmune a las dosis de veneno.",
+   "efecto": {
+    "estado": "veneno",
+    "tipo": "inmunidad"
+   },
+   "id": "immunePoison",
+   "llega": "0.8",
+   "nombre": "Inmunidad a dosis de veneno",
+   "ranuras": [
+    "amuleto"
+   ]
+  },
+  "inventorySecure-1": {
+   "desc": "Seguridad de mochila II",
+   "efecto": {
+    "cantidad": 6,
+    "tipo": "seguridad"
+   },
+   "id": "inventorySecure-1",
+   "llega": "0.11",
+   "nombre": "Seguridad de mochila I",
+   "ranuras": [
+    "mochila"
+   ]
+  },
+  "inventorySecure-2": {
+   "desc": "Protege algunos objetos del inventario para que no los sueltes al morir.",
+   "efecto": {
+    "cantidad": 6,
+    "tipo": "seguridad"
+   },
+   "id": "inventorySecure-2",
+   "llega": "0.11",
+   "nombre": "Seguridad de mochila II",
+   "ranuras": [
+    "mochila"
+   ]
+  },
+  "inventorySize-1": {
+   "desc": "Aumenta la capacidad de carga de la mochila.",
+   "efecto": {
+    "cantidad": 3,
+    "tipo": "mochila"
+   },
+   "id": "inventorySize-1",
+   "nombre": "Mochila más grande I",
+   "ranuras": [
+    "mochila"
+   ]
+  },
+  "inventorySize-2": {
+   "desc": "Aumenta la capacidad de carga de la mochila.",
+   "efecto": {
+    "cantidad": 6,
+    "tipo": "mochila"
+   },
+   "id": "inventorySize-2",
+   "nombre": "Mochila más grande II",
+   "ranuras": [
+    "mochila"
+   ]
+  },
+  "inventorySize-3": {
+   "desc": "Aumenta la capacidad de carga de la mochila.",
+   "efecto": {
+    "cantidad": 9,
+    "tipo": "mochila"
+   },
+   "id": "inventorySize-3",
+   "nombre": "Mochila más grande III",
+   "ranuras": [
+    "mochila"
+   ]
+  },
+  "inventorySize-4": {
+   "desc": "Aumenta la capacidad de carga de la mochila.",
+   "efecto": {
+    "cantidad": 12,
+    "tipo": "mochila"
+   },
+   "id": "inventorySize-4",
+   "nombre": "Mochila más grande IV",
+   "ranuras": [
+    "mochila"
+   ]
+  },
+  "movementSpeed-1": {
+   "desc": "Aumenta la velocidad de movimiento general del portador.",
+   "efecto": {
+    "cantidad": 0.05,
+    "tipo": "velocidad"
+   },
+   "id": "movementSpeed-1",
+   "nombre": "Aumento de velocidad de movimiento",
+   "ranuras": [
+    "botas"
+   ]
+  },
+  "reloadTime": {
+   "desc": "Objeto encantado que reduce tu tiempo de recarga.",
+   "efecto": {
+    "cantidad": 0.2,
+    "tipo": "recarga"
+   },
+   "id": "reloadTime",
+   "nombre": "Recargas más rápidas I",
+   "ranuras": [
+    "guantes"
+   ]
+  },
+  "resistChaos": {
+   "desc": "Reduce la cantidad de daño de caos que el portador recibe de todas las fuentes.",
+   "efecto": {
+    "cantidad": 0.05,
+    "elemento": "caos",
+    "tipo": "resistencia"
+   },
+   "id": "resistChaos",
+   "llega": "0.8",
+   "nombre": "Reducción de daño de caos",
+   "ranuras": [
+    "sombrero",
+    "tunica"
+   ]
+  },
+  "resistCold": {
+   "desc": "Reduce el daño sufrido por frío.",
+   "efecto": {
+    "cantidad": 0.25,
+    "elemento": "frio",
+    "tipo": "resistencia"
+   },
+   "id": "resistCold",
+   "llega": "0.8",
+   "nombre": "Reducción de daño de frío",
+   "ranuras": [
+    "sombrero",
+    "tunica"
+   ]
+  },
+  "resistElectricity": {
+   "desc": "Reduce la cantidad de daño eléctrico que el portador recibe de todas las fuentes.",
+   "efecto": {
+    "cantidad": 0.25,
+    "elemento": "electrico",
+    "tipo": "resistencia"
+   },
+   "id": "resistElectricity",
+   "llega": "0.8",
+   "nombre": "Reducción de daño eléctrico",
+   "ranuras": [
+    "sombrero",
+    "tunica"
+   ]
+  },
+  "resistFire": {
+   "desc": "Reduce el daño sufrido por fuego.",
+   "efecto": {
+    "cantidad": 0.25,
+    "elemento": "fuego",
+    "tipo": "resistencia"
+   },
+   "id": "resistFire",
+   "llega": "0.8",
+   "nombre": "Reducción de daño de fuego",
+   "ranuras": [
+    "sombrero",
+    "tunica"
+   ]
+  },
+  "resistForce": {
+   "desc": "Reduce la cantidad de fuerza aplicada por todas las fuentes.",
+   "efecto": {
+    "cantidad": 0.25,
+    "elemento": "fuerza",
+    "tipo": "resistencia"
+   },
+   "id": "resistForce",
+   "llega": "0.8",
+   "nombre": "Reducción de impacto de fuerza",
+   "ranuras": [
+    "sombrero",
+    "tunica"
+   ]
+  },
+  "resistPoison": {
+   "desc": "Reduce el daño sufrido por veneno.",
+   "efecto": {
+    "cantidad": 0.25,
+    "elemento": "veneno",
+    "tipo": "resistencia"
+   },
+   "id": "resistPoison",
+   "llega": "0.8",
+   "nombre": "Reducción de daño de veneno",
+   "ranuras": [
+    "sombrero",
+    "tunica"
+   ]
+  },
+  "robe-maxHealth-1": {
+   "desc": "Aumenta la salud máxima del portador.",
+   "efecto": {
+    "cantidad": 200,
+    "tipo": "vida_max"
+   },
+   "id": "robe-maxHealth-1",
+   "nombre": "Aumento de salud máxima I",
+   "ranuras": [
+    "tunica"
+   ]
+  },
+  "robe-maxHealth-2": {
+   "desc": "Aumenta la salud máxima del portador.",
+   "efecto": {
+    "cantidad": 400,
+    "tipo": "vida_max"
+   },
+   "id": "robe-maxHealth-2",
+   "nombre": "Aumento de salud máxima II",
+   "ranuras": [
+    "tunica"
+   ]
+  },
+  "robe-maxHealth-3": {
+   "desc": "Aumenta la salud máxima del portador.",
+   "efecto": {
+    "cantidad": 600,
+    "tipo": "vida_max"
+   },
+   "id": "robe-maxHealth-3",
+   "nombre": "Aumento de salud máxima III",
+   "ranuras": [
+    "tunica"
+   ]
+  },
+  "robe-maxHealth-4": {
+   "desc": "Aumenta la salud máxima del portador.",
+   "efecto": {
+    "cantidad": 800,
+    "tipo": "vida_max"
+   },
+   "id": "robe-maxHealth-4",
+   "nombre": "Aumento de salud máxima IV",
+   "ranuras": [
+    "tunica"
+   ]
+  },
+  "robe-maxHealth-5": {
+   "desc": "Aumenta la salud máxima del portador.",
+   "efecto": {
+    "cantidad": 1000,
+    "tipo": "vida_max"
+   },
+   "id": "robe-maxHealth-5",
+   "nombre": "Aumento de salud máxima V",
+   "ranuras": [
+    "tunica"
+   ]
+  },
+  "swampwalking": {
+   "desc": "Permite al portador caminar una pequeña distancia sobre baldosas de vacío.",
+   "efecto": {
+    "cantidad": 0.43,
+    "tipo": "esquiva_distancia"
+   },
+   "id": "swampwalking",
+   "llega": "0.13",
+   "nombre": "Caminante del vacío",
+   "ranuras": [
+    "botas"
+   ]
+  },
+  "temporaryGround": {
+   "desc": "Permite al portador caminar una pequeña distancia sobre baldosas de vacío.",
+   "efecto": {
+    "cantidad": 0.43,
+    "tipo": "esquiva_distancia"
+   },
+   "id": "temporaryGround",
+   "llega": "0.13",
+   "nombre": "Caminante del vacío",
+   "ranuras": [
+    "botas"
+   ]
+  },
+  "waterwalking": {
+   "desc": "Permite al portador caminar una pequeña distancia sobre baldosas de vacío.",
+   "efecto": {
+    "cantidad": 0.43,
+    "tipo": "esquiva_distancia"
+   },
+   "id": "waterwalking",
+   "llega": "0.13",
+   "nombre": "Caminante del vacío",
+   "ranuras": [
+    "botas"
+   ]
+  }
+ },
+ "pociones": {
+  "coffee-1": {
+   "desc": "Una sencilla infusión para darles vidilla a tus rodillas.",
+   "efectos": [
+    {
+     "cantidad": 0.15,
+     "seg": 125.0,
+     "tipo": "velocidad"
+    }
+   ],
+   "id": "coffee-1",
+   "nombre": "Taza de té",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 5
+  },
+  "coffee-2": {
+   "desc": "Una infusión moderadamente fuerte que te ayuda a ponerte en marcha.",
+   "efectos": [
+    {
+     "cantidad": 0.3,
+     "seg": 125.0,
+     "tipo": "velocidad"
+    }
+   ],
+   "id": "coffee-2",
+   "nombre": "Taza de té",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 20
+  },
+  "coffee-3": {
+   "desc": "Una infusión duradera tan potente que hará que te tiemble la coronilla. Después de beberte esto, podrías correr una maratón.",
+   "efectos": [
+    {
+     "cantidad": 0.45,
+     "seg": 125.0,
+     "tipo": "velocidad"
+    }
+   ],
+   "id": "coffee-3",
+   "nombre": "Termo de té",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 30
+  },
+  "cooling-weak": {
+   "desc": "Reduce la temperatura de quien la bebe.",
+   "efectos": [
+    {
+     "objetivo": 0.0,
+     "ritmo": -10.0,
+     "seg": 90.0,
+     "tipo": "temperatura"
+    }
+   ],
+   "id": "cooling-weak",
+   "llega": "0.9",
+   "nombre": "Poción refrigeradora",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 5
+  },
+  "end-the-world": {
+   "desc": "Libera una cantidad descomunal de caos y acaba con el mundo pronto.",
+   "efectos": [
+    {
+     "cantidad": -1000000000,
+     "tipo": "caos"
+    }
+   ],
+   "id": "end-the-world",
+   "llega": "0.14",
+   "nombre": "Bomba del caos",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 1.0,
+   "valor": 0
+  },
+  "healing-01": {
+   "desc": "Recupera una pequeña cantidad de salud.",
+   "efectos": [
+    {
+     "cantidad": 300.0,
+     "tipo": "curar"
+    },
+    {
+     "cada": 0.5,
+     "cantidad": 10,
+     "seg": 12.5,
+     "tipo": "regen"
+    }
+   ],
+   "id": "healing-01",
+   "nombre": "Poción curativa débil",
+   "pila": 5,
+   "rareza": 1,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 10
+  },
+  "healing-02": {
+   "desc": "Recupera una cantidad moderada de salud.",
+   "efectos": [
+    {
+     "cantidad": 500.0,
+     "tipo": "curar"
+    },
+    {
+     "cada": 0.5,
+     "cantidad": 25,
+     "seg": 12.5,
+     "tipo": "regen"
+    }
+   ],
+   "id": "healing-02",
+   "nombre": "Poción curativa media",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.6,
+   "valor": 20
+  },
+  "healing-03": {
+   "desc": "Recupera un montón de salud.",
+   "efectos": [
+    {
+     "cantidad": 700.0,
+     "tipo": "curar"
+    },
+    {
+     "cada": 0.5,
+     "cantidad": 40,
+     "seg": 12.5,
+     "tipo": "regen"
+    }
+   ],
+   "id": "healing-03",
+   "nombre": "Poción curativa fuerte",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.75,
+   "valor": 40
+  },
+  "healing-04": {
+   "desc": "Recupera una cantidad enorme de salud.",
+   "efectos": [
+    {
+     "cantidad": 900.0,
+     "tipo": "curar"
+    },
+    {
+     "cada": 0.5,
+     "cantidad": 50,
+     "seg": 12.5,
+     "tipo": "regen"
+    }
+   ],
+   "id": "healing-04",
+   "nombre": "Gran poción curativa",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.75,
+   "valor": 60
+  },
+  "reduce-chaos-med": {
+   "desc": "Una intrincada pieza de un puzle que extrae una gran cantidad de caos del mundo para hacerte ganar algo de tiempo.",
+   "efectos": [
+    {
+     "cantidad": 30,
+     "tipo": "caos"
+    }
+   ],
+   "id": "reduce-chaos-med",
+   "llega": "0.14",
+   "nombre": "Sifón de caos grande",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 1.5,
+   "valor": 0
+  },
+  "reduce-chaos-strong": {
+   "desc": "Extrae una cantidad enorme de caos del mundo.",
+   "efectos": [
+    {
+     "cantidad": 200,
+     "tipo": "caos"
+    }
+   ],
+   "id": "reduce-chaos-strong",
+   "llega": "0.14",
+   "nombre": "Sifón de caos enorme",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "traduccion_propia": true,
+   "uso": 2.0,
+   "valor": 0
+  },
+  "reduce-chaos-weak": {
+   "desc": "Una intrincada pieza de un puzle que extrae una pequeña cantidad de caos del mundo para hacerte ganar algo de tiempo.",
+   "efectos": [
+    {
+     "cantidad": 10,
+     "tipo": "caos"
+    }
+   ],
+   "id": "reduce-chaos-weak",
+   "llega": "0.14",
+   "nombre": "Sifón de caos pequeño",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 1.0,
+   "valor": 0
+  },
+  "regen-weak": {
+   "desc": "Regenera salud de manera lenta y progresiva.",
+   "efectos": [
+    {
+     "cada": 0.5,
+     "cantidad": 10,
+     "seg": 30.0,
+     "tipo": "regen"
+    }
+   ],
+   "id": "regen-weak",
+   "nombre": "Té agrio",
+   "pila": 5,
+   "rareza": 1,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 10
+  },
+  "resistPoison-weak": {
+   "desc": "Reduce y resiste los efectos del veneno.",
+   "efectos": [
+    {
+     "cantidad": 0.7,
+     "elemento": "veneno",
+     "seg": 5.0,
+     "tipo": "resistencia"
+    }
+   ],
+   "id": "resistPoison-weak",
+   "llega": "0.8",
+   "nombre": "Poción de resistencia al veneno débil",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 5
+  },
+  "speedUp-1": {
+   "desc": "Te mueves muy rápido por un breve período de tiempo.",
+   "efectos": [
+    {
+     "cantidad": 0.5,
+     "seg": 12.5,
+     "tipo": "velocidad"
+    }
+   ],
+   "id": "speedUp-1",
+   "nombre": "Zumo relámpago",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 0
+  },
+  "teleport-to-tower": {
+   "desc": "Regresa rápidamente al Vínculo de alma de tu Torre con todas tus pertenencias.",
+   "efectos": [
+    {
+     "tipo": "torre"
+    }
+   ],
+   "id": "teleport-to-tower",
+   "llega": "0.11",
+   "nombre": "Puerta temporal",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 2.5,
+   "valor": 0
+  },
+  "warming-weak": {
+   "desc": "Aumenta la temperatura de quien la bebe.",
+   "efectos": [
+    {
+     "objetivo": 0.9,
+     "ritmo": 10.0,
+     "seg": 90.0,
+     "tipo": "temperatura"
+    }
+   ],
+   "id": "warming-weak",
+   "llega": "0.9",
+   "nombre": "Poción calentadora",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "uso": 0.5,
+   "valor": 5
+  },
+  "water-burst-1": {
+   "desc": "Crea un estallido de agua sobre ti y a tu alrededor.",
+   "efectos": [
+    {
+     "potencia": 20.0,
+     "radio": 2.5,
+     "tipo": "agua"
+    }
+   ],
+   "id": "water-burst-1",
+   "nombre": "Estallido de agua",
+   "pila": 5,
+   "rareza": 0,
+   "recarga": 1.5,
+   "traduccion_propia": true,
+   "uso": 0.1,
+   "valor": 5
+  }
+ }
+}

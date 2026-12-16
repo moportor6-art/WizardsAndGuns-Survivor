@@ -66,7 +66,7 @@ func cargadas() -> int:
 	return balas().size()
 
 func progreso_recarga(j) -> float:
-	var total: float = float(datos.get("recarga", 1.2)) * (1.0 - j.pasiva("recarga"))
+	var total: float = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga"))
 	return 1.0 - recargando / maxf(total, 0.01) if recargando > 0 else 1.0
 
 ## Pulso de disparo (lo llama el jugador cada cuadro)
@@ -99,7 +99,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	var n := listas.size()
 	var por_tiro := maxi(1, int(datos.get("balas_por_tiro", 1)))
 	var abanico := float(datos.get("dispersion", 0.0))
-	var azar := float(datos.get("azar", 0.0)) + (0.05 if familia in ["smg", "minigun", "tommygun"] else 0.0)
+	var azar := (float(datos.get("azar", 0.0)) + (0.05 if familia in ["smg", "minigun", "tommygun"] else 0.0)) * maxf(0.0, 1.0 - j.pasiva("retroceso"))   # 0.6: reducción de retroceso
 	for k in n:
 		var i: int = listas[k]
 		var c: Dictionary = recamaras[i]
@@ -118,7 +118,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	siguiente = listas[0] + 1
 	tiros -= 1
 	if tiros <= 0:
-		recargando = float(datos.get("recarga", 1.2)) * (1.0 - j.pasiva("recarga"))
+		recargando = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga"))
 		Sonido.efecto("recarga", -10, 0.3)
 	return true
 

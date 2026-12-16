@@ -1,5 +1,90 @@
 # Cambios
 
+## 0.6 + 0.7 — Objetos del original e interfaz original
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma. Las dos versiones salen juntas.
+
+### 0.6: objetos
+- **Las 18 pociones del original**, con sus números del cliente:
+  - curativas I–IV: curan 300/500/700/900 y regeneran 10/25/40/50 cada 0,5 s durante 12 s;
+  - té agrio (regenera 30 s), las 3 tazas de té (velocidad +15/30/45 % durante 125 s) y el zumo relámpago (+50 % durante 12,5 s);
+  - estallido de agua: moja a los enemigos de alrededor y encadena con las reacciones de la 0.4.
+- **Cinturón de pociones** en el HUD, con 4 huecos, la pila del original y la recarga entre tragos. Se toca un hueco para beber.
+- **Los 43 encantamientos del original**, en las 6 ranuras de equipo del original (sombrero, túnica, guantes, botas, amuleto y mochila). Cada uno va solo en sus ranuras válidas:
+  - salud máxima (+50 y +200 a +1.000), regeneración I–IV;
+  - daño de fuego, frío, electricidad, veneno, fuerza y orden (+10 %);
+  - cadencia −20 %, recarga −20 %, retroceso −50 % (menos dispersión), velocidad +5 % y mochila más grande (+3 a +12 huecos).
+- Si la ranura está ocupada, el nuevo **reemplaza al más flojo** y lo avisa. La pausa muestra el equipo.
+- **Cofres**: los de madera aparecen cada 110 s cerca de ti; los de hierro, a veces o al matar una élite; los de piedra, al matar un jefe.
+  - Madera: una poción y oro.
+  - Hierro: eliges 1 de 3 encantamientos.
+  - Piedra: eliges 1 de 3 encantamientos, más una poción fuerte y 100 de oro.
+- **Tienda del Armero**: el **Joven Joshua**, el armero del original, monta su forja en los minutos 5, 15 y 25 durante 75 s.
+  - Se abre al tocar su forja. Saluda y se despide con sus diálogos originales en español.
+  - Vende pociones, encantamientos y mejoras de armas, balas, pólvoras e investigación. Los precios suben con los minutos.
+  - **Vender**: pociones, encantamientos y lo que haya en la mochila, al 40 %. Lo vendido pasa a **Recompra**.
+- **Flechas en el borde de la pantalla** hacia los cofres y la forja, con los iconos de mapa del original.
+- Los 10 encantamientos que salían al subir de nivel desde la 0.1 siguen igual y se suman al equipo.
+
+### 0.7: interfaz original
+- **Fuente del HUD original**: Londrina Solid (licencia OFL, incluida en `assets/fuentes`), en todo el juego.
+- **HUD con el arte del cliente**:
+  - la figura encapuchada y el **corazón** que se llena con la vida: verde con regeneración, amarillo con poca vida y aviso que late;
+  - nivel y experiencia en la barra de NPC del original;
+  - el **reloj del Caos** del original con el tiempo de la partida;
+  - la **barra de jefe** con calavera;
+  - el tambor con los huecos y el anillo naranja del original, y la barra de recarga;
+  - el cinturón de pociones;
+  - iconos de los efectos activos con sus segundos;
+  - la **viñeta roja** de poca vida del original;
+  - botón de pausa cuadrado.
+- **Ventanas y botones**: la pausa, la pantalla final y la tienda usan el marco negro con esquinas doradas, los separadores con filigrana y el botón naranja de confirmar del original.
+  - Las cartas de mejora y de cofre usan el marco de las descripciones del original.
+  - Los botones, pestañas, casillas y barras siguen la paleta del original.
+- **Investigación**: los nodos usan las cajas del árbol original (completo, a medias, abierto y cerrado).
+- **Editor de HUD**: bloque nuevo *Pociones*. Los demás bloques y tus perfiles guardados se conservan; el reloj y el corazón ocupan un poco más.
+
+### Herramientas nuevas
+- `tools/datos_06.py`: genera `data/objetos.json` con pociones, encantamientos, ranuras y efectos del cliente, y los diálogos del Armero.
+- `tools/assets_06.py`: iconos de objetos (60), 76 piezas de interfaz reducidas para el móvil con sus bordes 9-slice (`assets/ui/ui.json`) y la fuente.
+- `tools/auditoria/ui_ext.py`: exporta del cliente los 275 sprites de interfaz con sus bordes.
+- `_test/bot_comun.gd`: los tres bots comparten decisiones. Beben con poca vida, eligen encantamientos, compran en la tienda y se acercan a los cofres.
+
+### Pruebas
+- **`_test/objetos.gd` (nueva)**:
+  - datos de las 18 pociones y los 43 encantamientos, con icono;
+  - cada poción usable hace su efecto, respeta la recarga y se acaba;
+  - pila y cinturón lleno;
+  - cada encantamiento usable se equipa en su ranura, cambia su número y se quita; reemplazo en ranura ocupada;
+  - cofres de madera y hierro, cofre de élite;
+  - Armero: llegar, comprar (cobra), vender, recomprar;
+  - interfaz: tienda con sus 3 pestañas, pausa con equipo, barra de jefe y editor de HUD con el bloque de pociones.
+- Todo `_test/todas.sh` pasa. El bot de 36 minutos gana. Prueba de estrés: 2,33 ms por cuadro.
+- **Simulador de balance**, 3 partidas de 36 minutos: **3 victorias**, nivel medio 67. En la 0.5 eran 2 victorias.
+  - Duración media de los jefes: Madre de los aojatos 36 s, Bill 81 s y La Mecantadora 139 s.
+- Capturas del HUD en horizontal y en vertical, de la tienda en las dos orientaciones, del cofre, de la pausa, del menú y de la investigación.
+
+### Simplificaciones (honestas)
+- **Efectos que aún no tienen sistema** (se ven en los datos, pero no salen en cofres ni en la tienda):
+  - pociones de frío y calor: llegan con los climas de las regiones (0.9);
+  - sifones de caos y bomba del caos: llegan con el Caos (0.14);
+  - puerta temporal: llega con la Torre (0.11);
+  - resistencias e inmunidades: llegan con los ataques elementales de los enemigos (0.8);
+  - encantamientos de esquiva y de caminar sobre el vacío: llegan con la esquiva (0.13);
+  - seguridad de mochila: llega con la Torre (0.11);
+  - curación de balas de vida: llega con los aliados (0.16).
+- **Antídoto y limpieza**: en el cliente no tienen nombre ni efecto terminado, así que no entran. Las 18 son las demás.
+- **Pociones al instante**: se beben al tocarlas. En el original tardan de 0,5 a 2,5 s y te frenan mientras tanto.
+- **Traducción propia**: *Estallido de agua* y *Sifón de caos enorme* solo vienen en inglés en el cliente.
+- **El Armero**: en el cliente el Joven Joshua es un NPC de la Torre sin sprite propio. Su forja usa la mesa de carga y su icono de mapa del original.
+- **Cofres**: el original tiene llaves y tablas de botín. Aquí el contenido está en `balance.json` → `objetos`.
+- **Sonidos**: la tienda y los cofres usan los sonidos de interfaz que ya había. El audio original llega en la 0.10.
+- **Precios**: son del port. El original no vende con oro.
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+- El tema se aplica desde el código (autoload de Opciones), sin tocar `project.godot`.
+- Los perfiles de HUD guardados siguen valiendo; el bloque de pociones se añade con su posición por defecto.
+
 ## 0.5 — Árboles de investigación del original
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
 

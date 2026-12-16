@@ -2,10 +2,13 @@ extends Control
 ## Subida de nivel: 3 opciones (bala nueva, mejorar bala, recámara, pistola o encantamiento) con iconos y textos originales.
 
 signal elegido(op: Dictionary)
+const Estilo := preload("res://scripts/ui/estilo.gd")   # 0.7: tarjetas con el marco del original
 
 var opciones: Array = []
+var titulo := "¡Subes de nivel! Elige una mejora"
 
 func _ready() -> void:
+	theme = Estilo.tema()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var f := ColorRect.new()
@@ -22,12 +25,7 @@ func _ready() -> void:
 	cont.offset_left = -ancho / 2; cont.offset_right = ancho / 2
 	cont.offset_top = -alto / 2 + 30; cont.offset_bottom = alto / 2 + 30
 	add_child(cont)
-	var t := Label.new()
-	t.text = "¡Subes de nivel! Elige una mejora"
-	t.add_theme_font_size_override("font_size", 34)
-	t.add_theme_color_override("font_outline_color", Color.BLACK)
-	t.add_theme_constant_override("outline_size", 7)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var t := Estilo.titulo(titulo, 40)
 	t.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	t.offset_left = -500; t.offset_right = 500; t.offset_top = maxf(10.0, vp.y / 2 - alto / 2 - 40)
 	add_child(t)
@@ -39,16 +37,14 @@ func _tarjeta(op: Dictionary) -> Control:
 	var b := Button.new()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.14, 0.1, 0.08, 0.96)
-	st.border_color = info.color
-	st.set_border_width_all(3)
-	st.set_corner_radius_all(14)
+	var st := Estilo.marco("tooltip-background", 1.0, 16.0)
+	st.modulate_color = Color(1, 1, 1, 0.97)
 	b.add_theme_stylebox_override("normal", st)
 	var st2 := st.duplicate()
-	st2.bg_color = Color(0.24, 0.17, 0.11, 0.98)
+	st2.modulate_color = Color(1.25, 1.1, 0.95)
 	b.add_theme_stylebox_override("hover", st2)
 	b.add_theme_stylebox_override("pressed", st2)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(func():
 		Sonido.efecto("clic", -4)
 		elegido.emit(op))
@@ -77,7 +73,8 @@ func _tarjeta(op: Dictionary) -> Control:
 		fila.add_child(ic)
 	var nombre := Label.new()
 	nombre.text = info.nombre
-	nombre.add_theme_font_size_override("font_size", 24)
+	nombre.add_theme_font_override("font", Estilo.fuente(true))
+	nombre.add_theme_font_size_override("font_size", 26)
 	nombre.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nombre.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -102,6 +99,8 @@ static func _jugador():
 		if "jugador" in n:
 			return n.jugador
 	return null
+
+const NOMBRE_RANURA := {"sombrero": "Sombrero", "tunica": "Túnica", "guantes": "Guantes", "botas": "Botas", "amuleto": "Amuleto", "mochila": "Mochila"}
 
 static func _campo(d: Dictionary, ruta: String) -> float:
 	var x: Variant = d
@@ -211,6 +210,31 @@ static func describir(op: Dictionary) -> Dictionary:
 				_: r.desc = "+%d%%." % int(pn * 100)
 			r.icono = Datos.textura("res://assets/iconos/pasivas/%s.png" % op.id)
 			r.color = Color(0.6, 0.85, 1.0)
+		"encantamiento":
+			# 0.6: encantamiento del original en su ranura de equipo
+			var e: Dictionary = Datos.objetos.encantamientos.get(op.id, {})
+			var jug3 = _jugador()
+			var ranura: String = jug3.ranura_para(str(op.id)) if jug3 else ""
+			r.tipo = "Encantamiento · " + NOMBRE_RANURA.get(ranura, ranura)
+			r.nombre = str(e.get("nombre", op.id))
+			r.desc = Datos.texto_encantamiento(str(op.id))
+			if jug3 and jug3.equipo.has(ranura):
+				r.desc += "\nReemplaza: %s" % str(Datos.objetos.encantamientos.get(jug3.equipo[ranura], {}).get("nombre", ""))
+			r.icono = Datos.icono_objeto("encantamiento", str(op.id))
+			r.color = Color(0.55, 0.9, 0.75)
+		"pocion":
+			var po: Dictionary = Datos.objetos.pociones.get(op.id, {})
+			r.tipo = "Poción"
+			r.nombre = str(po.get("nombre", op.id))
+			r.desc = Datos.texto_pocion(str(op.id))
+			r.icono = Datos.icono_objeto("pocion", str(op.id))
+			r.color = Color(1.0, 0.5, 0.45)
+		"bala_suelta":
+			r = describir({"tipo": "bala", "id": op.id})
+			r.tipo = "Bala de la mochila"
+		"polvora_suelta":
+			r = describir({"tipo": "polvora", "id": op.id})
+			r.tipo = "Pólvora de la mochila"
 		"curar":
 			r.tipo = "Todo al máximo"
 			r.nombre = "Poción de salud"

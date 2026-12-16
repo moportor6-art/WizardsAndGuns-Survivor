@@ -18,12 +18,20 @@ const Arma := preload("res://scripts/juego/arma.gd")
 var armas: Array = []
 var mochila: Array = []          # [{"tipo": "bala"|"polvora", "id": "..."}]
 const MAX_ARMAS := 3
-const MAX_MOCHILA := 12
+const MAX_MOCHILA := 12          # base; 0.6: los encantamientos de mochila suman huecos (mochila_max())
+const MAX_POCIONES := 4          # 0.6: huecos del cinturón de pociones
 
 # encantamientos (niveles)
 var pasivas: Dictionary = {}
 # 0.5: investigación dentro de la partida: «+» extra por familia de bala, sobre lo investigado entre partidas
 var mas_partida: Dictionary = {}
+# 0.6: equipo (ranura -> encantamiento del original), cinturón de pociones y efectos temporales de las pociones
+const RANURAS := ["sombrero", "tunica", "guantes", "botas", "amuleto", "mochila"]
+var equipo: Dictionary = {}
+var pociones: Array = []          # [{"id": "healing-01", "n": 2}]
+var estados: Array = []           # [{"clave": "movimiento", "valor": 0.15, "t": 125.0, "id": "coffee-1"}]
+var espera_pocion := 0.0
+var _bono: Dictionary = {}        # suma de los efectos del equipo y de las pociones, por clave de pasiva
 var _anim_especial := ""
 var _anim_t := 0.0
 
@@ -101,7 +109,7 @@ func cargar_bala(id: String) -> bool:
 			if str(c.bala) == "":
 				c.bala = id
 				return true
-	if mochila.size() < MAX_MOCHILA:
+	if mochila.size() < mochila_max():
 		mochila.append({"tipo": "bala", "id": id})
 	return false
 
@@ -127,7 +135,7 @@ func cargar_polvora(pid: String) -> bool:
 	if mejor != null:
 		mejor.polvoras.append(pid)
 		return true
-	if mochila.size() < MAX_MOCHILA:
+	if mochila.size() < mochila_max():
 		mochila.append({"tipo": "polvora", "id": pid})
 	return false
 
@@ -200,13 +208,126 @@ func nivel_pasiva(k: String) -> int:
 	return int(pasivas.get(k, 0))
 
 func pasiva(k: String) -> float:
-	return nivel_pasiva(k) * float(Datos.mejoras.get("pasivas", {}).get(k, {}).get("por_nivel", 0.0))
+	return nivel_pasiva(k) * float(Datos.mejoras.get("pasivas", {}).get(k, {}).get("por_nivel", 0.0)) + float(_bono.get(k, 0.0))
+
+# ---------------------------------------------------------------- 0.6: equipo, pociones y efectos temporales
+func mochila_max() -> int:
+	return MAX_MOCHILA + int(_bono.get("mochila", 0.0))
+
+## Efecto de un encantamiento o poción del original -> clave de pasiva del survivor y cuánto suma
+static func bono_de(ef: Dictionary) -> Array:
+	match str(ef.get("tipo", "")):
+		"dano_elemento":
+			var el := str(ef.elemento)
+			return [{"vida": "curacion"}.get(el, el), float(ef.mult) - 1.0]
+		"cadencia":   # menos tiempo entre tiros = más cadencia
+			return ["cadencia", 1.0 / maxf(0.05, 1.0 - float(ef.cantidad)) - 1.0]
+		"recarga": return ["recarga", float(ef.cantidad)]
+		"velocidad": return ["movimiento", float(ef.cantidad)]
+		"regen": return ["regen", float(ef.cantidad) / maxf(0.01, float(ef.cada))]
+		"vida_max": return ["vida_plana", float(ef.cantidad)]
+		"mochila": return ["mochila", float(ef.cantidad)]
+		"retroceso": return ["retroceso", float(ef.cantidad)]
+	return []
+
+func recalcular_bonos() -> void:
+	_bono = {}
+	for r in equipo:
+		var b := bono_de(Datos.objetos.encantamientos.get(equipo[r], {}).get("efecto", {}))
+		if not b.is_empty():
+			_bono[b[0]] = float(_bono.get(b[0], 0.0)) + b[1]
+	for e in estados:
+		_bono[e.clave] = float(_bono.get(e.clave, 0.0)) + float(e.valor)
+	recalcular_vida()
+
+## Salud máxima: la del original, más el encantamiento de salud (por nivel) y la salud plana del equipo
+func recalcular_vida() -> void:
+	var antes := vida_max
+	vida_max = Datos.vida_jugador * (1.0 + nivel_pasiva("vida") * float(Datos.mejoras.get("pasivas", {}).get("vida", {}).get("por_nivel", 0.0))) + float(_bono.get("vida_plana", 0.0))
+	if vida_max > antes:
+		vida += vida_max - antes
+	vida = minf(vida, vida_max)
+
+## Ranura donde iría un encantamiento: la primera libre de las suyas o, si están todas ocupadas, la del más flojo
+func ranura_para(eid: String) -> String:
+	var validas: Array = Datos.objetos.encantamientos.get(eid, {}).get("ranuras", [])
+	var mejor := ""
+	for r in validas:
+		if not equipo.has(r):
+			return str(r)
+		if mejor == "" or Datos.valor_encantamiento(str(equipo[r])) < Datos.valor_encantamiento(str(equipo[mejor])):
+			mejor = str(r)
+	return mejor
+
+## Equipa un encantamiento; devuelve el que había en esa ranura ("" si estaba libre)
+func equipar(eid: String, ranura: String = "") -> String:
+	if ranura == "":
+		ranura = ranura_para(eid)
+	if ranura == "":
+		return ""
+	var viejo := str(equipo.get(ranura, ""))
+	equipo[ranura] = eid
+	recalcular_bonos()
+	return viejo
+
+func quitar_equipo(ranura: String) -> String:
+	var viejo := str(equipo.get(ranura, ""))
+	equipo.erase(ranura)
+	recalcular_bonos()
+	return viejo
+
+func anadir_pocion(id: String, n: int = 1) -> bool:
+	var pila := int(Datos.objetos.pociones.get(id, {}).get("pila", 5))
+	for p in pociones:
+		if p.id == id and int(p.n) < pila:
+			p.n = mini(pila, int(p.n) + n)
+			return true
+	if pociones.size() < MAX_POCIONES:
+		pociones.append({"id": id, "n": mini(pila, n)})
+		return true
+	return false
+
+## Bebe la poción del hueco i del cinturón con los efectos del original
+func usar_pocion(i: int) -> bool:
+	if i < 0 or i >= pociones.size() or espera_pocion > 0 or not vivo:
+		return false
+	var p: Dictionary = pociones[i]
+	var d: Dictionary = Datos.objetos.pociones.get(str(p.id), {})
+	for ef in d.get("efectos", []):
+		match str(ef.tipo):
+			"curar":
+				curar(float(ef.cantidad) * float(Datos.b("objetos", "mult_curar", 1.0)))
+			"regen", "velocidad":
+				var b := bono_de(ef)
+				estados = estados.filter(func(x): return x.id != str(p.id))
+				estados.append({"clave": b[0], "valor": b[1], "t": float(ef.get("seg", 10.0)), "id": str(p.id), "tipo": str(ef.tipo)})
+			"agua":
+				partida.obj.salpicar(position, float(ef.radio) * float(Datos.b("mundo", "px_por_unidad", 32)) * 2.0)
+	espera_pocion = float(d.get("recarga", 1.5))
+	p.n = int(p.n) - 1
+	if int(p.n) <= 0:
+		pociones.remove_at(i)
+	recalcular_bonos()
+	Sonido.efecto("curar", -4)
+	return true
+
+func _estados(dt: float) -> void:
+	espera_pocion = maxf(0.0, espera_pocion - dt)
+	if estados.is_empty():
+		return
+	var antes := estados.size()
+	for e in estados:
+		e.t = float(e.t) - dt
+	estados = estados.filter(func(x): return float(x.t) > 0.0)
+	if estados.size() != antes:
+		recalcular_bonos()
 
 func paso(dt: float, entrada: Vector2) -> void:
 	if not vivo:
 		spr.avanzar(dt)
 		return
 	invulnerable = maxf(0.0, invulnerable - dt)
+	_estados(dt)
 	var mv := entrada.limit_length(1.0)
 	_ultimo_mv = mv
 	position += mv * velocidad * (1.0 + pasiva("movimiento")) * dt

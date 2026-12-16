@@ -337,6 +337,8 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 	var emp := Vector2.ZERO
 	var dir: Vector2 = b.vel.normalized() if b.vel != Vector2.ZERO else (e.position - p.jugador.position).normalized()
 	var fuerza := 0.0
+	if b.familia == "repair":
+		dano *= p.mult_elemento("orden")   # 0.6: encantamiento de daño de balas de orden
 	if ef.has("fuerza"):
 		dano *= p.mult_elemento("fuerza")
 		fuerza = float(ef.fuerza.velocidad)

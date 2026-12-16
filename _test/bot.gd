@@ -1,4 +1,5 @@
 extends SceneTree
+const Comun := preload("res://_test/bot_comun.gd")
 ## Bot de pruebas: juega una partida acelerada (cuadros reales de 1/30 s) moviéndose en círculos y eligiendo mejoras.
 ## Uso: godot --headless --script res://_test/bot.gd -- [minutos] [inmortal]
 func _initialize():
@@ -18,15 +19,7 @@ func _initialize():
 		i += 1
 		if inmortal:
 			p.jugador.vida = p.jugador.vida_max
-		if p.en_pausa:
-			for c in p.hud.get_children() + p.hud.raiz.get_children():
-				if c.has_signal("elegido"):
-					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "investigar", "polvora", "pasiva", "curar"]
-					for o in c.opciones:
-						if orden.find(o.tipo) < orden.find(mejor.tipo):
-							mejor = o
-					c.elegido.emit(mejor); break
+		Comun.turno(p)
 		# huye de lo más cercano y orbita
 		var cerca = p.enemigo_cercano(p.jugador.position, 220)
 		var dir := Vector2(cos(i * 0.004), sin(i * 0.004))
@@ -37,7 +30,7 @@ func _initialize():
 			if not b.bomba and b.pos.distance_to(p.jugador.position) < 120 and randf() < 0.5:
 				dir = (dir + b.vel.normalized().orthogonal()).normalized()
 				break
-		p.entrada_tactil = dir
+		p.entrada_tactil = Comun.rumbo(p, dir)
 		p._process(1.0 / 30.0)
 		for e in p.enemigos:
 			if e.jefe and not jefes.has(e.id + str(e.d.get("minuto"))):

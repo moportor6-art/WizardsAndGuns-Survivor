@@ -1,4 +1,5 @@
 extends SceneTree
+const Comun := preload("res://_test/bot_comun.gd")
 ## Capturas de una partida con el bot. Uso:
 ## xvfb-run godot --rendering-driver opengl3 --resolution 1280x720 --script res://_test/captura.gd -- <seg> <salida.png> [menu|mejora|pausa|inmortal]
 func _initialize() -> void:
@@ -42,15 +43,8 @@ func _initialize() -> void:
 		i += 1
 		if args.has("inmortal"):
 			p.jugador.vida = p.jugador.vida_max
-		if p.en_pausa and not (args.has("mejora") and p.tiempo > seg - 5):
-			for c in p.hud.get_children():
-				if c.has_signal("elegido"):
-					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "investigar", "polvora", "pasiva", "curar"]
-					for o in c.opciones:
-						if orden.find(o.tipo) < orden.find(mejor.tipo):
-							mejor = o
-					c.elegido.emit(mejor); break
+		if not (args.has("mejora") and p.tiempo > seg - 5):
+			Comun.turno(p)
 		var cerca = p.enemigo_cercano(p.jugador.position, 200)
 		var dir := Vector2(cos(i * 0.004), sin(i * 0.004))
 		if cerca:
@@ -60,6 +54,18 @@ func _initialize() -> void:
 		if i % 60 == 0:
 			await process_frame
 	p.entrada_tactil = Vector2.ZERO
+	if args.has("tienda"):
+		p.oro = 600
+		p.obj.llegar_armero()
+		p.obj.armero.fuera = false
+		p.en_pausa = false
+		p.hud.abrir_tienda()
+	if args.has("cofre"):
+		p.en_pausa = false
+		p.obj.poner_cofre(p.jugador.position, "hierro")
+		p.obj.paso(0.0)
+	if args.has("jefe"):
+		p.hud.jefe(p.enemigos[0] if not p.enemigos.is_empty() else null)
 	if args.has("pausa"):
 		p.hud.abrir_pausa()
 	if args.has("editor"):

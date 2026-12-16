@@ -13,6 +13,7 @@ var textos: Dictionary = {}
 var polvoras: Dictionary = {}          # 0.4: las pólvoras del original
 var familias_armas: Dictionary = {}    # 0.3: niveles de cada familia de arma
 var investigacion: Dictionary = {}     # 0.5: los 11 árboles de investigación del original
+var objetos: Dictionary = {}           # 0.6: las 18 pociones y los 43 encantamientos del original
 
 const ARCHIVO := "user://progreso.json"
 var sin_guardar := false   # las pruebas no tocan el progreso del jugador
@@ -36,6 +37,7 @@ func _ready() -> void:
 	polvoras = _json("res://data/polvoras.json")
 	familias_armas = _json("res://data/familias_armas.json")
 	investigacion = _json("res://data/investigacion.json")
+	objetos = _json("res://data/objetos.json")
 	_cargar_progreso()
 
 func _json(ruta: String) -> Dictionary:
@@ -187,6 +189,57 @@ func registrar_partida(tiempo: float, bajas: int, oro: int, victoria: bool) -> v
 	progreso.mas_bajas = maxi(int(progreso.mas_bajas), bajas)
 	progreso.oro_total = int(progreso.oro_total) + oro
 	guardar_progreso()
+
+# ---------------------------------------------------------------- 0.6: objetos
+func icono_objeto(tipo: String, id: String) -> Texture2D:
+	return textura("res://assets/iconos/objetos/%s-%s.png" % [tipo, id])
+
+## Pociones y encantamientos cuyo efecto ya existe en el survivor (los demás llegan con su versión)
+func pociones_usables() -> Array:
+	return objetos.get("pociones", {}).keys().filter(func(k): return not objetos.pociones[k].has("llega"))
+
+func encantamientos_usables() -> Array:
+	return objetos.get("encantamientos", {}).keys().filter(func(k): return not objetos.encantamientos[k].has("llega"))
+
+## Cuánto vale un encantamiento (para la tienda y para elegir cuál reemplazar)
+func valor_encantamiento(eid: String) -> float:
+	var ef: Dictionary = objetos.get("encantamientos", {}).get(eid, {}).get("efecto", {})
+	match str(ef.get("tipo", "")):
+		"vida_max": return float(ef.cantidad) / 4.0
+		"regen": return float(ef.cantidad) / maxf(0.01, float(ef.cada)) * 25.0
+		"dano_elemento": return (float(ef.mult) - 1.0) * 500.0
+		"cadencia", "recarga": return float(ef.cantidad) * 400.0
+		"velocidad": return float(ef.cantidad) * 1000.0
+		"mochila": return float(ef.cantidad) * 12.0
+		"retroceso": return float(ef.cantidad) * 120.0
+	return 10.0
+
+## Texto corto del efecto de un encantamiento con sus números del original
+func texto_encantamiento(eid: String) -> String:
+	var e: Dictionary = objetos.get("encantamientos", {}).get(eid, {})
+	var ef: Dictionary = e.get("efecto", {})
+	var t := str(e.get("desc", ""))
+	match str(ef.get("tipo", "")):
+		"vida_max": t += "\n+%d de salud máxima." % int(ef.cantidad)
+		"regen": t += "\n+%d de salud cada %d s." % [int(ef.cantidad), int(ef.cada)]
+		"dano_elemento": t += "\n+%d %%." % int(round((float(ef.mult) - 1.0) * 100))
+		"cadencia": t += "\nTiempo entre tiros -%d %%." % int(float(ef.cantidad) * 100)
+		"recarga": t += "\nRecarga -%d %%." % int(float(ef.cantidad) * 100)
+		"velocidad": t += "\nVelocidad +%d %%." % int(float(ef.cantidad) * 100)
+		"mochila": t += "\n+%d huecos de mochila." % int(ef.cantidad)
+		"retroceso": t += "\nDispersión -%d %%." % int(float(ef.cantidad) * 100)
+	return t
+
+func texto_pocion(pid: String) -> String:
+	var p: Dictionary = objetos.get("pociones", {}).get(pid, {})
+	var t := str(p.get("desc", ""))
+	for ef in p.get("efectos", []):
+		match str(ef.tipo):
+			"curar": t += "\nCura %d." % int(ef.cantidad)
+			"regen": t += "\n+%d de salud cada %.1f s durante %d s." % [int(ef.cantidad), float(ef.cada), int(ef.seg)]
+			"velocidad": t += "\nVelocidad +%d %% durante %d s." % [int(float(ef.cantidad) * 100), int(ef.seg)]
+			"agua": t += "\nMoja a los enemigos de alrededor."
+	return t
 
 # ---------------------------------------------------------------- 0.5: investigación (árboles del original)
 ## Arcana de una partida: la moneda de investigación del original, por bajas, minutos, jefes y victoria (balance.json)

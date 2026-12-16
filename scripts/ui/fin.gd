@@ -2,26 +2,31 @@ extends Control
 ## Pantalla de victoria o derrota con las estadísticas de la partida.
 
 var partida: Node2D
+const Estilo := preload("res://scripts/ui/estilo.gd")   # 0.7: ventana del original
 
 func _ready() -> void:
+	theme = Estilo.tema()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var f := ColorRect.new()
 	f.color = Color(0.02, 0.01, 0.04, 0.8)
 	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(f)
+	var vp := get_viewport().get_visible_rect().size
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Estilo.ventana())
+	panel.custom_minimum_size = Vector2(minf(vp.x - 30, 680.0), 0)
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	add_child(panel)
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_CENTER)
-	v.offset_left = -300; v.offset_right = 300; v.offset_top = -250; v.offset_bottom = 250
 	v.add_theme_constant_override("separation", 12)
-	add_child(v)
-	var t := Label.new()
-	t.text = "¡Victoria! Derrotaste a %s" % Datos.t("Name/NPC/IsaGladwell", "Isa Gladwell") if partida.victoria else "Has caído"
-	t.add_theme_font_size_override("font_size", 40)
-	t.add_theme_color_override("font_color", Color(1, 0.85, 0.4) if partida.victoria else Color(1, 0.45, 0.4))
+	panel.add_child(v)
+	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % Datos.t("Name/NPC/IsaGladwell", "Isa Gladwell") if partida.victoria else "Has caído", 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
+	v.add_child(Estilo.separador())
 	var s := int(partida.tiempo)
 	var est := Label.new()
 	est.text = "Tiempo %02d:%02d\nNivel %d · Bajas %d · Oro %d\nDaño total %d\nBalas: %s" % [s / 60, s % 60, partida.nivel, partida.bajas, partida.oro, int(partida.dano_total),
@@ -32,9 +37,12 @@ func _ready() -> void:
 	est.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	est.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(est)
+	v.add_child(Estilo.separador())
 	for b in [["Otra partida", func(): get_tree().reload_current_scene()], ["Menú principal", func(): partida.salir_al_menu()]]:
 		var bt := Button.new()
 		bt.text = b[0]
+		if b[0] == "Otra partida":
+			Estilo.boton_principal(bt)
 		bt.custom_minimum_size = Vector2(0, 70)
 		bt.add_theme_font_size_override("font_size", 28)
 		bt.pressed.connect(b[1])

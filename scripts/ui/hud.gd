@@ -5,20 +5,21 @@ extends CanvasLayer
 const OpcionesUI := preload("res://scripts/ui/opciones_ui.gd")
 const EditorHud := preload("res://scripts/ui/editor_hud.gd")
 const EditorTambor := preload("res://scripts/ui/editor_tambor.gd")
+const Piezas := preload("res://scripts/ui/hud_piezas.gd")      # 0.7: HUD con el arte original
+const Estilo := preload("res://scripts/ui/estilo.gd")
+const Tienda := preload("res://scripts/ui/tienda.gd")           # 0.6: tienda del Armero
 
 var partida: Node2D
 var raiz: Control
-var _vida: ProgressBar
-var _lb_vida: Label
-var _exp: ProgressBar
-var _lb_nivel: Label
-var _lb_tiempo: Label
+var _estado: Control
+var _reloj: Control
 var _lb_datos: Label
 var _tambor: Control
 var _jefe_box: Control
-var _jefe_barra: ProgressBar
-var _jefe_nombre: Label
 var _jefe: Node2D
+var _cinturon: Control
+var _senales: Control
+var _vineta: TextureRect
 var _aviso: Label
 var _aviso_t := 0.0
 var _rojo: ColorRect
@@ -33,10 +34,10 @@ var _joy_origen := Vector2.ZERO
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe"}
+const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.17, 0.07, 1.0], "tiempo": [0.5, 0.055, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.15, 1.0], "joystick": "libre"},
-	"vertical": {"estado": [0.3, 0.045, 1.0], "tiempo": [0.5, 0.1, 1.0], "datos": [0.72, 0.1, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.15, 1.0], "joystick": "libre"},
+	"horizontal": {"estado": [0.16, 0.11, 1.0], "tiempo": [0.5, 0.07, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "joystick": "libre"},
+	"vertical": {"estado": [0.3, 0.06, 1.0], "tiempo": [0.5, 0.17, 1.0], "datos": [0.74, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -106,6 +107,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_cargar_perfiles()
 	raiz = Control.new()
+	raiz.theme = Estilo.tema()   # 0.7: el tema de la ventana no atraviesa el CanvasLayer
 	raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(raiz)
@@ -114,64 +116,68 @@ func _ready() -> void:
 	_rojo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rojo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	raiz.add_child(_rojo)
-	# vida y experiencia
-	var est := VBoxContainer.new()
-	est.add_theme_constant_override("separation", 4)
-	_bloque("estado").add_child(est)
-	var fila := HBoxContainer.new()
-	est.add_child(fila)
-	_vida = _barra(Color(0.86, 0.22, 0.26), Color(0.15, 0.05, 0.07, 0.85), Vector2(300, 26))
-	fila.add_child(_vida)
-	_lb_vida = _texto(18)
-	_lb_vida.custom_minimum_size = Vector2(110, 0)
-	fila.add_child(_lb_vida)
-	var fila2 := HBoxContainer.new()
-	est.add_child(fila2)
-	_exp = _barra(Color(0.5, 0.8, 1.0), Color(0.05, 0.08, 0.15, 0.85), Vector2(300, 12))
-	fila2.add_child(_exp)
-	_lb_nivel = _texto(18)
-	_lb_nivel.custom_minimum_size = Vector2(110, 0)
-	fila2.add_child(_lb_nivel)
+	# 0.7: viñeta de poca vida del original
+	_vineta = TextureRect.new()
+	_vineta.texture = Estilo.tex("vignette-lowhealth-2")
+	_vineta.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_vineta.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_vineta.stretch_mode = TextureRect.STRETCH_SCALE
+	_vineta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_vineta.modulate.a = 0.0
+	raiz.add_child(_vineta)
+	# 0.6/0.7: flechas en el borde hacia cofres y la forja del Armero
+	_senales = Piezas.Senales.new()
+	_senales.hud = self
+	raiz.add_child(_senales)
+	# vida y nivel: figura encapuchada y corazón del original
+	_estado = Piezas.Estado.new()
+	_estado.hud = self
+	_bloque("estado").add_child(_estado)
 	_lb_fps = _texto(14)
-	est.add_child(_lb_fps)
-	# tiempo
-	_lb_tiempo = _texto(34)
-	_lb_tiempo.custom_minimum_size = Vector2(130, 46)
-	_lb_tiempo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_bloque("tiempo").add_child(_lb_tiempo)
+	_lb_fps.position = Vector2(0, 152)
+	bloques["estado"].add_child(_lb_fps)
+	# tiempo: el reloj del Caos del original
+	_reloj = Piezas.Reloj.new()
+	_reloj.hud = self
+	_bloque("tiempo").add_child(_reloj)
 	# bajas y oro
-	_lb_datos = _texto(20)
-	_lb_datos.custom_minimum_size = Vector2(230, 30)
+	_lb_datos = _texto(26)
+	_lb_datos.custom_minimum_size = Vector2(260, 34)
 	_lb_datos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_bloque("datos").add_child(_lb_datos)
-	# pausa
+	# pausa: botón cuadrado del original
 	var pausa := Button.new()
 	pausa.text = "II"
-	pausa.add_theme_font_size_override("font_size", 28)
-	pausa.custom_minimum_size = Vector2(68, 64)
-	pausa.size = Vector2(68, 64)
+	pausa.add_theme_font_override("font", Estilo.fuente(true))
+	pausa.add_theme_font_size_override("font_size", 32)
+	pausa.custom_minimum_size = Vector2(72, 68)
+	pausa.size = Vector2(72, 68)
+	var sb := StyleBoxTexture.new()
+	sb.texture = Estilo.tex("square-button")
+	for st in ["normal", "hover", "pressed"]:
+		pausa.add_theme_stylebox_override(st, sb)
 	pausa.pressed.connect(abrir_pausa)
 	_bloque("pausa").add_child(pausa)
+	# 0.6: cinturón de pociones (tocar un hueco = beber)
+	_cinturon = Piezas.Cinturon.new()
+	_cinturon.hud = self
+	_bloque("pociones").add_child(_cinturon)
 	# tambor de la pistola
 	_tambor = Control.new()
 	_tambor.set_script(preload("res://scripts/ui/tambor.gd"))
 	_tambor.set("hud", self)
-	_tambor.custom_minimum_size = Vector2(230, 270)
-	_tambor.size = Vector2(230, 270)
+	_tambor.custom_minimum_size = Vector2(230, 300)
+	_tambor.size = Vector2(230, 300)
 	_tambor.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bloque("tambor").add_child(_tambor)
-	# jefe
-	_jefe_box = VBoxContainer.new()
-	_jefe_box.custom_minimum_size = Vector2(600, 0)
+	# jefe: barra con calavera del original
+	_jefe_box = Piezas.Jefe.new()
+	_jefe_box.hud = self
 	_jefe_box.visible = false
 	_bloque("jefe").add_child(_jefe_box)
-	_jefe_nombre = _texto(22)
-	_jefe_nombre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_jefe_box.add_child(_jefe_nombre)
-	_jefe_barra = _barra(Color(0.75, 0.15, 0.55), Color(0.1, 0.03, 0.08, 0.9), Vector2(600, 18))
-	_jefe_box.add_child(_jefe_barra)
 	# aviso
 	_aviso = _texto(40)
+	_aviso.add_theme_font_override("font", Estilo.fuente(true))
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.set_anchors_preset(Control.PRESET_CENTER)
@@ -201,6 +207,7 @@ func _barra(fg: Color, bg: Color, tam: Vector2) -> ProgressBar:
 
 func _texto(t: int) -> Label:
 	var l := Label.new()
+	l.add_theme_font_override("font", Estilo.fuente())
 	l.add_theme_font_size_override("font_size", t)
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 6)
@@ -221,26 +228,20 @@ func _process(dt: float) -> void:
 	if partida == null:
 		return
 	var j = partida.jugador
-	_vida.max_value = j.vida_max
-	_vida.value = j.vida
-	_lb_vida.text = " %d/%d" % [int(j.vida), int(j.vida_max)]
-	_exp.max_value = partida.exp_sig
-	_exp.value = partida.experiencia
-	_lb_nivel.text = "  Nv %d" % partida.nivel
-	var t := int(partida.tiempo)
-	_lb_tiempo.text = "%02d:%02d" % [t / 60, t % 60]
 	_lb_datos.text = "Bajas %d   Oro %d" % [partida.bajas, partida.oro]
 	_lb_fps.text = ("%d FPS · %d enemigos · %d balas" % [Engine.get_frames_per_second(), partida.enemigos.size(), partida.balas.size()]) if bool(Opciones.v.get("mostrar_fps", false)) else ""
-	if _jefe and is_instance_valid(_jefe) and _jefe.vivo:
-		_jefe_barra.max_value = _jefe.vida_max
-		_jefe_barra.value = maxf(0.0, _jefe.vida)
-	elif _jefe_box.visible and editor == null:
+	if not (_jefe and is_instance_valid(_jefe) and _jefe.vivo) and _jefe_box.visible and editor == null:
 		_jefe_box.visible = false
+	_estado.queue_redraw()
+	_reloj.queue_redraw()
+	_cinturon.queue_redraw()
+	_senales.queue_redraw()
+	if _jefe_box.visible:
+		_jefe_box.queue_redraw()
 	_aviso_t -= dt
 	_aviso.modulate.a = clampf(_aviso_t, 0.0, 1.0)
 	_rojo.color.a = maxf(0.0, _rojo.color.a - dt * 1.5)
-	if j.vida < j.vida_max * 0.25 and j.vivo:
-		_rojo.color.a = maxf(_rojo.color.a, 0.08 + 0.06 * sin(partida.tiempo * 6.0))
+	_vineta.modulate.a = (0.55 + 0.25 * sin(partida.tiempo * 6.0)) if (j.vida < j.vida_max * 0.25 and j.vivo) else maxf(0.0, _vineta.modulate.a - dt * 2.0)
 	_tambor.queue_redraw()
 
 func aviso(t: String) -> void:
@@ -252,9 +253,8 @@ func golpe() -> void:
 
 func jefe(e: Node2D) -> void:
 	_jefe = e
+	_jefe_box.jefe = e
 	_jefe_box.visible = e != null
-	if e:
-		_jefe_nombre.text = str(e.d.get("nombre", ""))
 
 # ---------------------------------------------------------------- joystick (toda la pantalla, o solo una mitad según el perfil)
 func _input(ev: InputEvent) -> void:
@@ -276,7 +276,7 @@ func _input(ev: InputEvent) -> void:
 		_mover_joy(ev.position)
 
 func _en_zona(p: Vector2) -> bool:
-	for k in ["pausa", "tambor"]:
+	for k in ["pausa", "tambor", "pociones"]:
 		var b: Control = bloques[k]
 		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):
 			return false
@@ -325,20 +325,56 @@ func abrir_pausa() -> void:
 	_pausa_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(_pausa_menu)
 	var f := ColorRect.new()
-	f.color = Color(0.02, 0.01, 0.04, 0.7)
+	f.color = Color(0.02, 0.01, 0.04, 0.72)
 	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pausa_menu.add_child(f)
+	# 0.7: ventana con el marco del original
+	var vp := get_viewport().get_visible_rect().size
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Estilo.ventana())
+	var ancho := minf(vp.x - 30, 640.0)
+	panel.custom_minimum_size = Vector2(ancho, 0)
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_pausa_menu.add_child(panel)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(ancho - 92, minf(vp.y - 130, 860.0))
+	panel.add_child(sc)
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_CENTER)
-	v.offset_left = -230; v.offset_right = 230; v.offset_top = -320; v.offset_bottom = 320
-	v.add_theme_constant_override("separation", 12)
-	_pausa_menu.add_child(v)
-	var t := _texto(44)
-	t.text = "Pausa"
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	var info := _texto(18)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 10)
+	sc.add_child(v)
+	v.add_child(Estilo.titulo("Pausa", 48))
+	v.add_child(Estilo.separador())
+	# 0.6: equipo (las 6 ranuras del original) y pociones
 	var j = partida.jugador
+	var eq := GridContainer.new()
+	eq.columns = 3
+	eq.add_theme_constant_override("h_separation", 8)
+	eq.add_theme_constant_override("v_separation", 8)
+	v.add_child(eq)
+	var icono_ranura := {"sombrero": "equipment-hat", "tunica": "equipment-robe", "guantes": "equipment-gloves", "botas": "equipment-boots", "amuleto": "equipment-amulet", "mochila": "equipment-backpack"}
+	for r in j.RANURAS:
+		var fila := HBoxContainer.new()
+		fila.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var ic := TextureRect.new()
+		ic.custom_minimum_size = Vector2(48, 48)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var eid := str(j.equipo.get(r, ""))
+		ic.texture = Datos.icono_objeto("encantamiento", eid) if eid != "" else Estilo.tex(icono_ranura[r])
+		ic.modulate = Color(1, 1, 1) if eid != "" else Color(1, 1, 1, 0.35)
+		fila.add_child(ic)
+		var lb := _texto(16)
+		lb.text = str(Datos.objetos.encantamientos.get(eid, {}).get("nombre", "—")) if eid != "" else "(vacío)"
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb.custom_minimum_size = Vector2(110, 0)
+		lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		fila.add_child(lb)
+		eq.add_child(fila)
+	var info := _texto(19)
 	var pas: Array = []
 	for k in j.pasivas:
 		pas.append("%s %d" % [str(Datos.mejoras.pasivas[k].nombre), int(j.pasivas[k])])
@@ -346,13 +382,32 @@ func abrir_pausa() -> void:
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(info)
+	v.add_child(Estilo.separador())
+	var primero := true
 	for b in [["Continuar", cerrar_pausa], ["Tambor y mochila", abrir_editor_tambor], ["Opciones", _opciones], ["Editar HUD", abrir_editor], ["Salir al menú", func(): partida.salir_al_menu()]]:
 		var bt := Button.new()
 		bt.text = b[0]
-		bt.custom_minimum_size = Vector2(0, 64)
-		bt.add_theme_font_size_override("font_size", 26)
+		bt.custom_minimum_size = Vector2(0, 66)
+		bt.add_theme_font_size_override("font_size", 28)
 		bt.pressed.connect(b[1])
+		if primero:
+			Estilo.boton_principal(bt)
+			primero = false
 		v.add_child(bt)
+
+## 0.6: tienda del Armero (al tocar su forja); la partida se para mientras está abierta
+var _tienda: Control = null
+func abrir_tienda() -> void:
+	if _tienda or editor or partida.en_pausa or partida.obj.armero.is_empty():
+		return
+	partida.en_pausa = true
+	_soltar_joy()
+	_tienda = Tienda.new()
+	_tienda.partida = partida
+	_tienda.cerrada.connect(func():
+		_tienda = null
+		partida.en_pausa = false)
+	raiz.add_child(_tienda)
 
 func cerrar_pausa() -> void:
 	if _pausa_menu:

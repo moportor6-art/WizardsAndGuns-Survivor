@@ -126,7 +126,7 @@ func _refrescar() -> void:
 				else:
 					pols.add_child(_casilla(null, 40, false, _tocar_recamara.bind(i, k), true))
 	# mochila
-	var tm := _texto("Mochila (%d/%d)" % [jugador.mochila.size(), jugador.MAX_MOCHILA], 20)
+	var tm := _texto("Mochila (%d/%d)" % [jugador.mochila.size(), jugador.mochila_max()], 20)
 	_lista.add_child(tm)
 	var mo := HFlowContainer.new()
 	mo.add_theme_constant_override("h_separation", 8)
@@ -207,7 +207,7 @@ func _tocar_mochila(q: int) -> void:
 			_describir(it.tipo, str(it.id))
 	elif _sel.lugar == "mochila":
 		_sel = {}
-	elif jugador.mochila.size() < jugador.MAX_MOCHILA:
+	elif jugador.mochila.size() < jugador.mochila_max():
 		# guardar en la mochila lo seleccionado
 		if _sel.tipo == "bala":
 			var cam: Dictionary = jugador.armas[_sel.arma].recamaras[_sel.recamara]

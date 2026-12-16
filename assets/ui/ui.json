@@ -1,0 +1,762 @@
+{
+"arcana": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 49,
+"w": 49
+},
+"boss-health-bar": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 176,
+"w": 700
+},
+"cancel-button": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 68,
+"w": 164
+},
+"cell-normal": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 150,
+"w": 264
+},
+"checkmark": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 99,
+"w": 98
+},
+"chest-bg-wood": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 480,
+"w": 435
+},
+"chest-strapping": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 136,
+"w": 389
+},
+"confirm-button": {
+"borde": [
+77,
+31,
+77,
+30
+],
+"h": 69,
+"w": 164
+},
+"confirm-button-2": {
+"borde": [
+86,
+32,
+73,
+29
+],
+"h": 68,
+"w": 164
+},
+"container-trimmed": {
+"borde": [
+126,
+132,
+120,
+132
+],
+"h": 271,
+"w": 249
+},
+"empty-powder-slot": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 25,
+"w": 26
+},
+"equipment-amulet": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 55,
+"w": 56
+},
+"equipment-backpack": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 55,
+"w": 57
+},
+"equipment-boots": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 53,
+"w": 53
+},
+"equipment-gloves": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 53,
+"w": 52
+},
+"equipment-hat": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 43,
+"w": 70
+},
+"equipment-robe": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 63,
+"w": 64
+},
+"equipped-gun": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 94,
+"w": 95
+},
+"equipped-potion": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 118,
+"w": 93
+},
+"gun-bar": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 118,
+"w": 466
+},
+"hud-bottombar-ammo-fill": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 185,
+"w": 200
+},
+"hud-bottombar-ammo-fill-yellow": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 185,
+"w": 200
+},
+"hud-bottombar-ammo-frame": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 174,
+"w": 167
+},
+"hud-bottombar-backplate01": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 143,
+"w": 268
+},
+"hud-bottombar-belt": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 88,
+"w": 680
+},
+"hud-bottombar-bullets-frame": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 106,
+"w": 241
+},
+"hud-bottombar-health-fill": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 121,
+"w": 154
+},
+"hud-bottombar-health-fill-green": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 121,
+"w": 154
+},
+"hud-bottombar-health-fill-yellow": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 121,
+"w": 154
+},
+"hud-bottombar-health-frame": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 151,
+"w": 178
+},
+"hud-bottombar-health-lowhealth": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 188,
+"w": 254
+},
+"hud-bottombar-hoodedfigure01": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 197,
+"w": 240
+},
+"hud-chaosclock-normal-frame": {
+"borde": [
+207,
+125,
+207,
+8
+],
+"h": 135,
+"w": 420
+},
+"hud-npchealthbar-fill": {
+"borde": [
+8,
+8,
+8,
+8
+],
+"h": 29,
+"w": 284
+},
+"hud-npchealthbar-fill-green": {
+"borde": [
+8,
+8,
+8,
+8
+],
+"h": 29,
+"w": 284
+},
+"hud-npchealthbar-fill-orange": {
+"borde": [
+8,
+8,
+8,
+8
+],
+"h": 29,
+"w": 284
+},
+"hud-npchealthbar-fill-red": {
+"borde": [
+8,
+8,
+8,
+8
+],
+"h": 29,
+"w": 284
+},
+"hud-npchealthbar-frame": {
+"borde": [
+30,
+30,
+30,
+30
+],
+"h": 68,
+"w": 322
+},
+"hud-staticon-heal": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 100,
+"w": 58
+},
+"hud-staticon-water": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 99,
+"w": 61
+},
+"in-world-count-bg": {
+"borde": [
+14,
+0,
+13,
+0
+],
+"h": 40,
+"w": 102
+},
+"loadingbench-chamber": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 600,
+"w": 190
+},
+"loadingbench-frame-simple": {
+"borde": [
+40,
+40,
+40,
+40
+],
+"h": 168,
+"w": 167
+},
+"loadingbench-icon-bullet": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 81,
+"w": 82
+},
+"loadingbench-icon-powder": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 92,
+"w": 91
+},
+"lock": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 128,
+"w": 128
+},
+"map-icon-boss-portal": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 60,
+"w": 64
+},
+"map-icon-chest-iron": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 49,
+"w": 60
+},
+"map-icon-chest-stone": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 49,
+"w": 61
+},
+"map-icon-chest-wood": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 50,
+"w": 61
+},
+"map-icon-young-joshua": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 62,
+"w": 64
+},
+"panel": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 255,
+"w": 392
+},
+"pip-current": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 42,
+"w": 42
+},
+"pip-other": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 42,
+"w": 42
+},
+"potion-container": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 101,
+"w": 74
+},
+"progress-tracker": {
+"borde": [
+58,
+33,
+58,
+36
+],
+"h": 72,
+"w": 121
+},
+"reloadbar-normal": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 27,
+"w": 133
+},
+"reloadbar-success": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 27,
+"w": 133
+},
+"scrollbar-grabber": {
+"borde": [
+16,
+27,
+15,
+40
+],
+"h": 68,
+"w": 39
+},
+"selected-cell": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 150,
+"w": 264
+},
+"separator-filigree-big": {
+"borde": [
+133,
+84,
+125,
+3
+],
+"h": 82,
+"w": 972
+},
+"separator-filigree-small": {
+"borde": [
+144,
+47,
+110,
+0
+],
+"h": 41,
+"w": 965
+},
+"skill-box-container-complete": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 160,
+"w": 157
+},
+"skill-box-container-locked": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 160,
+"w": 159
+},
+"skill-box-container-partial": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 160,
+"w": 157
+},
+"skill-box-container-unlearned": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 160,
+"w": 157
+},
+"speed-up": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 74,
+"w": 61
+},
+"square-button": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 112,
+"w": 111
+},
+"storagechest-iron": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 220,
+"w": 212
+},
+"storagechest-stone": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 208,
+"w": 220
+},
+"storagechest-wood": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 172,
+"w": 220
+},
+"task-box": {
+"borde": [
+47,
+29,
+60,
+96
+],
+"h": 129,
+"w": 388
+},
+"tooltip-background": {
+"borde": [
+64,
+58,
+64,
+58
+],
+"h": 119,
+"w": 132
+},
+"ui-settings-checkbox-backing": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 80,
+"w": 80
+},
+"ui-settings-checkmark": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 80,
+"w": 79
+},
+"vignette-lowhealth-2": {
+"borde": [
+0,
+0,
+0,
+0
+],
+"h": 540,
+"w": 960
+}
+}

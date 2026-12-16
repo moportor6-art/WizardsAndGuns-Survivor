@@ -39,7 +39,8 @@ func _ready() -> void:
 	add_child(v)
 	var t := Label.new()
 	t.text = "Wizards and Guns\nSurvivor"
-	t.add_theme_font_size_override("font_size", 58)
+	t.add_theme_font_override("font", load("res://scripts/ui/estilo.gd").fuente(true))   # 0.7: fuente del original
+	t.add_theme_font_size_override("font_size", 66)
 	t.add_theme_color_override("font_color", Color(1.0, 0.82, 0.45))
 	t.add_theme_color_override("font_outline_color", Color(0.12, 0.05, 0.02))
 	t.add_theme_constant_override("outline_size", 12)

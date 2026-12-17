@@ -11,6 +11,10 @@ func _initialize():
 			root.get_node("Datos").region = str(a).substr(7)
 		if str(a).begins_with("dif="):   # 0.10.3: dificultad 1..5
 			root.get_node("Datos").dificultad = int(str(a).substr(4))
+	if args.has("sinfin"):   # 0.24: Modo Sin Fin (sin guardar)
+		root.get_node("Datos").sin_guardar = true
+		root.get_node("Datos").progreso["victorias"] = maxi(1, int(root.get_node("Datos").progreso.get("victorias", 0)))
+		root.get_node("Datos").progreso["modo_caos"] = "sinfin"
 	if args.has("sin_npc"):   # 0.20: sin NPC del mapa
 		root.get_node("Opciones").v["npc_mapa"] = false
 	var minutos := float(args[0]) if args.size() > 0 else 31.0
@@ -59,5 +63,5 @@ func _initialize():
 	for k in jefes:
 		print("JEFE %s aparece %.0fs muere %s" % [jefes[k][2], jefes[k][0], ("%.0fs (dura %.0fs)" % [jefes[k][1], jefes[k][1] - jefes[k][0]]) if jefes[k][1] >= 0 else "no"])
 	print("DANO ", p.registro_dano)
-	print("FIN tiempo=%.0f victoria=%s muerto=%s nivel=%d bajas=%d oro=%d arcana=%d real=%.1fs" % [p.tiempo, p.victoria, not p.jugador.vivo, p.nivel, p.bajas, p.oro, p.arcana, (Time.get_ticks_msec() - t0) / 1000.0])
+	print("FIN tiempo=%.0f victoria=%s muerto=%s nivel=%d bajas=%d oro=%d arcana=%d real=%.1fs%s" % [p.tiempo, p.victoria, not p.jugador.vivo, p.nivel, p.bajas, p.oro, p.arcana, (Time.get_ticks_msec() - t0) / 1000.0, (" oleada=%d" % p.sinfin.oleada) if p.sinfin else ""])
 	quit()

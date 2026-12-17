@@ -186,6 +186,7 @@ static func foto(p: Node2D) -> Dictionary:
 		"resurrecciones": int(p.get("resurrecciones")) if p.get("resurrecciones") != null else 0,
 		"desafios": p.get("desafios") if p.get("desafios") is Array else [], "contrato": p.get("contrato") if p.get("contrato") is Dictionary else {},
 		"caos": p.caos.foto() if p.get("caos") else {},
+		"sinfin": p.sinfin.foto() if p.get("sinfin") else {},
 		"pruebas": p.get("pruebas_partida") if p.get("pruebas_partida") is Dictionary else {}, "jefes_minutos": p.get("jefes_minutos") if p.get("jefes_minutos") is Array else [],
 		"jugador": {"pos": [j.position.x, j.position.y], "vida": j.vida, "armas": armas, "mochila": j.mochila.duplicate(true),
 			"pasivas": j.pasivas.duplicate(true), "mas": j.mas_partida.duplicate(true), "equipo": j.equipo.duplicate(true),
@@ -237,6 +238,8 @@ static func aplicar(p: Node2D, d: Dictionary) -> void:
 		p.resurrecciones = int(d.get("resurrecciones", 0))
 	if p.get("caos") and d.get("caos") is Dictionary:   # 0.17
 		p.caos.cargar(d.caos)
+	if p.get("sinfin") and d.get("sinfin") is Dictionary:   # 0.24
+		p.sinfin.cargar(d.sinfin)
 	if p.get("desafios") is Array:   # 0.16
 		p.contrato = (d.get("contrato", {}) as Dictionary).duplicate(true)
 		p.pruebas_partida = (d.get("pruebas", {}) as Dictionary).duplicate()

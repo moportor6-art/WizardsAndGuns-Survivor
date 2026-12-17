@@ -624,7 +624,12 @@
      "tipo": "ojo_caos",
      "n": 3
     }
-   }
+   },
+   "entidad": "chaos-trueChaos-T0",
+   "entidades_extra": [
+    "chaos-chaosBoss-T0",
+    "chaos-trueChaos-spellBook-T0"
+   ]
   },
   "lanudo": {
    "region": "",
@@ -713,7 +718,8 @@
      "radio": 65,
      "dur": 4.0
     }
-   }
+   },
+   "entidad": "necro-lich-T00"
   },
   "reina_evento": {
    "region": "",
@@ -1177,6 +1183,12 @@
    "icono": "res://assets/caos/oculus.png",
    "caos_nivel": 3,
    "caos_inicio": 600
+  },
+  "sinfin": {
+   "nombre": "Modo Sin Fin",
+   "desc": "Oleadas del Caos que no acaban, con los grupos de los desafíos del original y un jefe cada 5 oleadas. Sin jefe final: ¿hasta qué oleada llegas?",
+   "pide": "Gana una partida en cualquier región.",
+   "icono": "res://assets/caos/hourglass.png"
   }
  },
  "alma": {
@@ -1197,7 +1209,11 @@
    "exp": 6,
    "oro": 4,
    "dano_ataque": 140,
-   "elemento": "caos"
+   "elemento": "caos",
+   "entidad": "chaos-chaosHand-left-T0",
+   "entidades_extra": [
+    "chaos-chaosHand-right-T0"
+   ]
   },
   "grieta_evento": {
    "nombre": "Grieta de evento",

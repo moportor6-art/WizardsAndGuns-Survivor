@@ -24,6 +24,9 @@ static func preparar() -> void:
 			Datos.enemigos[k] = D().enemigos[k]
 	var lista: Array = Datos.jefes.duplicate(true)
 	var modo := modo_activo()
+	if modo == "sinfin":   # 0.24: en Sin Fin los jefes los saca sin_fin.gd (uno cada 5 oleadas)
+		Datos.jefes = []
+		return
 	for k in D().get("jefes", {}):
 		var j: Dictionary = D().jefes[k]
 		if modo != "normal":
@@ -86,6 +89,8 @@ static func modo_abierto(m: String) -> bool:
 			return true
 		"oculus":
 			return bool(Datos.progreso.get("alma", false))
+		"sinfin":   # 0.24
+			return int(Datos.progreso.get("victorias", 0)) > 0
 	return true
 
 ## Nombre del jefe final de una región (para la ventana de regiones)

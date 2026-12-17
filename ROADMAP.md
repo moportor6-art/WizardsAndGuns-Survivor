@@ -56,7 +56,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.23** | **Contenido restante I**: balas y pólvoras raras (las 30 familias de pólvora que aún no se juegan), recetas especiales y armas de jefe | ✅ |
 | 0.23.1 | **Mundo restante**: objetos de procesamiento (vitae, cobalto, carbón) en el Horno, **abismos y puentes** (`region-chasm`), objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) y eventos del mapa que falten | ✅ |
 | 0.23.2 | **Audio restante**: capas de la música del original (noche, combate y Caos, mezcladas como los parámetros de FMOD), sonidos de eventos y de la Torre que falten | ✅ |
-| **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ⬜ |
+| **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ✅ |
 | 0.25 | **Revisión antes de la 1.0**: comparación completa con el original, balance de las 4 regiones y las 5 dificultades con el bot, auditoría de visibilidad con capturas, rendimiento en móvil y acumulado nuevo de capas | ⬜ |
 | **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
 | 1.1 | **Modo clásico I**: el original *twin-stick* por regiones (explorar y recoger), con las armas y balas del survivor | ⬜ |
@@ -74,7 +74,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 |---|---|---|
 | 1 ✅ | **0.20.1 ✅ · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
 | 2 ✅ | **0.23 ✅ · 0.23.1 ✅ · 0.23.2 ✅** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
-| 3 | **0.24 · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
+| 3 | **0.24 ✅ · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
 | 5 | **1.2.1 · 2.0** | Los 274 *glamours*; juego completo en Android con la APK optimizada de menos de 100 MB |
 | 6 | **2.1 · 2.2** | Port a PC (Windows) y crossover con MagicCraft Survivors |
@@ -237,6 +237,12 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.24 en detalle: Modo Sin Fin (hecha)
+- Grupos de `chaos-entitytable-Challenge-New-01..05` (volcado del bundle `chaos_assets` con `tools/auditoria/volcar.py`, convertido con `tools/sinfin_24.py` a `data/sinfin.json`). El ácaro pequeño es el ácaro con menos vida y tamaño.
+- `scripts/juego/sin_fin.gd`: oleadas, escalones, jefes (con `Jefes.aparecer_jefe`, sin sala ni victoria), récord y ranking en el progreso (`sinfin_record`, `sinfin_ranking`).
+- Modo `sinfin` en `jefes.json` → `modos`: quita los jefes por minuto y apaga el reloj del Caos (la baba de los devoradores sigue).
+- Ajuste: vida ×0,45 en la oleada 1 y +8 % por oleada, daño ×0,7 y +3 %; al principio el bot moría en la oleada 6.
 
 ## 0.23, 0.23.1 y 0.23.2 en detalle: contenido, mundo y audio restantes (hechas, una sola capa 0.23.2)
 - **0.23**: balas reparación, electrochoque, vida, resurrección e invocar barro; 14 familias de pólvora más (74 jugables; quedan fuera base, random, wavy, removedamage y homing-friendly, que no hacen nada en un survivor); armas de jefe de Orión, Kolanna, Talia y Osiris; Wallace por fases; 41 armas raras por planos; estaciones de investigación de elemento y venenos (`tools/contenido_23.py`).

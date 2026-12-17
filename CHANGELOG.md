@@ -1,5 +1,26 @@
 # Cambios
 
+## 0.24 — Modo Sin Fin (capa 0.24)
+**Llega como capa 0.24** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Modo Sin Fin**: oleadas del Caos que no acaban. Se elige en la ventana de la región → **El Caos → Modo Sin Fin**. Se abre al ganar una partida en cualquier región.
+  - Cada oleada dura 40 s, con 8 s de descanso entre una y otra.
+  - Salen los **15 grupos de los desafíos del Caos del original** (`chaos-entitytable` Challenge 01–05), en 5 escalones:
+    1. ácaros;
+    2. ojos;
+    3. devoradores;
+    4. emisarios;
+    5. testigos.
+  - Cada 4 oleadas sube un escalón. Cada oleada trae más grupos y enemigos con más vida y daño.
+  - **Un jefe cada 5 oleadas**: Jynx, Bill, el Constructo, el Liche, Snarl, Lanudo, la Reina rape, el Mecaguardián y el Heraldo. Cada vuelta tienen más vida.
+  - Los enemigos normales de la región siguen saliendo. No hay jefe final ni reloj del Caos: la partida acaba al morir.
+  - Arcana extra: 6 por oleada y 25 por jefe.
+  - El HUD muestra la oleada y lo que queda de ella en lugar del reloj del Caos.
+- **Récord por región y ranking local**: los 10 mejores, con oleada, región, tiempo, bajas y fecha. Se ven en la ventana del Caos y al acabar la partida.
+- La oleada se guarda al salir y se recupera al continuar.
+- Balance con el bot (sin morir a propósito): llega a la oleada 15 en 12 min las 5 veces, y muere hacia la oleada 43 (34 min).
+- Herramienta `tools/sinfin_24.py` (lee las chaos-entitytable del volcado). Nueva prueba `_test/sinfin24.gd`. El bot admite `sinfin`.
+
 ## 0.23.2 — Audio restante (capa 0.23.2, con la 0.23 y la 0.23.1)
 **Llega como una sola capa 0.23.2** desde **Opciones → Actualizador** (trae la 0.23, la 0.23.1 y la 0.23.2). Hay que reiniciar.
 

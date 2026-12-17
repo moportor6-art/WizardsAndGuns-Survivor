@@ -253,7 +253,7 @@ func _jugar() -> void:
 		b_des.text = "Desafíos x%.2f" % R.multiplicador(R.elegidos())
 		b_mis.text = "Misiones %d/%d" % [R.hechas(sel[0]), R.misiones(sel[0]).size()]
 		var mo: String = J.modo_activo()
-		b_modo.text = "El Caos" if mo == "normal" else ("Heraldo" if mo == "heraldo" else "Oculus")
+		b_modo.text = {"normal": "El Caos", "heraldo": "Heraldo", "oculus": "Oculus", "sinfin": "Sin Fin"}.get(mo, "El Caos")
 		b_modo.modulate = Color.WHITE if mo == "normal" else Color(1.0, 0.6, 0.9)
 		var c: Dictionary = R.contrato()
 		lb_contrato.visible = not c.is_empty() and str(c.region) == sel[0]
@@ -282,7 +282,7 @@ func _jugar() -> void:
 	b_modo.pressed.connect(func():
 		var l := _ventana_simple(capa, "El Caos", "Cuando caen los cuatro Jinetes puedes invocar al Heraldo del caos; su alma fracturada abre el Oculus.", refrescar_extra)
 		var grupo_m := ButtonGroup.new()
-		for mk in ["normal", "heraldo", "oculus"]:
+		for mk in ["normal", "heraldo", "oculus", "sinfin"]:
 			var md: Dictionary = J.D().get("modos", {}).get(mk, {})
 			var bm := Button.new()
 			var abierto: bool = J.modo_abierto(mk)
@@ -313,7 +313,13 @@ func _jugar() -> void:
 		lv.text = "Jinetes: " + "   ".join(txt)
 		lv.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lv.add_theme_font_size_override("font_size", 16)
-		l.add_child(lv))
+		l.add_child(lv)
+		var lr := Label.new()   # 0.24: ranking local de Sin Fin
+		lr.text = "Ranking de Sin Fin\n" + load("res://scripts/juego/sin_fin.gd").texto_ranking()
+		lr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lr.add_theme_font_size_override("font_size", 16)
+		lr.add_theme_color_override("font_color", Color(1, 0.85, 0.6))
+		l.add_child(lr))
 	refrescar_extra_ref[0] = refrescar_extra
 	var grupo_r := ButtonGroup.new()
 	var horizontal := vp.x > vp.y

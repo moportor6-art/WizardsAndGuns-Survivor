@@ -396,6 +396,15 @@ class RelojCaos extends Control:
 		size = custom_minimum_size
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _draw() -> void:
+		if hud and hud.partida and hud.partida.get("sinfin") != null:   # 0.24: Sin Fin: oleada y lo que queda
+			var Hs = load("res://scripts/ui/hud_piezas.gd")
+			var sf = hud.partida.sinfin
+			var cs := Color(0.85, 0.2, 0.55) if not sf.en_descanso else Color(0.5, 0.8, 1.0)
+			draw_rect(Rect2(Vector2(4, 6), Vector2(size.x - 8, size.y - 12)), Color(0.08, 0.02, 0.06, 0.78))
+			draw_rect(Rect2(Vector2(4, size.y - 14), Vector2((size.x - 8) * sf.fraccion(), 6)), cs)
+			draw_rect(Rect2(Vector2(4, 6), Vector2(size.x - 8, size.y - 12)), Color(0.85, 0.35, 0.6, 0.8), false, 2.0)
+			Hs.texto(self, Vector2(12, 38), sf.texto(), 26, Color(1, 0.85, 0.92), int(size.x - 20), HORIZONTAL_ALIGNMENT_LEFT, true)
+			return
 		if hud == null or hud.partida == null or hud.partida.get("caos") == null or not hud.partida.caos.activo:
 			return
 		var H = load("res://scripts/ui/hud_piezas.gd")

@@ -40,7 +40,7 @@ func _init(partida: Node2D) -> void:
 	for k in D.get("enemigos", {}):
 		if not Datos.enemigos.has(k):
 			Datos.enemigos[k] = D.enemigos[k]
-	activo = bool(Opciones.v.get("reloj_caos", true)) and not D.is_empty()
+	activo = bool(Opciones.v.get("reloj_caos", true)) and not D.is_empty() and Jefes.modo_activo() != "sinfin"   # 0.24: Sin Fin no tiene reloj
 	t = float(D.get("inicio", 720))
 	_grieta_t = float(D.get("grietas", {}).get("cada", 150))
 	_evento_t = float(Jefes.D().get("eventos", {}).get("desde_seg", 420))
@@ -55,6 +55,8 @@ func ritmo() -> float:
 
 func paso(dt: float) -> void:
 	if not activo:
+		if p.get("sinfin") != null:   # 0.24: en Sin Fin los devoradores siguen dejando baba
+			_baba(dt)
 		return
 	_baba(dt)
 	if liberado:

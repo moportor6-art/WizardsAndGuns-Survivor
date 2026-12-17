@@ -37,6 +37,7 @@ correr npc201 "NPC201 OK"
 correr contenido23 "CONTENIDO23 OK"
 correr mundo231 "MUNDO231 OK"
 correr audio232 "AUDIO232 OK"
+correr sinfin24 "SINFIN24 OK"
 correr estres "ESTRES tope=900 enemigos=2[0-9][0-9] .*cuadro_medio=[0-5]\.[0-9]+ms" 900
 correr bot "FIN .*victoria=true" 36 inmortal
 correr bot "FIN tiempo=" 8

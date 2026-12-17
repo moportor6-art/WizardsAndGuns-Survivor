@@ -1,0 +1,402 @@
+{
+ "_nota": "0.24: Modo Sin Fin (tools/sinfin_24.py). Grupos de las chaos-entitytable del original (Challenge-New 01-05, 3 por escalón).",
+ "nombre": "Modo Sin Fin",
+ "oleada_seg": 40,
+ "descanso_seg": 8,
+ "grupos_base": 1,
+ "grupos_por_oleada": 0.4,
+ "grupos_max": 12,
+ "escalon_cada": 4,
+ "vida_inicio": 0.45,
+ "vida_por_oleada": 0.08,
+ "dano_inicio": 0.7,
+ "dano_por_oleada": 0.03,
+ "jefe_cada": 5,
+ "jefe_vida_ciclo": 0.35,
+ "jefes": [
+  "jynx",
+  "bill",
+  "constructo_archimaga",
+  "liche",
+  "snarl",
+  "lanudo",
+  "reina_evento",
+  "mecaguardian_evento",
+  "manowar"
+ ],
+ "arcana_oleada": 6,
+ "arcana_jefe": 25,
+ "ranking_max": 10,
+ "grupos": [
+  {
+   "origen": "chaos-entitytable-Challenge-New-01-mite1",
+   "escalon": 1,
+   "enemigos": [
+    {
+     "id": "acaro",
+     "n": [
+      3,
+      3
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-01-mite2",
+   "escalon": 1,
+   "enemigos": [
+    {
+     "id": "acaro",
+     "n": [
+      4,
+      4
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-01-mite3",
+   "escalon": 1,
+   "enemigos": [
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      3,
+      3
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-02-eye1",
+   "escalon": 2,
+   "enemigos": [
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 0.45
+    },
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-02-eye2",
+   "escalon": 2,
+   "enemigos": [
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-02-eye3",
+   "escalon": 2,
+   "enemigos": [
+    {
+     "id": "ojo_caos",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-03-slug1",
+   "escalon": 3,
+   "enemigos": [
+    {
+     "id": "ojo_caos",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-03-slug2",
+   "escalon": 3,
+   "enemigos": [
+    {
+     "id": "ojo_caos",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 0.45
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-03-slug3",
+   "escalon": 3,
+   "enemigos": [
+    {
+     "id": "devorador",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "ojo_caos",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-04-emissary1",
+   "escalon": 4,
+   "enemigos": [
+    {
+     "id": "ojo_caos",
+     "n": [
+      3,
+      3
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-04-emissary2",
+   "escalon": 4,
+   "enemigos": [
+    {
+     "id": "devorador",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "ojo_caos",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-04-emissary3",
+   "escalon": 4,
+   "enemigos": [
+    {
+     "id": "emisario",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "ojo_caos",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-05-Witness1",
+   "escalon": 5,
+   "enemigos": [
+    {
+     "id": "devorador",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-05-Witness2",
+   "escalon": 5,
+   "enemigos": [
+    {
+     "id": "emisario",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "devorador",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "ojo_caos",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "acaro",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    }
+   ]
+  },
+  {
+   "origen": "chaos-entitytable-Challenge-New-05-Witness3",
+   "escalon": 5,
+   "enemigos": [
+    {
+     "id": "testigo",
+     "n": [
+      1,
+      1
+     ],
+     "vida": 1.0
+    },
+    {
+     "id": "emisario",
+     "n": [
+      2,
+      2
+     ],
+     "vida": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -97,6 +97,7 @@ var _recomp_t := 0.0
 const Caos := preload("res://scripts/juego/caos.gd")   # 0.17: el Caos
 var caos
 var dia                    # 0.23.2: día y noche y capas de la música
+var sinfin = null          # 0.24: Modo Sin Fin
 var fin_caos := false
 const Jefes := preload("res://scripts/juego/jefes.gd")   # 0.18: jefes originales
 var sala: Dictionary = {}   # sala del jefe final (círculo sin salida)   # la partida acabó porque el Caos devoró el mundo
@@ -133,6 +134,8 @@ func _ready() -> void:
 	bal = Balistica.new(self)
 	balas = bal.balas
 	efx = Efectos.new(self)
+	if Jefes.modo_activo() == "sinfin":
+		sinfin = load("res://scripts/juego/sin_fin.gd").new(self)
 	caos = Caos.new(self)
 	dia = load("res://scripts/juego/dia_noche.gd").new(self)
 	obj = Objetos.new(self)
@@ -226,6 +229,8 @@ func _process(dt: float) -> void:
 	ev_mapa.paso(dt)
 	caos.paso(dt)   # 0.17: reloj del Caos
 	dia.paso(dt)   # 0.23.2
+	if sinfin:
+		sinfin.paso(dt)   # 0.24
 	_recomp_t += dt
 	if _recomp_t >= 2.0:   # 0.16: aviso del contrato
 		_recomp_t = 0.0
@@ -387,6 +392,8 @@ func al_morir(e: Node2D) -> void:
 		Recompensas.dar_prueba_partida(self, Datos.region, e.position)   # 0.18: minijefe
 		Jefes.al_morir(self, e)   # 0.20.1: los minijefes con IA propia cuentan para el Grimorio
 	caos.al_morir(e)   # 0.17: grietas y jefes hacen retroceder el Caos
+	if sinfin:
+		sinfin.al_morir(e)   # 0.24
 	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
 	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:
 		_oro_resto += float(e.d.get("oro", 1)) * (float(Datos.b("economia", "mult_oro_jefe", 10)) if e.jefe else float(Datos.b("economia", "mult_oro", 1.0)))
@@ -1159,6 +1166,7 @@ func _terminar(gano: bool) -> void:
 	escaneo.clear()
 	if gano and not Datos.sin_guardar:   # 0.10.3: la victoria abre la región siguiente o la dificultad siguiente
 		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
+	var lineas_sf: Array = sinfin.registrar() if sinfin and not Datos.sin_guardar else []   # 0.24: récord y ranking
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
 	mult_premio *= caos.premio()   # 0.17: el nivel de Caos da más premio
@@ -1169,6 +1177,7 @@ func _terminar(gano: bool) -> void:
 		Datos.ganar_arcana(arcana)
 	Torre.fin_partida(self)   # 0.14: recursos, lo conocido y estadísticas
 	lineas_recompensas = Recompensas.fin_partida(self)   # 0.16: pruebas, contrato y misiones
+	lineas_recompensas.append_array(lineas_sf)
 	lineas_recompensas.append_array(Jefes.lineas(self))   # 0.19
 	if not Datos.sin_guardar:
 		logros_nuevos = Torre.revisar_logros()   # 0.15

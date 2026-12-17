@@ -1,9 +1,9 @@
 {
- "version": "0.17",
+ "version": "0.18",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "El Caos: reloj, niveles por fragmento, despertar con el Heraldo del caos, grietas de emboscada, baba del devorador y sifones.",
+ "notas": "Jefes originales I: Isa la mecantadora, Orión y Kolanna con fases, sala y prueba propia que da su arma; minijefes del original en los minutos 5 y 17.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "550efd389a43f86be1d99d95f2df59b0137e9935",
+ "commit": "7942483a167168ab15df9d5a04a5076fb87c87f0",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -514,6 +514,59 @@
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "0.18",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.18.pck",
+   "tam": 10138224,
+   "sha256": "e05656d27fe0681d21804177646f99b156b481741d5f97818c90c1f42b1247fb",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/recompensas/ui-bounty-isa.png",
+    "res://assets/recompensas/ui-bounty-kolanna.png",
+    "res://assets/recompensas/ui-bounty-orion.png",
+    "res://assets/sprites/kolanna/atacar.png",
+    "res://assets/sprites/kolanna/aviso.png",
+    "res://assets/sprites/kolanna/fase.png",
+    "res://assets/sprites/kolanna/golpe.png",
+    "res://assets/sprites/kolanna/hielo.png",
+    "res://assets/sprites/kolanna/idle.png",
+    "res://assets/sprites/kolanna/meta.json",
+    "res://assets/sprites/kolanna/morir.png",
+    "res://assets/sprites/kolanna/mortero.png",
+    "res://assets/sprites/kolanna/mover.png",
+    "res://assets/sprites/kolanna/victoria.png",
+    "res://assets/sprites/mechantress/atacar.png",
+    "res://assets/sprites/mechantress/cargar.png",
+    "res://assets/sprites/mechantress/disparar.png",
+    "res://assets/sprites/mechantress/embestir.png",
+    "res://assets/sprites/mechantress/fase.png",
+    "res://assets/sprites/mechantress/idle.png",
+    "res://assets/sprites/mechantress/invocar.png",
+    "res://assets/sprites/mechantress/meta.json",
+    "res://assets/sprites/mechantress/morir.png",
+    "res://assets/sprites/mechantress/mover.png",
+    "res://assets/sprites/mechantress/victoria.png",
+    "res://assets/sprites/orion/aparecer.png",
+    "res://assets/sprites/orion/atacar.png",
+    "res://assets/sprites/orion/aviso.png",
+    "res://assets/sprites/orion/embestir.png",
+    "res://assets/sprites/orion/fase.png",
+    "res://assets/sprites/orion/giro.png",
+    "res://assets/sprites/orion/granada.png",
+    "res://assets/sprites/orion/idle.png",
+    "res://assets/sprites/orion/meta.json",
+    "res://assets/sprites/orion/morir.png",
+    "res://assets/sprites/orion/mover.png",
+    "res://assets/sprites/orion/victoria.png",
+    "res://data/jefes.json",
+    "res://data/version.json",
+    "res://scripts/core/recompensas.gd",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/jefes.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/torre_ui.gd"
    ]
   }
  ],

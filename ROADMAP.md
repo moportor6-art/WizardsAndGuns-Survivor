@@ -238,7 +238,7 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
 
-## 0.20.1 en detalle: pulido de historia y jefes (hecha, después de la 0.22.1)
+## 0.20.1 en detalle: pulido de historia y jefes (hecha después de la 0.22.1; publicada como capa 0.22.2)
 - `tools/npc_201.py` (después de `historia_20.py` y `jefes_19.py`):
   - marcos `dialogue-*-cuerpo.png` y `dialogue-*-cola.png`;
   - voces `assets/audio/vz_<voz>_<n>.ogg`, recortadas con ffmpeg de los bancos «NPCs» y «Bosses» (1,6 s);

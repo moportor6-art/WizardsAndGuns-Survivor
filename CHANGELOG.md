@@ -1,7 +1,7 @@
 # Cambios
 
-## 0.20.1 — Pulido de historia y jefes
-**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+## 0.20.1 — Pulido de historia y jefes (capa 0.22.2)
+**Llega como capa 0.22.2** desde **Opciones → Actualizador** (sale después de la 0.22.1, así que la capa lleva un número mayor). Hay que reiniciar.
 
 - **Marcos de viñeta del original**: el diálogo usa el marco de cada NPC (Hilda, el Criptomante, el Bardo y el mago en ámbar), negro con su adorno, estirado sin deformar las esquinas y con su rabito. La viñeta de cómic blanca sigue en Opciones → Mod Plus.
 - **Voces de los NPC**: cada línea suena con sílabas del banco FMOD del original:

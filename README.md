@@ -6,7 +6,7 @@ Sin anuncios, sin donaciones, sin ventas. Todos los derechos de *Wizard with a G
 
 Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/inventario.md`](docs/inventario.md) · Cambios en [`CHANGELOG.md`](CHANGELOG.md)
 
-**Versión actual: 0.4**: las 5 familias de armas y 4 especiales (hasta 3 a la vez), editor de tambor, balas nuevas, 59 familias de pólvoras y las reacciones entre elementos del original; sobre la partida de 30 minutos en el Imperium con 9 enemigos, jefes y La Mecantadora.
+**Versión actual: 1.0 (estable)**: las 4 regiones del original en orden (Imperium, Ciénaga, Yermos y Mar Yermo) con la Torre entre partidas, el Caos, los Jinetes, el Heraldo, el Oculus y el Dios exiliado con sus dos finales, y el Modo Sin Fin. Comparación con el original en [`docs/COMPARACION.md`](docs/COMPARACION.md) y balance con el bot en [`docs/BALANCE.md`](docs/BALANCE.md).
 
 **Descargar la APK**: [rama `builds` → `apk/`](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk). Después, las actualizaciones llegan como parche desde el propio juego.
 
@@ -18,4 +18,4 @@ Plan completo en [`ROADMAP.md`](ROADMAP.md) · Inventario del cliente en [`docs/
 - `_test/`: pruebas automáticas y bot.
 
 ## Actualizaciones
-Desde la 0.1, el juego se actualiza solo desde **Opciones → Actualizador** con parches de la rama `builds` (igual que MagicCraft Survivors).
+Desde la 0.1, el juego se actualiza solo desde **Opciones → Actualizador** con parches de la rama `builds` (igual que MagicCraft Survivors). Desde la 0.10.1 llegan como capas pequeñas sobre la base 0.10.1.

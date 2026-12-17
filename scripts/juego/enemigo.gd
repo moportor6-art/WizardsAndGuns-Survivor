@@ -106,13 +106,22 @@ func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
 	var reg: Dictionary = Datos.region_datos()
 	vida_max = float(d.get("vida", 100)) * mult * float(d.get("mult_vida", 1.0)) * float(reg.get("mult_vida", 1.0))
 	var dif: Dictionary = Datos.dificultad_datos()   # 0.9: dificultad ★ a ★★★★★
-	vida_max *= float(dif.get("vida", 1.0))
+	# 1.0: la dificultad entra poco a poco (los primeros minutos) y a los jefes solo les llega una parte de la vida extra
+	var bd: Dictionary = Datos.balance.get("dificultad", {})
+	var f_dif := lerpf(float(bd.get("rampa_inicio", 1.0)), 1.0, clampf(minuto / maxf(float(bd.get("rampa_min", 1.0)), 0.01), 0.0, 1.0))
+	var f_vida := f_dif * (float(bd.get("jefes_parte", 1.0)) if (jefe or elite) else 1.0)
+	vida_max *= 1.0 + (float(dif.get("vida", 1.0)) - 1.0) * f_vida
+	if bool(d.get("evento_caos", false)):   # 1.0: jefes de evento del Caos, peleas de menos de 90 s
+		vida_max *= float(Datos.b("survivor", "vida_jefes_evento", 1.0))
+		vida_max *= lerpf(float(Datos.b("survivor", "vida_evento_temprano", 1.0)), 1.0, clampf(minuto / 20.0, 0.0, 1.0))   # los primeros salen cuando aún pegas poco
 	evento = null
 	vida = vida_max
 	_iniciar_aguante()
 	radio = float(d.get("radio", 18))
 	velocidad = float(d.get("velocidad", 80))
-	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55)) * float(reg.get("mult_dano", 1.0)) * float(dif.get("dano", 1.0))
+	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55)) * float(reg.get("mult_dano", 1.0)) * (1.0 + (float(dif.get("dano", 1.0)) - 1.0) * f_dif)
+	if not (jefe or elite):   # 1.0: los primeros minutos los enemigos pegan menos (las regiones de después empiezan con enemigos fuertes)
+		dano *= lerpf(float(Datos.b("survivor", "dano_rampa_inicio", 1.0)), 1.0, clampf(minuto / maxf(float(Datos.b("survivor", "dano_rampa_min", 1.0)), 0.01), 0.0, 1.0))
 	elemento = str(d.get("elemento", ""))
 	oculto = ia == "oculto"
 	spr.scale = Vector2.ONE * float(d.get("escala", 1.0))

@@ -271,7 +271,7 @@ func _aparecer(dt: float) -> void:
 				e.hacer_elite(_mod_al_azar())   # 0.8: las élites de los minutos 15 y 25 llevan un modificador del original
 			if not bool(j.get("elite", false)):
 				jefe_actual = e
-				Sonido.musica_jefe(Datos.region)
+				Sonido.musica_jefe(Datos.region, str(j.get("jefe_id", "")))
 			hud.aviso("¡%s!" % str(j.nombre))
 	if enemigos.size() >= int(Datos.b("mundo", "tope_enemigos", 220)):
 		return
@@ -301,7 +301,7 @@ func _aparecer(dt: float) -> void:
 			var nuevo := aparecer(elegido, base + Vector2(_rng.randf_range(-70, 70), _rng.randf_range(-70, 70)))
 			# 0.8: manadas (vulfs) y élites al azar con un modificador del original
 			if nuevo and int(nuevo.d.get("manada", 0)) > 1 and g == 0:
-				for k in int(nuevo.d.manada) - 1:
+				for k in mini(int(nuevo.d.manada), 1 + int(m / float(Datos.b("mundo", "manada_cada_min", 1.0)))) - 1:   # 1.0: manadas que crecen con los minutos
 					aparecer(elegido, base + Vector2(_rng.randf_range(-90, 90), _rng.randf_range(-90, 90)))
 			var el: Dictionary = Datos.balance.get("elites", {})
 			if nuevo and m >= float(el.get("desde_min", 5)) and _rng.randf() < (float(el.get("prob", 0.012)) + m * float(el.get("prob_por_min", 0.0012))) * float(desafio_ef.get("elites", 1.0)):
@@ -421,7 +421,7 @@ func al_morir(e: Node2D) -> void:
 		jefe_actual = null
 		hud.jefe(null)
 		Sonido.musica_region(Datos.region)
-		Sonido.efecto("nivel", -2)
+		Sonido.fanfarria(str(e.d.get("jefe_id", "")))   # 1.0: fanfarria del original
 		if bool(e.d.get("final", false)):
 			jefe_final_id = str(e.d.get("jefe_id", ""))   # 0.20
 			_terminar(true)
@@ -485,6 +485,23 @@ func vecinos(pos: Vector2, r: float) -> Array:
 					if e.position.distance_squared_to(pos) <= (r + e.radio) * (r + e.radio):
 						res.append(e)
 	return res
+
+## 1.0: el jefe vivo más cercano (de partida, de evento del Caos o de Sin Fin) dentro de r; la lista se rehace cada 0,5 s
+var _jefes_vivos: Array = []
+var _jefes_t := 0.0
+func jefe_cerca(pos: Vector2, r: float) -> Node2D:
+	if tiempo - _jefes_t > 0.5:
+		_jefes_t = tiempo
+		_jefes_vivos = enemigos.filter(func(e): return e.vivo and e.jefe and e.encantado <= 0)
+	var mejor: Node2D = null
+	var md := r * r
+	for e in _jefes_vivos:
+		if is_instance_valid(e) and e.vivo:
+			var d2: float = e.position.distance_squared_to(pos)
+			if d2 <= md:
+				md = d2
+				mejor = e
+	return mejor
 
 func enemigo_cercano(pos: Vector2, r: float, excluir = null, solo_hostiles: bool = false) -> Node2D:
 	var mejor: Node2D = null
@@ -1186,6 +1203,7 @@ func _terminar(gano: bool) -> void:
 	# 0.20: el Dios exiliado vencido: final bueno (los cuatro Jinetes encantados y el Batel reparado) o malo
 	if gano and str(jefe_final_id) == "dios":
 		final_historia = "bueno" if Historia.listo_final_bueno() else "malo"
+		Sonido.musica_final(final_historia)   # 1.0: One Horizon o Hard Pill
 		lineas_recompensas.append("Final %s de la historia" % final_historia)
 		var cid := "final_" + final_historia
 		if Historia.mostrar_cinematica(cid):

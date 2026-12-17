@@ -190,7 +190,12 @@ func _initialize():
 		D.dificultad = 5
 		var e5 = p.aparecer("aojato", p.jugador.position + Vector2(200, 0))
 		var dd: Dictionary = D.dificultad_datos()
-		_ok(absf(e5.vida_max / v1 - float(dd.vida)) < 0.01 and absf(e5.dano / d1 - float(dd.dano)) < 0.01, "dificultad: vida ×%.2f daño ×%.2f" % [e5.vida_max / v1, e5.dano / d1])
+		# 1.0: la dificultad entra poco a poco (rampa de balance.json "dificultad")
+		var bd: Dictionary = D.balance.dificultad
+		var f: float = lerpf(float(bd.get("rampa_inicio", 1.0)), 1.0, clampf(p.minuto() / float(bd.get("rampa_min", 1.0)), 0.0, 1.0))
+		var ev: float = 1.0 + (float(dd.vida) - 1.0) * f
+		var ed: float = 1.0 + (float(dd.dano) - 1.0) * f
+		_ok(absf(e5.vida_max / v1 - ev) < 0.01 and absf(e5.dano / d1 - ed) < 0.01, "dificultad: vida ×%.2f daño ×%.2f (se esperaba ×%.2f ×%.2f)" % [e5.vida_max / v1, e5.dano / d1, ev, ed])
 		D.dificultad = 1
 		p.queue_free()
 		await process_frame

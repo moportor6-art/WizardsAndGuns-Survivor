@@ -25,6 +25,7 @@ var v := {
 	"reloj_caos": true,            # 0.17: reloj del Caos, grietas y el Heraldo
 	"ciclo_noche": true,           # 0.23.2: ciclo de día y noche
 	"capas_musica": true,          # 0.23.2: capas de combate y del Caos en la música
+	"armas_al_jefe": true,         # 1.0: las armas flotantes apuntan al jefe
 	"cinematicas": true,           # 0.20: cinemáticas del Oculus y de los finales
 	"cinematicas_una_vez": false,  # 0.20: verlas solo la primera vez
 	"npc_mapa": true,

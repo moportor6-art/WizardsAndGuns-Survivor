@@ -38,6 +38,11 @@ func _initialize() -> void:
 		for i in 30: await process_frame
 		root.get_viewport().get_texture().get_image().save_png(salida)
 		quit(); return
+	for a in args:   # 0.25: modo=sinfin | heraldo | oculus
+		if str(a).begins_with("modo="):
+			root.get_node("Datos").progreso["victorias"] = maxi(1, int(root.get_node("Datos").progreso.get("victorias", 0)))
+			root.get_node("Datos").progreso["alma"] = true
+			root.get_node("Datos").progreso["modo_caos"] = str(a).substr(5)
 	var p: Node2D = load("res://escenas/partida.tscn").instantiate()
 	root.add_child(p)
 	await process_frame
@@ -69,6 +74,10 @@ func _initialize() -> void:
 		p.obj.paso(0.0)
 	if args.has("jefe"):
 		p.hud.jefe(p.enemigos[0] if not p.enemigos.is_empty() else null)
+	if args.has("noche"):   # 0.25: la noche (tinte y HUD sin teñir)
+		p.tiempo = float(root.get_node("Datos").b("noche", "dia_seg", 240)) + 30.0
+		for k in 20:
+			p.dia.paso(0.5)
 	if args.has("pausa"):
 		p.hud.abrir_pausa()
 	if args.has("editor"):

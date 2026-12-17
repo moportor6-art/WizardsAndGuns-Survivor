@@ -1,5 +1,55 @@
 # Cambios
 
+## 1.0 — Versión estable (capa 1.0, con la 0.25)
+**Llega como capa 1.0** desde **Opciones → Actualizador** (trae la 0.25 y la 1.0). Hay que reiniciar.
+
+- **La campaña completa en orden**, comprobada de principio a fin con la prueba nueva `_test/campana10.gd`:
+  1. el Imperium, la Ciénaga, los Yermos y el Mar Yermo, cada región con su Jinete como jefe final (Isa, Orión, Kolanna y Talia);
+  2. ganar una región abre la siguiente, y la Torre queda entre partida y partida;
+  3. vencer a los cuatro Jinetes abre la invocación del **Heraldo del caos**;
+  4. su alma fracturada abre **el Oculus**;
+  5. **el Dios exiliado** da el final bueno o el malo.
+- **Música del final del original**:
+  - el Oculus: *The Space Between*;
+  - la pelea con el Dios exiliado: *The End of All Things*;
+  - final bueno: *One Horizon*; final malo: *Hard Pill*;
+  - la Torre: *The Ballad of Hilda*;
+  - la **fanfarria** al vencer a un jefe, y la del Man-o-War al vencer al Heraldo.
+- **Las armas flotantes apuntan al jefe** que tengan a su alcance (de partida, de evento del Caos o de Sin Fin). La pistola sigue con el enemigo más cercano. Se apaga en Opciones.
+- **Balance revisado con el bot**:
+  - los jefes finales caen en 26–56 s y las 4 regiones se ganan;
+  - los jefes de evento del Caos, en 20–114 s, y los de región, en 37–132 s.
+  - Detalle en `docs/BALANCE.md`.
+- **Pruebas automáticas sin fallos**: las 30 de `_test/todas.sh`, la de estrés y las dos del bot (36 y 8 min).
+- Herramienta `tools/audio_10_final.py`.
+
+## 0.25 — Revisión antes de la 1.0 (llega en la capa 1.0)
+- **Comparación completa con el original** en `docs/COMPARACION.md` (`tools/auditoria/comparar_025.py`, sobre el volcado del cliente). Ya está todo lo jugable del original:
+  - enemigos de las 4 regiones, del Caos, pistoleros y nigromancia;
+  - balas, pólvoras, pociones, encantamientos y los 66 modelos de arma.
+  - Falta solo lo planeado para más adelante: el equipo cosmético (*glamours*, 1.2.1) y las mezclas de música alternativas.
+  - Lo que el original dejó a medias no cuenta: el antídoto y la limpieza con nombre provisional, los colgantes de la nigromancia con ataques provisionales y el encantamiento marcado como obsoleto.
+- **Rape veloz** (el `landAnglerSpeeder` completo, que escupe): era el único enemigo del original que faltaba. Sale en el Mar Yermo desde el minuto 22.
+- **Balance de las 4 regiones y las 5 dificultades con el bot**: `_test/matriz.sh`, resultados en `docs/BALANCE.md`. El tiempo medio vivido en 12 min pasa de 2 min 20 s a 7 min 50 s.
+  - La dificultad entra poco a poco: la vida y el daño extra van del 30 % en el minuto 0 al 100 % en el minuto 8.
+  - Los jefes y élites solo reciben el 60 % de la vida extra de la dificultad.
+  - Los primeros 6 minutos los enemigos normales pegan menos (del 55 % al 100 %).
+  - Las manadas de vulfs y cachorros crecen con los minutos (1 animal y uno más cada 3 min). Antes salían enteras desde el minuto 0.
+  - En el Mar Yermo el rape joven sale desde el minuto 1, en grupos aparte.
+  - **Jefes en peleas de 20 a 90 s**:
+    - vida de los jefes ×2,6 (antes ×3);
+    - jefes de evento del Caos ×0,6;
+    - los primeros jefes de evento de la partida salen con la mitad de vida (llega al 100 % en el minuto 20);
+    - Mecaguardián 1900, Reina rape 2400, Liche 800 y Zyra ×0,25.
+- **Visibilidad**: los árboles, muros y rocas altas que tapan al Gunmancer se vuelven translúcidos. Revisado con capturas: HUD de Sin Fin, la noche y el móvil en vertical.
+- **Rendimiento**: la prueba de estrés sigue igual (220 enemigos y 600 balas a menos de 5 ms por cuadro), también con la noche y las capas de música.
+- **El acumulado nuevo de capas se deja para la 2.0**:
+  - hoy pesaría 170 MB, por encima del límite de 100 MB de GitHub;
+  - el actualizador actual corta una descarga a los 60 s;
+  - quien ya juega no lo necesita (tiene todas las capas).
+  - La 2.0 trae la APK optimizada de menos de 100 MB y las capas directamente sobre ella.
+- Nueva prueba `_test/revision25.gd`. La captura admite `modo=` y `noche`.
+
 ## 0.24 — Modo Sin Fin (capa 0.24)
 **Llega como capa 0.24** desde **Opciones → Actualizador**. Hay que reiniciar.
 

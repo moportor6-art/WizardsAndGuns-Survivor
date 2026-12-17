@@ -181,6 +181,7 @@ func _pestana_mod_plus() -> Control:
 	# 0.11: controles
 	c.add_child(_texto("Controles"))
 	c.add_child(_check("Segundo joystick para apuntar (mitad derecha de la pantalla)", "joystick_apuntar"))
+	c.add_child(_check("Las armas flotantes apuntan al jefe", "armas_al_jefe"))
 	c.add_child(_texto("Con él, la mitad izquierda mueve y la derecha apunta y dispara; al soltarlo, las armas apuntan solas. Botón de esquiva: tocar = esquivar (cargas del original); mantener = correr sin disparar. Botón de cambio de arma con 2 armas o más.", 18))
 	c.add_child(_texto("Mando Bluetooth: stick izquierdo mueve, stick derecho apunta, A o RT esquiva (mantener: correr), Y cambia de arma, LB/RB/X/B beben las pociones 1 a 4, Start pausa. En los menús, cruceta y A. Teclado: WASD, Espacio, Q, 1-4 y Esc.", 18))
 	c.add_child(_check("Minimapa con eventos y flecha al jefe", "minimapa"))

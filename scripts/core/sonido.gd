@@ -99,6 +99,10 @@ func ambiente(nombre: String) -> void:
 # ---------------------------------------------------------------- 0.10: audio original por región, arma y enemigo
 ## Música de la región: sus temas del original, uno tras otro (empieza por uno al azar)
 func musica_region(region: String) -> void:
+	var mm := str(tabla.get("musica_modo", {}).get(load("res://scripts/juego/jefes.gd").modo_activo(), ""))   # 1.0: el Oculus
+	if mm != "" and _stream(mm) != null:
+		musica(mm)
+		return
 	var l: Array = tabla.get("musica_regiones", {}).get(region, [])
 	l = l.filter(func(k): return _stream(str(k)) != null)
 	if l.is_empty():
@@ -182,7 +186,11 @@ func _siguiente() -> void:
 	_idx = (_idx + 1) % _lista.size()
 	_tocar_lista()
 
-func musica_jefe(region: String) -> void:
+func musica_jefe(region: String, jefe_id: String = "") -> void:
+	var mf := str(tabla.get("musica_jefe_final", {}).get(jefe_id, ""))   # 1.0: el Dios exiliado
+	if mf != "" and _stream(mf) != null:
+		musica(mf)
+		return
 	musica(str(tabla.get("musica_jefe", {}).get(region, "jefe")))
 
 func musica_titulo() -> void:
@@ -215,6 +223,18 @@ func voz(id: String, tipo: String, db: float = -8.0, intervalo := 0.25) -> void:
 	var k := voz_de(id, tipo)
 	if k != "":
 		efecto(k, db, intervalo)
+
+## 1.0: fanfarria del original al vencer a un jefe (la del Man-o-War para el Heraldo)
+func fanfarria(jefe_id: String) -> void:
+	efecto(str(tabla.get("fanfarria_heraldo" if jefe_id in ["manowar", "heraldo"] else "fanfarria_jefe", "nivel")), 0.0, 1.0)
+
+func musica_final(cual: String) -> void:
+	musica(str(tabla.get("musica_final", {}).get(cual, "victoria")))
+
+func musica_torre() -> void:
+	var k := str(tabla.get("musica_torre", ""))
+	if _stream(k) != null:
+		musica(k)
 
 func evento(k: String, db: float = -4.0) -> void:
 	efecto(str(tabla.get("eventos", {}).get(k, "")), db, 0.2)

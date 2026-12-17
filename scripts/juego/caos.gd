@@ -193,6 +193,7 @@ func retroceder() -> void:
 	p.hud.jefe(p.jefe_actual if is_instance_valid(p.jefe_actual) else null)
 	p.hud.aviso(str(D.get("retrocede", "¡Has hecho retroceder al caos! Por ahora...")))
 	Sonido.efecto("t_caos_baja", -2)   # 0.23.2
+	Sonido.fanfarria("manowar")   # 1.0
 
 ## Enemigo recién salido: más fuerte con el nivel de Caos y cuando el Caos está libre
 func al_aparecer(e) -> void:

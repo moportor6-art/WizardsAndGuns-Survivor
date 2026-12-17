@@ -813,7 +813,16 @@
   "v_esqueleto_ataque": "skeleton hammer hit 01.ogg",
   "v_esqueleto_muerte": "skeleton hammer death.ogg",
   "v_baba_ataque": "Goobombs - Splash - 02.ogg",
-  "v_baba_muerte": "Goobomb Splasshes - 01.ogg"
+  "v_baba_muerte": "Goobomb Splasshes - 01.ogg",
+  "m_oculus": "The Space Between (final).ogg",
+  "m_dios": "The End of All Things.ogg",
+  "m_torre": "The Ballad of Hilda.ogg",
+  "m_jefe_vencido": "Boss Defeat Fanfare (shorter).ogg",
+  "m_heraldo_vencido": "Man-O-War Defeat.ogg",
+  "m_final_bueno": "One Horizon (good ending loop).ogg",
+  "m_final_malo": "Hard Pill (bad ending loop).ogg",
+  "imperium": "The Way of the Gear.ogg",
+  "menu": "Of Wands and Wanderers.ogg"
  },
  "capas": {
   "imperium": {
@@ -884,5 +893,18 @@
    "combate": "m_barrensea_3_combate",
    "caos": "m_barrensea_3_caos"
   }
+ },
+ "musica_modo": {
+  "oculus": "m_oculus"
+ },
+ "musica_jefe_final": {
+  "dios": "m_dios"
+ },
+ "musica_torre": "m_torre",
+ "fanfarria_jefe": "m_jefe_vencido",
+ "fanfarria_heraldo": "m_heraldo_vencido",
+ "musica_final": {
+  "bueno": "m_final_bueno",
+  "malo": "m_final_malo"
  }
 }

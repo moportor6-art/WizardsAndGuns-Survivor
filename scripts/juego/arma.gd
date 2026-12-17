@@ -87,6 +87,11 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 		return false
 	espera -= dt
 	var objetivo = partida.enemigo_cercano(origen, alcance(), null, true)
+	# 1.0: las armas flotantes apuntan al jefe si está a su alcance (la pistola sigue con el más cercano)
+	if j.armas.size() > 1 and j.armas[0] != self and bool(Opciones.v.get("armas_al_jefe", true)):
+		var jf = partida.jefe_cerca(origen, alcance()) if partida.has_method("jefe_cerca") else null
+		if jf != null:
+			objetivo = jf
 	# 0.11: apuntado manual (segundo joystick o stick derecho): dispara hacia donde apuntas, haya o no enemigo
 	var manual: bool = j.apuntado.length() > 0.25
 	if manual:

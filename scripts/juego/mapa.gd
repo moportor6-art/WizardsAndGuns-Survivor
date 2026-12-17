@@ -444,7 +444,36 @@ func bloqueado(pos: Vector2, r: float) -> bool:
 	return resolver(pos, r) != pos
 
 # ---------------------------------------------------------------- cada cuadro
+## 0.25: lo alto (árboles, muros, rocas grandes) que tapa al jugador se vuelve translúcido
+var _tapan: Array = []
+var _tapan_t := 0.0
+func _translucidos(dt: float, jp: Vector2) -> void:
+	_tapan_t -= dt
+	if _tapan_t > 0.0:
+		return
+	_tapan_t = 0.1
+	for s in _tapan:
+		if is_instance_valid(s):
+			s.modulate.a = 1.0
+	_tapan.clear()
+	var t := tile_de(jp)
+	var c := Vector2i(floori(float(t.x) / CHUNK), floori(float(t.y) / CHUNK))
+	var cuerpo := jp + Vector2(0, -18)
+	var a := float(_cfg.get("alfa_translucido", 0.4))
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var reg: Dictionary = _cargados.get(c + Vector2i(dx, dy), {})
+			for s in reg.get("altos", []):
+				if not is_instance_valid(s) or s.position.y <= jp.y:
+					continue
+				var tam: Vector2 = s.texture.get_size() * s.scale
+				var r := Rect2(s.position + s.offset * s.scale, tam).grow(-tam.x * 0.12)
+				if r.has_point(cuerpo):
+					s.modulate.a = a
+					_tapan.append(s)
+
 func paso(_dt: float) -> void:
+	_translucidos(_dt, partida.jugador.position)
 	for ev in eventos:   # 0.23.1: los altares de mapa animados
 		if ev.has("spr") and is_instance_valid(ev.spr):
 			ev.spr.avanzar(_dt)
@@ -487,7 +516,7 @@ func cargar_todo_cerca() -> void:
 
 # ---------------------------------------------------------------- objetos de un trozo
 func _cargar(c: Vector2i) -> void:
-	var reg := {"nodos": [], "obst": [], "eventos": [], "escan": []}   # 0.14: escan = [pos, nombre] para el escáner
+	var reg := {"nodos": [], "obst": [], "eventos": [], "escan": [], "altos": []}   # 0.14: escan = [pos, nombre] para el escáner
 	_cargados[c] = reg
 	var r := RandomNumberGenerator.new()
 	r.seed = _h(c.x, c.y, 91)
@@ -629,6 +658,8 @@ func _poner(nombre: String, pos: Vector2, r: RandomNumberGenerator, reg: Diction
 	reg.nodos.append(s)
 	if reg.has("escan"):
 		reg.escan.append([pos, nombre])
+	if float(sp.tam[1]) * esc > float(_cfg.get("alto_translucido", 56.0)) and reg.has("altos"):   # 0.25: árboles y muros que pueden tapar
+		reg.altos.append(s)
 	var ancho := float(sp.tam[0]) * esc
 	if ancho > 18:
 		var sh := Sprite2D.new()

@@ -28,6 +28,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	T.t()
+	Sonido.musica_torre()   # 1.0: la Balada de Hilda
 	var vp := get_viewport().get_visible_rect().size
 	_vertical = vp.y > vp.x
 	# suelo de tablones de la Torre (ground-texture-floorboards del original)
@@ -100,6 +101,7 @@ func _ready() -> void:
 
 func _cerrar() -> void:
 	T.guardar()
+	Sonido.musica_titulo()
 	cerrado.emit()
 	queue_free()
 

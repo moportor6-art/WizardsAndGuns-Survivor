@@ -57,13 +57,13 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | 0.23.1 | **Mundo restante**: objetos de procesamiento (vitae, cobalto, carbón) en el Horno, **abismos y puentes** (`region-chasm`), objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) y eventos del mapa que falten | ✅ |
 | 0.23.2 | **Audio restante**: capas de la música del original (noche, combate y Caos, mezcladas como los parámetros de FMOD), sonidos de eventos y de la Torre que falten | ✅ |
 | **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ✅ |
-| 0.25 | **Revisión antes de la 1.0**: comparación completa con el original, balance de las 4 regiones y las 5 dificultades con el bot, auditoría de visibilidad con capturas, rendimiento en móvil y acumulado nuevo de capas | ⬜ |
-| **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
+| 0.25 | **Revisión antes de la 1.0**: comparación completa con el original, balance de las 4 regiones y las 5 dificultades con el bot, auditoría de visibilidad con capturas, rendimiento en móvil y acumulado nuevo de capas (pasa a la 2.0: pesaría 170 MB) | ✅ |
+| **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ✅ |
 | 1.1 | **Modo clásico I**: el original *twin-stick* por regiones (explorar y recoger), con las armas y balas del survivor | ⬜ |
 | 1.1.1 | **Modo clásico II**: construir en el mundo, la Rueda de cronomancia y volver a la Torre antes de que el Caos acabe con el mundo | ⬜ |
 | 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) | ⬜ |
 | 1.2.1 | **Los 274 *glamours***: aspectos de sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas en la Sastrería | ⬜ |
-| 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre; **APK optimizada en espacio** (de MagicCraft 2.1.15): texturas grandes (personajes, enemigos, jefes, mapas, efectos) en WebP con pérdida a calidad 0,85 comprobada con capturas antes/después, interfaz e iconos sin pérdida, APK por debajo de **100 MB** (límite de GitHub) para subirla completa a `builds/apk/`, con el icono en el lanzador; desde esa APK las **capas van directamente sobre la APK** (sin parche grande de base) | ⬜ |
+| 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre; **APK optimizada en espacio** (de MagicCraft 2.1.15): texturas grandes (personajes, enemigos, jefes, mapas, efectos) en WebP con pérdida a calidad 0,85 comprobada con capturas antes/después, interfaz e iconos sin pérdida, APK por debajo de **100 MB** (límite de GitHub) para subirla completa a `builds/apk/`, con el icono en el lanzador; desde esa APK las **capas van directamente sobre la APK** (sin parche grande de base) y el actualizador descarga sin el límite de 60 s (pendiente de la 0.25) | ⬜ |
 | **2.1** | **Port a PC (Windows)**, al final del desarrollo: teclado y ratón (apuntado con el ratón, como el original), mando, pantalla completa y resoluciones, opciones gráficas de PC, perfil de HUD de PC y el mismo actualizador; el progreso pasa entre Android y PC con exportar/importar | ⬜ |
 | 2.2 | **Crossover con MagicCraft Survivors**: el Gunmancer jugable allí (sus armas como varitas especiales, sus balas como hechizos) y el mago de Magicraft jugable aquí (sus varitas como armas especiales), con una región de cada juego como mapa extra y el mismo actualizador | ⬜ |
 
@@ -74,7 +74,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 |---|---|---|
 | 1 ✅ | **0.20.1 ✅ · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
 | 2 ✅ | **0.23 ✅ · 0.23.1 ✅ · 0.23.2 ✅** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
-| 3 | **0.24 ✅ · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
+| 3 ✅ | **0.24 ✅ · 0.25 ✅ · 1.0 ✅** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
 | 5 | **1.2.1 · 2.0** | Los 274 *glamours*; juego completo en Android con la APK optimizada de menos de 100 MB |
 | 6 | **2.1 · 2.2** | Port a PC (Windows) y crossover con MagicCraft Survivors |
@@ -237,6 +237,19 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 1.0 en detalle: versión estable (hecha)
+- `_test/campana10.gd` recorre la campaña entera: las regiones en orden, el jefe final de cada una, el Heraldo, el Oculus, el Dios exiliado, el final y su música, y la Torre.
+- Música del final y de la Torre (`tools/audio_10_final.py`, `data/sonidos.json` → `musica_modo`, `musica_jefe_final`, `musica_torre`, `fanfarria_jefe`, `musica_final`).
+- `arma.gd`: las armas flotantes apuntan al jefe más cercano a su alcance (`partida.jefe_cerca`, opción `armas_al_jefe`).
+- Jefes de 20 a 90 s con el bot en casi todas las peleas (`docs/BALANCE.md`). Algún jefe de región o de evento llega a unos 130 s cuando el bot va flojo de nivel.
+
+## 0.25 en detalle: revisión antes de la 1.0 (hecha)
+- `docs/COMPARACION.md`: ids del original contra los datos del juego, por apartado (`tools/auditoria/comparar_025.py`).
+- `docs/BALANCE.md`: matriz del bot (4 regiones × 5 dificultades, `_test/matriz.sh`) antes y después.
+- `tools/revision_025.py`: entidades del original apuntadas, rape veloz y balance (balance.json → `dificultad`, `survivor`, `mundo`, `mapa`).
+- `enemigo.gd`: rampa de dificultad y de daño de los primeros minutos. `partida.gd`: manadas que crecen. `mapa.gd`: translúcidos.
+- El acumulado nuevo de capas pasa a la 2.0. Hoy pesaría 170 MB, más que el límite de GitHub, y el actualizador corta las descargas a los 60 s, lo que no se puede cambiar con una capa.
 
 ## 0.24 en detalle: Modo Sin Fin (hecha)
 - Grupos de `chaos-entitytable-Challenge-New-01..05` (volcado del bundle `chaos_assets` con `tools/auditoria/volcar.py`, convertido con `tools/sinfin_24.py` a `data/sinfin.json`). El ácaro pequeño es el ácaro con menos vida y tamaño.

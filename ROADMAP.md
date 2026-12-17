@@ -55,7 +55,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
 | 1.1 | **Modo clásico**: el original *twin-stick* por regiones (explorar, recoger, construir y volver a la Torre antes de que el Caos acabe con el mundo), con las armas y balas del survivor | ⬜ |
 | 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) y los **274 *glamours*** (aspectos de sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas) | ⬜ |
-| 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre | ⬜ |
+| 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre; **APK optimizada en espacio** (de MagicCraft 2.1.15): texturas grandes (personajes, enemigos, jefes, mapas, efectos) en WebP con pérdida a calidad 0,85 comprobada con capturas antes/después, interfaz e iconos sin pérdida, APK por debajo de **100 MB** (límite de GitHub) para subirla completa a `builds/apk/`, con el icono en el lanzador; desde esa APK las **capas van directamente sobre la APK** (sin parche grande de base) | ⬜ |
 | **2.1** | **Port a PC (Windows)**, al final del desarrollo: teclado y ratón (apuntado con el ratón, como el original), mando, pantalla completa y resoluciones, opciones gráficas de PC, perfil de HUD de PC y el mismo actualizador; el progreso pasa entre Android y PC con exportar/importar | ⬜ |
 | 2.2 | **Crossover con MagicCraft Survivors**: el Gunmancer jugable allí (sus armas como varitas especiales, sus balas como hechizos) y el mago de Magicraft jugable aquí (sus varitas como armas especiales), con una región de cada juego como mapa extra y el mismo actualizador | ⬜ |
 
@@ -86,6 +86,7 @@ Las correcciones 2.1.x de [MagicCraft Survivors](https://github.com/moportor6-ar
 | 2.1.5 Más reto | Dificultad por defecto exigente y economía revisada con el bot | 0.10.3 |
 | 2.1.1 Auditoría de visibilidad | Cada versión con arte se revisa con capturas: cada objeto, NPC, evento y enemigo se ve con su sprite | 0.10.2 y regla de cada versión |
 | 2.1.8 Partículas originales | Efectos del cliente con estilo Original o Remaster y calidad de partículas | 0.10.2 |
+| 2.1.15 APK optimizada en espacio | Texturas grandes en WebP con pérdida (calidad 0,85), interfaz e iconos sin pérdida; APK de menos de 100 MB en GitHub con icono en el lanzador y capas directamente sobre la APK | 2.0 |
 | 2.2 Crossover | El Gunmancer en MagicCraft y el mago de Magicraft aquí | 2.2 |
 
 ## Plan de las próximas versiones

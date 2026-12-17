@@ -35,7 +35,7 @@ func _initialize() -> void:
 			if bool(j.get("final", false)): fin = j; n_final += 1
 			if bool(j.get("minijefe", false)): mins.append(float(j.minuto))
 		_ok(str(fin.get("jefe_id", "")) == k and n_final == 1, "%s: jefe final" % k)
-		_ok(5.0 in mins and 17.0 in mins, "%s: minijefes en los minutos 5 y 17" % k)
+		_ok(7.0 in mins and 17.0 in mins, "%s: minijefes en los minutos 7 y 17" % k)
 		for a in ["idle", "mover", "morir"]:
 			_ok(not D.hoja(str(jd.sprite), a).is_empty(), "%s: animación %s" % [k, a])
 		var j = p.jugador

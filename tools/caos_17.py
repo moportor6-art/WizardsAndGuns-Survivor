@@ -27,7 +27,7 @@ d = {
     "despierta": "¡El Caos ha despertado!", "retrocede": es("Description/Quest/FinalChaosFinished", "¡Por fin has hecho retroceder al caos! Por ahora..."),
     "fin_mundo": "El Caos ha devorado el mundo. Vuelves a la Torre.",
     "liberado": {"vida": 1.3, "dano": 1.3, "cada": 6.0, "invoca": ["acaro", "ojo_caos"], "plazo": 120},
-    "grietas": {"cada": 150, "desde_seg": 90, "por_pico": 2, "dist": 330, "aviso": es("UI/Prompt/ChaosNearbyPrompt", "¡Ha aparecido una grieta del caos cerca!")},
+    "grietas": {"cada": 150, "desde_seg": 240, "por_pico": 2, "dist": 330, "aviso": es("UI/Prompt/ChaosNearbyPrompt", "¡Ha aparecido una grieta del caos cerca!")},
     "nombres": {"grieta": es("Name/Building/AmbushRift", "Grieta de emboscada"), "falla": es("Name/Building/ChallengeRift", "Grieta latente"),
         "desc_grieta": es("Description/Building/AmbushRift"), "desc_falla": es("Description/Building/ChallengeRift")},
     "baba": {"cada": 0.9, "radio": 46, "dur": 4.0, "dano": 0.3},

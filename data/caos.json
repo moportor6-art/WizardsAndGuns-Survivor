@@ -55,7 +55,7 @@
  },
  "grietas": {
   "cada": 150,
-  "desde_seg": 90,
+  "desde_seg": 240,
   "por_pico": 2,
   "dist": 330,
   "aviso": "¡Ha aparecido una grieta del caos cerca!"

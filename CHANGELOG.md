@@ -1,5 +1,35 @@
 # Cambios
 
+## 0.20.1 — Pulido de historia y jefes
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Marcos de viñeta del original**: el diálogo usa el marco de cada NPC (Hilda, el Criptomante, el Bardo y el mago en ámbar), negro con su adorno, estirado sin deformar las esquinas y con su rabito. La viñeta de cómic blanca sigue en Opciones → Mod Plus.
+- **Voces de los NPC**: cada línea suena con sílabas del banco FMOD del original:
+  - sílabas genéricas, y más rápidas para las mecanas (Darnaby, Marnaby, Barnaby, Faunaby);
+  - la voz del Bardo y los pitidos del Criptomante;
+  - gruñidos de Talia y Kolanna, y la voz del Caos para el Dios exiliado.
+  - Se apagan en Opciones → Mod Plus.
+- **Encargos de los NPC** con sus diálogos del original (el NPC lo pide, te dice cuánto llevas y lo entrega):
+  - **Hilda**: 10 lingotes de hierro de chatarra y luego 150 de arcana. Te da el **cañón de mobiliario** (escaneas un 25 % más rápido) y el **Horno** construido.
+  - **El Armero**: escanea pistoleros de tres cultos para recuperar sus planos. Te hace un **20 % de descuento** para siempre.
+  - **Darnaby**: fabrica el Creasuelos (madera y hierro) y vuelve al Imperium. **Lo liberas** y se muda a la Torre.
+  - **Faunaby**: 8 escaneos nuevos. Da ojos, helecho y arcana.
+  - **Barnaby**: el sombrero de corsario (sal y pelaje). Te unes a su tripulación: cobalto y arcana.
+  - **El Tabernero** (Viejo Joshua): suministros para la taberna (helecho y madera).
+  - Las misiones de Darnaby, Faunaby y Barnaby ahora se cumplen con su encargo.
+- **Snarl, Bill y Jynx con IA propia por fases**:
+  - **Jynx** (la Madre de todos los aojatos): embestidas, crías y maldición en espiral;
+  - **Bill**: embestidas, pisotones y crías de cabricornio;
+  - **Snarl**: aliento helado en barrido, salto y su manada de cachorros.
+  - Salen en su minuto de siempre (Imperium 10 y 20, Yermos 15) y cuentan para el Grimorio.
+- **Constructo de la archimaga**: minijefe del Imperium (minuto 17) con pisotón, mecanas y disparos en espiral.
+- **Inicio de partida revisado**: el bot de 8 minutos moría en 3 de cada 10 partidas, entre los minutos 4 y 5.
+  - Las grietas de emboscada del Caos salen desde el minuto 4 (antes, desde el 1:30).
+  - El primer minijefe sale en el minuto 7 (antes, en el 5) y los minijefes tienen x6 de vida (antes, x8).
+  - Ahora muere en 1 de cada 10, y solo con armas sin mejorar.
+- Los encargos y sus premios se guardan en la Torre (`historia.encargos` y `historia.bonos`).
+- Nueva prueba `_test/npc201.gd`.
+
 ## 0.22.1 — Grimorio
 **Llega como capa junto a la 0.22** desde **Opciones → Actualizador**. Hay que reiniciar.
 

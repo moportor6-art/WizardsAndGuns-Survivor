@@ -40,12 +40,16 @@ func paso(_dt: float) -> void:
 
 func hablar() -> void:
 	hablado = true
-	var g := H.siguiente(id)
-	var ls: Array = H.lineas(g)
+	var g := ""
+	var cv: Dictionary = H.conversar(id)   # 0.20.1: con sus encargos
+	var ls: Array = cv.lineas
 	if ls.is_empty():
 		ls = [[id, "..."]]
+	if str(cv.aviso) != "":
+		var lj: Array = p.get_meta("lineas_jefes", [])
+		lj.append(str(cv.aviso))
+		p.set_meta("lineas_jefes", lj)
 	Dialogo.abrir(p.hud, ls, func():
-		H.marcar(g)
 		var arc := int(H.D().get("encuentro", {}).get("arcana", 25))
 		p.ev_mapa.arcana += arc
 		var txt := "%s: +%d arcana" % [H.nombre(id).split(",")[0], arc]

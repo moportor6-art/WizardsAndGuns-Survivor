@@ -128,7 +128,8 @@ func precio(op: Dictionary) -> int:
 		"pocion": base = float(pr.get("pocion", 20)) + float(Datos.objetos.pociones.get(op.id, {}).get("valor", 10)) * float(pr.get("pocion_por_valor", 1.5))
 		"encantamiento": base = float(pr.get("encantamiento", 90)) + Datos.valor_encantamiento(str(op.id))
 		_: base = float(pr.get(str(op.tipo), 70))
-	return int(round(base * (1.0 + p.minuto() * float(cfg("inflacion_minuto", 0.03)))))
+	var desc := float(load("res://scripts/core/historia.gd").bono("descuento_armero"))   # 0.20.1: los planos del Armero
+	return int(round(base * (1.0 + p.minuto() * float(cfg("inflacion_minuto", 0.03))) * (1.0 - desc)))
 
 func precio_venta(op: Dictionary) -> int:
 	return maxi(1, int(round(precio(op) * float(cfg("venta", 0.4)))))

@@ -817,6 +817,225 @@
      "t": 0.5
     }
    }
+  },
+  "jynx": {
+   "region": "",
+   "propio": true,
+   "nombre": "Madre de todos los aojatos",
+   "sprite": "jynx_sable",
+   "vida": 400,
+   "radio": 34,
+   "escala": 1.0,
+   "velocidad": 140,
+   "dano_ataque": 100,
+   "elemento": "",
+   "prueba": "",
+   "arma": "",
+   "fases": [
+    {
+     "hasta": 0.5,
+     "cada": 2.4,
+     "ataques": [
+      "embestida",
+      "crias"
+     ]
+    },
+    {
+     "hasta": 0.0,
+     "cada": 1.8,
+     "ataques": [
+      "embestida",
+      "crias",
+      "maldicion"
+     ]
+    }
+   ],
+   "params": {
+    "embestida": {
+     "anim": "atacar",
+     "aviso": "idle",
+     "vel": 4.5,
+     "t": 0.6
+    },
+    "crias": {
+     "como": "invocar",
+     "anim": "atacar",
+     "tipo": "aojato",
+     "n": 4
+    },
+    "maldicion": {
+     "como": "giro",
+     "anim": "atacar",
+     "n": 14,
+     "vel": 220
+    }
+   }
+  },
+  "bill": {
+   "region": "",
+   "propio": true,
+   "nombre": "Bill",
+   "sprite": "billycorn_rey",
+   "vida": 900,
+   "radio": 40,
+   "escala": 1.0,
+   "velocidad": 120,
+   "dano_ataque": 120,
+   "elemento": "",
+   "prueba": "",
+   "arma": "",
+   "fases": [
+    {
+     "hasta": 0.5,
+     "cada": 2.4,
+     "ataques": [
+      "embestida",
+      "pisoton",
+      "crias"
+     ]
+    },
+    {
+     "hasta": 0.0,
+     "cada": 1.8,
+     "ataques": [
+      "embestida",
+      "embestida",
+      "pisoton",
+      "crias"
+     ]
+    }
+   ],
+   "params": {
+    "embestida": {
+     "anim": "atacar",
+     "aviso": "idle",
+     "vel": 4.8,
+     "t": 0.7
+    },
+    "pisoton": {
+     "como": "tajo",
+     "anim": "atacar",
+     "area": 170,
+     "t": 0.6
+    },
+    "crias": {
+     "como": "invocar",
+     "anim": "atacar",
+     "tipo": "cria_cabricornio",
+     "n": 3
+    }
+   }
+  },
+  "snarl": {
+   "region": "",
+   "propio": true,
+   "nombre": "Snarl, el colmillolargo viejo",
+   "sprite": "colmillolargo_viejo",
+   "vida": 1500,
+   "radio": 40,
+   "escala": 1.0,
+   "velocidad": 115,
+   "dano_ataque": 120,
+   "elemento": "frio",
+   "prueba": "",
+   "arma": "",
+   "fases": [
+    {
+     "hasta": 0.5,
+     "cada": 2.4,
+     "ataques": [
+      "aliento",
+      "salto",
+      "manada"
+     ]
+    },
+    {
+     "hasta": 0.0,
+     "cada": 1.8,
+     "ataques": [
+      "aliento",
+      "salto",
+      "aliento",
+      "manada"
+     ]
+    }
+   ],
+   "params": {
+    "aliento": {
+     "como": "rayo",
+     "anim": "atacar",
+     "aviso": "idle",
+     "t": 0.8,
+     "largo": 420,
+     "ancho": 60,
+     "n": 2,
+     "barrido": 0.4
+    },
+    "salto": {
+     "anim": "atacar",
+     "aviso": "idle",
+     "area": 150,
+     "t": 0.8
+    },
+    "manada": {
+     "como": "invocar",
+     "anim": "atacar",
+     "tipo": "cachorro_colmillo",
+     "n": 3
+    }
+   }
+  },
+  "constructo_archimaga": {
+   "region": "",
+   "propio": true,
+   "nombre": "Constructo de la archimaga",
+   "sprite": "constructo",
+   "vida": 1400,
+   "radio": 44,
+   "escala": 1.0,
+   "velocidad": 70,
+   "dano_ataque": 120,
+   "elemento": "",
+   "prueba": "",
+   "arma": "",
+   "fases": [
+    {
+     "hasta": 0.5,
+     "cada": 2.6,
+     "ataques": [
+      "pisoton",
+      "mecanas"
+     ]
+    },
+    {
+     "hasta": 0.0,
+     "cada": 2.0,
+     "ataques": [
+      "pisoton",
+      "mecanas",
+      "giro"
+     ]
+    }
+   ],
+   "params": {
+    "pisoton": {
+     "como": "tajo",
+     "anim": "atacar",
+     "area": 160,
+     "t": 0.6
+    },
+    "mecanas": {
+     "como": "invocar",
+     "anim": "atacar",
+     "tipo": "mecana",
+     "n": 3
+    },
+    "giro": {
+     "anim": "atacar",
+     "n": 16,
+     "vel": 220
+    }
+   }
   }
  },
  "minijefes": {
@@ -826,8 +1045,9 @@
     "nombre": "Cazamagos"
    },
    {
-    "base": "constructora",
-    "nombre": "Constructo oscuro"
+    "base": "constructora_archimaga",
+    "nombre": "Constructo de la archimaga",
+    "jefe_id": "constructo_archimaga"
    }
   ],
   "fell": [
@@ -862,10 +1082,10 @@
   ]
  },
  "minutos_minijefe": [
-  5,
+  7,
   17
  ],
- "minijefe_vida": 8.0,
+ "minijefe_vida": 6.0,
  "sala": {
   "radio": 640,
   "color": "ff6a3c"
@@ -992,6 +1212,15 @@
    "dano_ataque": 0,
    "grieta_evento": true,
    "inmune": true
+  }
+ },
+ "propios": {
+  "imperium": {
+   "10": "jynx",
+   "20": "bill"
+  },
+  "wastes": {
+   "15": "snarl"
   }
  }
 }

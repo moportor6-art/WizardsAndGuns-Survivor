@@ -5,19 +5,28 @@
    "nombre": "Hilda",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "torre",
-   "retrato": "res://assets/historia/hilda.png"
+   "retrato": "res://assets/historia/hilda.png",
+   "voz": "hilda",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "criptomante": {
    "nombre": "Criptomante",
    "marco": "res://assets/historia/dialogue-cryptomancer.png",
    "donde": "torre",
-   "retrato": "res://assets/historia/criptomante.png"
+   "retrato": "res://assets/historia/criptomante.png",
+   "voz": "cripto",
+   "marco_cuerpo": "res://assets/historia/dialogue-cryptomancer-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-cryptomancer-cola.png"
   },
   "armero": {
    "nombre": "Joven Joshua, el Armero",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "torre",
-   "retrato": "res://assets/historia/armero.png"
+   "retrato": "res://assets/historia/armero.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "bardo": {
    "nombre": "El Último bardo",
@@ -30,7 +39,10 @@
     "barrenSea"
    ],
    "se_muda": true,
-   "retrato": "res://assets/historia/bardo.png"
+   "retrato": "res://assets/historia/bardo.png",
+   "voz": "bardo",
+   "marco_cuerpo": "res://assets/historia/dialogue-bard-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-bard-cola.png"
   },
   "barnaby": {
    "nombre": "Barnaby",
@@ -39,7 +51,10 @@
    "regiones": [
     "barrenSea"
    ],
-   "retrato": "res://assets/historia/barnaby.png"
+   "retrato": "res://assets/historia/barnaby.png",
+   "voz": "mecana",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "faunaby": {
    "nombre": "Faunaby",
@@ -48,7 +63,10 @@
    "regiones": [
     "fell"
    ],
-   "retrato": "res://assets/historia/faunaby.png"
+   "retrato": "res://assets/historia/faunaby.png",
+   "voz": "mecana",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "darnaby": {
    "nombre": "Darnaby",
@@ -58,7 +76,10 @@
     "imperium"
    ],
    "se_muda": true,
-   "retrato": "res://assets/historia/darnaby.png"
+   "retrato": "res://assets/historia/darnaby.png",
+   "voz": "mecana",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "marnaby": {
    "nombre": "Marnaby",
@@ -67,7 +88,10 @@
    "regiones": [
     "wastes"
    ],
-   "retrato": "res://assets/historia/marnaby.png"
+   "retrato": "res://assets/historia/marnaby.png",
+   "voz": "mecana",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "abuela": {
    "nombre": "La Abuela del Páramo",
@@ -76,7 +100,10 @@
    "regiones": [
     "fell"
    ],
-   "retrato": "res://assets/historia/abuela.png"
+   "retrato": "res://assets/historia/abuela.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "bartender": {
    "nombre": "Viejo Joshua, el Tabernero",
@@ -85,7 +112,10 @@
    "regiones": [
     "fell"
    ],
-   "retrato": "res://assets/historia/bartender.png"
+   "retrato": "res://assets/historia/bartender.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "barbaro": {
    "nombre": "Viejo bárbaro",
@@ -94,7 +124,10 @@
    "regiones": [
     "wastes"
    ],
-   "retrato": "res://assets/historia/barbaro.png"
+   "retrato": "res://assets/historia/barbaro.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "mago_ambar": {
    "nombre": "El mago en ámbar",
@@ -108,49 +141,73 @@
    ],
    "se_muda": true,
    "raro": true,
-   "retrato": "res://assets/historia/mago_ambar.png"
+   "retrato": "res://assets/historia/mago_ambar.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-amberwizard-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-amberwizard-cola.png"
   },
   "voidskimmer": {
    "nombre": "El Batel del Vacío",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "torre",
-   "retrato": "res://assets/historia/voidskimmer.png"
+   "retrato": "res://assets/historia/voidskimmer.png",
+   "voz": "mecana",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "tablon": {
    "nombre": "El Tablón de recompensas",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "torre",
-   "retrato": "res://assets/historia/tablon.png"
+   "retrato": "res://assets/historia/tablon.png",
+   "voz": "mecana",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "isa": {
    "nombre": "Isa Gladwell",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "jinete",
-   "retrato": "res://assets/historia/isa.png"
+   "retrato": "res://assets/historia/isa.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "orion": {
    "nombre": "Orión",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "jinete",
-   "retrato": "res://assets/historia/orion.png"
+   "retrato": "res://assets/historia/orion.png",
+   "voz": "generica",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "kolanna": {
    "nombre": "Kolanna",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "jinete",
-   "retrato": "res://assets/historia/kolanna.png"
+   "retrato": "res://assets/historia/kolanna.png",
+   "voz": "kolanna",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "talia": {
    "nombre": "Talia",
    "marco": "res://assets/historia/dialogue-hilda.png",
    "donde": "jinete",
-   "retrato": "res://assets/historia/talia.png"
+   "retrato": "res://assets/historia/talia.png",
+   "voz": "talia",
+   "marco_cuerpo": "res://assets/historia/dialogue-hilda-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-hilda-cola.png"
   },
   "dios": {
    "nombre": "Caos, el Dios exiliado",
    "marco": "res://assets/historia/dialogue-cryptomancer.png",
    "donde": "ninguno",
-   "retrato": "res://assets/historia/dios.png"
+   "retrato": "res://assets/historia/dios.png",
+   "voz": "dios",
+   "marco_cuerpo": "res://assets/historia/dialogue-cryptomancer-cuerpo.png",
+   "marco_cola": "res://assets/historia/dialogue-cryptomancer-cola.png"
   }
  },
  "conversaciones": {
@@ -274,7 +331,7 @@
     "Nos estamos quedando sin suministros y no quiero que los otros clientes se alteren demasiado.",
     "¿Puedes traerme suministros? Te lo compensaré bien."
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -668,7 +725,7 @@
     "Tráeme chatarra metálica. La necesitarás para fabricar más balas.",
     "¿Que dónde puedes encontrarla? Rompe algunas cosas, que para algo tienes una pistola."
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -680,7 +737,7 @@
     "Deberías probar a usarlo para escanear mi mesa de carga.",
     "Deberías probar a escanear mi mesa de carga con el cañón de mobiliario."
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -691,7 +748,7 @@
     "Una última tarea. Ve a por un poco de arcana y a cambio te daré un regalo.",
     "Ve a por un poco de arcana y veré si te puedo conseguir un cañón de mobiliario."
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -954,7 +1011,7 @@
     "Es posible que esos rufianes de los cultos tengan alguno.",
     "¿Cómo arrebatarles ese conocimiento? Tal vez puedas usar ese libro tan especial tuyo."
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -965,7 +1022,7 @@
     "He estado reconstruyendo todo lo bien que puedo en estos días ignaros...",
     "Has hecho que vuelva a sentirme orgulloso de ser armero."
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -1035,7 +1092,7 @@
     "¡Lo has logrado! ¡Te queda genial! ¡Te doy la bienvenida a mi tripulación!",
     "¡Toma un poco de mi tesoro pirata!"
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -1053,7 +1110,7 @@
     "¡Esto me será de gran ayuda en mi investigación! Te lo agradeceré eternamente. Por favor, acepta esto como muestra de mi gratitud.",
     "¡Adiós, trotamundos!"
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -1520,7 +1577,7 @@
     "¡Ayuda! Oh, ¿es que nadie va a ayudarme?",
     "¡No te vayas!"
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -1532,7 +1589,7 @@
     "No tengo nada para darte, salvo esta madera con la que intenté construir un puente...",
     "¡Ahora puedo vagar por el mundo en busca de mis camaradas!"
    ],
-   "tipo": "historia",
+   "tipo": "encargo",
    "etapa": 0,
    "principal": false
   },
@@ -1891,7 +1948,7 @@
    "pasos": [
     {
      "texto": "Libera a Darnaby",
-     "cond": "visto:DarnabyRescatado"
+     "cond": "encargo:darnaby"
     }
    ],
    "premio": {
@@ -1932,8 +1989,8 @@
    "desc": "¿Quién no querría ser pirata?",
    "pasos": [
     {
-     "texto": "Habla con Barnaby en el mar Árido",
-     "cond": "visto:Barnaby"
+     "texto": "Fabrica el sombrero de corsario y vuelve con Barnaby",
+     "cond": "encargo:barnaby"
     }
    ],
    "premio": {
@@ -1946,12 +2003,8 @@
    "desc": "Escanea a la fauna local. ¡Por la ciencia!",
    "pasos": [
     {
-     "texto": "Habla con Faunaby en el Páramo",
-     "cond": "visto:Faunaby"
-    },
-    {
-     "texto": "Escanea cincuenta cosas",
-     "cond": "stat:escaneos:50"
+     "texto": "Ayuda a Faunaby en el Páramo: escanea a la fauna local",
+     "cond": "encargo:faunaby"
     }
    ],
    "premio": {
@@ -2018,5 +2071,221 @@
   "Los cuatro Jinetes",
   "El alma fracturada",
   "El Dios exiliado"
+ ],
+ "voces": {
+  "generica": 7,
+  "mecana": 7,
+  "bardo": 10,
+  "cripto": 8,
+  "hilda": 22,
+  "talia": 4,
+  "kolanna": 3,
+  "dios": 7
+ },
+ "marco_margen": {
+  "izq": 60,
+  "der": 60,
+  "arr": 42,
+  "aba": 40
+ },
+ "encargos": [
+  {
+   "id": "hilda_chatarra",
+   "npc": "hilda",
+   "nombre": "La chatarra de Hilda",
+   "pedir": [
+    "Así que tú eres mi reemplazo.",
+    "Estoy demasiado vieja para esto.",
+    "Vas a tener que ponerte al día rápidamente. Ve a buscar chatarra metálica y tráela aquí.",
+    "Tráeme chatarra metálica. La necesitarás para fabricar más balas.",
+    "¿Que dónde puedes encontrarla? Rompe algunas cosas, que para algo tienes una pistola."
+   ],
+   "pide": {
+    "recursos": {
+     "hierro": 10
+    }
+   },
+   "hecho": [
+    "Bien. Con esto podrás fabricar más balas."
+   ],
+   "premio": {
+    "arcana": 60
+   },
+   "siguiente": "hilda_arcana",
+   "etapa": 0
+  },
+  {
+   "id": "hilda_arcana",
+   "npc": "hilda",
+   "nombre": "Un regalo de Hilda",
+   "pedir": [
+    "Bonita bala.",
+    "Una última tarea. Ve a por un poco de arcana y a cambio te daré un regalo.",
+    "Ve a por un poco de arcana y veré si te puedo conseguir un cañón de mobiliario."
+   ],
+   "pide": {
+    "recursos": {
+     "arcana": 150
+    }
+   },
+   "hecho": [
+    "Gracias por conseguir esa arcana.",
+    "Dije que te daría un regalo. Aquí tienes: tu propio cañón de mobiliario.",
+    "Deberías probar a usarlo para escanear mi mesa de carga.",
+    "Ese horno puede fundir metales y otras cosas para transformarlos en materiales de construcción útiles.",
+    "Puedes escanearlo, igual que cualquier otro mobiliario."
+   ],
+   "premio": {
+    "edificio": "horno",
+    "escaneo": 0.25
+   },
+   "premio_texto": "El cañón de mobiliario: escaneas un 25 % más rápido. Y el Horno, construido.",
+   "etapa": 0
+  },
+  {
+   "id": "armero_planos",
+   "npc": "armero",
+   "nombre": "Los planos del Armero",
+   "pedir": [
+    "Perdí todos mis planos de armas en la Rotura.",
+    "Si encuentras algo de ese saber ahí fuera, puedo fabricarte armas de calidad.",
+    "Es posible que esos rufianes de los cultos tengan alguno.",
+    "¿Cómo arrebatarles ese conocimiento? Tal vez puedas usar ese libro tan especial tuyo."
+   ],
+   "pide": {
+    "cultos": 3
+   },
+   "progreso": "Escanea a pistoleros de tres cultos distintos (Hierro, Plomo, Cobalto o Acero).",
+   "hecho": [
+    "Parece que has encontrado algunos planos de armas de calidad.",
+    "He estado reconstruyendo todo lo bien que puedo en estos días ignaros...",
+    "Has hecho que vuelva a sentirme orgulloso de ser armero."
+   ],
+   "premio": {
+    "descuento_armero": 0.2
+   },
+   "premio_texto": "El Armero te hace un 20 % de descuento para siempre.",
+   "etapa": 0
+  },
+  {
+   "id": "darnaby",
+   "npc": "darnaby",
+   "nombre": "Libera a Darnaby",
+   "pedir": [
+    "¡Ayuda! ¡Estoy atrapado en esta isla y no sé qué hacer!",
+    "Anda, pero ¡si tienes uno de esos libros de mago tan formidables! ¡Deberías usarlo conmigo! A lo mejor me ayuda a volar o algo...",
+    "¡Ayuda! Oh, ¿es que nadie va a ayudarme?",
+    "¡No te vayas!"
+   ],
+   "pide": {
+    "recursos": {
+     "madera": 8,
+     "hierro": 4
+    }
+   },
+   "progreso": "Fabrica el Creasuelos: 8 de madera y 4 lingotes de hierro, y vuelve a buscarlo al Imperium.",
+   "hecho": [
+    "¡Soy libreeeee!",
+    "¡Me has rescatado! ¡Yupi, gracias!",
+    "No tengo nada para darte, salvo esta madera con la que intenté construir un puente...",
+    "¡Ahora puedo vagar por el mundo en busca de mis camaradas!"
+   ],
+   "premio": {
+    "recursos": {
+     "madera": 12
+    },
+    "vecino": true
+   },
+   "premio_texto": "Darnaby se muda a la Torre.",
+   "etapa": 0
+  },
+  {
+   "id": "faunaby",
+   "npc": "faunaby",
+   "nombre": "Ayuda a Faunaby en su investigación",
+   "pedir": [
+    "Saludos, trotamundos. Te doy la bienvenida al Páramo.",
+    "He oído que hay una plétora de criaturas fascinantes en estos pantanos.",
+    "Estoy aquí para investigar y catalogar a dichas criaturas. Por la ciencia, por supuesto.",
+    "Sin embargo, no me esperaba que los pantanos fuesen tan... venenosos.",
+    "Veo que tienes una Primera edición. Es un complemento de investigación excepcional.",
+    "¿Te gustaría ayudarme escaneando a algunas de las criaturas de la zona y compartiendo conmigo lo que averigües?",
+    "Te lo compensaré bien, cómo no."
+   ],
+   "pide": {
+    "escaneos": 8
+   },
+   "progreso": "Escanea 8 criaturas más y vuelve al Páramo.",
+   "hecho": [
+    "Ajá, has vuelto de una pieza, ¡y con la información que te pedí!",
+    "¡Esto me será de gran ayuda en mi investigación! Te lo agradeceré eternamente. Por favor, acepta esto como muestra de mi gratitud.",
+    "¡Adiós, trotamundos!"
+   ],
+   "premio": {
+    "recursos": {
+     "ojos": 6,
+     "helecho": 6
+    },
+    "arcana": 80
+   },
+   "etapa": 0
+  },
+  {
+   "id": "barnaby",
+   "npc": "barnaby",
+   "nombre": "Únete a la tripulación de Barnaby",
+   "pedir": [
+    "¡Ah del barco! ¡Te doy la bienvenida al mar Árido! ¿No es ALUCINANTE?",
+    "¡He oído que por aquí viven piratas! Tenía la ilusión de unirme a ellos, pero no he encontrado a ninguno.",
+    "¿Quieres unirte a mi tripulación? ¡Necesitarás un sombrero de corsario!",
+    "¡Veo que tienes una Primera edición! ¡Deja que eche un vistazo a mi sombrero y podrás fabricarte uno para ti!",
+    "¡Vuelve cuando tengas un sombrero y podremos ser una tripulación pirata de verdad!"
+   ],
+   "pide": {
+    "recursos": {
+     "sal": 6,
+     "pelaje": 4
+    }
+   },
+   "progreso": "Fabrica el sombrero de corsario: 6 trozos de sal y 4 de pelaje.",
+   "hecho": [
+    "¡Lo has logrado! ¡Te queda genial! ¡Te doy la bienvenida a mi tripulación!",
+    "¡Toma un poco de mi tesoro pirata!"
+   ],
+   "premio": {
+    "recursos": {
+     "cobalto": 8
+    },
+    "arcana": 100
+   },
+   "etapa": 0
+  },
+  {
+   "id": "tabernero",
+   "npc": "bartender",
+   "nombre": "Suministros para la taberna",
+   "pedir": [
+    "¿Vienes a saciar tu sed? ¿O buscas trabajo?",
+    "La verdad es que me iría bien un cañomante como tú.",
+    "Nos estamos quedando sin suministros y no quiero que los otros clientes se alteren demasiado.",
+    "¿Puedes traerme suministros? Te lo compensaré bien."
+   ],
+   "pide": {
+    "recursos": {
+     "helecho": 6,
+     "madera": 6
+    }
+   },
+   "hecho": [
+    "¡Justo lo que necesitaba! Toma, por las molestias."
+   ],
+   "premio": {
+    "arcana": 70,
+    "recursos": {
+     "vitae": 3
+    }
+   },
+   "etapa": 0
+  }
  ]
 }

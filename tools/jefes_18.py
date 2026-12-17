@@ -51,7 +51,7 @@ MINIJEFES = {  # cada región: dos minijefes del original (minutos 5 y 17), éli
     "wastes": [{"base": "colmillolargo_viejo", "nombre": es("Name/NPC/Snarl", "Colmillolargo")}, {"base": "pistolero_cobalto_shotgun", "nombre": "Gunslinger del Cobalto"}],
     "barrenSea": [{"base": "patibulo", "nombre": "Gallows, " + "crustáceo del patíbulo"}, {"base": "pistolero_acero_rifle", "nombre": "Gunslinger del Acero"}],
 }
-d = {"_nota": "0.18: jefes originales I (tools/jefes_18.py)", "jefes": JEFES, "minijefes": MINIJEFES, "minutos_minijefe": [5, 17], "minijefe_vida": 8.0,
+d = {"_nota": "0.18: jefes originales I (tools/jefes_18.py)", "jefes": JEFES, "minijefes": MINIJEFES, "minutos_minijefe": [7, 17], "minijefe_vida": 6.0,
      "sala": {"radio": 640, "color": "ff6a3c"}, "transicion": 1.6,
      "pruebas": {"isa": {"nombre": es("Name/Item/BountyIsa", "Prueba de caza de Isa"), "icono": "res://assets/recompensas/ui-bounty-isa.png"},
                  "orion": {"nombre": es("Name/Item/BountyOrion", "Prueba de caza de Orión"), "icono": "res://assets/recompensas/ui-bounty-orion.png"},

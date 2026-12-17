@@ -20,7 +20,7 @@ static func t() -> Dictionary:
 	if not x.get("historia") is Dictionary:
 		x["historia"] = {}
 	var h: Dictionary = x.historia
-	for k in ["vistas", "encantados", "piezas", "vecinos", "misiones", "cinematicas", "veces"]:
+	for k in ["vistas", "encantados", "piezas", "vecinos", "misiones", "cinematicas", "veces", "encargos", "bonos"]:
 		if not h.get(k) is Dictionary:
 			h[k] = {}
 	return h
@@ -132,10 +132,134 @@ static func marcar(g: String) -> void:
 		t().veces[n] = int(t().veces.get(n, 0)) + 1
 	guardar()
 
-## ¿Tiene algo nuevo que contar? (para el «!» sobre su retrato)
+## ¿Tiene algo nuevo que contar? (para el «!» sobre su retrato): historia nueva, un encargo nuevo o uno listo
 static func tiene_nuevo(id: String) -> bool:
+	var en := encargo_de(id)
+	if not en.is_empty() and (not aceptado(str(en.id)) or puede_entregar(en)):
+		return true
 	var g := siguiente(id)
 	return g != "" and str(conv(g).get("tipo", "")) != "saludo"
+
+# ---------------------------------------------------------------- 0.20.1: encargos de los NPC
+static func encargo(id: String) -> Dictionary:
+	for en in D().get("encargos", []):
+		if str(en.id) == id:
+			return en
+	return {}
+
+static func hecho_encargo(id: String) -> bool:
+	return bool(t().encargos.get(id, {}).get("hecho", false))
+
+static func aceptado(id: String) -> bool:
+	return t().encargos.has(id)
+
+## El encargo que tiene ahora un NPC (el siguiente de su cadena sin hacer)
+static func encargo_de(npc_id: String) -> Dictionary:
+	for en in D().get("encargos", []):
+		if str(en.npc) != npc_id or hecho_encargo(str(en.id)) or int(en.get("etapa", 0)) > etapa():
+			continue
+		var bloqueado := false
+		for otro in D().get("encargos", []):
+			if str(otro.get("siguiente", "")) == str(en.id) and not hecho_encargo(str(otro.id)):
+				bloqueado = true
+		if not bloqueado:
+			return en
+	return {}
+
+static func _cultos() -> int:
+	var n := 0
+	for c in ["hierro", "plomo", "cobalto", "acero"]:
+		for k in T.t().escaneado:
+			if str(k).begins_with("enemigo:pistolero_" + c) or str(k).begins_with("enemigo:bombardero_" + c):
+				n += 1
+				break
+	return n
+
+## Cuánto llevas de lo que pide: [llevas, pide] por cada cosa
+static func avance(en: Dictionary) -> Array:
+	var r: Array = []
+	var pide: Dictionary = en.get("pide", {})
+	for rid in pide.get("recursos", {}):
+		r.append([T.cantidad(rid), int(pide.recursos[rid]), T.nombre_recurso(rid) if rid != "arcana" else "arcana"])
+	if pide.has("cultos"):
+		r.append([_cultos(), int(pide.cultos), "cultos escaneados"])
+	if pide.has("escaneos"):
+		var ini := int(t().encargos.get(str(en.id), {}).get("escaneos", T.stat("escaneos")))
+		r.append([T.stat("escaneos") - ini, int(pide.escaneos), "escaneos nuevos"])
+	return r
+
+static func puede_entregar(en: Dictionary) -> bool:
+	if en.is_empty() or not aceptado(str(en.id)):
+		return false
+	for a in avance(en):
+		if int(a[0]) < int(a[1]):
+			return false
+	return true
+
+static func bono(k: String) -> float:
+	return float(t().bonos.get(k, 0.0))
+
+## Entrega el encargo: paga lo que pide y da el premio; devuelve el texto del premio
+static func entregar(en: Dictionary) -> String:
+	var pide: Dictionary = en.get("pide", {})
+	if pide.has("recursos") and not T.pagar(pide.recursos):
+		return ""
+	var pr: Dictionary = en.get("premio", {})
+	var txt: Array = []
+	if pr.has("arcana"):
+		if not Datos.sin_guardar:
+			Datos.ganar_arcana(int(pr.arcana))
+		else:
+			T.sumar({"arcana": int(pr.arcana)})
+		txt.append("+%d arcana" % int(pr.arcana))
+	if pr.has("recursos"):
+		T.sumar(pr.recursos)
+		txt.append(T.texto_coste(pr.recursos))
+	if pr.has("edificio") and T.nivel_edificio(str(pr.edificio)) <= 0:
+		T.t().edificios[str(pr.edificio)] = 1
+	for b in ["escaneo", "descuento_armero"]:
+		if pr.has(b):
+			t().bonos[b] = maxf(bono(b), float(pr[b]))
+	if bool(pr.get("vecino", false)):
+		t().vecinos[str(en.npc)] = true
+	t().encargos[str(en.id)]["hecho"] = true
+	guardar()
+	var extra := str(en.get("premio_texto", ""))
+	return "Encargo cumplido: %s. %s%s" % [str(en.nombre), ", ".join(txt), (" · " + extra) if extra != "" else ""]
+
+## 0.20.1: conversación completa con un NPC (encargos incluidos). Devuelve {"lineas", "aviso"}; ya marca lo visto.
+static func conversar(id: String) -> Dictionary:
+	var en := encargo_de(id)
+	var ls: Array = []
+	var aviso := ""
+	if not en.is_empty() and puede_entregar(en):
+		aviso = entregar(en)
+		for l in en.get("hecho", []):
+			ls.append([id, str(l)])
+		ls.append([id, aviso])
+		return {"lineas": ls, "aviso": aviso}
+	var g := siguiente(id)
+	var nueva := g != "" and str(conv(g).get("tipo", "")) != "saludo"
+	# primero la historia principal; luego un encargo nuevo; luego lo demás
+	if nueva and (bool(conv(g).get("principal", false)) or en.is_empty() or aceptado(str(en.id))):
+		marcar(g)
+		return {"lineas": lineas(g), "aviso": ""}
+	if not en.is_empty():
+		if not aceptado(str(en.id)):
+			t().encargos[str(en.id)] = {"escaneos": T.stat("escaneos")}
+			for l in en.get("pedir", []):
+				ls.append([id, str(l)])
+			aviso = "Encargo nuevo: " + str(en.nombre)
+		else:
+			ls.append([id, str(en.get("pedir", ["..."])[0])])
+		var falta: Array = []
+		for a in avance(en):
+			falta.append("%s %d/%d" % [str(a[2]), mini(int(a[0]), int(a[1])), int(a[1])])
+		ls.append([id, "%s. %s" % [str(en.get("progreso", "Tráeme: " + ", ".join(falta))), "Llevas: " + ", ".join(falta) if not falta.is_empty() else ""]])
+		guardar()
+		return {"lineas": ls, "aviso": aviso}
+	marcar(g)
+	return {"lineas": lineas(g), "aviso": ""}
 
 ## Los NPC que viven en la Torre (los fijos y los que se mudaron; los Jinetes encantados)
 static func vecinos() -> Array:
@@ -189,7 +313,7 @@ static func al_hablar_mapa(id: String, g: String) -> String:
 	if bool(n.get("se_muda", false)):
 		var muda := true
 		if id == "darnaby":
-			muda = g == "DarnabyRescatado"
+			muda = false   # 0.20.1: se muda al cumplir su encargo
 		if muda and not bool(t().vecinos.get(id, false)):
 			t().vecinos[id] = true
 			txt = "%s se muda a la Torre" % nombre(id)
@@ -208,6 +332,7 @@ static func cumple(cond: String) -> bool:
 		"vencido": return int(J.vencidos().get(p[1], 0)) > 0
 		"alma": return bool(Datos.progreso.get("alma", false))
 		"edificio": return T.nivel_edificio(p[1]) > 0
+		"encargo": return hecho_encargo(p[1])
 	return false
 
 static func misiones() -> Array:

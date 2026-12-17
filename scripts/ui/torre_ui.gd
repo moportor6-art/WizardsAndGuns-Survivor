@@ -191,9 +191,11 @@ func _hablar(id: String) -> void:
 			g = {"imperium": "BountyDispenserImperium", "fell": "BountyDispenserFell", "wastes": "BountyDispenserWastes", "barrenSea": "BountyDispenserBarrenSea"}.get(reg, "BountyDispenserNoBounties")
 			ls = H.lineas(g)
 		_:
-			g = H.siguiente(id)
-			ls = H.lineas(g)
-			if id == "hilda" and H.etapa() >= 5 and H.vista("Hilda-8-inicio") and str(H.conv(g).get("tipo", "")) == "saludo":
+			var cv: Dictionary = H.conversar(id)   # 0.20.1: historia, encargos y saludos
+			ls = cv.lineas
+			if str(cv.aviso) != "":
+				_aviso(str(cv.aviso))
+			if id == "hilda" and H.etapa() >= 5 and H.vista("Hilda-8-inicio") and H.encargo_de("hilda").is_empty() and ls.size() <= 2:
 				var l8: Array = H.lineas("Hilda-8")   # el Jinete que falta por convencer
 				if not l8.is_empty():
 					ls = l8

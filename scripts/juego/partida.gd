@@ -381,6 +381,7 @@ func al_morir(e: Node2D) -> void:
 		Jefes.al_morir(self, e)   # 0.19: jefes vencidos, alma fracturada, manos
 	elif e.elite and bool(e.d.get("minijefe", false)):
 		Recompensas.dar_prueba_partida(self, Datos.region, e.position)   # 0.18: minijefe
+		Jefes.al_morir(self, e)   # 0.20.1: los minijefes con IA propia cuentan para el Grimorio
 	caos.al_morir(e)   # 0.17: grietas y jefes hacen retroceder el Caos
 	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
 	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:

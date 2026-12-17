@@ -25,6 +25,8 @@ var _partida = null
 var _pausaba := false
 var _sombra := Color(0, 0, 0, 0.35)
 var _cola: Control
+var _original := true   # 0.20.1: marco del original (negro con su adorno) o viñeta de cómic blanca
+var _tex_cola: Texture2D
 var _abajo := 0.0
 const VEL := 45.0   # letras por segundo
 const MARGEN := 16.0
@@ -70,6 +72,7 @@ func _ready() -> void:
 	_cola.draw.connect(_dibujar_cola)
 	add_child(_cola)
 	_vineta = PanelContainer.new()
+	_original = str(Opciones.v.get("estilo_vineta", "original")) == "original"
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.99, 0.97, 0.92)
 	sb.border_color = Color(0.05, 0.04, 0.04)
@@ -90,7 +93,7 @@ func _ready() -> void:
 	_texto.fit_content = true
 	_texto.scroll_active = false
 	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_texto.add_theme_color_override("default_color", Color(0.08, 0.06, 0.06))
+	_texto.add_theme_color_override("default_color", Estilo.TEXTO if _original else Color(0.08, 0.06, 0.06))
 	_texto.add_theme_font_override("normal_font", Estilo.fuente())
 	_texto.add_theme_font_override("bold_font", Estilo.fuente(true))
 	_texto.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -138,6 +141,24 @@ func _mostrar() -> void:
 		return
 	var quien := _hablante()
 	var n: Dictionary = Historia.npc(quien)
+	if _original:   # 0.20.1: marco del NPC (Hilda, Criptomante, Bardo, mago en ámbar)
+		var cu := str(n.get("marco_cuerpo", "res://assets/historia/dialogue-hilda-cuerpo.png"))
+		if ResourceLoader.exists(cu):
+			var mm: Dictionary = Historia.D().get("marco_margen", {})
+			var st := StyleBoxTexture.new()
+			st.texture = load(cu)
+			st.texture_margin_left = float(mm.get("izq", 60))
+			st.texture_margin_right = float(mm.get("der", 60))
+			st.texture_margin_top = float(mm.get("arr", 42))
+			st.texture_margin_bottom = float(mm.get("aba", 40))
+			st.content_margin_left = 34
+			st.content_margin_right = 34
+			st.content_margin_top = 26
+			st.content_margin_bottom = 26
+			_vineta.add_theme_stylebox_override("panel", st)
+		var co := str(n.get("marco_cola", ""))
+		_tex_cola = load(co) if co != "" and ResourceLoader.exists(co) else null
+	_voz(str(n.get("voz", "generica")))
 	var ruta := str(n.get("retrato", ""))
 	_retrato.texture = load(ruta) if ruta != "" and ResourceLoader.exists(ruta) else null
 	_nombre.text = str(n.get("nombre", quien)).split(",")[0] if quien != "" else ""
@@ -162,7 +183,7 @@ func _colocar() -> void:
 		abajo = vp.y - MARGEN - 40
 	var alto_max := abajo - MARGEN - 70 - (60 if _titulo else 0)
 	var tam := 30 if horizontal else 32
-	_texto.custom_minimum_size = Vector2(ancho - 44, 0)
+	_texto.custom_minimum_size = Vector2(ancho - _vineta.get_theme_stylebox("panel").get_minimum_size().x - 2, 0)
 	_vineta.custom_minimum_size = Vector2(ancho, 0)
 	while tam > 14:
 		_texto.add_theme_font_size_override("normal_font_size", tam)
@@ -195,8 +216,23 @@ func _ajustar() -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), _sombra)
 
+## 0.20.1: sílaba de voz del NPC (bancos FMOD del original)
+func _voz(v: String) -> void:
+	if not bool(Opciones.v.get("voces_npc", true)):
+		return
+	var n := int(Historia.D().get("voces", {}).get(v, 0))
+	if n > 0:
+		Sonido.efecto("vz_%s_%d" % [v, randi_range(1, n)], -6, 0.0)
+
 func _dibujar_cola() -> void:
 	if _vineta == null or _retrato == null:
+		return
+	if _original and _tex_cola:   # rabito del marco del original, bajo la viñeta, hacia el retrato
+		var vr := Rect2(_vineta.position, _vineta.size)
+		var boca2 := _retrato.position + Vector2(_retrato.size.x * 0.62, _retrato.size.y * 0.18)
+		var ts := Vector2(_tex_cola.get_width(), _tex_cola.get_height()) * 1.7
+		var cx2 := clampf(boca2.x, vr.position.x + 50, vr.end.x - 80)
+		_cola.draw_texture_rect(_tex_cola, Rect2(Vector2(cx2 - ts.x / 2.0, vr.end.y - 22), ts), false)
 		return
 	# rabito de la viñeta hacia la boca del retrato
 	var v := Rect2(_vineta.position, _vineta.size)

@@ -50,7 +50,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.19** | **Jefes originales II**: la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**; los jefes de evento del Caos | ✅ |
 | **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ✅ |
 | 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ✅ (llegó junto a la 0.20) |
-| 0.20.1 | **Pulido de historia y jefes**: marcos de viñeta del original como textura, tareas de cada NPC (chatarra y horno de Hilda, planos del Armero, liberar a Darnaby con el Creasuelos, escaneos de Faunaby, tripulación de Barnaby), voces de los NPC (FMOD), **Snarl, Bill y Jynx** como minijefes propios y los constructos que faltan; revisar el inicio de partida (el bot de 8 min muere a veces entre los minutos 3 y 5) | ⬜ |
+| 0.20.1 | **Pulido de historia y jefes**: marcos de viñeta del original como textura, tareas de cada NPC (chatarra y horno de Hilda, planos del Armero, liberar a Darnaby con el Creasuelos, escaneos de Faunaby, tripulación de Barnaby), voces de los NPC (FMOD), **Snarl, Bill y Jynx** como minijefes propios y los constructos que faltan; revisar el inicio de partida (el bot de 8 min muere a veces entre los minutos 3 y 5) | ✅ |
 | **0.22** | **Libros**: los libros del original (49 con texto real; los otros huecos del cliente están vacíos) (alquimista, mago, nigromante, hechicero, brujo), los diarios de Hilda y los carteles de «Se busca», con lector y su receta o bono al leerlos | ✅ |
 | 0.22.1 | **Grimorio**: la wiki interna del original (enemigos, jefes, aliados, edificios, Caos) con porcentaje descubierto por escaneo y bonos por completar cada página | ✅ |
 | **0.23** | **Contenido restante I**: balas y pólvoras raras (las 30 familias de pólvora que aún no se juegan), recetas especiales y armas de jefe | ⬜ |
@@ -72,7 +72,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 
 | Tanda | Versiones | Qué trae |
 |---|---|---|
-| 1 | **0.20.1 · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
+| 1 ✅ | **0.20.1 ✅ · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
 | 2 | **0.23 · 0.23.1 · 0.23.2** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
 | 3 | **0.24 · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
@@ -237,6 +237,25 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.20.1 en detalle: pulido de historia y jefes (hecha, después de la 0.22.1)
+- `tools/npc_201.py` (después de `historia_20.py` y `jefes_19.py`):
+  - marcos `dialogue-*-cuerpo.png` y `dialogue-*-cola.png`;
+  - voces `assets/audio/vz_<voz>_<n>.ogg`, recortadas con ffmpeg de los bancos «NPCs» y «Bosses» (1,6 s);
+  - `historia.json`: `voz`, `marco_cuerpo` y `marco_cola` por NPC, `voces`, `marco_margen` y `encargos`, con las conversaciones de encargo marcadas `encargo`;
+  - `jefes.json`: `jynx`, `bill`, `snarl` y `constructo_archimaga`, y `propios` (región → minuto → jefe).
+- `historia.gd`:
+  - `encargo_de`, `avance`, `puede_entregar`, `entregar`, `bono` y `conversar`;
+  - prioridad de la conversación: entrega, historia principal, encargo nuevo, lo demás, recordatorio, saludo.
+- Enganches:
+  - `torre_ui`, `npc_mapa`: usan `conversar`;
+  - `objetos.precio`: descuento del Armero;
+  - `torre.paso_escaneo`: cañón de mobiliario;
+  - `jefes.preparar`: minijefes con `jefe_id` y jefes propios;
+  - `partida.al_morir`: los minijefes cuentan como vencidos;
+  - `dialogo.gd`: marco del original, rabito y voz;
+  - opciones: `estilo_vineta` y `voces_npc`.
+- `caos.json`: las grietas de emboscada salen desde los 240 s. `jefes.json`: minijefes en los minutos 7 y 17, con x6 de vida.
 
 ## 0.22 y 0.22.1 en detalle: libros y Grimorio (hechas, una sola capa)
 - Sprites: `ext_nombres.py /tmp/libros22 "(?i)book|tome|lore|poster|wanted|letter|journal|scroll|parchment|page|codex|grimoire|encyclop|bestiar"`.

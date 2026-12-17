@@ -347,7 +347,7 @@ static func paso_escaneo(p: Node2D, dt: float) -> void:
 	if obj.is_empty():
 		return
 	obj.t = float(obj.t) + dt
-	if float(obj.t) >= float(cfg.seg):
+	if float(obj.t) >= float(cfg.seg) * (1.0 - float(load("res://scripts/core/historia.gd").bono("escaneo"))):   # 0.20.1: cañón de mobiliario de Hilda
 		var tipo := str(obj.tipo)
 		esc[str(obj.clave)] = {"tipo": tipo, "nombre": str(obj.nombre)}
 		var ar := int(cfg.get("arcana_" + tipo, 3)) * (1.0 + bono_edificio("escaneo"))

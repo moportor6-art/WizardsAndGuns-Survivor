@@ -5,7 +5,7 @@ extends RefCounted
 ##   saliendo en el minuto 27 como élite.
 ## - Su sala: al aparecer, un círculo encierra al jugador hasta que el jefe cae.
 ## - Su recompensa: su propia prueba de caza (Isa, Orión, Kolanna), que en la Mecana da su arma.
-## - Minijefes del original: dos por región (minutos 5 y 17), élites con nombre y prueba de caza de la región.
+## - Minijefes del original: dos por región (minutos 7 y 17 desde la 0.20.1), élites con nombre y prueba de caza de la región.
 ## 0.19: Talia (mar Árido); el Heraldo del caos (Man-o-War) que crece con el nivel de Caos y que se puede invocar
 ## cuando caen los cuatro Jinetes (suelta el alma fracturada); Caos, el Dios exiliado, con sus manos (Hacia el Oculus);
 ## jefes de evento del Caos (Lanudo, Consejo de liches, Reina rape, Mecaguardián). Ataques nuevos: tajo,
@@ -46,11 +46,24 @@ static func preparar() -> void:
 				if not mismo:
 					lista.append(viejo)
 				break
-	var mins: Array = D().get("minutos_minijefe", [5, 17])
+	var mins: Array = D().get("minutos_minijefe", [7, 17])
 	var mj: Array = D().get("minijefes", {}).get(Datos.region, [])
 	for i in mini(mins.size(), mj.size()):
-		lista.append({"base": str(mj[i].base), "nombre": "Minijefe: " + str(mj[i].nombre), "minuto": float(mins[i]), "elite": true, "minijefe": true,
-			"mult_vida": float(D().get("minijefe_vida", 8.0))})
+		var m := {"base": str(mj[i].base), "nombre": "Minijefe: " + str(mj[i].nombre), "minuto": float(mins[i]), "elite": true, "minijefe": true,
+			"mult_vida": float(D().get("minijefe_vida", 8.0))}
+		if mj[i].has("jefe_id"):   # 0.20.1: minijefe con IA propia por fases
+			m["ia"] = "jefe_original"
+			m["jefe_id"] = str(mj[i].jefe_id)
+		lista.append(m)
+	# 0.20.1: Snarl, Bill y Jynx con IA propia por fases (sustituyen a su jefe de la región, mismo minuto y vida)
+	var pr: Dictionary = D().get("propios", {}).get(Datos.region, {})
+	for j in lista:
+		var k := str(pr.get(str(int(float(j.minuto))), ""))
+		if k != "" and not bool(j.get("final", false)) and not bool(j.get("minijefe", false)) and D().jefes.has(k):
+			j["ia"] = "jefe_original"
+			j["jefe_id"] = k
+			j["nombre"] = str(D().jefes[k].nombre)
+			j.erase("termino")
 	lista.sort_custom(func(a, b): return float(a.minuto) < float(b.minuto))
 	Datos.jefes = lista
 

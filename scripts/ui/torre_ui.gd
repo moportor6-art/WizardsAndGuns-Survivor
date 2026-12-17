@@ -9,7 +9,10 @@ const Estilo := preload("res://scripts/ui/estilo.gd")
 const T := preload("res://scripts/core/torre.gd")
 const H := preload("res://scripts/core/historia.gd")   # 0.20
 const Dialogo := preload("res://scripts/ui/dialogo.gd")
-const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion", "baul", "bestiario", "tablon", "mecana"]
+const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion", "baul", "bestiario", "tablon", "mecana", "biblioteca", "grimorio"]
+const Lib := preload("res://scripts/core/libros.gd")   # 0.22
+const Gri := preload("res://scripts/core/grimorio.gd")   # 0.22.1
+const Lector := preload("res://scripts/ui/lector.gd")
 const R := preload("res://scripts/core/recompensas.gd")   # 0.16
 const ESTACIONES_II := ["construir", "tienda", "logros"]
 
@@ -202,6 +205,86 @@ func _hablar(id: String) -> void:
 			_aviso(m)
 		_pintar())
 
+## 0.22: la Biblioteca: los libros encontrados por escuela, con su bono al completarla
+func _ver_biblioteca(lista: VBoxContainer) -> void:
+	_texto(lista, "Encontrados %d de %d · leídos %d. Los atriles salen en el mapa (dos por partida) y los carteles de «Se busca», al vencer o encantar a un Jinete." % [Lib.cuantos_encontrados(), Lib.total(), Lib.cuantos_leidos()])
+	for e in Lib.D().escuelas:
+		var ed: Dictionary = Lib.D().escuelas[e]
+		var ls: Array = Lib.de_escuela(e)
+		var leidos := ls.filter(func(l): return Lib.leido(str(l.id))).size()
+		_titulo_lista(lista, "%s · %d/%d leídos%s" % [str(ed.nombre), leidos, ls.size(), " · ✓ " + Lib.texto_bono(str(ed.bono), float(ed.valor)) if Lib.escuela_completa(e) else ""])
+		var faltan := 0
+		for l in ls:
+			var lid := str(l.id)
+			if not Lib.encontrado(lid):
+				faltan += 1
+				continue
+			lista.add_child(_fila(Datos.textura(str(l.lomo)), str(l.titulo), str(l.autor) if str(l.autor) != "" else ("Sin leer" if not Lib.leido(lid) else ""),
+				"Releer" if Lib.leido(lid) else "Leer", func(): Lector.abrir(self, lid, func(): _rehacer("biblioteca"))))
+		if faltan > 0:
+			_texto(lista, "%d por encontrar. Completa la escuela: %s." % [faltan, Lib.texto_bono(str(ed.bono), float(ed.valor))], 16, Color(0.7, 0.65, 0.58))
+
+var _mat_silueta: ShaderMaterial
+func _silueta() -> ShaderMaterial:
+	if _mat_silueta == null:
+		var sh := Shader.new()
+		sh.code = "shader_type canvas_item;\nvoid fragment() { vec4 c = texture(TEXTURE, UV); COLOR = vec4(0.3, 0.26, 0.36, c.a * 0.9); }"
+		_mat_silueta = ShaderMaterial.new()
+		_mat_silueta.shader = sh
+	return _mat_silueta
+
+## 0.22.1: el Grimorio: páginas con su porcentaje, su bono y sus entradas (las que no conoces salen en sombra)
+var _pagina_grimorio := "enemigos"
+func _ver_grimorio(lista: VBoxContainer) -> void:
+	_texto(lista, "Total descubierto: %d %%. Cada página da +%d %% de su bono al llegar al 25, 50, 75 y 100 %%." % [int(Gri.total() * 100.0), int(float(Gri.D().bono_tramo) * 100.0)])
+	var fila := HFlowContainer.new()
+	fila.add_theme_constant_override("h_separation", 6)
+	fila.add_theme_constant_override("v_separation", 6)
+	lista.add_child(fila)
+	for k in Gri.D().orden:
+		var b := Button.new()
+		b.text = "%s %d %%" % [str(Gri.pagina(k).nombre), int(Gri.porcentaje(k) * 100.0)]
+		b.custom_minimum_size = Vector2(0, 48)
+		b.add_theme_font_size_override("font_size", 18)
+		b.toggle_mode = true
+		b.button_pressed = k == _pagina_grimorio
+		var kk: String = k
+		b.pressed.connect(func():
+			_pagina_grimorio = kk
+			_rehacer("grimorio"))
+		fila.add_child(b)
+	var pg: Dictionary = Gri.pagina(_pagina_grimorio)
+	var pr: Array = Gri.progreso(_pagina_grimorio)
+	var bono: String = {"experiencia": "experiencia", "oro": "oro", "vida_pct": "vida máxima"}.get(str(pg.bono), str(pg.bono))
+	_titulo_lista(lista, "%s · %d/%d · +%d %% de %s" % [str(pg.nombre), int(pr[0]), int(pr[1]), Gri.tramos(_pagina_grimorio), bono])
+	_texto(lista, str(pg.get("como", "")), 16, Color(0.75, 0.7, 0.62))
+	var rej := GridContainer.new()
+	var ancho := get_viewport().get_visible_rect().size.x - 80
+	rej.columns = clampi(int(ancho / 130.0), 3, 7)
+	rej.add_theme_constant_override("h_separation", 6)
+	rej.add_theme_constant_override("v_separation", 6)
+	lista.add_child(rej)
+	for e in Gri.entradas(_pagina_grimorio):
+		var sabe: bool = Gri.descubierta(str(e.cond))
+		var c := VBoxContainer.new()
+		c.custom_minimum_size = Vector2(120, 140)
+		var im := TextureRect.new()
+		im.texture = Datos.textura(str(e.icono)) if str(e.icono) != "" else null
+		im.custom_minimum_size = Vector2(110, 100)
+		im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if not sabe:   # en sombra: solo la silueta
+			im.material = _silueta()
+		c.add_child(im)
+		var l := Label.new()
+		l.text = str(e.nombre) if sabe else "???"
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 15)
+		l.custom_minimum_size = Vector2(118, 0)
+		c.add_child(l)
+		rej.add_child(c)
+
 ## 0.20: las 16 misiones de la historia
 func _ver_historia() -> void:
 	var lista := _abrir_ventana("Historia", "Etapa: %s. Habla con los habitantes de la Torre y con los NPC del mapa." % str(H.D().etapas[H.etapa()]))
@@ -234,8 +317,14 @@ func _rejilla(cosas: Array) -> GridContainer:
 		g.add_child(c)
 	return g
 
+func _datos_estacion(k: String) -> Dictionary:
+	match k:
+		"biblioteca": return {"nombre": str(Lib.D().nombre), "desc": str(Lib.D().desc), "sprite": "res://assets/libros/estante_general.png"}
+		"grimorio": return {"nombre": str(Gri.D().nombre), "desc": str(Gri.D().desc), "sprite": "res://assets/libros/libro.png"}
+	return T.D().estaciones.get(k, R.D().get(k, {}))
+
 func _tarjeta_estacion(k: String) -> Control:
-	var e: Dictionary = T.D().estaciones.get(k, R.D().get(k, {}))
+	var e: Dictionary = _datos_estacion(k)
 	return _tarjeta(str(e.get("sprite", "")), str(e.get("nombre", k)), _sub_estacion(k), func(): abrir(k))
 
 func _sub_estacion(k: String) -> String:
@@ -251,6 +340,8 @@ func _sub_estacion(k: String) -> String:
 		"investigacion": return "Arcana %d" % T.cantidad("arcana")
 		"tablon": return "Contrato activo" if not R.contrato().is_empty() else "%d contratos" % R.ofertas().size()
 		"mecana": return "%d pruebas de caza" % R.total_pruebas()
+		"biblioteca": return ("%d sin leer · " % Lib.sin_leer() if Lib.sin_leer() > 0 else "") + "%d/%d leídos" % [Lib.cuantos_leidos(), Lib.total()]
+		"grimorio": return "%d %% descubierto" % int(Gri.total() * 100.0)
 	return ""
 
 func _tarjeta(sprite: String, nombre: String, sub: String, al_tocar: Callable, alto := 1.0) -> Button:
@@ -411,7 +502,7 @@ func _titulo_lista(lista: VBoxContainer, t: String) -> void:
 	lista.add_child(s)
 
 func abrir(k: String) -> void:
-	var e: Dictionary = T.D().estaciones.get(k, R.D().get(k, {}))
+	var e: Dictionary = _datos_estacion(k)
 	if k == "tablon":
 		e = {"nombre": R.D().tablon.nombre, "desc": "Contratos de caza: una región, un objetivo y unos desafíos. Acepta uno y cúmplelo en esa región para cobrar el premio."}
 	elif k == "mecana":
@@ -426,7 +517,7 @@ func abrir(k: String) -> void:
 	call("_ver_" + k, lista)
 
 func _rehacer(k: String) -> void:
-	if k in ["tablon", "mecana"]:
+	if k in ["tablon", "mecana", "biblioteca", "grimorio"]:
 		abrir(k)
 		_arcana.text = "Arcana %d" % T.cantidad("arcana")
 		return

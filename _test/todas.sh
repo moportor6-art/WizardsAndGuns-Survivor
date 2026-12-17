@@ -32,6 +32,7 @@ correr recompensas "RECOMPENSAS OK"
 correr caos "CAOS OK"
 correr jefes "JEFES OK"
 correr historia "HISTORIA OK"
+correr libros "LIBROS OK"
 correr estres "ESTRES tope=900 enemigos=2[0-9][0-9] .*cuadro_medio=[0-5]\.[0-9]+ms" 900
 correr bot "FIN .*victoria=true" 36 inmortal
 correr bot "FIN tiempo=" 8

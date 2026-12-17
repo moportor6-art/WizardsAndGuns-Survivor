@@ -51,8 +51,8 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ✅ |
 | 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ✅ (llegó junto a la 0.20) |
 | 0.20.1 | **Pulido de historia y jefes**: marcos de viñeta del original como textura, tareas de cada NPC (chatarra y horno de Hilda, planos del Armero, liberar a Darnaby con el Creasuelos, escaneos de Faunaby, tripulación de Barnaby), voces de los NPC (FMOD), **Snarl, Bill y Jynx** como minijefes propios y los constructos que faltan; revisar el inicio de partida (el bot de 8 min muere a veces entre los minutos 3 y 5) | ⬜ |
-| **0.22** | **Libros**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo), los diarios de Hilda y los carteles de «Se busca», con lector y su receta o bono al leerlos | ⬜ |
-| 0.22.1 | **Grimorio**: la wiki interna del original (enemigos, jefes, aliados, edificios, Caos) con porcentaje descubierto por escaneo y bonos por completar cada página | ⬜ |
+| **0.22** | **Libros**: los libros del original (49 con texto real; los otros huecos del cliente están vacíos) (alquimista, mago, nigromante, hechicero, brujo), los diarios de Hilda y los carteles de «Se busca», con lector y su receta o bono al leerlos | ✅ |
+| 0.22.1 | **Grimorio**: la wiki interna del original (enemigos, jefes, aliados, edificios, Caos) con porcentaje descubierto por escaneo y bonos por completar cada página | ✅ |
 | **0.23** | **Contenido restante I**: balas y pólvoras raras (las 30 familias de pólvora que aún no se juegan), recetas especiales y armas de jefe | ⬜ |
 | 0.23.1 | **Mundo restante**: objetos de procesamiento (vitae, cobalto, carbón) en el Horno, **abismos y puentes** (`region-chasm`), objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) y eventos del mapa que falten | ⬜ |
 | 0.23.2 | **Audio restante**: capas de la música del original (noche, combate y Caos, mezcladas como los parámetros de FMOD), sonidos de eventos y de la Torre que falten | ⬜ |
@@ -72,7 +72,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 
 | Tanda | Versiones | Qué trae |
 |---|---|---|
-| 1 | **0.20.1 · 0.22 · 0.22.1** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
+| 1 | **0.20.1 · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
 | 2 | **0.23 · 0.23.1 · 0.23.2** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
 | 3 | **0.24 · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
@@ -237,6 +237,24 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.22 y 0.22.1 en detalle: libros y Grimorio (hechas, una sola capa)
+- Sprites: `ext_nombres.py /tmp/libros22 "(?i)book|tome|lore|poster|wanted|letter|journal|scroll|parchment|page|codex|grimoire|encyclop|bestiar"`.
+  - Lomos `book1..8`, atriles `bookof*` y `book-of-corruption`, estantes `*-bookshelf`, pergamino `journal-bg`, cartel `Wanted1` y dibujos `wanted_*`.
+- `tools/libros_22.py` → `data/libros.json` y `assets/libros/`:
+  - 49 libros: textos i2 `Book/*` limpios (`<b>`, `<i>` y `<color>` pasan a BBCode), sin relleno ni duplicados;
+  - escuela, autor (`BookByline`), lomo, escuelas con su bono, escuelas por región, volumen por región, carteles y atriles.
+- `tools/grimorio_22.py` (va después de `libros_22.py`, `historia_20.py` y `jefes_19.py`) → `data/grimorio.json`:
+  - páginas con sus condiciones `escan:`, `escan_prefijo:`, `vencido:`, `vencido_alguno:`, `aliado:`, `edificio:` y `libro:`;
+  - iconos en `assets/grimorio/`.
+- Scripts:
+  - `scripts/core/libros.gd`: estado `libros` en la Torre, encontrar, leer, escuelas, carteles y bonos;
+  - `scripts/core/grimorio.gd`: progreso, tramos y bonos;
+  - `Torre.bonos_partida()` suma los dos.
+- `scripts/juego/libros_mapa.gd`: los atriles.
+- `scripts/ui/lector.gd`: el lector.
+- `torre_ui.gd`: estaciones `biblioteca` y `grimorio` (silueta con shader).
+- Enganches: `partida.gd` (atriles), `objetos.gd` (flechas) y `jefes.gd` (carteles al vencer a un Jinete).
 
 ## 0.20 en detalle: NPC e historia I (hecha)
 - Retratos: `ext_nombres.py /tmp/npc20 "(?i)barnaby|faunaby|darnaby|marnaby|gunsmith|bartender|voidskim|amber|granny|portrait|hilda|cryptomanc|bard|barbarian|npc"`.

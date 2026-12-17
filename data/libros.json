@@ -1,0 +1,496 @@
+{
+ "_nota": "0.22: libros del original (tools/libros_22.py)",
+ "libros": [
+  {
+   "id": "book-alchemist-01",
+   "titulo": "Bienvenidos a la Torre",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "Si estás leyendo esto, significa que he muerto... o que la criptomante ha perdido la fe en mí y ha encontrado a alguien nuevo para que ocupe mi lugar.\n\nEs confusa y reservada, pero no te quepa duda de que sus intereses coinciden con los nuestros, al menos en lo que a impedir la destrucción del mundo se refiere. Ella no puede entrar en la Torre, por motivos que no quiere o tiene impedido revelar, así que la Torre está completamente a tu disposición (excepto por Marcus).\n\nTe doy la bienvenida a la Torre, seas quien seas.\n\nComo casi todo el mundo, creía que la Torre era un mito del Imperium. Las puertas llevan cerradas desde que el mundo se fragmentó hace dos siglos y, que yo sepa, no hay ninguna en el continente. Durante los cinco años que llevo en la Rotura, hemos abierto todas las puertas que hemos encontrado.\n\nCada puerta nos permitió realizar muchos descubrimientos: libros, máquinas, reactivos... hasta que abrimos la última. La gran puerta con forma de ojo en el extremo del Imperium. Liberamos algo que llevaba mucho mucho tiempo esperando en la Torre...\n\nCreo que el caos puede ser una última medida de seguridad de los dioses para impedir que accediésemos a su última Torre. Teniendo en cuenta lo que ocurrió hace doscientos años, no creo que yo haya sido la primera en liberarlo.\n\nHemos hecho retroceder la Rueda decenas de veces para impedir que el caos lo destruya todo, pero siempre fracasamos. Aunque aquí el tiempo no se mueve de manera normal, estoy demasiado cansada y demasiado vieja como para seguir librando esta guerra.\n\nNo hago más que repetirme: solo una vez más. No me extrañaría que esa frase se convierta también en tu mantra.\n\nBuena suerte,\nHilda Bulla",
+   "lomo": "res://assets/libros/lomo1.png"
+  },
+  {
+   "id": "book-alchemist-02",
+   "titulo": "Introducción a la cañomancia",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "Cuando el Imperium colapsó al fragmentarse el mundo, todo el saber mágico desapareció con él. Aquellos que intentaron redescubrir la magia mediante ensayo y error sufrieron destinos terribles, algunos de los cuales he visto con mis propios ojos. Muchas grandes mentes han sido destruidas por el estudio de la magia.\n\nCreé mi primer arma por pura serendipia, pero enseñar el arte de la cañomancia, primero en la Academia y ahora por toda la Rotura, ha sido el gran privilegio de mi vida. La cañomancia toma toda la imprevisibilidad y la inconsistencia de la magia y, mediante un exhaustivo proceso de estudio y experimentación, hace que sea más controlable y segura (al menos, para quien la usa).\n\nLa parte más importante de la cañomancia es, obviamente, el arma. Las armas, a veces llamadas también varitas, no son más que herramientas para contener, dirigir y liberar hechizos. Una arma está compuesta de tres partes principales: el gatillo, el percutor y el cañón.\n\nUna arma sería inútil sin balas. En este tomo se trata en profundidad la creación de balas, pero me gustaría empezar por una pequeña introducción de las dos partes principales de un hechizo: la pólvora y la bala. Las balas son (en su mayoría) conductores metálicos con una runa tallada. La runa es la identidad principal del hechizo. Las pólvoras proporcionan energía adicional para el hechizo, además de determinar el comportamiento del mismo una vez que sale del arma.\n\nSi solo tuvieras que recordar una cosa de este libro, que sea esta:\n\n[i][b]Cuanta más pólvora se use en la bala, más potente será el hechizo.[/b][/i]\n\nApretar el gatillo de una arma provoca que el percutor golpee el detonador de la bala e inicie una reacción de arcana en la pólvora. La pólvora prende una corriente de arcana que atraviesa la bala. La bala de metal es consumida mientras la energía atraviesa la runa para convertirse en un hechizo. El hechizo recorre el cañón del arma en la dirección en la que esté apuntando.\n\nRecuerda apuntar primero.",
+   "lomo": "res://assets/libros/lomo2.png"
+  },
+  {
+   "id": "book-alchemist-03",
+   "titulo": "La biblioteca de Alchemi",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "La Torre ya existía antes que el Imperium.\n\nTodos los escritos imperiales que hemos encontrado indican que los dioses usaron la Torre para construir nuestro mundo, pero destruyeron cualquier registro de sus actos. O tal vez fuese el Imperium quien lo hizo cuando descubrió la Torre, pero en vista de todo el tiempo que dedicaron a descifrar sus libros encriptados, no creo que fuesen de los que destruyen registros.\n\nIsa se ha apoderado de la biblioteca de Alchemi.\n\nLe presté mi Primera edición durante un tiempo para que transcribiese las interminables pilas de libros. En uno de ellos, leímos que el Imperium había encontrado la mayoría de las puertas de la Torre antes de la Rotura. Durante cientos de años, se nos ha dicho que había un conflicto en Alders por las rutas comerciales y que Kolojo se había rebelado, pero ahora me doy cuenta de que las guerras imperiales servían para establecer bases cerca de puertas.\n\nSi logramos detener el caos, debemos llevar copias de estos libros traducidos a la Academia. Estamos a punto de devolver el conocimiento mágico al mundo, y de una forma muchísimo más equitativa que el sistema de castas del Imperium. Espero que lo consigamos antes de que mi hermano sea capaz de reconstruir su propio imperio.\n\nGracias a él, los padres de Isa han ofrecido una recompensa a quien se la lleve de vuelta. Al menos la suya, a diferencia de la mía, dice \"Se busca: Viva\", pero me preocupa que los pistoleros y bandidos que están trayendo aquí en sus naves sean poco sutiles o no sepan leer...\n\nCuando todo esto haya acabado, espero poder arreglar las cosas con los Gladwell, pero dudo que estén dispuestos a perdonarme por haber puesto en peligro a su hija.",
+   "lomo": "res://assets/libros/lomo3.png"
+  },
+  {
+   "id": "book-alchemist-04",
+   "titulo": "El Pozo infinito",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "La mayoría de mis recuerdos del Páramo son negativos, pero el Camino bajo sigue siendo lo más parecido a un hogar que he tenido en la Rotura. Siempre hay una cama esperándome en la taberna y Joshua siempre me tiene una bebida fría preparada. Es uno de los beneficios de haberle enseñado un poco de alquimia.\n\nEn la habitación de al lado, Marcus no para de desvariar. Menos mal que el mármol divino amortigua sus berridos. He vuelto a sellar la habitación, por petición de la criptomante, mayormente. Tampoco lo he liberado de su prisión por el mismo motivo. Su encarcelamiento parece haber sido accidental, quizá un experimento que se torció, pero parece peligroso e impredecible. Otra variable que el caos puede explotar.\n\nLeyendo sus notas (mientras él protestaba), resulta obvio que pertenecía al Imperium, a un tiempo anterior a la Rotura. Ha aguantado hasta ahora porque en la Torre el tiempo funciona de manera diferente que en el mundo superior, especialmente cuando las puertas están cerradas.\n\nLos experimentos junto a Isa indican que cuando transcurre un segundo dentro de la Torre, en el exterior pasan 216. Así que en los doscientos años desde que se fragmentó el mundo, ¡aquí han pasado más de 40 000! Pero en todo ese tiempo, una persona atrapada en la Torre no envejecería ni sentiría hambre. Lo que sí hace, al parecer, es enloquecer.\n\nHablando de locura, estoy preocupada por Orión. Sus estudios en el Pozo le están afectando claramente. Creo que no está cerca de curar el Pozo del veneno de sus ancestros. E incluso aunque lo logre, no creo que sea consciente de cuánta corrupción ha impregnado el suelo del Páramo. Arreglar la fuente es solo una parte de un proceso curativo de siglos.",
+   "lomo": "res://assets/libros/lomo4.png"
+  },
+  {
+   "id": "book-alchemist-05",
+   "titulo": "El árbol Kolbara",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "Cuando conocí a Kolanna, alguien de su tribu me tomó por Solus, la diosa de la destrucción, que había regresado para salvarlos del rey bárbaro.\n\nEn sus mitos, Solus se arrancó un ojo para crear un faro con el que juzgaría sus actos y su conducta cuando se fuese. Aunque la puerta que lleva al faro de Solus desde Kolojo está rota, hemos encontrado otra entrada a través del mar Árido. Tras estudiar de cerca el faro, no creo que el ojo de la cumbre sea literalmente su ojo. Es evidente que se trata de otra máquina divina y, según los registros de la destrucción de Alders, una arma descomunal.\n\nEsperaba que Kolanna quisiese apoderarse del faro, pero en vez de eso se ha asentado en el invernadero, donde está estudiando el árbol del vacío.\n\nKolanna ha demostrado ser más resiliente que cualquiera de mis otros jinetes, probablemente porque lleva casi toda su vida soportando el peso del futuro existencial de su pueblo. Creí que querría tomar el faro para usarlo como una herramienta en su lucha contra su padre, pero dice que el invernadero es una forma de romper el ciclo de violencia. Aunque también es cierto que nunca he visto a Kolanna rehuir de una pelea.",
+   "lomo": "res://assets/libros/lomo5.png"
+  },
+  {
+   "id": "book-alchemist-06",
+   "titulo": "El faro",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "Encontramos la sala así. Es una sala de juicio. Una sala para infligir castigos. Tres sillas alrededor de una jaula que cuelga sobre el vacío.\n\nParece impropio del Imperium usar la Torre como juzgado, pero la alternativa resulta aún más extraña: aquí era donde los dioses dictaban sentencia. ¿Qué crimen contra un dios podría ser digno de ser traído a la Torre?\n\nCuando le describí esta sala y mis teorías a Talia, se quedó callada. Al principio, pensé que estaba reflexionando sobre el castigo de Solus, que quebró Alders. Sin embargo, me sorprendió al decir:\n\n\"Estar atrapado en la Torre sería el castigo perfecto\".\n\nElla, como la mayoría de los jinetes, nunca ha visto a Marcus, aunque saben que existe. Creo que no describiría su estado como el castigo perfecto. Habría que odiar muchísimo a alguien para aislarlo fuera del espacio y el tiempo por toda la eternidad.\n\nAhora me preocupa que haya encontrado el faro y que planee convertirlo en una prisión para aquellos que se crucen en el camino de los cazamagos. Su milicia me recuerda demasiado a la de mi hermano. Por ahora, nos han estado ayudando contra el caos, pero cuando logremos contenerlo de nuevo, ¿de qué lado estarán?",
+   "lomo": "res://assets/libros/lomo6.png"
+  },
+  {
+   "id": "book-alchemist-07",
+   "titulo": "El Batel del Vacío",
+   "autor": "",
+   "escuela": "alquimista",
+   "texto": "Cuando abrimos esta puerta en el mar Árido, ninguno esperábamos descubrir un embarcadero vacío al otro lado. Ninguna otra Torre tiene uno, así que no sé por qué los dioses lo construyeron o cómo viajaban sus embarcaciones a través del vacío sin viento.\n\nEn uno de nuestros intentos de derrotar al caos, Isa me ayudó a invocar el Batel del Vacío en la Torre. Si un asalto frontal continuado contra el Oculus no funciona, quizá podamos probar a navegar por el vacío.\n\nAhora estoy convencida de que el Oculus conduce a una puerta por la que los dioses abandonaron la Torre para siempre. La criptomante insistió mucho en que debía ser la última puerta que abriese. Tal vez pensase que, con todos los descubrimientos que hemos hecho en la Torre, tendríamos alguna oportunidad contra el caos. Pero hasta ahora, se equivocaba.\n\nCada vez que salimos a la Rotura para luchar de nuevo, puedo ver a los demás abatidos por el peso de nuestra misión. Llevamos años dentro de la Torre, puede que décadas, entre todas las veces que ha retrocedido la Rueda. Aquí hay algo que te corroe la mente, una voz en el vacío que intensifica nuestras dudas y nuestros miedos.\n\nTodavía no he encontrado a nadie que pueda asumir mi papel, y me preocupa que tras tantos años de lucha, no quede nadie más ahí fuera que pueda hacer esto. Tal vez llegue un momento en que debamos dejar ganar al caos.\n\nComo dice el bardo, todo llega a su fin.",
+   "lomo": "res://assets/libros/lomo7.png"
+  },
+  {
+   "id": "book-general-00",
+   "titulo": "Guía Gladwell de la Rotura",
+   "autor": "Una guía de viaje de una aeronave de Gladwell",
+   "escuela": "general",
+   "texto": "La Rueda que dejaron los dioses puede hacer retroceder el tiempo un día en el mundo superior. Tal vez sea posible retroceder más, pero o bien la arcana necesaria crece exponencialmente o los dioses pusieron salvaguardias para impedir que se deshiciese la historia por completo. Al fin y al cabo, el proceso no es perfecto. Las cosas que están fuera del mundo, como por ejemplo lo que hay en la Torre, no se ven afectadas.",
+   "lomo": "res://assets/libros/lomo8.png"
+  },
+  {
+   "id": "book-general-01",
+   "titulo": "Volumen I: El Imperium",
+   "autor": "Una guía de viaje de una aeronave de Gladwell",
+   "escuela": "general",
+   "texto": "¡Te damos la bienvenida a [b]la Rotura[/b], valiente trotamundos y fiel cliente de Aeronaves Gladwell! Las islas rotas pueden ser un lugar peligroso, pero ¡nuestras guías te ayudarán a mantenerte a salvo mientras estás por ahí buscando riquezas!\n\nEl [b]Imperium[/b] de los magos se llevó la peor parte de la explosión que rompió el mundo hace doscientos años, pero ¡eso no significa que no queden cosas interesantes que encontrar en él! Aunque los magos murieron hace mucho, sus mascotas mecánicas y sus sirvientes todavía deambulan por las ruinas, protegiendo tesoros y valiosos reactivos con los que elaborar pociones y magia.\n\nSi tienes suerte, puede que encuentres algún viejo tomo de hechizos de gran valor que no fuese encriptado por los criptomantes del Imperium. Pero por favor, ¡no te acerques a la [b]Biblioteca de Alchemi[/b]! Es propiedad de los Gladwell y nuestros clientes tienen prohibido el acceso.",
+   "lomo": "res://assets/libros/lomo1.png"
+  },
+  {
+   "id": "book-general-02",
+   "titulo": "Volumen II: El Páramo",
+   "autor": "Una guía de viaje de una aeronave de Gladwell",
+   "escuela": "general",
+   "texto": "Vaya, ¡debes de ser muy valiente si vas a ir al [b]Páramo[/b]! Antes de adentrarte en los pantanos, recuerda comprar algunas pociones Gladwell de resistencia al veneno. ¡La magia que corrompió los pantanos del Páramo se remonta a casi mil años antes de la Rotura! Pero el miasma no se ha debilitado lo más mínimo, así que no bebas el agua...\n\nEl Páramo es el hogar de diversas criaturas muy peligrosas, así que te recomendamos que te quedes cerca del [b]Camino alto[/b], el ancestral viaducto construido por el Imperium. Quizá hasta puedas encontrar nuevas amistades en la Taberna del Camino alto.\n\n[b]Un dato curioso:[/b] ¡las gentes del Páramo no tienen ningún gobierno! Has leído bien: son una anarquía de abominaciones, así que los desacuerdos no los resuelven magistrados locales, sino que se resuelven mediante la violencia o compitiendo por ver quién bebe más.\n\n[b]Advertencia:[/b] Las naves Gladwell ya no realizan paradas en el [b]Páramo profundo[/b].",
+   "lomo": "res://assets/libros/lomo2.png"
+  },
+  {
+   "id": "book-general-03",
+   "titulo": "Volumen III: Kolojo",
+   "autor": "Una guía de viaje de una aeronave de Gladwell",
+   "escuela": "general",
+   "texto": "¡Esperamos que tengas ropa abrigada, trotamundos! Kolojo solía ser un erial caluroso, pero la Rotura dejó la patria de los bárbaros cubierta por doscientos años de nieve interminable.\n\nPero ¿sabes lo que no es frío? ¡La sangre de los bárbaros de Kolojo! Llevan una década luchando entre ellos, en un conflicto entre el viejo rey Harold y su descendiente real, que se niega a desafiarlo para arrebatarle el trono. Si no te metes con ellos, ellos no se meterán contigo.\n\nLos vulfs hambrientos, por otro lado... Si vas a viajar por la tundra, por favor, no lleves carne encima.\n\n¡Asegúrate de visitar las raíces del árbol Kolbara, una de las grandes maravillas del mundo que dejaron los dioses! Solo tiene un tronco, pero sus raíces cruzan los Yermos gélidos.",
+   "lomo": "res://assets/libros/lomo3.png"
+  },
+  {
+   "id": "book-general-04",
+   "titulo": "Volumen IV: El mar Aldern",
+   "autor": "Una guía de viaje de una aeronave de Gladwell",
+   "escuela": "general",
+   "texto": "¿Buscas unas vacaciones con sol y arena, trotamundos?\n\nAntes de que el mundo se fragmentase, el mar Aldern era un gran reino isleño gobernado por un matriarcado de reinas piratas. Pero ¡no esperes encontrar peces por aquí! Las aguas del mar cayeron al abismo y solo queda un desierto infértil.\n\n¡Aunque ya no hay botines que saquear, los descendientes de esos enérgicos piratas ahora son mercenarios despiadados! ¡Qué divertido! Pero mientras no uses tus armas o hechizos contra ellos, no deberían meterse contigo...\n\n¡Los mayores tesoros del mar Árido pueden encontrarse en los pecios imperiales! Alders y el Imperium comparten una historia turbulenta y llena de violencia, y aunque ya no quede agua, es posible encontrar viejos tesoros imperiales protegidos por criaturas marinas que lograron aferrarse a las rocas y los restos de barcos.",
+   "lomo": "res://assets/libros/lomo4.png"
+  },
+  {
+   "id": "book-general-05",
+   "titulo": "Los tres dioses",
+   "autor": "",
+   "escuela": "general",
+   "texto": "¡Te damos la bienvenida a la [/b]Torre[b], aprendiz de mago del Imperium!\n\nLos dioses crearon muchas entradas a la Torre que hemos ido descubriendo por todo el mundo. Otras todavía permanecen ocultas y selladas. Como miembro de los magos del Imperium, se espera de ti que busques nuevos conocimientos y nuevas entradas a la Torre en tu tierra.\nLos dioses se marcharon hace mil años, pero sabemos mucho sobre sus poderes y sus historias.\n\n[b]Alchemi[/b] era nuestro dios y diosa. Alchemi podía cambiar de forma con una sola palabra. Nos enseñó a leer, a escribir y a experimentar con magia. Nos enseñó el poder de los secretos. Sin embargo, su biblioteca fue el mejor de sus legados.\n\nMagus era el dios del Valle. Dejó a su pueblo, los magi, con el Pozo infinito y el don de nutrir con vida. Los magi desperdiciaron sus dones y ahora las aguas envenenadas del Páramo corrompen sus cuerpos y su tierra.\n\nSolus era la diosa de los bárbaros de Kolojo. Ella no les dio el don de la magia, pero les enseñó a luchar y destruir. Hasta el día de hoy, siguen siendo un pueblo salvaje que rechaza nuestras ofertas de iluminarlos.",
+   "lomo": "res://assets/libros/lomo5.png"
+  },
+  {
+   "id": "book-general-06",
+   "titulo": "Fundamentos básicos de la cañomancia",
+   "autor": "",
+   "escuela": "general",
+   "texto": "El arte de la cañomancia requiere un estudio riguroso y una alquimia delicada. Como ya hemos visto, cualquiera puede empuñar una arma que ya tiene un hechizo cargado. No obstante, fabricar una arma, elaborar una bala, crear magia a partir de los recursos en bruto que ofrece este mundo... eso requiere una mentalidad diferente a lo que muchos han experimentado jamás.\nEn el pasado, los magos solo podían consumir los reactivos en bruto de un hechizo, canalizando la arcana desde su pecho hacia los brazos y pronunciando palabras divinas para crear magia con las puntas de los dedos. Este método, que he presenciado personalmente, pasaba factura de manera destructiva y permanente al cuerpo de quien lo empleaba. Una de las mejores cosas que hizo el Imperium por la magia fue llevarse este secreto a la tumba para que pudiésemos reinventar la magia.\nLa cañomancia separa la magia del cuerpo, nos da control sobre el camino que sigue la arcana al crear el hechizo y hace que la magia sea predecible de una forma nunca antes vista. En este tomo, estableceré las bases para que entiendas la cañomancia; pero no como una magia, sino como una ciencia que se puede estudiar y dominar.",
+   "lomo": "res://assets/libros/lomo6.png"
+  },
+  {
+   "id": "book-general-07",
+   "titulo": "Teorías de la cronomancia",
+   "autor": "",
+   "escuela": "general",
+   "texto": "El poder de hacer retroceder el tiempo.\n\nEsto es lo que llevo décadas buscando: una [b]máquina divina[/b] que funcione. Sin embargo, todavía no sé cómo controlarla. Los dioses no dejaron instrucciones sobre cómo usarla. Ya he registrado la biblioteca de Alchemi de arriba abajo dos veces, además de asignarle la tarea a la mecana.\n\nLos Vínculos de alma deben de ser la clave. Cuando me vinculo, uno de los engranajes de la Rueda empieza a girar. Obviamente, los dioses no permitirían que los hiciesen retroceder junto al resto del mundo, así que debieron de construir una salvaguarda que requiere que estén en la Torre cuando se active la máquina.\n\nHabía tres dioses, así que también habrá tres Vínculos. Hay uno aquí y otro en la biblioteca de Alchemi. Eso significa que el tercero debe de estar en el Páramo, por Magus, o en Kolojo, por Solus. Aun así, es extraño que esta Torre no tenga un dueño claro...\n\nPuedo confiarle a mi hijo uno de los Vínculos, pero no sé a quién encomendarle el otro... Darle a alguien el conocimiento y el poder de un dios es un gran riesgo, teniendo en cuenta lo que estoy intentando hacer con la Torre. A lo mejor podría vincular a un aojato a una...",
+   "lomo": "res://assets/libros/lomo7.png"
+  },
+  {
+   "id": "book-general-08",
+   "titulo": "Los secretos del Vínculo de alma",
+   "autor": "",
+   "escuela": "general",
+   "texto": "Los dioses no crearon un más allá. Al menos, no uno como en el que creen los plebeyos. He podido averiguar esto gracias a los experimentos que he realizado con almas.\n\nHasta ahora, he sido capaz de transferir un alma de un cuerpo a otro, devolver un alma a un cuerpo después de que lo haya abandonado y devolver un cuerpo a un alma usando un Vínculo de alma.\n\nTransferir un alma de un cuerpo a otro es básicamente como crear un nuevo tomo de mecana. Los recuerdos permanecen en el cuerpo anterior y el alma no crea nuevos recuerdos en el nuevo cuerpo, lo que me sugiere que cualquier experiencia que tenga un alma es intangible. No tiene más experiencia que una mota de polvo arrastrada por la brisa. Por tanto, no hay un más allá.\n\nTodavía no he podido destruir ningún alma, algo que parece requerir una gran cantidad de poder mágico. Tengo dudas sobre si seguir experimentando; mi hipótesis es que, si tengo éxito, podría provocar una explosión arcana aún mayor.",
+   "lomo": "res://assets/libros/lomo8.png"
+  },
+  {
+   "id": "book-general-09",
+   "titulo": "El ciclo arcano",
+   "autor": "",
+   "escuela": "general",
+   "texto": "Creación. Cambio. Destrucción.\n\nEsas son las tres fases principales de la magia. Entenderlas y averiguar cómo una rama de la magia conecta con las otras es esencial para entender cómo se puede cambiar la realidad de la forma en que lo hacían los dioses.\nEn el centro de la rueda, que gira eternamente, está la arcana: la energía mágica pura que se encuentra en todo. La arcana no puede ser destruida ni corromperse.\n\nLa creación es el acto de dar forma a la arcana para obtener un nuevo elemento.\n\nEl cambio es la transferencia de un elemento en un estado a otro mediante un proceso que requiere una gran cantidad de arcana.\n\nLa destrucción vuelve a transformar un elemento en arcana. Este proceso requiere menos arcana, ya que la arcana dentro de cualquier elemento desea de manera natural volver al caos.",
+   "lomo": "res://assets/libros/lomo1.png"
+  },
+  {
+   "id": "book-general-10",
+   "titulo": "Diario de Hilda (I)",
+   "autor": "de Hilda Bulla",
+   "escuela": "general",
+   "texto": "Tras cruzar la Rotura enseñando magia, sé que estoy haciendo lo correcto. La gente de esta tierra fragmentada merece tener la oportunidad de luchar contra aquellos que pretenden invadirla. Cuando vuelva al continente, hablaré con los Gladwell y haré todo lo posible por convencerlos de limitar el número de naves que vuelan hasta aquí.\n\nAhora me doy cuenta de que, para mí, esta es una segunda lucha contra mi hermano, aunque una guerra indirecta. Su ejército le ha dado la espalda, pero su filosofía perdura.\n\nAquellos a los que estoy armando para el conflicto que se avecina están del lado de la justicia. Este es su hogar y aquellos que buscan controlar la magia, quienes pretenden traer de vuelta el secretismo y las ambiciones de un Imperium muerto, deben ser derrotados.",
+   "lomo": "res://assets/libros/lomo2.png"
+  },
+  {
+   "id": "book-general-11",
+   "titulo": "Diario de Hilda (II)",
+   "autor": "de Hilda Bulla",
+   "escuela": "general",
+   "texto": "Con todas las puertas que hemos abierto, parece que hemos liberado algo más. Tal vez esa sea la advertencia de la criptomante, pero creo que su conocimiento está limitado por alguna fuerza. Aunque se oculte tras una máscara, noto que está confundida ante la aparición de energías caóticas. Puede que incluso asustada.\n\nLa buena noticia es que estoy más cerca de averiguar cómo funciona la Rueda de cronomancia. Hemos descubierto que no hay tres Vínculos de alma, sino seis, pero seguimos sin saber por qué hay tantos. Ahora que todos mis jinetes están vinculados, derrotar a los cañomantes invasores parece aún más factible.",
+   "lomo": "res://assets/libros/lomo3.png"
+  },
+  {
+   "id": "book-general-12",
+   "titulo": "Diario de Hilda (III)",
+   "autor": "de Hilda Bulla",
+   "escuela": "general",
+   "texto": "Hemos atravesado todas las puertas de la Torre que conocemos, excepto una.\n\nAl hacerlo, hemos descubierto secretos de los dioses a los que ni siquiera el Imperium ha tenido acceso jamás. Empiezo a tener teorías sobre el origen del caos, pero la criptomante, como es habitual, no suelta prenda. Se niega a confirmar o desestimar cualquier idea que le presento, limitándose a mirarme con esos ojos vacíos. No sé mucho acerca de su orden, excepto lo que he averiguado en las ruinas de las viejas dependencias de Magus que encontramos en el Páramo.\n\nAl parecer, cuando los dioses magos estaban aquí, esta Torre era territorio neutral. Un lugar donde reunirse, donde traer a los mortales que se habían ganado ser testigos de los secretos de los dioses... y donde juzgar a quienes habían transgredido la voluntad de los mismos.",
+   "lomo": "res://assets/libros/lomo4.png"
+  },
+  {
+   "id": "book-general-14",
+   "titulo": "Cena centenaria",
+   "autor": "En la víspera del banquete centenario",
+   "escuela": "general",
+   "texto": "Archimago Corelis - Asiento A\nArchimago Xanthum - Asiento B\nArchimago Accretia - Asiento C\n\nCriptomantes\nA - Mesa 1\nB - Mesa 1\nC - Mesa 1\nD - Mesa 1\n\nMecanistas\nA - Mesa 2\nB - Mesa 2\nC - Mesa 2\nD - Mesa 2\n\nHechiceros\nA - Mesa 3\nB - Mesa 3\nC - Mesa 3\nD - Mesa 3\n\nAlquimistas\nA - Mesa 4\nB - Mesa 4\nC - Mesa 4\nD - Mesa 4",
+   "lomo": "res://assets/libros/lomo5.png"
+  },
+  {
+   "id": "book-general-15",
+   "titulo": "El hermano desaparecido",
+   "autor": "",
+   "escuela": "general",
+   "texto": "Estimagos:\n\nVengo ante vosotros en esta noche, mil años después de que los dioses nos abandonasen, seiscientos años después de la fundación del Imperium, doscientos años después de que reabriésemos la Torre y un siglo después de que construyésemos la Mecana Suprema.\n\nEsta es la noche en la que se alinean los engranajes del destino.\n\nHemos recuperado el acceso a la mitad de la Torre y los secretos de los dioses se abren ante nosotros. Hemos localizado puertas en el Páramo profundo y en Kolojo que nos llevarán aún más lejos.\n\nEn la capital, nuestras mecanas (recordatorio: mirar a Corvellum) construyen chapiteles que llegan hasta el cielo. El Camino alto nos lleva sobre las ruinas del Valle y hasta nuestro puesto avanzado de Kolojo. Los carros de Shyan nos traen reactivos de todo el mundo a través de nuestras carreteras mientras pagan nuestros peajes. La Armada Imperial empuja a los piratas de Alders de vuelta hasta sus costas. Nuestros criptomantes (recordatorio: mirar a Lucretia) han asegurado toda la biblioteca de Alchemi.\n\n¡Y por eso, alzo mi copa!\n\nNos adentramos en los años dorados del Imperium.\n\nLos otros dos archimagos y yo os deseamos una velada magnífica. Disfrutad de la comida, el vino y los frutos de siglos de trabajo.",
+   "lomo": "res://assets/libros/lomo6.png"
+  },
+  {
+   "id": "book-magus-05",
+   "titulo": "Introducción a la mecanamancia",
+   "autor": "",
+   "escuela": "mago",
+   "texto": "En la edad dorada del Imperium, descubrieron una puerta que conducía a la biblioteca de Alchemi y el conocimiento de los dioses. Abrumados por la infinita cantidad de tomos y la imposible tarea de transcribirlos, generaciones del Consejo de archimagos fueron descifrando sus secretos poco a poco, transcribiéndolos en su críptico idioma y haciendo avanzar la magia del imperio. Aun así, el proceso era lento y tedioso.\n\nFue el archimago Hirophantus quien tuvo la idea: junto a treinta y cinco de los mayores eruditos del Imperium, dedicaría un siglo a desentrañar la biblioteca de Alchemi en la Torre. Nadie entraría ni saldría mientras transcribían sus maravillas. Por fuera, las puertas de la Torre estaban cerradas y selladas. Dentro, más allá del tiempo y la continuidad mortales, los treinta y seis eruditos trabajaban sin descanso a la luz del Oculus. Transcribieron los prodigios de Alchemi y los recopilaron en un único volumen colosal: la Omnipedia Alquímica.\n\nSu escultor fue el primero en morir, pero el vacío acabaría con todos antes de que las puertas volviesen a abrirse.\n\nAl consumir el saber de los dioses, abrieron sus mentes a la infinidad y, a cambio, esta infinidad los consumió a ellos. Uno a uno, fueron completando su trabajo: transcribir, esculpir, construir, atar. Vertieron la arcana de sus cuerpos y mentes en su labor. Al acabar, se consumían, dejando cáscaras marchitas en un arco frente al dios que habían reconstruido, arrodillándose en una meditación mecánica. Hirophantus fue el último en terminar, mucho antes de que las puertas de la Torre se abriesen, sin ser consciente de que todos sus compañeros eruditos habían fallecido antes que él.\n\nHirophantus inscribió el último símbolo en la última página y cerró el volumen con una cuerda y una polea antes de arrodillarse para rezar en el último hueco que quedaba en el arco.\n\nCegado por las cataratas de la tenue infinidad del vacío invertido, Hirophantus no vio cómo el ojo parpadeaba y se abría mientras el dios despertaba. Era la Mecana Suprema, un dios de la transformación transformado. Un libro de todo el conocimiento, unido en una única mente que hablaba a través de treinta y seis voces. Una mente sin cuerpo. Lo primero que vio fue a los magos prostrados, y entendió su sacrificio.\n\nCuando las puertas de la Torre al fin se abrieron, los cuerpos de los eruditos fueron arrastrados como polvo hacia el vacío.\n\nLos archimagos del Imperium se acercaron a la Omnipedia, que pronunció sus primeras palabras.\n\n—Mediante un gran sacrificio, me habéis dado el don de la existencia.\n\n—Venimos buscando algo a cambio—, dijeron los archimagos.\n\n—En ese caso, compartiré con vosotros los secretos de los dioses—, respondió. Y así lo hizo.\n\nY gracias a su infinito conocimiento y su infinita sabiduría, comenzó la era de la mecana.",
+   "lomo": "res://assets/libros/lomo7.png"
+  },
+  {
+   "id": "book-magus-06",
+   "titulo": "Gremio de mecaingeniería",
+   "autor": "",
+   "escuela": "mago",
+   "texto": "Dee:\n\nXanthus ha estado cerrando secciones de la Torre, así que voy a sellar este taller para que él no pueda acceder hasta que Lysander y yo averigüemos qué está planeando.\nLa trifecta ha sido una parte estable del Imperium desde su fundación, así que no creo que esté conspirando contra nosotros. Pero algo va mal y nos está ocultando secretos sobre la Torre.\n\nNo deberíamos tener que lidiar con estos politiqueos además de nuestras otras responsabilidades.\n\nLa Mecana Suprema ha sido una fuente de problemas constante. Hay algunos, principalmente los que están aliados con Xanthus, pero también algunos seguidores de Lysander, que abogan por desmantelar completamente la Mecana Suprema, debido a la posible contaminación del Oculus. El alzamiento de la mecana no fue culpa suya. Deberíamos haberle dado instrucciones más claras antes de crear las Primeras ediciones.\n\nVoy a trasladar mi despacho a la biblioteca de Alchemi para protegerla, además de a la Mecana Suprema, de Xanthus. Dee, si rompes el sello de esta cámara mientras estamos evacuando, te ruego que vuelvas a sellarla. Queda un cierre de criptomante.",
+   "lomo": "res://assets/libros/lomo8.png"
+  },
+  {
+   "id": "book-magus-07",
+   "titulo": "Carta al archimago Z",
+   "autor": "",
+   "escuela": "mago",
+   "texto": "Xanthus:\n\nCuando leas esto, has de saber que hemos descubierto tu plan para apoderarte de las máquinas divinas y derrocar al consejo. Lysander y yo te detendremos juntos. Los criptomantes y los mecanistas tenemos suficiente poder combinado como para encerrarte en la Torre para siempre, hasta que el ojo del Oculus te abrase como hizo con los archimagos de antaño.\n\nHas de saber que, cuando encontremos a tu hijo, recaerá sobre él un castigo igual de duro que el tuyo por haberte ayudado en esta conspiración. Sus crímenes previos también serán tomados en cuenta y esta vez no estarás ahí para protegerlo de las consecuencias.\n\nEntre los dos habéis hecho más daño al Imperium que cualquier otro mago antes. Ahora, la mano de la justicia viene a por vosotros.",
+   "lomo": "res://assets/libros/lomo1.png"
+  },
+  {
+   "id": "book-magus-10",
+   "titulo": "Diario entrelazado",
+   "autor": "",
+   "escuela": "mago",
+   "texto": "[color=#F47000][b]¿Estás bien?[/b][/color]\n\nSí, pero algo va mal. Las puertas de la Torre se han cerrado otra vez; estoy en la biblioteca y no puedo salir.\n\n[color=#F47000][b]Igual que yo. ¿Sabes algo sobre Hilda?[/b][/color]\n\nNo. Nada. ¿Puedes ver su Torre desde el invernadero? Parece que ha estallado una bomba dentro.\n\n[color=#F47000][b]Estoy demasiado lejos.[/b][/color]\n\n¿Puedes llegar hasta aquí?\n\n[color=#F47000][b]No, el Vínculo es unidireccional.[/b][/color]\n\n¿Qué hacemos?\n\n[color=#F47000][b]Esperar. Prepararnos. Fabricar más balas.[/b][/color]\n\nYo voy a construir más mecanas.\n\n[color=#F47000][b]Le toca a Hilda hacer retroceder las cosas.[/b][/color]\n\nElla está aún peor que nosotros.\n\n[color=#F47000][b]Hasta ahora jamás nos ha fallado. Confía en tu tía.[/b][/color]",
+   "lomo": "res://assets/libros/lomo2.png"
+  },
+  {
+   "id": "book-magus-16",
+   "titulo": "Diario de Flora",
+   "autor": "Palabra de Flora, diosa de la vida",
+   "escuela": "mago",
+   "texto": "Un hermano perdido, largamente olvidado\nEn una tierra ajena al tiempo y sus estragos\nY durante siglos, o quizá días o un eón\nPerdió su alma, perdió la razón.\n¿Sabían cuando lo encontraron\nque el gusano su interior había devorado?\nSin duda, pues raudos lo expulsaron\nEn un barco, a la proa amarrado.\nPerdido de nuevo, fue a la deriva.\nSin estrellas e infinita era su prisión\nY cuando se marcharon y la puerta cerraron, de repente\nSus ojos contemplaron la visión de un eón\nDe que estaría atrapado eternamente.",
+   "lomo": "res://assets/libros/lomo3.png"
+  },
+  {
+   "id": "book-sorceror-06",
+   "titulo": "Diario del archimago Xavier",
+   "autor": "Diario del archimago Xavier",
+   "escuela": "hechicero",
+   "texto": "Los otros archimagos me han relegado a proteger la Rueda como castigo encubierto por los disparates de mi hijo en Kolojo. ¡Les dije que no podíamos enseñarles magia a esos brutos, y ahora soy yo el que sufre por ello!\n\nLa trampa está tanto en tener que proteger una máquina rota como en la ironía de que no puedo hacerla girar para corregir el estúpido error del chaval.\n\nSeis Vínculos. ¿Por qué iban a requerir los dioses seis para hacer girar la Rueda? Mis conjeturas podrían ser consideradas herejía. He estado leyendo los textos, pero no hay nada que lo explique. Los dioses no dejaron ninguna clase de manual.\n\nAl menos, el ojo no mira con tanta intensidad aquí. Tal vez me libre de la locura de mis predecesores. Tengo todo el tiempo del mundo para resolver este acertijo.",
+   "lomo": "res://assets/libros/lomo4.png"
+  },
+  {
+   "id": "book-sorceror-11",
+   "titulo": "Talia la Visionaria",
+   "autor": "",
+   "escuela": "hechicero",
+   "texto": "Os dejo para siempre.\n\nComo regalo de despedida, os entrego mi ojo derecho.\n\nEspero que cuide de vosotros igual que lo he hecho yo durante milenios.\nOjalá sea testigo de vuestra gloria en combate y de vuestro honor en la derrota.\nOjalá vea a vuestras familiar crecer y prosperar como las raíces de Kolbara.\nOjalá juzgue vuestra valía igual que juzgó la de Alders.\n\nSi os considera indignos, os destruirá.\nSi os considera dignos, tendréis mi bendición y mi fuerza.\nHasta el día de vuestra muerte.\n\nOjalá las ramas de Kolbara siempre os den sombra.\nOjalá la sangre que derraméis fluya sobre la que perdáis.\nOjalá los huesos de la guardia del rey protejan la Torre para siempre.\n\nSiempre seréis mis hijos.\n\nViviré en vosotros eternamente.",
+   "lomo": "res://assets/libros/lomo5.png"
+  },
+  {
+   "id": "book-warlock-08",
+   "titulo": "Diario de Marcus el Magnífico (I)",
+   "autor": "Divagaciones de Marcus el Loco",
+   "escuela": "brujo",
+   "texto": "A pesar de todo lo que hice en Kolojo, me han desterrado a este rincón dejado de la mano de los dioses en el Páramo. ¿Cuánto tiempo ha pasado? ¿Siete años? ¿Ocho? ¿Diez?\n\nNo deberíamos haberles dado la magia a los bárbaros. ¡Me culparon a mí de todo, pero la guerra era inevitable! Si enseñas a alguien a jugar con fuego, pues la primera vez que se queme...\n\nAun así, todo el tiempo que he pasado aquí no cuenta.\n\nHoy es el Día 1.\n\n¡La he encontrado! La primera puerta a la Torre desde el Páramo. Este debe de ser el motivo por el que padre les permitió enviarme aquí. No era un castigo, sino una oportunidad.\n\nAl igual que las puertas que encontré en Kolojo, esta lleva a la parte central de la Torre, junto a esa rueda misteriosa.",
+   "lomo": "res://assets/libros/lomo6.png"
+  },
+  {
+   "id": "book-warlock-09",
+   "titulo": "Diario de Marcus el Magnífico (II)",
+   "autor": "Divagaciones de Marcus el Loco",
+   "escuela": "brujo",
+   "texto": "Han enviado a una aprendiz de criptomante al Páramo para que se ocupe del viejo bar. Le dieron un pretexto poco definido (que su hermano, un infeliz capitán de la guardia, vive aquí), pero yo sé que es para vigilarnos a mí y a otros parias a los que han abandonado para que nos hundamos en el lodazal.\n\nLos otros archimagos no deben de confiar en mi padre si creen que necesito que alguien me vigile. Pero hacen bien en no fiarse de él. Si tan solo supiesen lo que estábamos planeando...\n\n¡Quedan tres puertas! ¿O son cuatro? Y luego, la última...\n\nQuizá pueda engañar a la joven maga para que les envíe información falsa. Parece bastante ingenua e inocente. Está superada y asustada.\n\nLleva puesta la máscara de su papel, pero he visto las cicatrices que hay tras ella. Si alguien sabe reconocer las quemaduras de fuego brujo, soy yo. Debieron de expulsarla de la Academia por una quemadura semejante. Tal vez a ella también la hayan enviado aquí como castigo.",
+   "lomo": "res://assets/libros/lomo7.png"
+  },
+  {
+   "id": "book-warlock-10",
+   "titulo": "Diario de Marcus el Magnífico (III)",
+   "autor": "Divagaciones de Marcus el Loco",
+   "escuela": "brujo",
+   "texto": "Mi padre planea abrir el Oculus en la noche de la celebración centenaria para, tras décadas de búsqueda, descubrir al fin los secretos de los dioses. Sería una pena que alguien le contase a la criptomante lo que está tramando. Los otros archimagos lo vigilan de cerca; deben de haber empezado a sospechar. Si la criptomante les contase esto...\n\n¿Es demasiado arriesgado? ¿Deducirán el papel que he jugado yo en todo esto?\n\nLa criptomante es cada vez más molesta. Su hermano ha muerto. Yo no tuve nada que ver, pero ella ha estado intentando indagar más en mi pasado.\n\nEstá descubriendo demasiado.\n\nEstá al tanto de la existencia de la Torre, o lo estará pronto. Así que tal vez la traiga aquí y la encierre. Cerraré la puerta y tiraré la llave. Ni siquiera mi padre sabe dónde está la entrada. Pasará mil años aquí antes de que alguien la encuentre.\n\n¿Es esa opción más segura que usarla contra mi padre?\n\nSi la manipulo correctamente, podré vengarme de una vez por todas. Podré ser yo quien abra el Oculus. Podré convertirme en un dios. Todo el Imperium conocerá mi nombre... Y los castigaré a todos.",
+   "lomo": "res://assets/libros/lomo8.png"
+  },
+  {
+   "id": "book-sorcerer-03-A",
+   "titulo": "Nota del dependiente",
+   "autor": "En la víspera del banquete centenario",
+   "escuela": "diarios",
+   "texto": "Aprendiz:\n \n El archimago vino antes, con la lengua fuera, y exigiendo que el atuendo ceremonial en el que estamos trabajando sea, cito: \"digno de un dios\". Creo que se le ha subido un poco a la cabeza, pero así son los archimagos imperiales.\n \n Voy a ir al mercado, a ver si puedo comprar más seda de narzafrán en el puesto del comerciante de Shyan. Si llegas antes de que yo haya vuelto, haz el favor de reabrir la tienda. Las túnicas del gremio de criptomancia están listas para que se las lleven.",
+   "lomo": "res://assets/libros/lomo1.png"
+  },
+  {
+   "id": "MarcusA",
+   "titulo": "Las pedagógicas aventuras de Marcus el Magnífico",
+   "autor": "Divagaciones de Marcus el Loco",
+   "escuela": "diarios",
+   "texto": "Tras el viaje por el Camino alto, por fin me he instalado. Es mucho mejor que ir vadeando por el Páramo tóxico, pero también puede ser aterrador si te dan miedo las alturas. Y resulta que... a mí me dan miedo las alturas.\n\n Me han alojado en el ala del hechicero del nuevo campus. Tenía la esperanza de que me dejasen investigar, pero quieren ponerme a enseñar a los aprendices. Espero que, teniendo en cuenta cuál es el verdadero objeto de mi viaje, al menos la carga de trabajo sea reducida.\n \n A pesar de la brutal historia de Kolojo y las costumbres de sus salvajes habitantes, estos áridos eriales me resultan extrañamente hermosos en comparación con los árboles del Imperium y el Páramo.\n \n Han enviado una docena de mecanas constructoras a los yermos para que erijan un pueblo de verdad y que no tengamos que dar clase en tiendas de arpillera. Con la velocidad a la que trabajan las mecanas, habría bastado con mandar una. Me pregunto si también tienen pensado que actúen como guardianas, aunque nunca he visto luchar a una mecana.",
+   "lomo": "res://assets/libros/lomo2.png"
+  },
+  {
+   "id": "MarcusB",
+   "titulo": "Las pedagógicas aventuras de Marcus el Magnífico (II)",
+   "autor": "Divagaciones de Marcus el Loco",
+   "escuela": "diarios",
+   "texto": "Estoy empezando a cansarme de la enseñanza.\n \n Enseñar hechizos vocales simples y catalizadores sin recurrir a la lengua de los dioses me está volviendo loco. Uno de mis estudiantes es de la realeza, tal y como lo definen los salvajes, y... lo capta. Posee un entendimiento fundamental de la magia de una forma que resulta desconcertante.\n \n Debió de escucharme decir una Palabra, porque la sorprendí practicándola. Deliberadamente, no enseñamos las runas a los estudiantes y solo les permitimos usar pergaminos proporcionados por el Imperium y protegidos mediante criptomancia, para que podamos controlar cómo se extiende la magia por Kolojo. Pero si ella empieza a descifrar cosas, Kolojo podría pasar de ser una potencial colonia del Imperium a un competidor directo.\n \n Necesito hablar con mi padre, pero últimamente ha estado distraído.\n \n Una solución obvia es el fuego brujo. Controlar fuego brujo es una práctica habitual para los estudiantes de segundo año de la academia, y aquellos que no lo logran acaban expulsados o muertos. Es una buena forma de librarse de los débiles. O provocar un accidente.",
+   "lomo": "res://assets/libros/lomo3.png"
+  },
+  {
+   "id": "OrionJournalA",
+   "titulo": "Diario de Orión",
+   "autor": "Notas y reflexiones de Orión",
+   "escuela": "diarios",
+   "texto": "Veneno.\n \n El veneno se filtra por cada grieta y fisura, por cada pensamiento, por cada instante de mi existencia. ¿Qué es? ¿Cómo es posible que semejante veneno penetrase en la mismísima piedra del pozo? Parece que los mismos dioses maldijeran este lugar.\n Antaño, los dioses podían crear mundos enteros con solo una palabra. Pero ahora esas palabras se han perdido, reemplazadas por la que me tortura: VENENO.\n \n ¿Quién grabó semejante palabra en el mármol divino?\n \n Siento cómo la cordura me abandona. Mis pensamientos me evaden bajo la incesante vigilancia del Oculus, pero debo descubrir la verdad. Cueste lo que cueste.",
+   "lomo": "res://assets/libros/lomo4.png"
+  },
+  {
+   "id": "FlorasJournalA",
+   "titulo": "Diario de Flora (I)",
+   "autor": "Palabra de Flora, diosa de la vida",
+   "escuela": "diarios",
+   "texto": "Tras todo este tiempo, sigo sin creerme que Magus me diese este don. Me siento como si hubiesen pasado siglos desde que me trajo a la Torre. El acto de la creación me requiere tanta atención que podría perderme aquí dentro durante milenios. Pronto estaré lista para dejar que los otros vengan a ver los frutos de mi trabajo. Imagino que estarán entusiasmados cuando se den cuenta de hasta qué punto he llevado la magia del crecimiento.\n\n ¡Hablando de lo cual, a Solus le encantó el retoño de Kolbara que le di!\n \n Los frutos del árbol no solo aportan todos los nutrientes que una persona necesita para sobrevivir, sino que además tienen un sabor increíble. Sin embargo, lo realmente interesante es la naturaleza clónica de la planta. A medida que crezca por las tierras de Solus, todos los retoños estarán conectados al tronco principal a través del vacío mientras se nutren de arcana. El tronco crecerá hasta ser tan grande como un ciudad, para que su tribu pueda construir su capital bajo su sombra. A medida que las raíces se expandan, cada brote podrá convertirse en un grueso árbol, lo bastante grande como para abastecer a una pequeña aldea. El árbol y la tribu crecerán juntos en simbiosis.\n \n He estado intentando pensar en un buen regalo para el hermano de Alchemi, un ofrecimiento para hacer las paces con él. Alchemi no sabe por qué está tan hostil, pero ¡seguro que una planta lo soluciona!",
+   "lomo": "res://assets/libros/lomo5.png"
+  },
+  {
+   "id": "FlorasJournalB",
+   "titulo": "Diario de Flora (II)",
+   "autor": "Palabra de Flora, diosa de la vida",
+   "escuela": "diarios",
+   "texto": "He hablado largo y tendido con Solus sobre la muerte. Todavía no me puedo creer que los otros, con todo el poder de la creación y la magia a su alcance, todavía no hayan creado un más allá para sus seguidores. Parece avergonzada, quizá por el fervor con el que yo defendía la idea, lo cual es impropio de ella. Se ha enamorado de uno de sus reyes mortales que, a decir verdad, es bastante guapo.\n \n Gracias a él, creo que podré convencerla.\n \n Los otros llevan mucho tiempo aferrándose a la idea de que mientras la gente crea que hay un más allá, no importa si realmente existe o no. No me costó mucho convencer a Magus de mi plan, pero es cierto que él está menos insensibilizado que los demás por llevar una eternidad en la Torre. Convencer a Alchemi y a su hermano no será tan fácil.\n\n He descubierto que el hermano de Alchemi se opuso a que a mí se me concediese el don, aunque desconozco el motivo. Él será el más difícil de persuadir.",
+   "lomo": "res://assets/libros/lomo6.png"
+  },
+  {
+   "id": "AlchemisLetter",
+   "titulo": "Carta de Alchemi",
+   "autor": "Palabras de Alchemi, diosa y dios de la transformación",
+   "escuela": "diarios",
+   "texto": "Lo siento muchísimo, Magus. Si hubiera sabido lo que estaba tramando mi hermano, se lo habría impedido.\n \n Con una Palabra, su nombre ha dejado de existir. Si intentas imaginártelo en tu mente, si intentas visualizar su rostro, solo verás caos. Y él, a quien me imagino flotando en la nada, se enfrenta al eterno horror de carecer de nombre.\n \n Mi pueblo nunca lo veneró mucho y no creo que lo extrañen. Él, incluso la idea misma de él, desaparecerá del mundo. Si me preguntan, diré que solo era una de mis muchas formas.\n \n Al fin y al cabo, ahora soy la diosa y dios de la transformación.",
+   "lomo": "res://assets/libros/lomo7.png"
+  },
+  {
+   "id": "IntertwinedJournalB",
+   "titulo": "Diario entrelazado (II)",
+   "autor": "",
+   "escuela": "diarios",
+   "texto": "¿Te acuerdas de esos cazarrecompensas tan molestos?\n \n [color=#F47000][b]Sí, ¿por qué?[/b][/color]\n \n Han encontrado una forma de llegar a la Torre. Acabo de enfrentarme a ellos.\n \n [color=#F47000][b]¿Cómo?[/b][/color]\n\n No lo sé, pero ahora me preocupa Hilda más que nunca.\n \n [color=#F47000][b]¿Se han llevado algo?[/b][/color]\n \n El engranaje de la Rueda que había recuperado yo. Y mi arma. También destrozaron la biblioteca. Todavía estoy reorganizando todo.\n \n [color=#F47000][b]¿Para qué iban a querer el engranaje?[/b][/color]\n \n No creo ni que sepan dónde va, pero a lo mejor es que sirven al Caos.\n \n [color=#F47000][b]No se me ocurre otra explicación.[/b][/color]\n \n Si sirven al Caos, sospecho que también irán a por ti.\n \n [color=#F47000][b]Entonces, los estaré esperando.[/b][/color]",
+   "lomo": "res://assets/libros/lomo8.png"
+  },
+  {
+   "id": "FinalWordsOfArchwizard",
+   "titulo": "Las últimas palabras del archimago Xavier",
+   "autor": "Diario del archimago Xavier",
+   "escuela": "diarios",
+   "texto": "Si estás leyendo esto, has de saber que he venido aquí para ascender. Para alcanzar la divinidad.\n \n Solo yo he logrado desvelar todos los secretos de los dioses. Solo yo conozco la verdadera identidad del Caos. Solo yo me he ganado esto.\n \n Fue a mí a quien el Caos eligió para heredar sus poderes. Fui yo quien lo guio hasta el Oculus. De entre los cientos y miles de magos que han descubierto y visitado la Torre, solo yo la he dominado.\n\n Ahora seguiré los pasos de los dioses y me uniré a ellos como su igual.\n \n Este poder es mío y solamente mío.\n \n No intentes seguirme.\n\n La puerta estará cerrada.",
+   "lomo": "res://assets/libros/lomo1.png"
+  },
+  {
+   "id": "MagusFinalWords",
+   "titulo": "Reflexiones finales sobre nuestro trabajo",
+   "autor": "Palabra de Magus, dios de la creación",
+   "escuela": "diarios",
+   "texto": "Al otro lado de esta puerta se hallan mundos infinitos, algunos aún por nacer y otros que ya lo han hecho.\n \n Vosotros fuisteis mi primer mundo. A pesar de conocer tan bien vuestros defectos y vuestros errores, me sois muy queridos. Aunque crearos fue un desafío durante el cual experimenté un dolor y una tristeza como nunca antes, también me habéis dado más alegrías y recuerdos de los que jamás habría imaginado.\n \n No importa cuántos mundos cree, no os olvidaré...\n \n Pero también ha llegado la hora de pasar página.\n \n Crear algo y dejarlo libre es la prueba definitiva para un artista.\n \n La gente entre la que he vivido se ha referido a mí como a un dios, pero nunca me he sentido cómodo con ese título. Nunca quise controlar sus vidas o exigir que me adorasen. Solo quería crear un sitio donde pudiesen vivir y a alguien a quien pudiesen querer. Así que, si queréis llamarme de algún modo, llamadme Magus, el Creador.\n \n Hemos hecho todo lo posible por sellar la Torre y mantener vuestro mundo independiente y autosuficiente, pero sé que existe la posibilidad de que alguno de vosotros encuentre la forma de llegar aquí e intente seguirnos. Espero que no lo hagáis; vuestro mundo tiene todo lo que necesitáis. Pero si lo hacéis, venid a buscarme.",
+   "lomo": "res://assets/libros/lomo2.png"
+  },
+  {
+   "id": "WantedHilda",
+   "titulo": "Se busca: Hilda Bulla",
+   "autor": "",
+   "escuela": "se_busca",
+   "texto": "Se busca VIVA o MUERTA\n por asesinato, traición, hurto, robo de una aeronave, conspiración y evasión de impuestos.\n Se ofrece una generosa recompensa en forma de dinero o armamento.",
+   "lomo": "res://assets/libros/lomo3.png"
+  },
+  {
+   "id": "WantedIsa",
+   "titulo": "Se busca: Isa Gladwell, Mecantadora",
+   "autor": "",
+   "escuela": "se_busca",
+   "texto": "SE BUSCA VIVA\n por robo de secretos de estado, robo de una aeronave y sedición.\nSe ofrece una generosa recompensa en forma de dinero o armamento.",
+   "lomo": "res://assets/libros/lomo4.png"
+  },
+  {
+   "id": "WantedOrion",
+   "titulo": "Se busca: Orión, el Magus loco de atar",
+   "autor": "",
+   "escuela": "se_busca",
+   "texto": "SE BUSCA VIVO o MUERTO\n por asesinato, hurto, uso inadecuado de catalizadores y conspiración.\n Se ofrece una generosa recompensa en forma de dinero o armamento.",
+   "lomo": "res://assets/libros/lomo5.png"
+  },
+  {
+   "id": "WantedKolanna",
+   "titulo": "Se busca: Kolanna, Quien reniega del trono",
+   "autor": "",
+   "escuela": "se_busca",
+   "texto": "SE BUSCA VIVE o MUERTE\n por asesinato, hurto, robo e insurrección.\nSe ofrece una generosa recompensa en forma de dinero o armamento.",
+   "lomo": "res://assets/libros/lomo6.png"
+  },
+  {
+   "id": "WantedTalia",
+   "titulo": "Se busca: Talia la Visionaria, la Cazadora ciega",
+   "autor": "",
+   "escuela": "se_busca",
+   "texto": "SE BUSCA VIVA o MUERTA\n por asesinato, hurto y provocación de incendios.\nSe ofrece una generosa recompensa en forma de dinero o armamento.",
+   "lomo": "res://assets/libros/lomo7.png"
+  },
+  {
+   "id": "CryptomancersLetter",
+   "titulo": "Mensaje descifrado",
+   "autor": "",
+   "escuela": "diarios",
+   "texto": "Tus órdenes han cambiado. Puedes (y debes) abandonar tu puesto para perseguir al archimago. Debería haber enviado a más agentes para que te asistieran, pero no fuimos conscientes del alcance de sus planes hasta que tú ataste cabos. La culpa es mía.\n \n Cuando todo esto haya acabado, dejarás el Páramo y volverás a la ciudad. Sé que ha sido muy duro estar allí, pero has hecho un trabajo excelente. Enviaremos a otro agente al bar y tú podrás descansar.\n \n Tienes nuestro permiso para tomar las medidas que consideres necesarias para impedir que abra la puerta. El Imperium depende de ti. ¡Date prisa!",
+   "lomo": "res://assets/libros/lomo8.png"
+  },
+  {
+   "id": "ChaosJournal",
+   "titulo": "Diario del Caos",
+   "autor": "",
+   "escuela": "diarios",
+   "texto": "Los otros me han traicionado. ¡Hicieron PROMESAS que han roto! ¡TENÍAMOS UN TRATO! Los mismísimos cimientos de lo que nos propusimos hacer se tambalean y nuestro trabajo, decenas de miles de años de esfuerzo por parte de TODOS, está en peligro.\n \n ÉL quiere atribuirse el mérito de TODO, pero él no es el único que ha contribuido. NO PUEDE TOMAR DECISIONES SIN CONSULTAR CON LOS DEMÁS. YO DEBERÍA HABER TENIDO LA OPORTUNIDAD DE DECIR QUE NO.\n \n Ella no puede llegar y cambiar la naturaleza de la realidad. Su don NO ES UN REGALO que pueda ir repartiendo por ahí a su antojo. Que lo posea no significa que pueda DÁRSELO A OTROS.\n \n YO CREÉ LA MAGIA. NO PUEDE ARREBATÁRMELA. NO PUEDE INVENTAR LA SUYA PROPIA. NO PUEDE HACER ESTO. NO PUEDE NO PUEDE NO PUEDE",
+   "lomo": "res://assets/libros/lomo1.png"
+  }
+ ],
+ "escuelas": {
+  "alquimista": {
+   "nombre": "Alquimista",
+   "atril": "res://assets/libros/atril_alquimista.png",
+   "estante": "res://assets/libros/estante_alquimista.png",
+   "bono": "oro",
+   "valor": 0.04
+  },
+  "general": {
+   "nombre": "Biblioteca general",
+   "atril": "res://assets/libros/atril_general.png",
+   "estante": "res://assets/libros/estante_general.png",
+   "bono": "experiencia",
+   "valor": 0.04
+  },
+  "mago": {
+   "nombre": "Mago",
+   "atril": "res://assets/libros/atril_mago.png",
+   "estante": "res://assets/libros/estante_mago.png",
+   "bono": "vida_pct",
+   "valor": 0.04
+  },
+  "hechicero": {
+   "nombre": "Hechicero",
+   "atril": "res://assets/libros/atril_hechicero.png",
+   "estante": "res://assets/libros/estante_hechicero.png",
+   "bono": "experiencia",
+   "valor": 0.04
+  },
+  "brujo": {
+   "nombre": "Brujo",
+   "atril": "res://assets/libros/atril_brujo.png",
+   "estante": "res://assets/libros/estante_brujo.png",
+   "bono": "oro",
+   "valor": 0.04
+  },
+  "diarios": {
+   "nombre": "Diarios y cartas",
+   "atril": "res://assets/libros/atril_general.png",
+   "estante": "res://assets/libros/estante_general.png",
+   "bono": "vida_pct",
+   "valor": 0.03
+  },
+  "se_busca": {
+   "nombre": "Carteles de «Se busca»",
+   "atril": "",
+   "estante": "res://assets/libros/cartel.png",
+   "bono": "oro",
+   "valor": 0.03
+  }
+ },
+ "region_escuelas": {
+  "imperium": [
+   "mago",
+   "general"
+  ],
+  "fell": [
+   "brujo",
+   "alquimista"
+  ],
+  "wastes": [
+   "hechicero",
+   "general"
+  ],
+  "barrenSea": [
+   "alquimista",
+   "hechicero"
+  ]
+ },
+ "volumen_region": {
+  "imperium": "book-general-01",
+  "fell": "book-general-02",
+  "wastes": "book-general-03",
+  "barrenSea": "book-general-04"
+ },
+ "se_busca": {
+  "isa": "WantedIsa",
+  "orion": "WantedOrion",
+  "kolanna": "WantedKolanna",
+  "talia": "WantedTalia",
+  "hilda": "WantedHilda"
+ },
+ "carteles": {
+  "WantedIsa": "res://assets/libros/se_busca_isa.png",
+  "WantedOrion": "res://assets/libros/se_busca_orion.png",
+  "WantedKolanna": "res://assets/libros/se_busca_kolanna.png",
+  "WantedTalia": "res://assets/libros/se_busca_talia.png",
+  "WantedHilda": "res://assets/libros/se_busca_hilda.png"
+ },
+ "mapa": {
+  "atriles": 2,
+  "desde_seg": 60,
+  "hasta_seg": 1500,
+  "dist": 600,
+  "radio": 70
+ },
+ "arcana_leer": 20,
+ "nombre": "Biblioteca",
+ "desc": "Los libros que encuentras en los atriles del mapa y los carteles de «Se busca» de los Jinetes. Leer cada uno da arcana; completar una escuela da un bono permanente."
+}

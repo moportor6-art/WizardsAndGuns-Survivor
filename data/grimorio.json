@@ -1,0 +1,713 @@
+{
+ "_nota": "0.22.1: el Grimorio (tools/grimorio_22.py)",
+ "nombre": "Grimorio",
+ "desc": "La enciclopedia de la Rotura. Cada página da un bono permanente cuanto más la completas.",
+ "orden": [
+  "enemigos",
+  "caos",
+  "jefes",
+  "aliados",
+  "edificios",
+  "libros"
+ ],
+ "paginas": {
+  "enemigos": {
+   "nombre": "Enemigos",
+   "bono": "experiencia",
+   "entradas": [
+    {
+     "id": "anarquista",
+     "nombre": "Anarquista del Páramo",
+     "icono": "res://assets/grimorio/anarquista.png",
+     "cond": "escan:enemigo:anarquista"
+    },
+    {
+     "id": "aojato",
+     "nombre": "Aojato",
+     "icono": "res://assets/grimorio/jynx.png",
+     "cond": "escan:enemigo:aojato"
+    },
+    {
+     "id": "automata",
+     "nombre": "Autómata de guerra",
+     "icono": "res://assets/grimorio/automata.png",
+     "cond": "escan:enemigo:automata"
+    },
+    {
+     "id": "automata_averiada",
+     "nombre": "Autómata de guerra averiada",
+     "icono": "res://assets/grimorio/automata_averiada.png",
+     "cond": "escan:enemigo:automata_averiada"
+    },
+    {
+     "id": "culto_acero",
+     "nombre": "Pistoleros del culto del Acero",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan_prefijo:enemigo:pistolero_acero|enemigo:bombardero_acero"
+    },
+    {
+     "id": "culto_cobalto",
+     "nombre": "Pistoleros del culto del Cobalto",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan_prefijo:enemigo:pistolero_cobalto|enemigo:bombardero_cobalto"
+    },
+    {
+     "id": "culto_hierro",
+     "nombre": "Pistoleros del culto del Hierro",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan_prefijo:enemigo:pistolero_hierro|enemigo:bombardero_hierro"
+    },
+    {
+     "id": "culto_plomo",
+     "nombre": "Pistoleros del culto del Plomo",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan_prefijo:enemigo:pistolero_plomo|enemigo:bombardero_plomo"
+    },
+    {
+     "id": "cabricornio",
+     "nombre": "Cabricornio",
+     "icono": "res://assets/grimorio/billycorn.png",
+     "cond": "escan:enemigo:cabricornio"
+    },
+    {
+     "id": "cachorro",
+     "nombre": "Cachorro de vulf",
+     "icono": "res://assets/grimorio/cachorro.png",
+     "cond": "escan:enemigo:cachorro"
+    },
+    {
+     "id": "cachorro_colmillo",
+     "nombre": "Cachorro de Colmillolargo",
+     "icono": "res://assets/grimorio/cachorro_colmillo.png",
+     "cond": "escan:enemigo:cachorro_colmillo"
+    },
+    {
+     "id": "canon_pirata",
+     "nombre": "Cañón pirata",
+     "icono": "res://assets/grimorio/canon_pirata.png",
+     "cond": "escan:enemigo:canon_pirata"
+    },
+    {
+     "id": "cazamagos",
+     "nombre": "Cazamagos",
+     "icono": "res://assets/grimorio/cazamagos.png",
+     "cond": "escan:enemigo:cazamagos"
+    },
+    {
+     "id": "cazamagos_elite",
+     "nombre": "Cazamagos de élite",
+     "icono": "res://assets/grimorio/cazamagos_elite.png",
+     "cond": "escan:enemigo:cazamagos_elite"
+    },
+    {
+     "id": "colmillolargo",
+     "nombre": "Colmillolargo",
+     "icono": "res://assets/grimorio/colmillolargo.png",
+     "cond": "escan:enemigo:colmillolargo"
+    },
+    {
+     "id": "colmillolargo_viejo",
+     "nombre": "Colmillolargo",
+     "icono": "res://assets/grimorio/colmillolargo_viejo.png",
+     "cond": "escan:enemigo:colmillolargo_viejo"
+    },
+    {
+     "id": "constructora",
+     "nombre": "Mecana constructora",
+     "icono": "res://assets/grimorio/constructo.png",
+     "cond": "escan:enemigo:constructora"
+    },
+    {
+     "id": "constructora_archimaga",
+     "nombre": "Constructora de la archimaga",
+     "icono": "res://assets/grimorio/constructo.png",
+     "cond": "escan:enemigo:constructora_archimaga"
+    },
+    {
+     "id": "cria_cabricornio",
+     "nombre": "Cría de cabricornio",
+     "icono": "res://assets/grimorio/billycorn_kid.png",
+     "cond": "escan:enemigo:cria_cabricornio"
+    },
+    {
+     "id": "ermitano",
+     "nombre": "Cangrejo ermitaño",
+     "icono": "res://assets/grimorio/ermitano.png",
+     "cond": "escan:enemigo:ermitano"
+    },
+    {
+     "id": "explorador",
+     "nombre": "Explorador bárbaro",
+     "icono": "res://assets/grimorio/explorador.png",
+     "cond": "escan:enemigo:explorador"
+    },
+    {
+     "id": "general_magna",
+     "nombre": "General Magna",
+     "icono": "res://assets/grimorio/general_magna.png",
+     "cond": "escan:enemigo:general_magna"
+    },
+    {
+     "id": "granadero_barbaro",
+     "nombre": "Granadero bárbaro",
+     "icono": "res://assets/grimorio/granadero_barbaro.png",
+     "cond": "escan:enemigo:granadero_barbaro"
+    },
+    {
+     "id": "granadero_paramo",
+     "nombre": "Granadero del Páramo",
+     "icono": "res://assets/grimorio/granadero_paramo.png",
+     "cond": "escan:enemigo:granadero_paramo"
+    },
+    {
+     "id": "guardia_rey",
+     "nombre": "Guardia del rey",
+     "icono": "res://assets/grimorio/guardia_rey.png",
+     "cond": "escan:enemigo:guardia_rey"
+    },
+    {
+     "id": "jeremy",
+     "nombre": "Jeremy Edward",
+     "icono": "res://assets/grimorio/jeremy.png",
+     "cond": "escan:enemigo:jeremy"
+    },
+    {
+     "id": "mama_phibb",
+     "nombre": "Mamá phibb",
+     "icono": "res://assets/grimorio/phibb_mama.png",
+     "cond": "escan:enemigo:mama_phibb"
+    },
+    {
+     "id": "mecaguardian",
+     "nombre": "Mecaguardián",
+     "icono": "res://assets/grimorio/mechlander.png",
+     "cond": "escan:enemigo:mecaguardian"
+    },
+    {
+     "id": "mecaguardian_endeble",
+     "nombre": "Mecaguardián endeble",
+     "icono": "res://assets/grimorio/mechlander.png",
+     "cond": "escan:enemigo:mecaguardian_endeble"
+    },
+    {
+     "id": "mecana",
+     "nombre": "Pequeña mecana",
+     "icono": "res://assets/grimorio/mechana.png",
+     "cond": "escan:enemigo:mecana"
+    },
+    {
+     "id": "mecana_base",
+     "nombre": "Mecana",
+     "icono": "res://assets/grimorio/mechana.png",
+     "cond": "escan:enemigo:mecana_base"
+    },
+    {
+     "id": "mecana_corrupta",
+     "nombre": "Mecana corrupta",
+     "icono": "res://assets/grimorio/mecana_corrupta.png",
+     "cond": "escan:enemigo:mecana_corrupta"
+    },
+    {
+     "id": "miliciano",
+     "nombre": "Miliciano del Páramo",
+     "icono": "res://assets/grimorio/miliciano.png",
+     "cond": "escan:enemigo:miliciano"
+    },
+    {
+     "id": "molybdos",
+     "nombre": "Molybdos el Demente",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan:enemigo:molybdos"
+    },
+    {
+     "id": "obsidiana",
+     "nombre": "Cangrejo de obsidiana",
+     "icono": "res://assets/grimorio/obsidiana.png",
+     "cond": "escan:enemigo:obsidiana"
+    },
+    {
+     "id": "patibulo",
+     "nombre": "Crustáceo del patíbulo",
+     "icono": "res://assets/grimorio/patibulo.png",
+     "cond": "escan:enemigo:patibulo"
+    },
+    {
+     "id": "percebe",
+     "nombre": "Percebe saqueador",
+     "icono": "res://assets/grimorio/percebe.png",
+     "cond": "escan:enemigo:percebe"
+    },
+    {
+     "id": "phibb",
+     "nombre": "Phibb",
+     "icono": "res://assets/grimorio/phibb.png",
+     "cond": "escan:enemigo:phibb"
+    },
+    {
+     "id": "primo",
+     "nombre": "Primo del Páramo",
+     "icono": "res://assets/grimorio/primo.png",
+     "cond": "escan:enemigo:primo"
+    },
+    {
+     "id": "rape",
+     "nombre": "Rape",
+     "icono": "res://assets/grimorio/rape.png",
+     "cond": "escan:enemigo:rape"
+    },
+    {
+     "id": "rape_joven",
+     "nombre": "Rape joven",
+     "icono": "res://assets/grimorio/rape_joven.png",
+     "cond": "escan:enemigo:rape_joven"
+    },
+    {
+     "id": "reina_rape",
+     "nombre": "Reina rape",
+     "icono": "res://assets/grimorio/reina_rape.png",
+     "cond": "escan:enemigo:reina_rape"
+    },
+    {
+     "id": "rey_pirata",
+     "nombre": "Rey pirata",
+     "icono": "res://assets/grimorio/rey_pirata.png",
+     "cond": "escan:enemigo:rey_pirata"
+    },
+    {
+     "id": "rrana",
+     "nombre": "Rrrana",
+     "icono": "res://assets/grimorio/rrana.png",
+     "cond": "escan:enemigo:rrana"
+    },
+    {
+     "id": "rrana_putrefacta",
+     "nombre": "Rrrana putrefacta",
+     "icono": "res://assets/grimorio/rrana_putrefacta.png",
+     "cond": "escan:enemigo:rrana_putrefacta"
+    },
+    {
+     "id": "saqueador",
+     "nombre": "Saqueador",
+     "icono": "res://assets/grimorio/carronero.png",
+     "cond": "escan:enemigo:saqueador"
+    },
+    {
+     "id": "saqueador_nieve",
+     "nombre": "Saqueador de la nieve",
+     "icono": "res://assets/grimorio/saqueador_nieve.png",
+     "cond": "escan:enemigo:saqueador_nieve"
+    },
+    {
+     "id": "saqueador_pantano",
+     "nombre": "Saqueador del pantano",
+     "icono": "res://assets/grimorio/saqueador_pantano.png",
+     "cond": "escan:enemigo:saqueador_pantano"
+    },
+    {
+     "id": "tio",
+     "nombre": "Tío del Páramo",
+     "icono": "res://assets/grimorio/tio.png",
+     "cond": "escan:enemigo:tio"
+    },
+    {
+     "id": "torreta",
+     "nombre": "Mecana",
+     "icono": "res://assets/grimorio/torreta.png",
+     "cond": "escan:enemigo:torreta"
+    },
+    {
+     "id": "violinista",
+     "nombre": "Cangrejo violinista",
+     "icono": "res://assets/grimorio/violinista.png",
+     "cond": "escan:enemigo:violinista"
+    },
+    {
+     "id": "vulf",
+     "nombre": "Vulf",
+     "icono": "res://assets/grimorio/vulf.png",
+     "cond": "escan:enemigo:vulf"
+    },
+    {
+     "id": "vulf_real",
+     "nombre": "Vulf real",
+     "icono": "res://assets/grimorio/vulf_real.png",
+     "cond": "escan:enemigo:vulf_real"
+    },
+    {
+     "id": "vulf_viejo",
+     "nombre": "Vulf",
+     "icono": "res://assets/grimorio/vulf_viejo.png",
+     "cond": "escan:enemigo:vulf_viejo"
+    },
+    {
+     "id": "zyra",
+     "nombre": "Zyra",
+     "icono": "res://assets/grimorio/zyra.png",
+     "cond": "escan:enemigo:zyra"
+    }
+   ],
+   "como": "Escanéalos en la partida."
+  },
+  "caos": {
+   "nombre": "El Caos",
+   "bono": "vida_pct",
+   "entradas": [
+    {
+     "id": "acaro",
+     "nombre": "Ácaro del caos",
+     "icono": "res://assets/grimorio/acaro.png",
+     "cond": "escan:enemigo:acaro"
+    },
+    {
+     "id": "devorador",
+     "nombre": "Devorador del caos",
+     "icono": "res://assets/grimorio/devorador.png",
+     "cond": "escan:enemigo:devorador"
+    },
+    {
+     "id": "emisario",
+     "nombre": "Emisario del caos",
+     "icono": "res://assets/grimorio/emisario.png",
+     "cond": "escan:enemigo:emisario"
+    },
+    {
+     "id": "grieta_emboscada",
+     "nombre": "Grieta de emboscada",
+     "icono": "res://assets/grimorio/grieta_emboscada.png",
+     "cond": "escan:enemigo:grieta_emboscada"
+    },
+    {
+     "id": "heraldo_caos",
+     "nombre": "Heraldo del caos",
+     "icono": "res://assets/grimorio/emisario.png",
+     "cond": "vencido:manowar"
+    },
+    {
+     "id": "ojo_caos",
+     "nombre": "Ojo del caos",
+     "icono": "res://assets/grimorio/ojo_caos.png",
+     "cond": "escan:enemigo:ojo_caos"
+    },
+    {
+     "id": "testigo",
+     "nombre": "Testigo del caos",
+     "icono": "res://assets/grimorio/testigo.png",
+     "cond": "escan:enemigo:testigo"
+    },
+    {
+     "id": "grieta_evento",
+     "nombre": "Grieta de evento",
+     "icono": "res://assets/grimorio/grieta_evento.png",
+     "cond": "vencido_alguno:lanudo,liche,reina_evento,mecaguardian_evento"
+    }
+   ],
+   "como": "Escanea a las criaturas del Caos y vence a sus heraldos."
+  },
+  "jefes": {
+   "nombre": "Jefes",
+   "bono": "oro",
+   "entradas": [
+    {
+     "id": "isa",
+     "nombre": "Isa Gladwell",
+     "icono": "res://assets/grimorio/mechantress.png",
+     "cond": "vencido:isa"
+    },
+    {
+     "id": "orion",
+     "nombre": "Orión",
+     "icono": "res://assets/grimorio/orion.png",
+     "cond": "vencido:orion"
+    },
+    {
+     "id": "kolanna",
+     "nombre": "Kolanna",
+     "icono": "res://assets/grimorio/kolanna.png",
+     "cond": "vencido:kolanna"
+    },
+    {
+     "id": "talia",
+     "nombre": "Talia la Visionaria",
+     "icono": "res://assets/grimorio/talia.png",
+     "cond": "vencido:talia"
+    },
+    {
+     "id": "manowar",
+     "nombre": "El Heraldo del caos",
+     "icono": "res://assets/grimorio/manowar.png",
+     "cond": "vencido:manowar"
+    },
+    {
+     "id": "heraldo",
+     "nombre": "El Heraldo del caos",
+     "icono": "res://assets/grimorio/manowar.png",
+     "cond": "vencido:heraldo"
+    },
+    {
+     "id": "dios",
+     "nombre": "Caos",
+     "icono": "res://assets/grimorio/criptojefe.png",
+     "cond": "vencido:dios"
+    },
+    {
+     "id": "lanudo",
+     "nombre": "Lanudo",
+     "icono": "res://assets/grimorio/papa_colgajo.png",
+     "cond": "vencido:lanudo"
+    },
+    {
+     "id": "liche",
+     "nombre": "Liche",
+     "icono": "res://assets/grimorio/liche.png",
+     "cond": "vencido:liche"
+    },
+    {
+     "id": "reina_evento",
+     "nombre": "Reina rape",
+     "icono": "res://assets/grimorio/reina_rape.png",
+     "cond": "vencido:reina_evento"
+    },
+    {
+     "id": "mecaguardian_evento",
+     "nombre": "Mecaguardián",
+     "icono": "res://assets/grimorio/mechlander.png",
+     "cond": "vencido:mecaguardian_evento"
+    },
+    {
+     "id": "mini_cazamagos",
+     "nombre": "Cazamagos",
+     "icono": "res://assets/grimorio/cazamagos.png",
+     "cond": "escan:enemigo:cazamagos"
+    },
+    {
+     "id": "mini_constructora",
+     "nombre": "Constructo oscuro",
+     "icono": "res://assets/grimorio/constructo.png",
+     "cond": "escan:enemigo:constructora"
+    },
+    {
+     "id": "mini_rrana",
+     "nombre": "Rrrana",
+     "icono": "res://assets/grimorio/rrana.png",
+     "cond": "escan:enemigo:rrana"
+    },
+    {
+     "id": "mini_mama_phibb",
+     "nombre": "Phibb el grande",
+     "icono": "res://assets/grimorio/phibb_mama.png",
+     "cond": "escan:enemigo:mama_phibb"
+    },
+    {
+     "id": "mini_colmillolargo_viejo",
+     "nombre": "Colmillolargo",
+     "icono": "res://assets/grimorio/colmillolargo_viejo.png",
+     "cond": "escan:enemigo:colmillolargo_viejo"
+    },
+    {
+     "id": "mini_pistolero_cobalto_shotgun",
+     "nombre": "Gunslinger del Cobalto",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan:enemigo:pistolero_cobalto_shotgun"
+    },
+    {
+     "id": "mini_patibulo",
+     "nombre": "Gallows, crustáceo del patíbulo",
+     "icono": "res://assets/grimorio/patibulo.png",
+     "cond": "escan:enemigo:patibulo"
+    },
+    {
+     "id": "mini_pistolero_acero_rifle",
+     "nombre": "Gunslinger del Acero",
+     "icono": "res://assets/grimorio/pistolero.png",
+     "cond": "escan:enemigo:pistolero_acero_rifle"
+    }
+   ],
+   "como": "Vence a los jefes y escanea a los minijefes."
+  },
+  "aliados": {
+   "nombre": "Aliados",
+   "bono": "vida_pct",
+   "entradas": [
+    {
+     "id": "hilda",
+     "nombre": "Hilda",
+     "icono": "res://assets/historia/hilda.png",
+     "cond": "aliado:hilda"
+    },
+    {
+     "id": "criptomante",
+     "nombre": "Criptomante",
+     "icono": "res://assets/historia/criptomante.png",
+     "cond": "aliado:criptomante"
+    },
+    {
+     "id": "armero",
+     "nombre": "Joven Joshua",
+     "icono": "res://assets/historia/armero.png",
+     "cond": "aliado:armero"
+    },
+    {
+     "id": "bardo",
+     "nombre": "El Último bardo",
+     "icono": "res://assets/historia/bardo.png",
+     "cond": "aliado:bardo"
+    },
+    {
+     "id": "barnaby",
+     "nombre": "Barnaby",
+     "icono": "res://assets/historia/barnaby.png",
+     "cond": "aliado:barnaby"
+    },
+    {
+     "id": "faunaby",
+     "nombre": "Faunaby",
+     "icono": "res://assets/historia/faunaby.png",
+     "cond": "aliado:faunaby"
+    },
+    {
+     "id": "darnaby",
+     "nombre": "Darnaby",
+     "icono": "res://assets/historia/darnaby.png",
+     "cond": "aliado:darnaby"
+    },
+    {
+     "id": "marnaby",
+     "nombre": "Marnaby",
+     "icono": "res://assets/historia/marnaby.png",
+     "cond": "aliado:marnaby"
+    },
+    {
+     "id": "abuela",
+     "nombre": "La Abuela del Páramo",
+     "icono": "res://assets/historia/abuela.png",
+     "cond": "aliado:abuela"
+    },
+    {
+     "id": "bartender",
+     "nombre": "Viejo Joshua",
+     "icono": "res://assets/historia/bartender.png",
+     "cond": "aliado:bartender"
+    },
+    {
+     "id": "barbaro",
+     "nombre": "Viejo bárbaro",
+     "icono": "res://assets/historia/barbaro.png",
+     "cond": "aliado:barbaro"
+    },
+    {
+     "id": "mago_ambar",
+     "nombre": "El mago en ámbar",
+     "icono": "res://assets/historia/mago_ambar.png",
+     "cond": "aliado:mago_ambar"
+    },
+    {
+     "id": "voidskimmer",
+     "nombre": "El Batel del Vacío",
+     "icono": "res://assets/historia/voidskimmer.png",
+     "cond": "aliado:voidskimmer"
+    },
+    {
+     "id": "isa",
+     "nombre": "Isa Gladwell",
+     "icono": "res://assets/historia/isa.png",
+     "cond": "aliado:isa"
+    },
+    {
+     "id": "orion",
+     "nombre": "Orión",
+     "icono": "res://assets/historia/orion.png",
+     "cond": "aliado:orion"
+    },
+    {
+     "id": "kolanna",
+     "nombre": "Kolanna",
+     "icono": "res://assets/historia/kolanna.png",
+     "cond": "aliado:kolanna"
+    },
+    {
+     "id": "talia",
+     "nombre": "Talia",
+     "icono": "res://assets/historia/talia.png",
+     "cond": "aliado:talia"
+    }
+   ],
+   "como": "Habla con los NPC, encanta a los Jinetes y repara el Batel."
+  },
+  "edificios": {
+   "nombre": "Edificios",
+   "bono": "oro",
+   "entradas": [
+    {
+     "id": "biblioteca",
+     "nombre": "Biblioteca",
+     "icono": "res://assets/torre/general-bookshelf.png",
+     "cond": "edificio:biblioteca"
+    },
+    {
+     "id": "armeria",
+     "nombre": "Armería",
+     "icono": "res://assets/torre/workbench.png",
+     "cond": "edificio:armeria"
+    },
+    {
+     "id": "jardin",
+     "nombre": "Jardín",
+     "icono": "res://assets/torre/planter_box.png",
+     "cond": "edificio:jardin"
+    },
+    {
+     "id": "horno",
+     "nombre": "Horno",
+     "icono": "res://assets/torre/furnace.png",
+     "cond": "edificio:horno"
+    },
+    {
+     "id": "altar",
+     "nombre": "Altar de resurrección",
+     "icono": "res://assets/torre/resurrection-altar.png",
+     "cond": "edificio:altar"
+    },
+    {
+     "id": "almacen",
+     "nombre": "Almacén",
+     "icono": "res://assets/torre/storagechest-iron.png",
+     "cond": "edificio:almacen"
+    },
+    {
+     "id": "sastreria",
+     "nombre": "Sastrería",
+     "icono": "res://assets/torre/sewingmachine.png",
+     "cond": "edificio:sastreria"
+    },
+    {
+     "id": "laboratorio",
+     "nombre": "Laboratorio",
+     "icono": "res://assets/torre/research-magus-life.png",
+     "cond": "edificio:laboratorio"
+    },
+    {
+     "id": "observatorio",
+     "nombre": "Observatorio",
+     "icono": "res://assets/torre/research-mechana.png",
+     "cond": "edificio:observatorio"
+    }
+   ],
+   "como": "Construye las salas de la Torre."
+  },
+  "libros": {
+   "nombre": "Libros",
+   "bono": "experiencia",
+   "entradas": [],
+   "como": "Lee los libros de la Biblioteca.",
+   "de_libros": true
+  }
+ },
+ "tramos": [
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "bono_tramo": 0.01,
+ "icono": "res://assets/libros/libro.png"
+}

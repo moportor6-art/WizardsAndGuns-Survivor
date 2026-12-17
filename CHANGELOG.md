@@ -1,5 +1,33 @@
 # Cambios
 
+## 0.22.1 — Grimorio
+**Llega como capa junto a la 0.22** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **El Grimorio**, la enciclopedia de la Rotura (estación nueva de la Torre), con 6 páginas:
+  - **Enemigos** (55; los pistoleros de cada culto van juntos): se descubren al escanearlos;
+  - **El Caos** (8): escanear sus criaturas, vencer al Heraldo y a los jefes de evento;
+  - **Jefes** (19, con los minijefes): vencerlos (y escanear a los minijefes);
+  - **Aliados** (17): hablar con los NPC, encantar a los Jinetes, las piezas del Batel;
+  - **Edificios** (9): construir las salas de la Torre;
+  - **Libros**: los leídos en la Biblioteca.
+- Cada entrada lleva su dibujo (primer cuadro del esqueleto o retrato del cliente). Las que no conoces salen en silueta con «???».
+- **Porcentaje por página y total**. Cada página da **+1 % de su bono** al llegar al 25, 50, 75 y 100 %: experiencia (enemigos y libros), oro (jefes y edificios) y vida máxima (Caos y aliados). Se suma a los bonos de la Torre.
+- Nueva prueba `_test/libros.gd` (libros y Grimorio).
+
+## 0.22 — Libros
+- **Los libros del original**: 49 con texto real del cliente.
+  - El cliente tiene 58 huecos, pero los demás están vacíos o son de relleno («Cuerpo cuerpo», «nulo»).
+  - Por escuela: alquimista, biblioteca general (la Guía Gladwell y sus 4 volúmenes, los diarios de Hilda...), mago, hechicero y brujo.
+  - También diarios y cartas (Marcus el Magnífico, Flora, Orión, el archimago Xavier, Alchemi, el Criptomante, el Diario del Caos) y los 5 carteles de «Se busca».
+- **Atriles en el mapa** con los sprites del cliente (libro de la creación, de la destrucción, de la transformación, de la corrupción y pila de libros):
+  - dos por partida, de las escuelas de la región;
+  - con flecha en el borde de la pantalla;
+  - al acercarte te llevas el libro (el atril general te da el volumen de esa región).
+- **Carteles de «Se busca»**: al vencer o encantar a un Jinete, su cartel; con los cuatro, el de Hilda.
+- **Biblioteca** (estación nueva de la Torre): libros por escuela, leídos y por encontrar.
+- **Lector**: el texto sobre el pergamino del diario del original; los carteles, sobre el cartel con el dibujo del Jinete. Flechas para pasar de libro y cabe en vertical y en horizontal.
+- **Premios**: cada libro da 20 de arcana la primera vez que lo lees. Cada escuela completa da un bono permanente (+3 o +4 % de oro, experiencia o vida máxima).
+
 ## 0.20 — NPC e historia I
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

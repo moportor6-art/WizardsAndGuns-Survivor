@@ -513,6 +513,8 @@ static func al_morir(p: Node2D, e) -> void:
 		"dios":
 			lineas.append(str(D().get("fin_dios", "")))
 		"isa", "orion", "kolanna", "talia":
+			for tt in load("res://scripts/core/libros.gd").cartel_jinete(k):   # 0.22: cartel de «Se busca»
+				lineas.append("Libro: " + str(tt))
 			var faltan: Array = []
 			for j in D().get("jinetes", []):
 				if int(vencidos().get(j, 0)) <= 0:

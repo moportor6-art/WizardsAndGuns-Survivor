@@ -254,7 +254,12 @@ static func aplicar_inicio(p: Node2D) -> void:
 
 static func bonos_partida() -> Dictionary:
 	var deco := float(D().get("deco_bono", 0.005)) * deco_puestas()
-	return {"vida_pct": bono_edificio("vida"), "experiencia": bono_edificio("experiencia") + deco, "oro": bono_edificio("oro") + deco}
+	var r := {"vida_pct": bono_edificio("vida"), "experiencia": bono_edificio("experiencia") + deco, "oro": bono_edificio("oro") + deco}
+	# 0.22 / 0.22.1: escuelas de libros completas y páginas del Grimorio
+	for extra in [load("res://scripts/core/libros.gd").bonos(), load("res://scripts/core/grimorio.gd").bonos()]:
+		for k in extra:
+			r[k] = float(r.get(k, 0.0)) + float(extra[k])
+	return r
 
 # ---------------------------------------------------------------- botín de la partida
 static func _recurso_de(id_enemigo: String) -> String:

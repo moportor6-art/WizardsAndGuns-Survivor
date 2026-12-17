@@ -89,6 +89,8 @@ const Historia := preload("res://scripts/core/historia.gd")   # 0.20: NPC, histo
 const NpcMapa := preload("res://scripts/juego/npc_mapa.gd")
 const Dialogo := preload("res://scripts/ui/dialogo.gd")
 var npc_mapa = null
+const LibrosMapa := preload("res://scripts/juego/libros_mapa.gd")   # 0.22
+var libros_mapa = null
 var final_historia := ""   # 0.20: "bueno" o "malo" al vencer al Dios exiliado
 var jefe_final_id := ""
 var _recomp_t := 0.0
@@ -140,6 +142,7 @@ func _ready() -> void:
 	mapa.cargar_todo_cerca()
 	ev_mapa = EventosMapa.new(self)
 	npc_mapa = NpcMapa.new(self)   # 0.20
+	libros_mapa = LibrosMapa.new(self)   # 0.22: atriles con libros
 	camara = Camera2D.new()
 	camara.zoom = Vector2.ONE * 0.85
 	camara.position_smoothing_enabled = true
@@ -234,6 +237,7 @@ func _process(dt: float) -> void:
 	_gemas(dt)
 	obj.paso(dt)
 	npc_mapa.paso(dt)   # 0.20
+	libros_mapa.paso(dt)   # 0.22
 	_efimeros(dt)
 	capa.queue_redraw()
 	if not jugador.vivo and not terminada:
@@ -961,6 +965,7 @@ func _dibujar() -> void:
 			c.draw_circle(z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
 	obj.dibujar(c)
 	npc_mapa.dibujar(c)   # 0.20
+	libros_mapa.dibujar(c)   # 0.22
 	# 0.8: aura de las élites con el color de su modificador
 	for e in enemigos:
 		if e.vivo and not e.mods.is_empty() and vis.has_point(e.position):

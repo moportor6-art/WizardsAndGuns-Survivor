@@ -95,5 +95,46 @@ func _initialize() -> void:
 	p.hud._process(0.016)
 	_ok(not p.hud._auto.visible, "botón AUTO oculto desde Mod Plus")
 	O.v["boton_auto"] = true
+	# 1.0.2: estilo adaptativo y botón ADAPT
+	O.v["auto_estilo"] = "invocaciones"
+	O.v["auto_adaptativo"] = false
+	O.v["auto_mejoras"] = false
+	p.hud.alternar_adaptativo()
+	_ok(Auto.adaptativo() and Auto.mejoras_activas(), "ADAPT prende adaptativo y mejoras")
+	p.hud._process(0.016)
+	_ok(p.hud._adapt.visible and p.hud._adapt.text == "ADAPT ✓", "botón ADAPT marcado")
+	for e in p.enemigos:
+		e.vivo = false
+	p.enemigos.clear()
+	p._rehacer_grid()
+	j.vida = j.vida_max
+	_ok(Auto.estilo_actual(p) == "invocaciones", "adaptativo tranquilo: el estilo elegido (%s)" % Auto.estilo_actual(p))
+	j.vida = j.vida_max * 0.3
+	_ok(Auto.estilo_actual(p) == "defensa", "adaptativo con poca vida: defensa")
+	j.vida = j.vida_max
+	for k in 18:
+		p.aparecer(D.enemigos.keys()[0], j.position + Vector2(80, 0).rotated(k * 0.35))
+	p._rehacer_grid()
+	_ok(Auto.estilo_actual(p) == "elementos", "adaptativo rodeado: elementos (%s)" % Auto.estilo_actual(p))
+	p.hud.alternar_adaptativo()
+	_ok(not Auto.adaptativo(), "ADAPT apaga")
+	_ok(Auto.estilo_actual(p) == "invocaciones", "apagado: vuelve al estilo elegido")
+	# 1.0.2: tienda sola
+	O.v["auto_tienda"] = true
+	p.oro = 5000
+	p.obj.llegar_armero()
+	var stock: Array = p.obj.armero.stock
+	var c: Array = Auto.comprar_tienda(p)
+	print("tienda sola: ", c, " oro ", p.oro)
+	_ok(not c.is_empty() and p.oro < 5000, "tienda sola compra algo")
+	var c2: Array = Auto.comprar_tienda(p)
+	_ok(c2.size() < stock.size(), "no compra dos veces lo vendido")
+	p.en_pausa = false
+	p.obj.armero.fuera = true
+	p.obj.armero.pos = j.position
+	p.obj.paso(0.016)
+	_ok(p.hud._tienda == null and not p.en_pausa, "tienda sola no abre la pantalla ni pausa")
+	O.v["auto_tienda"] = false
+	O.v["auto_adaptativo"] = false
 	print("AUTO OK" if fallos == 0 else "AUTO FALLOS=%d" % fallos)
 	quit()

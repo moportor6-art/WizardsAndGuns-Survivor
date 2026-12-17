@@ -3,6 +3,7 @@ extends RefCounted
 ## que monta su puesto unos minutos y abre la tienda al tocarlo. Las reglas y los números van en balance.json → objetos.
 
 const TIPOS_COFRE := {"madera": "storagechest-wood", "hierro": "storagechest-iron", "piedra": "storagechest-stone"}
+const Auto := preload("res://scripts/juego/auto.gd")   # 1.0.2: tienda sola
 
 var p: Node2D
 var cofres: Array = []          # {"pos": Vector2, "tipo": "madera"}
@@ -48,7 +49,11 @@ func paso(dt: float) -> void:
 			armero.fuera = true
 		elif d < float(cfg("radio_abrir", 60.0)) + 20.0 and armero.fuera and not p.en_pausa:
 			armero.fuera = false
-			p.hud.abrir_tienda()
+			if Auto.tienda_activa():   # 1.0.2: tienda sola, sin parar la partida
+				var c: Array = Auto.comprar_tienda(p)
+				p.hud.aviso("Tienda: " + (", ".join(c) if not c.is_empty() else "nada que te convenga"))
+			else:
+				p.hud.abrir_tienda()
 		if float(armero.t) <= 0.0:
 			armero = {}
 			p.hud.aviso("El Armero recoge su forja")

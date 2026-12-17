@@ -7,7 +7,8 @@ const EditorHud := preload("res://scripts/ui/editor_hud.gd")
 const EditorTambor := preload("res://scripts/ui/editor_tambor.gd")
 const Piezas := preload("res://scripts/ui/hud_piezas.gd")      # 0.7: HUD con el arte original
 const Estilo := preload("res://scripts/ui/estilo.gd")
-const Tienda := preload("res://scripts/ui/tienda.gd")           # 0.6: tienda del Armero
+const Tienda := preload("res://scripts/ui/tienda.gd")
+const AutoMod := preload("res://scripts/juego/auto.gd")   # 1.0.2: botón ADAPT           # 0.6: tienda del Armero
 
 var partida: Node2D
 var raiz: Control
@@ -32,6 +33,9 @@ var _lb_fps: Label
 var _esquiva: Control       # 0.11
 var _arma: Control
 var _auto: Button          # 0.12
+var _adapt: Button         # 1.0.2: estilo adaptativo (prender y apagar en plena pelea)
+var _adapt_t := 0.0
+var _adapt_ult := ""
 var _panel_auto: Control
 var _caos: Control         # 0.17
 
@@ -45,14 +49,14 @@ var _joy_origen := Vector2.ZERO
 const ARCHIVO_HUD := "user://hud.json"
 const NOMBRES := {"vida": "Vida (corazón)", "nivel": "Nivel y experiencia", "vida_texto": "Vida en texto", "reloj": "Reloj", "cronometro": "Cronómetro",
 	"bajas": "Bajas", "oro": "Oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa",
-	"esquiva": "Esquiva", "arma": "Cambio de arma", "auto": "Botón AUTO", "caos": "Reloj del Caos"}
+	"esquiva": "Esquiva", "arma": "Cambio de arma", "auto": "Botón AUTO", "caos": "Reloj del Caos", "adapt": "Botón ADAPT"}
 ## Cada bloque: [x, y, escala] (centro en fracción de pantalla) o, 0.10, pegado a otro: {"padre", "off": [px, px], "esc"}.
 ## Los pegados siguen a su padre (encajan en cualquier pantalla); al arrastrarlos en el editor quedan sueltos.
 const PEGADOS := {"nivel": {"padre": "vida", "off": [240, 18]}, "vida_texto": {"padre": "vida", "off": [242, 92]},
 	"cronometro": {"padre": "reloj", "off": [110, 10]}, "oro": {"padre": "bajas", "off": [150, 0]}}
 const POR_DEFECTO := {
-	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "caos": [0.09, 0.26, 1.0], "joystick": "libre"},
-	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "auto": [0.75, 0.035, 1.0], "caos": [0.18, 0.15, 1.0], "joystick": "libre"},
+	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "caos": [0.09, 0.26, 1.0], "adapt": [0.86, 0.165, 1.0], "joystick": "libre"},
+	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "auto": [0.75, 0.035, 1.0], "caos": [0.18, 0.15, 1.0], "adapt": [0.92, 0.155, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -276,6 +280,15 @@ func _ready() -> void:
 	_auto.focus_mode = Control.FOCUS_NONE
 	_auto.pressed.connect(abrir_auto)
 	_bloque("auto").add_child(_auto)
+	# 1.0.2: botón ADAPT (estilo adaptativo de las mejoras automáticas)
+	_adapt = Button.new()
+	_adapt.add_theme_font_override("font", Estilo.fuente(true))
+	_adapt.add_theme_font_size_override("font_size", 22)
+	_adapt.custom_minimum_size = Vector2(120, 58)
+	_adapt.size = Vector2(120, 58)
+	_adapt.focus_mode = Control.FOCUS_NONE
+	_adapt.pressed.connect(alternar_adaptativo)
+	_bloque("adapt").add_child(_adapt)
 	# 0.9: minimapa
 	var mini := Piezas.Minimapa.new()
 	mini.hud = self
@@ -363,6 +376,18 @@ func _process(dt: float) -> void:
 	_caos.queue_redraw()
 	_auto.visible = bool(Opciones.v.get("boton_auto", true)) or editor != null
 	_auto.text = "AUTO ✓" if bool(Opciones.v.get("auto_mejoras", false)) else "AUTO"
+	_adapt.visible = _auto.visible
+	var on_adapt := AutoMod.adaptativo() and AutoMod.mejoras_activas()
+	_adapt.text = "ADAPT ✓" if on_adapt else "ADAPT"
+	_adapt_t -= dt
+	if on_adapt and _adapt_t <= 0.0 and not partida.en_pausa:
+		_adapt_t = 0.5
+		var e: String = AutoMod.estilo_actual(partida)
+		if _adapt_ult != "" and e != _adapt_ult:
+			aviso("Adaptativo: " + str(AutoMod.NOMBRE_ESTILO[e]).split(" (")[0])
+		_adapt_ult = e
+	elif not on_adapt:
+		_adapt_ult = ""
 	_dibujar_apuntar()
 
 func aviso(t: String) -> void:
@@ -422,7 +447,7 @@ func _zona_apuntar(p: Vector2) -> bool:
 	return p.x > get_viewport().get_visible_rect().size.x * 0.5
 
 func _en_zona(p: Vector2) -> bool:
-	for k in ["pausa", "tambor", "pociones", "esquiva", "arma", "auto"]:
+	for k in ["pausa", "tambor", "pociones", "esquiva", "arma", "auto", "adapt"]:
 		var b: Control = bloques[k]
 		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):
 			return false
@@ -508,6 +533,17 @@ func caos_despierta() -> void:
 	tw.tween_callback(s.queue_free)
 
 # ---------------------------------------------------------------- 0.12: panel AUTO
+## 1.0.2: ADAPT prende o apaga el estilo adaptativo (al prenderlo, también las mejoras automáticas)
+func alternar_adaptativo() -> void:
+	if editor or partida.terminada:
+		return
+	var on := not (AutoMod.adaptativo() and AutoMod.mejoras_activas())
+	Opciones.poner("auto_adaptativo", on)
+	if on:
+		Opciones.poner("auto_mejoras", true)
+	Sonido.efecto("menu_abrir" if on else "menu_cerrar", -6)
+	aviso("Adaptativo " + ("activado: elige según la situación" if on else "desactivado: estilo %s" % str(AutoMod.NOMBRE_ESTILO[AutoMod.estilo()]).split(" (")[0]))
+
 func abrir_auto() -> void:
 	if _panel_auto or partida.en_pausa or partida.terminada or editor:
 		return
@@ -541,6 +577,15 @@ func abrir_auto() -> void:
 	chk.button_pressed = bool(Opciones.v.get("auto_mejoras", false))
 	chk.toggled.connect(func(x): Opciones.poner("auto_mejoras", x))
 	v.add_child(chk)
+	# 1.0.2: estilo adaptativo y tienda sola
+	for par2 in [["Estilo adaptativo (ADAPT)", "auto_adaptativo"], ["Tienda sola (Armero)", "auto_tienda"]]:
+		var c2 := CheckButton.new()
+		c2.text = par2[0]
+		c2.add_theme_font_size_override("font_size", 22)
+		c2.button_pressed = bool(Opciones.v.get(par2[1], false))
+		var k2: String = par2[1]
+		c2.toggled.connect(func(x): Opciones.poner(k2, x))
+		v.add_child(c2)
 	var Auto = load("res://scripts/juego/auto.gd")
 	for par in [["Estilo", "auto_estilo", Auto.ESTILOS, Auto.ESTILOS.map(func(e): return str(Auto.NOMBRE_ESTILO[e]).split(" (")[0])],
 			["Pociones", "auto_pociones", ["inteligente", "emergencias", "no"], ["Inteligente", "Solo emergencias", "No"]],

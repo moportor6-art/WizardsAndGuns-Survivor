@@ -37,6 +37,8 @@ var v := {
 	"auto_mejoras": false,         # elegir solo las mejoras (subida de nivel y cofres)
 	"auto_estilo": "equilibrado",  # equilibrado, elementos, potencia, invocaciones o defensa
 	"auto_pociones": "inteligente",  # inteligente, emergencias o no
+	"auto_adaptativo": false,      # 1.0.2: el estilo cambia según la situación (botón ADAPT en la partida)
+	"auto_tienda": false,          # 1.0.2: al tocar la forja del Armero compra sola sin abrir la tienda
 	"auto_umbral": 0.4,            # vida (fracción) por debajo de la cual se cura
 	"boton_auto": true,            # botón flotante AUTO en el HUD           # 0.10.3: abre todas las regiones y dificultades (Mod Plus > Pruebas)
 	# 0.5

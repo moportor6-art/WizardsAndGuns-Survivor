@@ -1,5 +1,22 @@
 # Cambios
 
+## 1.0.2 — Estilo adaptativo (botón ADAPT) y tienda sola (capa 1.0.2)
+**Llega como capa 1.0.2** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Botón ADAPT en la partida**, junto a AUTO: prende o apaga el estilo adaptativo en plena pelea (al prenderlo también activa las mejoras automáticas).
+  - Con poca vida (menos del 45 %) elige **Defensa**.
+  - Con un jefe cerca, **Potencia**.
+  - Si te rodean 15 enemigos o más, **Elementos**.
+  - Si no, el estilo que tengas elegido.
+  - Prefiere las mejoras que **completan un combo** con lo que llevas en el tambor: aceite y fuego, chispa y aceite, agua y rayo, agua y frío.
+  - Avisa cuando cambia de estilo. Se mueve y escala en el editor de HUD como las demás piezas.
+- **Tienda sola** (Opciones → Mod Plus o el panel AUTO): al tocar la forja del Armero compra lo que te conviene sin abrir la tienda ni parar la partida.
+  - Usa la misma puntuación que las mejoras automáticas.
+  - Pociones solo si caben en el cinturón y te sobra oro.
+  - Encantamientos solo si la ranura está vacía o mejoran lo que llevas.
+  - Avisa lo que compró.
+- Prueba `_test/auto.gd` ampliada (adaptativo, botón ADAPT y tienda sola).
+
 ## 1.0.1 — Las balas se ven otra vez (capa 1.0.1)
 **Llega como capa 1.0.1** desde **Opciones → Actualizador**. Hay que reiniciar.
 

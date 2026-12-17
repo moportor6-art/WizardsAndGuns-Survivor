@@ -20,6 +20,37 @@ static func mejoras_activas() -> bool:
 static func estilo() -> String:
 	return str(Opciones.v.get("auto_estilo", "equilibrado"))
 
+# ---------------------------------------------------------------- 1.0.2: estilo adaptativo
+## Botón ADAPT del HUD: el estilo cambia según la situación (y vuelve al elegido cuando pasa el peligro).
+static func adaptativo() -> bool:
+	return bool(Opciones.v.get("auto_adaptativo", false))
+
+## Reacciones entre elementos del original: si llevas una, la otra mitad del combo vale más
+const COMBOS := {"oil": ["fire", "spark"], "fire": ["oil"], "spark": ["oil", "water"], "water": ["lightning", "spark", "cold", "freeze"],
+	"lightning": ["water"], "cold": ["water"], "freeze": ["water"]}
+
+## Estilo para esta elección: vida baja -> defensa; jefe cerca -> potencia; rodeado -> elementos; si no, el elegido
+static func estilo_actual(p: Node2D) -> String:
+	if not adaptativo() or p == null or p.jugador == null:
+		return estilo()
+	var j = p.jugador
+	if j.vida < j.vida_max * 0.45:
+		return "defensa"
+	if p.jefe_actual != null and is_instance_valid(p.jefe_actual) and p.jefe_actual.position.distance_to(j.position) < 700.0:
+		return "potencia"
+	if p.vecinos(j.position, 300.0).size() >= 15:
+		return "elementos"
+	return estilo()
+
+static func _combo(op: Dictionary, p: Node2D) -> float:
+	var f := _fam(op)
+	if not COMBOS.has(f):
+		return 0.0
+	for bid in p.jugador.tambor:
+		if Datos.familia_de(str(bid)) in COMBOS[f]:
+			return 15.0
+	return 0.0
+
 static func _fam(op: Dictionary) -> String:
 	if op.has("familia"):
 		return str(op.familia)
@@ -28,7 +59,7 @@ static func _fam(op: Dictionary) -> String:
 ## Puntuación de una opción de mejora o de cofre (más alta = mejor)
 static func puntuar(op: Dictionary, p: Node2D) -> float:
 	var j = p.jugador
-	var est := estilo()
+	var est := estilo_actual(p)
 	var vida_frac: float = j.vida / maxf(j.vida_max, 1.0)
 	var s := 0.0
 	match str(op.tipo):
@@ -67,6 +98,8 @@ static func puntuar(op: Dictionary, p: Node2D) -> float:
 				var ef: Dictionary = Datos.objetos.encantamientos.get(str(op.id), {}).get("efecto", {})
 				if str(ef.get("tipo", "")) in ["vida_max", "regen", "resistencia", "inmunidad", "velocidad"]: s += 25.0
 			if str(op.tipo) == "curar": s += 20.0
+	if adaptativo():
+		s += _combo(op, p)
 	return s
 
 static func elegir(ops: Array, p: Node2D) -> Dictionary:
@@ -147,3 +180,55 @@ static func _activa(j, id: String) -> bool:
 		if str(e.id) == id:
 			return true
 	return false
+
+# ---------------------------------------------------------------- 1.0.2: tienda sola
+## Opción "auto_tienda": al tocar la forja del Armero compra sola sin abrir la tienda (no = se abre como siempre).
+static func tienda_activa() -> bool:
+	return bool(Opciones.v.get("auto_tienda", false))
+
+## Puntuación de un artículo del Armero (0 = no comprar)
+static func puntuar_tienda(op: Dictionary, p: Node2D) -> float:
+	var j = p.jugador
+	match str(op.tipo):
+		"pocion":
+			# solo si cabe y te queda oro para algo más
+			var cabe: bool = j.pociones.size() < 4 or j.pociones.any(func(x): return str(x.id) == str(op.id))
+			return 18.0 if cabe else 0.0
+		"encantamiento":
+			# solo si la ranura está vacía o mejora lo que llevas
+			var r: String = j.ranura_para(str(op.id))
+			if r == "":
+				return 0.0
+			var actual: String = str(j.equipo.get(r, ""))
+			if actual != "" and Datos.valor_encantamiento(actual) >= Datos.valor_encantamiento(str(op.id)):
+				return 0.0
+	return puntuar(op, p)
+
+const MINIMO_TIENDA := 18.0
+
+## Compra lo mejor que alcance, de más a menos. Devuelve los nombres de lo comprado.
+static func comprar_tienda(p: Node2D) -> Array:
+	var stock: Array = p.obj.armero.get("stock", [])
+	var compradas: Array = []
+	var saltar: Array = []
+	for vuelta in 8:
+		var mejor: Dictionary = {}
+		var ms := MINIMO_TIENDA
+		for op in stock:
+			var pr := int(op.get("precio", p.obj.precio(op)))
+			if bool(op.get("vendido", false)) or pr > p.oro or saltar.has(op):
+				continue
+			if str(op.tipo) == "pocion" and p.oro - pr < pr:
+				continue
+			var sc := puntuar_tienda(op, p)
+			if sc >= ms:
+				ms = sc
+				mejor = op
+		if mejor.is_empty():
+			break
+		var pr2 := int(mejor.get("precio", p.obj.precio(mejor)))
+		if not p.obj.comprar(mejor):
+			saltar.append(mejor)   # no se pudo entregar (p. ej. cinturón lleno): no reintentar
+			continue
+		compradas.append("%s (%d)" % [str(load("res://scripts/ui/mejora.gd").describir(mejor).nombre), pr2])
+	return compradas

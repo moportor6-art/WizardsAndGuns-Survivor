@@ -28,6 +28,9 @@ func _ready() -> void:
 	for j in Datos.regiones.get(Datos.region, {}).get("jefes", []):
 		if bool(j.get("final", false)):
 			jf = str(j.get("nombre", jf))
+	var jf_orig: String = load("res://scripts/juego/jefes.gd").nombre_final(Datos.region)   # 0.19: Talia, Heraldo, Dios...
+	if jf_orig != "":
+		jf = jf_orig
 	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % jf if partida.victoria else ("El Caos devoró el mundo" if partida.fin_caos else "Has caído"), 34 if vp.x > vp.y else 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)

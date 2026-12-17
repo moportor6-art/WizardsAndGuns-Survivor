@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g8a7njef0sdu"
+uid="uid://w4dhvufrrh5e"
 path="res://.godot/imported/mover.png-0733e21a76e3bf7ab19bde7beb8d144c.ctex"
 metadata={
 "vram_texture": false
@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/mover.png-0733e21a76e3bf7ab19bde7beb8d144c.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

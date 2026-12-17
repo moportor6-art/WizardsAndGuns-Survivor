@@ -4,7 +4,8 @@
 #   como jefe final cuando has vencido a los cuatro Jinetes (suelta el alma fracturada);
 # - Caos, el Dios exiliado (cryptoboss y sus manos): el Caos verdadero, en el Oculus, con el alma fracturada;
 # - los jefes de evento del Caos (event-rift): Lanudo, Consejo de liches, Reina rape y Mecaguardián.
-# Sprites renderizados con /tmp/j19/todo.sh (render_jefe.sh por animación) en /tmp/jefes19.
+# Sprites renderizados con /tmp/j19/todo.sh y /tmp/j19/grandes.sh (render_jefe.sh por animación) en /tmp/jefes19;
+# los enormes (Heraldo, Dios y manos) a la escala a la que se ven, para que la capa no pase de 100 MB.
 import json, os, shutil, sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/tmp/jefes19"
 t = json.load(open("/home/claude/wag/volcado/i2.json"))["terms"]
@@ -53,14 +54,14 @@ MANOWAR = {"fases": [
         "vomito": {"como": "granadas", "anim": "vomito", "n": 5, "radio": 70},
         "huevos": {"como": "invocar", "anim": "huevos", "tipo": "acaro", "n": 4},
         "embestida": {"anim": "embestir", "aviso": "aviso", "vel": 4.2, "t": 0.7}}}
-J["manowar"] = dict(MANOWAR, region="", nombre=es("Name/Achievement/DefeatManowar", "El Heraldo del caos"), sprite="manowar", vida=1700, radio=52, escala=0.45,
+J["manowar"] = dict(MANOWAR, region="", nombre=es("Name/Achievement/DefeatManowar", "El Heraldo del caos"), sprite="manowar", vida=1700, radio=52, escala=1.0,
     velocidad=120, dano_ataque=200, elemento="caos", prueba="", arma="",
     sprite_nivel=["manowar_1_baby", "manowar_1_baby", "manowar_2_child", "manowar_3_teen", "manowar", "manowar"],
-    escala_nivel=[0.8, 0.8, 0.7, 0.55, 0.45, 0.45])
-J["heraldo"] = dict(MANOWAR, region="", nombre=es("Name/Achievement/DefeatManowar", "El Heraldo del caos"), sprite="manowar", vida=6500, radio=56, escala=0.45,
+    escala_nivel=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0])   # se renderizan ya a su tamaño (grandes.sh)
+J["heraldo"] = dict(MANOWAR, region="", nombre=es("Name/Achievement/DefeatManowar", "El Heraldo del caos"), sprite="manowar", vida=6500, radio=56, escala=1.0,
     velocidad=125, dano_ataque=180, elemento="caos", prueba="", arma="", modo="heraldo",
-    intro=[es("Dialogue/Hilda-5-3", "El avatar del caos anda suelto por el mundo."), es("Dialogue/dialogue-hilda-6-0-killed-bosses", "El jefe del caos te espera.")])
-J["dios"] = {"region": "", "modo": "oculus", "nombre": es("Name/NPC/ChaosGod", "Caos, el Dios exiliado"), "sprite": "criptojefe", "vida": 9500, "radio": 70, "escala": 0.45,
+    intro=["Hilda|" + es("Dialogue/dialogue-hilda-6-0-killed-bosses", "El jefe del caos te espera."), "Hilda|" + es("Dialogue/Hilda-5-4", "")])
+J["dios"] = {"region": "", "modo": "oculus", "nombre": es("Name/NPC/ChaosGod", "Caos, el Dios exiliado"), "sprite": "criptojefe", "vida": 9500, "radio": 70, "escala": 1.0,
     "velocidad": 55, "dano_ataque": 150, "elemento": "caos", "prueba": "", "arma": "", "manos": True,
     "intro": [es("Dialogue/ChaosBossIntro1", "Libérame, cañomante..."), es("Dialogue/ChaosBossIntro2", "Y te mostraré los secretos del universo.")],
     "fases": [
@@ -111,7 +112,7 @@ d["fin_dios"] = es("Description/Quest/BQ6-finished", "Has derrotado al Dios exil
 d["pruebas"]["talia"] = {"nombre": es("Name/Item/BountyTalia", "Prueba de caza de Talia"), "icono": "res://assets/recompensas/ui-bounty-talia.png"}
 d["_nota"] = "0.18 + 0.19: jefes originales (tools/jefes_18.py y tools/jefes_19.py)"
 d["enemigos"] = {
-    "mano_caos": {"nombre": "Mano del Caos", "sprite": "manos_caos", "ia": "mano_caos", "velocidad": 0, "vida": 1500, "radio": 40, "escala": 0.5, "exp": 6, "oro": 4,
+    "mano_caos": {"nombre": "Mano del Caos", "sprite": "manos_caos", "ia": "mano_caos", "velocidad": 0, "vida": 1500, "radio": 40, "escala": 1.0, "exp": 6, "oro": 4,
         "dano_ataque": 140, "elemento": "caos"},
     "grieta_evento": {"nombre": "Grieta de evento", "sprite": "grieta_evento", "ia": "cuerpo", "velocidad": 0, "vida": 99999, "radio": 44, "escala": 0.8, "exp": 0, "oro": 0,
         "dano_ataque": 0, "grieta_evento": True, "inmune": True}}

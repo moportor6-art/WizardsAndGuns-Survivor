@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3nvbexil7hx1"
+uid="uid://fel4xm8o4g3x"
 path="res://.godot/imported/fuego.png-3a30a10da7aca162b6f1348704ec4b64.ctex"
 metadata={
 "vram_texture": false
@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/fuego.png-3a30a10da7aca162b6f1348704ec4b64.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

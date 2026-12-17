@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da2sbe4bl7x5s"
+uid="uid://bavlhcif7ydhk"
 path="res://.godot/imported/morir.png-6e025d68ee61b5d104c5233b5fbc38a1.ctex"
 metadata={
 "vram_texture": false
@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/morir.png-6e025d68ee61b5d104c5233b5fbc38a1.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.85
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

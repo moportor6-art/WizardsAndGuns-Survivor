@@ -386,7 +386,13 @@ static func paso_sala(p: Node2D) -> void:
 		p.sala.intro_t -= p.get_process_delta_time()
 		if p.sala.intro_t <= 0.0:
 			p.sala.intro_t = 2.6
-			p.hud.aviso("%s: «%s»" % [str(j.d.get("nombre", "")).split(",")[0], str(p.sala.intro.pop_front())])
+			var linea := str(p.sala.intro.pop_front())
+			var quien := str(j.d.get("nombre", "")).split(",")[0]
+			if "|" in linea:   # «Hablante|texto»: lo dice otro (Hilda)
+				quien = linea.get_slice("|", 0)
+				linea = linea.get_slice("|", 1)
+			if linea != "":
+				p.hud.aviso("%s: «%s»" % [quien, linea])
 	var c: Vector2 = p.sala.centro
 	var r: float = p.sala.r
 	var d: Vector2 = p.jugador.position - c

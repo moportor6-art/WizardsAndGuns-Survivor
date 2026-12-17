@@ -220,6 +220,7 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 ## 0.19 en detalle: jefes originales II (hecha)
 - Render: `/tmp/j19/todo.sh` (con `/tmp/j18/render_jefe.sh`, ya arreglado: perdía la primera animación al juntar los metas) y `/tmp/j19/faltan.sh <esqueleto> <carpeta> <skin> alias=anim` para añadir animaciones a una carpeta ya hecha.
 - `render.mjs`: cada cuadro va en su lienzo; si cairo lo deja en error, repite el último bueno.
+- Los jefes enormes (Heraldo, Dios, manos) se renderizan ya a la escala a la que se ven (`/tmp/j19/grandes.sh`, variable `ESC`) y los sprites nuevos se importan con WebP con pérdida (`tools/importar_ligero.py`, tras importar): la capa pasaba de 100 MB (límite de GitHub).
 - `tools/jefes_19.py` amplía `data/jefes.json` (va después de `tools/jefes_18.py`; con un argumento que no existe no copia sprites):
   - Talia, `manowar` (el Heraldo despierto: sprite y escala por nivel), `heraldo` (modo invocar), `dios` (modo Oculus, con manos);
   - jefes de evento, `eventos`, `manos`, `jinetes`, `modos`, `alma` y la prueba de Talia;

@@ -59,6 +59,11 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ✅ |
 | 0.25 | **Revisión antes de la 1.0**: comparación completa con el original, balance de las 4 regiones y las 5 dificultades con el bot, auditoría de visibilidad con capturas, rendimiento en móvil y acumulado nuevo de capas (pasa a la 2.0: pesaría 170 MB) | ✅ |
 | **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ✅ |
+| 1.0.1 | **Balas visibles**: en el estilo Original la bala solo se pintaba con la partícula del original (casi transparente en varias familias); ahora el cuerpo de la bala va siempre y la partícula encima | ✅ |
+| 1.0.2 | **Estilo adaptativo y tienda sola** (de MagicCraft 2.1.15/2.1.20): botón **ADAPT** en la partida (defensa con poca vida, potencia con el jefe, elementos rodeado, combos de elementos del tambor) y compra automática en la forja del Armero sin pausa | ✅ |
+| 1.0.3 | **HUD dinámico y arreglos del móvil**: en Mod Plus (apagado por defecto), **cambio de arma automático** (a la mano la que tiene balas o la más fuerte con jefe), botón de cambio oculto y **tambor que solo aparece al recargar, cambiar o cargar** y se desvanece; **partículas del original re-renderizadas** (`tools/vfx`: disparo, impacto y proyectil que hoy salen casi transparentes o solo en rojo); **actualizador sin el límite de 60 s** en descargas lentas; `todas_visual.sh` con xvfb para las pruebas con imagen (`bala_visible.gd`) | ⬜ |
+| 1.0.4 | **Guía de misión y materiales** (estilo Lineage 2), en Mod Plus: **halo de luz** en el suelo que te lleva al objetivo, **flecha en el borde** con la distancia, **columna de luz** sobre el objetivo y **marca en el minimapa** con la ruta; **materiales clave en orden** (misión activa, luego investigación a medias, luego fabricar y construir) con contador «Vitae 3/8» y **cambio de material con un toque**; **diario de misiones guiado** con las 16 misiones en orden de desbloqueo y cada paso explicado (a quién matar, a quién escanear, qué llevar y a quién), que pasa solo al siguiente; **«Ir solo»**: camina al objetivo, se para a pelear si te rodean y el joystick devuelve el control | ⬜ |
+| 1.0.5 | **De MagicCraft 2.1.20**: **pasivas del Armero** (regeneración, recarga, cadencia, vida…, suben de precio con cada compra) y **entrenamiento permanente** en la Torre con las **carencias** de cada arma marcadas, más baratas y con más niveles | ⬜ |
 | 1.1 | **Modo clásico I**: el original *twin-stick* por regiones (explorar y recoger), con las armas y balas del survivor | ⬜ |
 | 1.1.1 | **Modo clásico II**: construir en el mundo, la Rueda de cronomancia y volver a la Torre antes de que el Caos acabe con el mundo | ⬜ |
 | 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) | ⬜ |
@@ -75,6 +80,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 | 1 ✅ | **0.20.1 ✅ · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
 | 2 ✅ | **0.23 ✅ · 0.23.1 ✅ · 0.23.2 ✅** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
 | 3 ✅ | **0.24 ✅ · 0.25 ✅ · 1.0 ✅** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
+| 3.5 | **1.0.1 ✅ · 1.0.2 ✅ · 1.0.3 · 1.0.4 · 1.0.5** | Arreglos y automatización: balas visibles, ADAPT y tienda sola; HUD dinámico, partículas y actualizador; guía de misión y materiales con halo y minimapa; pasivas del Armero y entrenamiento |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
 | 5 | **1.2.1 · 2.0** | Los 274 *glamours*; juego completo en Android con la APK optimizada de menos de 100 MB |
 | 6 | **2.1 · 2.2** | Port a PC (Windows) y crossover con MagicCraft Survivors |
@@ -103,6 +109,8 @@ Las correcciones 2.1.x de [MagicCraft Survivors](https://github.com/moportor6-ar
 | 2.1.7 Lo que sobra al terminar | Baúl pequeño en la Torre o venta barata, para que no se pierda pero no haga rico al jugador | 0.14 |
 | 2.1.13 Actualizador por capas | Solo se descarga lo que cambia; datos, texturas y sonidos sin reiniciar. Sin APK nueva: el cargador viaja en el parche | **0.10.1** ✅ |
 | 2.1.7 / 2.1.12 Automatización | Pociones y mejoras automáticas, botón flotante AUTO en el HUD | 0.12 |
+| 2.1.15 Tienda sola | Compra automática en la forja del Armero | 1.0.2 ✅ |
+| 2.1.20 Pasivas del mercader y entrenamiento de personajes | Pasivas del Armero y entrenamiento en la Torre con carencias marcadas | 1.0.5 |
 | 2.1.4 Tope de daño por segundo a jefes | Los jefes siempre duran un mínimo | 0.10.3 |
 | 2.1.4 Diálogos en viñeta de cómic | Bocadillo que crece hacia arriba y nunca se sale | 0.20 |
 | 2.1.5 Más reto | Dificultad por defecto exigente y economía revisada con el bot | 0.10.3 |

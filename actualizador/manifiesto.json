@@ -1,13 +1,13 @@
 {
- "version": "0.9",
+ "version": "0.10",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "0.9: Mapas originales. Mapa de cada región como el worldgen del original (biomas, suelo con bordes entintados, estructuras, 207 objetos 3D), eventos (recompensas, campamentos con fragmento de mundo, fallas del Caos, altares, emboscadas, recursos), minimapa con flecha al jefe y dificultad de 1 a 5 estrellas.",
+ "notas": "0.10: Audio original (música de cada región y de jefes, ambientes, disparos por arma y elemento, voces de enemigos), cronómetro dentro del reloj, editor de HUD por piezas sueltas, menús que caben en vertical y pestaña Mod Plus.",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.9.pck",
-  "tam": 33410608,
-  "sha256": "7d04be21b2821b140beeb806640b4da3ebe3bee1fdf4dd26dd7e6150a0112d9d"
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.pck",
+  "tam": 68003168,
+  "sha256": "87b4c7bcf61affe0c9817bd2115537fff501143808166f9b5ff47f0897ce71f3"
  },
  "apk": {
   "version": "0.1",

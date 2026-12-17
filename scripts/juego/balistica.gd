@@ -39,6 +39,7 @@ var _mods_cache: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 const CELDA := 96.0
 
+var _fogonazo_t := -1.0
 func _init(partida: Node2D) -> void:
 	p = partida
 	_rng.randomize()
@@ -163,6 +164,9 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 	balas.append(b)
 	var sonido := str(Datos.mejoras.get("familias", {}).get(b.familia, {}).get("sonido", "disparo"))
 	Sonido.disparo(str(arma.get("id", "pistol")), sonido)   # 0.10: disparo del original según arma y elemento
+	if p.efx and p.tiempo - _fogonazo_t > 0.04:   # 0.10.2: fogonazo del original (uno por disparo)
+		_fogonazo_t = p.tiempo
+		p.efx.lanzar(b.familia, "Muzzle", b.nivel, pos, dir.angle(), 0.75)
 
 # ---------------------------------------------------------------- movimiento y choques
 func _choque(b: Bala) -> Node2D:
@@ -315,6 +319,8 @@ func _explosion_mortero(b: Bala) -> void:
 	# la varita cañón cae en el sitio y explota (más grande con la pólvora de área)
 	var r := 60.0 + float(b.mods.get("area", 0.0)) * 0.5
 	p.zonas.append({"pos": b.destino, "r": r, "t": 0.0, "dur": 0.35, "tipo": "destello", "color": Color(b.color, 0.55)})
+	if p.efx:
+		p.efx.lanzar(b.familia, "Hit", b.nivel, b.destino, 0.0, 1.2)
 	Sonido.efecto("golpe", -8, 0.1)
 	var golpeo := false
 	for e in p.vecinos(b.destino, r):
@@ -327,6 +333,8 @@ func _explosion_mortero(b: Bala) -> void:
 
 # ---------------------------------------------------------------- impacto
 func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) -> void:
+	if not secundario and p.efx:   # 0.10.2: impacto del original
+		p.efx.lanzar(b.familia, "Hit", b.nivel, e.position + Vector2(0, -e.radio * 0.7), b.vel.angle() if b.vel != Vector2.ZERO else 0.0, 0.8)
 	var ef: Dictionary = b.datos.get("efectos", {})
 	var m: Dictionary = b.mods
 	var dano := b.dano * factor

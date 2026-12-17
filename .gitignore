@@ -16,3 +16,4 @@ _test/salida/
 node_modules/
 tools/spine/node_modules/
 export_presets.cfg.respaldo
+__pycache__/

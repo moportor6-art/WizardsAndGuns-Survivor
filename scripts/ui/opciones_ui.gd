@@ -72,6 +72,19 @@ func _boton(s: String, f: Callable) -> Button:
 		f.call())
 	return b
 
+## 0.10.2: desplegable de una opción con varios valores
+func _opcion(clave: String, valores: Array, etiquetas: Array) -> OptionButton:
+	var o := OptionButton.new()
+	o.add_theme_font_size_override("font_size", 20)
+	o.custom_minimum_size = Vector2(0, 54)
+	o.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	o.clip_text = true
+	for e in etiquetas:
+		o.add_item(e)
+	o.selected = maxi(0, valores.find(str(Opciones.v.get(clave, valores[0]))))
+	o.item_selected.connect(func(i): Opciones.poner(clave, valores[i]))
+	return o
+
 func _check(s: String, clave: String) -> CheckButton:
 	var c := CheckButton.new()
 	c.text = s
@@ -139,6 +152,11 @@ func _pestana_graficos() -> Control:
 func _pestana_mod_plus() -> Control:
 	var c := _caja("Mod Plus")
 	c.add_child(_texto("Funciones del port que no están en Wizard with a Gun:", 18))
+	# 0.10.2: efectos de partículas
+	c.add_child(_texto("Estilo de los efectos (disparos, balas e impactos)"))
+	c.add_child(_opcion("estilo_efectos", ["original", "remaster"], ["Original: las partículas del juego", "Remaster: el dibujado del port (más ligero)"]))
+	c.add_child(_texto("Calidad de partículas (cuántos efectos a la vez)"))
+	c.add_child(_opcion("particulas", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (más FPS)", "Sin partículas"]))
 	c.add_child(_check("Minimapa con eventos y flecha al jefe", "minimapa"))
 	c.add_child(_check("Mostrar FPS", "mostrar_fps"))
 	c.add_child(_check("Vibración", "vibracion"))

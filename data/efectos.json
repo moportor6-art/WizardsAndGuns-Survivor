@@ -1,0 +1,2873 @@
+{
+ "_nota": "0.10.2: generado por tools/vfx/assets_vfx.py. Efectos de partículas del original pre-renderizados (tools/vfx).",
+ "efectos": {
+  "Calm-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 185,
+   "h": 183,
+   "ancla": [
+    97.0,
+    93.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Calm-Hit.png"
+  },
+  "Calm-Muzzle": {
+   "frames": 18,
+   "fps": 20,
+   "cols": 5,
+   "w": 91,
+   "h": 53,
+   "ancla": [
+    26.0,
+    26.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Calm-Muzzle.png"
+  },
+  "Calm-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 241,
+   "h": 47,
+   "ancla": [
+    217.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Calm-Projectile.png"
+  },
+  "Charm-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 69,
+   "h": 74,
+   "ancla": [
+    19.0,
+    43.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Charm-Muzzle.png"
+  },
+  "Charm-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 238,
+   "h": 71,
+   "ancla": [
+    224.0,
+    28.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Charm-Projectile.png"
+  },
+  "Damage-01-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 96,
+   "h": 103,
+   "ancla": [
+    49.0,
+    54.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-01-Hit.png"
+  },
+  "Damage-01-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 68,
+   "h": 51,
+   "ancla": [
+    21.0,
+    29.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-01-Muzzle.png"
+  },
+  "Damage-01-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 207,
+   "h": 8,
+   "ancla": [
+    204.0,
+    3.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-01-Projectile.png"
+  },
+  "Damage-02-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 129,
+   "h": 129,
+   "ancla": [
+    66.0,
+    64.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-02-Hit.png"
+  },
+  "Damage-02-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 83,
+   "h": 54,
+   "ancla": [
+    21.0,
+    30.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-02-Muzzle.png"
+  },
+  "Damage-02-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 230,
+   "h": 30,
+   "ancla": [
+    224.0,
+    16.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-02-Projectile.png"
+  },
+  "Damage-03-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 142,
+   "h": 153,
+   "ancla": [
+    73.0,
+    82.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-03-Hit.png"
+  },
+  "Damage-03-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 107,
+   "h": 73,
+   "ancla": [
+    32.0,
+    40.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-03-Muzzle.png"
+  },
+  "Damage-03-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 256,
+   "h": 32,
+   "ancla": [
+    222.0,
+    16.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-03-Projectile.png"
+  },
+  "Damage-04-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 200,
+   "h": 201,
+   "ancla": [
+    102.0,
+    100.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-04-Hit.png"
+  },
+  "Damage-04-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 108,
+   "h": 88,
+   "ancla": [
+    33.0,
+    54.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-04-Muzzle.png"
+  },
+  "Damage-04-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 255,
+   "h": 38,
+   "ancla": [
+    224.0,
+    19.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-04-Projectile.png"
+  },
+  "Damage-05-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 253,
+   "h": 253,
+   "ancla": [
+    129.0,
+    126.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-05-Hit.png"
+  },
+  "Damage-05-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 111,
+   "h": 69,
+   "ancla": [
+    34.0,
+    34.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-05-Muzzle.png"
+  },
+  "Damage-05-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 265,
+   "h": 40,
+   "ancla": [
+    224.0,
+    20.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Damage-05-Projectile.png"
+  },
+  "Delirium-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 147,
+   "h": 169,
+   "ancla": [
+    75.0,
+    95.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Delirium-Hit.png"
+  },
+  "Delirium-Muzzle": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 120,
+   "h": 119,
+   "ancla": [
+    27.0,
+    91.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Delirium-Muzzle.png"
+  },
+  "Delirium-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 265,
+   "h": 47,
+   "ancla": [
+    224.0,
+    29.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Delirium-Projectile.png"
+  },
+  "Fear-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 238,
+   "h": 237,
+   "ancla": [
+    113.0,
+    135.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Fear-4-Hit.png"
+  },
+  "Fear-4-Muzzle": {
+   "frames": 20,
+   "fps": 20,
+   "cols": 5,
+   "w": 139,
+   "h": 104,
+   "ancla": [
+    27.0,
+    41.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Fear-4-Muzzle.png"
+  },
+  "Fear-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 251,
+   "h": 88,
+   "ancla": [
+    224.0,
+    53.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Fear-Projectile.png"
+  },
+  "Fire-1-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 109,
+   "h": 115,
+   "ancla": [
+    49.0,
+    66.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-1-Hit.png"
+  },
+  "Fire-1-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 68,
+   "h": 70,
+   "ancla": [
+    22.0,
+    47.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-1-Muzzle.png"
+  },
+  "Fire-1-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 233,
+   "h": 47,
+   "ancla": [
+    224.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-1-Projectile.png"
+  },
+  "Fire-2-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 150,
+   "h": 151,
+   "ancla": [
+    76.0,
+    75.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-2-Hit.png"
+  },
+  "Fire-2-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 93,
+   "h": 60,
+   "ancla": [
+    21.0,
+    38.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-2-Muzzle.png"
+  },
+  "Fire-2-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 235,
+   "h": 78,
+   "ancla": [
+    224.0,
+    38.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-2-Projectile.png"
+  },
+  "Fire-3-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 166,
+   "h": 154,
+   "ancla": [
+    81.0,
+    78.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-3-Hit.png"
+  },
+  "Fire-3-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 103,
+   "h": 80,
+   "ancla": [
+    32.0,
+    46.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-3-Muzzle.png"
+  },
+  "Fire-3-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 239,
+   "h": 96,
+   "ancla": [
+    224.0,
+    50.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-3-Projectile.png"
+  },
+  "Fire-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 246,
+   "h": 249,
+   "ancla": [
+    102.0,
+    148.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-4-Hit.png"
+  },
+  "Fire-4-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 246,
+   "h": 81,
+   "ancla": [
+    224.0,
+    46.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-4-Projectile.png"
+  },
+  "Fire-5-Explosion": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 78,
+   "h": 106,
+   "ancla": [
+    41.0,
+    64.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-5-Explosion.png"
+  },
+  "Fire-5-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 265,
+   "h": 275,
+   "ancla": [
+    151.0,
+    166.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-5-Hit.png"
+  },
+  "Fire-5-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 124,
+   "h": 87,
+   "ancla": [
+    43.0,
+    43.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-5-Muzzle.png"
+  },
+  "Fire-5-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 252,
+   "h": 85,
+   "ancla": [
+    224.0,
+    52.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Fire-5-Projectile.png"
+  },
+  "Force-1-Hit": {
+   "frames": 17,
+   "fps": 20,
+   "cols": 5,
+   "w": 96,
+   "h": 97,
+   "ancla": [
+    49.0,
+    48.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-1-Hit.png"
+  },
+  "Force-1-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 78,
+   "h": 48,
+   "ancla": [
+    22.0,
+    25.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-1-Muzzle.png"
+  },
+  "Force-1-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 231,
+   "h": 61,
+   "ancla": [
+    224.0,
+    21.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-1-Projectile.png"
+  },
+  "Force-2-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 129,
+   "h": 129,
+   "ancla": [
+    66.0,
+    64.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-2-Hit.png"
+  },
+  "Force-2-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 97,
+   "h": 91,
+   "ancla": [
+    45.0,
+    45.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-2-Muzzle.png"
+  },
+  "Force-2-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 231,
+   "h": 58,
+   "ancla": [
+    224.0,
+    28.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-2-Projectile.png"
+  },
+  "Force-3-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 186,
+   "h": 208,
+   "ancla": [
+    88.0,
+    122.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-3-Hit.png"
+  },
+  "Force-3-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 113,
+   "h": 91,
+   "ancla": [
+    45.0,
+    45.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-3-Muzzle.png"
+  },
+  "Force-3-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 233,
+   "h": 74,
+   "ancla": [
+    224.0,
+    41.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-3-Projectile.png"
+  },
+  "Force-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 206,
+   "h": 273,
+   "ancla": [
+    101.0,
+    169.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-4-Hit.png"
+  },
+  "Force-4-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 123,
+   "h": 97,
+   "ancla": [
+    45.0,
+    51.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-4-Muzzle.png"
+  },
+  "Force-4-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 234,
+   "h": 91,
+   "ancla": [
+    224.0,
+    55.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-4-Projectile.png"
+  },
+  "Force-5-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 139,
+   "h": 173,
+   "ancla": [
+    66.0,
+    90.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-5-Hit.png"
+  },
+  "Force-5-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 112,
+   "h": 91,
+   "ancla": [
+    45.0,
+    45.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-5-Muzzle.png"
+  },
+  "Force-5-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 236,
+   "h": 97,
+   "ancla": [
+    224.0,
+    33.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Force-5-Projectile.png"
+  },
+  "Freeze-Hit": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 187,
+   "h": 170,
+   "ancla": [
+    99.0,
+    82.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Freeze-Hit.png"
+  },
+  "Freeze-Muzzle": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 92,
+   "h": 51,
+   "ancla": [
+    25.0,
+    25.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Freeze-Muzzle.png"
+  },
+  "Freeze-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 242,
+   "h": 53,
+   "ancla": [
+    220.0,
+    28.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Freeze-Projectile.png"
+  },
+  "Frost-01-Hit": {
+   "frames": 18,
+   "fps": 20,
+   "cols": 5,
+   "w": 106,
+   "h": 107,
+   "ancla": [
+    54.0,
+    53.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-01-Hit.png"
+  },
+  "Frost-01-Muzzle": {
+   "frames": 11,
+   "fps": 20,
+   "cols": 4,
+   "w": 49,
+   "h": 34,
+   "ancla": [
+    5.0,
+    8.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-01-Muzzle.png"
+  },
+  "Frost-01-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 223,
+   "h": 39,
+   "ancla": [
+    219.0,
+    16.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-01-Projectile.png"
+  },
+  "Frost-02-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 121,
+   "h": 116,
+   "ancla": [
+    54.0,
+    62.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-02-Hit.png"
+  },
+  "Frost-02-Muzzle": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 57,
+   "h": 40,
+   "ancla": [
+    4.0,
+    20.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-02-Muzzle.png"
+  },
+  "Frost-02-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 237,
+   "h": 38,
+   "ancla": [
+    221.0,
+    16.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-02-Projectile.png"
+  },
+  "Frost-03-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 131,
+   "h": 118,
+   "ancla": [
+    74.0,
+    45.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-03-Hit.png"
+  },
+  "Frost-03-Muzzle": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 53,
+   "h": 38,
+   "ancla": [
+    3.0,
+    23.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-03-Muzzle.png"
+  },
+  "Frost-03-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 235,
+   "h": 45,
+   "ancla": [
+    224.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-03-Projectile.png"
+  },
+  "Frost-04-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 198,
+   "h": 167,
+   "ancla": [
+    87.0,
+    88.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-04-Hit.png"
+  },
+  "Frost-04-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 86,
+   "h": 67,
+   "ancla": [
+    17.0,
+    25.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-04-Muzzle.png"
+  },
+  "Frost-04-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 234,
+   "h": 40,
+   "ancla": [
+    223.0,
+    17.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-04-Projectile.png"
+  },
+  "Frost-05-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 192,
+   "h": 184,
+   "ancla": [
+    101.0,
+    91.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-05-Hit.png"
+  },
+  "Frost-05-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 105,
+   "h": 100,
+   "ancla": [
+    21.0,
+    29.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-05-Muzzle.png"
+  },
+  "Frost-05-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 239,
+   "h": 42,
+   "ancla": [
+    224.0,
+    20.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Frost-05-Projectile.png"
+  },
+  "Life-1-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 92,
+   "h": 96,
+   "ancla": [
+    46.0,
+    50.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Life-1-Hit.png"
+  },
+  "Life-1-Muzzle": {
+   "frames": 12,
+   "fps": 20,
+   "cols": 4,
+   "w": 45,
+   "h": 39,
+   "ancla": [
+    19.0,
+    19.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-1-Muzzle.png"
+  },
+  "Life-1-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 240,
+   "h": 59,
+   "ancla": [
+    224.0,
+    24.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Life-1-Projectile.png"
+  },
+  "Life-2-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 120,
+   "h": 121,
+   "ancla": [
+    61.0,
+    60.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Life-2-Hit.png"
+  },
+  "Life-2-Muzzle": {
+   "frames": 15,
+   "fps": 20,
+   "cols": 4,
+   "w": 50,
+   "h": 41,
+   "ancla": [
+    18.0,
+    22.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-2-Muzzle.png"
+  },
+  "Life-2-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 242,
+   "h": 71,
+   "ancla": [
+    224.0,
+    37.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Life-2-Projectile.png"
+  },
+  "Life-3-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 149,
+   "h": 145,
+   "ancla": [
+    83.0,
+    78.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-3-Hit.png"
+  },
+  "Life-3-Muzzle": {
+   "frames": 15,
+   "fps": 20,
+   "cols": 4,
+   "w": 84,
+   "h": 57,
+   "ancla": [
+    28.0,
+    28.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-3-Muzzle.png"
+  },
+  "Life-3-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 244,
+   "h": 53,
+   "ancla": [
+    224.0,
+    25.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-3-Projectile.png"
+  },
+  "Life-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 178,
+   "h": 178,
+   "ancla": [
+    90.0,
+    89.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-4-Hit.png"
+  },
+  "Life-4-Muzzle": {
+   "frames": 15,
+   "fps": 20,
+   "cols": 4,
+   "w": 73,
+   "h": 65,
+   "ancla": [
+    28.0,
+    34.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-4-Muzzle.png"
+  },
+  "Life-4-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 246,
+   "h": 61,
+   "ancla": [
+    224.0,
+    35.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-4-Projectile.png"
+  },
+  "Life-5-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 221,
+   "h": 220,
+   "ancla": [
+    111.0,
+    111.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-5-Hit.png"
+  },
+  "Life-5-Muzzle": {
+   "frames": 15,
+   "fps": 20,
+   "cols": 4,
+   "w": 107,
+   "h": 101,
+   "ancla": [
+    48.0,
+    49.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-5-Muzzle.png"
+  },
+  "Life-5-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 257,
+   "h": 63,
+   "ancla": [
+    224.0,
+    30.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Life-5-Projectile.png"
+  },
+  "Lightning-1-Hit": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 150,
+   "h": 159,
+   "ancla": [
+    88.0,
+    73.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-1-Hit.png"
+  },
+  "Lightning-1-Muzzle": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 144,
+   "h": 85,
+   "ancla": [
+    42.0,
+    42.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-1-Muzzle.png"
+  },
+  "Lightning-1-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 247,
+   "h": 67,
+   "ancla": [
+    224.0,
+    38.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-1-Projectile.png"
+  },
+  "Lightning-2-Hit": {
+   "frames": 14,
+   "fps": 20,
+   "cols": 4,
+   "w": 142,
+   "h": 137,
+   "ancla": [
+    74.0,
+    69.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-2-Hit.png"
+  },
+  "Lightning-2-Muzzle": {
+   "frames": 12,
+   "fps": 20,
+   "cols": 4,
+   "w": 138,
+   "h": 85,
+   "ancla": [
+    42.0,
+    42.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-2-Muzzle.png"
+  },
+  "Lightning-2-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 247,
+   "h": 61,
+   "ancla": [
+    224.0,
+    33.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-2-Projectile.png"
+  },
+  "Lightning-3-Hit": {
+   "frames": 14,
+   "fps": 20,
+   "cols": 4,
+   "w": 209,
+   "h": 198,
+   "ancla": [
+    94.0,
+    95.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-3-Hit.png"
+  },
+  "Lightning-3-Muzzle": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 173,
+   "h": 91,
+   "ancla": [
+    42.0,
+    42.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-3-Muzzle.png"
+  },
+  "Lightning-3-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 234,
+   "h": 84,
+   "ancla": [
+    224.0,
+    48.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-3-Projectile.png"
+  },
+  "Lightning-4-Hit": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 226,
+   "h": 227,
+   "ancla": [
+    112.0,
+    113.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-4-Hit.png"
+  },
+  "Lightning-4-Muzzle": {
+   "frames": 11,
+   "fps": 20,
+   "cols": 4,
+   "w": 163,
+   "h": 95,
+   "ancla": [
+    47.0,
+    47.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-4-Muzzle.png"
+  },
+  "Lightning-4-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 242,
+   "h": 77,
+   "ancla": [
+    224.0,
+    42.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-4-Projectile.png"
+  },
+  "Lightning-5-Hit": {
+   "frames": 16,
+   "fps": 20,
+   "cols": 4,
+   "w": 255,
+   "h": 347,
+   "ancla": [
+    130.0,
+    224.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-5-Hit.png"
+  },
+  "Lightning-5-Muzzle": {
+   "frames": 10,
+   "fps": 20,
+   "cols": 4,
+   "w": 159,
+   "h": 95,
+   "ancla": [
+    47.0,
+    47.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Lightning-5-Muzzle.png"
+  },
+  "Lightning-5-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 247,
+   "h": 226,
+   "ancla": [
+    224.0,
+    71.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-5-Projectile.png"
+  },
+  "Lightning-Muzzle": {
+   "frames": 6,
+   "fps": 20,
+   "cols": 3,
+   "w": 151,
+   "h": 151,
+   "ancla": [
+    75.0,
+    75.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Lightning-Muzzle.png"
+  },
+  "LightningStrike-1-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 256,
+   "h": 334,
+   "ancla": [
+    129.0,
+    224.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/LightningStrike-1-Hit.png"
+  },
+  "LightningStrike-2-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 257,
+   "h": 325,
+   "ancla": [
+    130.0,
+    224.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/LightningStrike-2-Hit.png"
+  },
+  "LightningStrike-3-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 257,
+   "h": 349,
+   "ancla": [
+    130.0,
+    224.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/LightningStrike-3-Hit.png"
+  },
+  "LightningStrike-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 256,
+   "h": 371,
+   "ancla": [
+    129.0,
+    224.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/LightningStrike-4-Hit.png"
+  },
+  "LightningStrike-5-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 342,
+   "h": 371,
+   "ancla": [
+    167.0,
+    224.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/LightningStrike-5-Hit.png"
+  },
+  "Oil-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 183,
+   "h": 156,
+   "ancla": [
+    88.0,
+    76.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Oil-Hit.png"
+  },
+  "Oil-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 168,
+   "h": 81,
+   "ancla": [
+    54.0,
+    41.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Oil-Muzzle.png"
+  },
+  "Oil-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 293,
+   "h": 81,
+   "ancla": [
+    224.0,
+    36.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Oil-Projectile.png"
+  },
+  "Poison-1-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 99,
+   "h": 162,
+   "ancla": [
+    50.0,
+    59.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-1-Hit.png"
+  },
+  "Poison-1-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 101,
+   "h": 168,
+   "ancla": [
+    21.0,
+    58.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-1-Muzzle.png"
+  },
+  "Poison-1-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 244,
+   "h": 41,
+   "ancla": [
+    224.0,
+    18.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-1-Projectile.png"
+  },
+  "Poison-2-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 140,
+   "h": 259,
+   "ancla": [
+    75.0,
+    65.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-2-Hit.png"
+  },
+  "Poison-2-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 74,
+   "h": 152,
+   "ancla": [
+    21.0,
+    30.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-2-Muzzle.png"
+  },
+  "Poison-2-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 242,
+   "h": 53,
+   "ancla": [
+    224.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-2-Projectile.png"
+  },
+  "Poison-3-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 184,
+   "h": 265,
+   "ancla": [
+    93.0,
+    87.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-3-Hit.png"
+  },
+  "Poison-3-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 106,
+   "h": 154,
+   "ancla": [
+    28.0,
+    47.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-3-Muzzle.png"
+  },
+  "Poison-3-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 245,
+   "h": 74,
+   "ancla": [
+    224.0,
+    31.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-3-Projectile.png"
+  },
+  "Poison-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 289,
+   "h": 295,
+   "ancla": [
+    161.0,
+    131.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-4-Hit.png"
+  },
+  "Poison-4-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 179,
+   "h": 161,
+   "ancla": [
+    31.0,
+    48.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-4-Muzzle.png"
+  },
+  "Poison-4-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 244,
+   "h": 99,
+   "ancla": [
+    224.0,
+    35.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-4-Projectile.png"
+  },
+  "Poison-5-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 356,
+   "h": 369,
+   "ancla": [
+    166.0,
+    155.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-5-Hit.png"
+  },
+  "Poison-5-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 122,
+   "h": 139,
+   "ancla": [
+    40.0,
+    42.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-5-Muzzle.png"
+  },
+  "Poison-5-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 243,
+   "h": 101,
+   "ancla": [
+    224.0,
+    20.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Poison-5-Projectile.png"
+  },
+  "PoisonGas-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 180,
+   "h": 247,
+   "ancla": [
+    94.0,
+    112.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/PoisonGas-Hit.png"
+  },
+  "PoisonGas-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 135,
+   "h": 76,
+   "ancla": [
+    28.0,
+    47.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/PoisonGas-Muzzle.png"
+  },
+  "PoisonGas-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 255,
+   "h": 79,
+   "ancla": [
+    224.0,
+    45.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/PoisonGas-Projectile.png"
+  },
+  "Repair-1-Hit": {
+   "frames": 17,
+   "fps": 20,
+   "cols": 5,
+   "w": 114,
+   "h": 115,
+   "ancla": [
+    58.0,
+    57.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-1-Hit.png"
+  },
+  "Repair-1-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 171,
+   "h": 48,
+   "ancla": [
+    16.0,
+    30.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-1-Muzzle.png"
+  },
+  "Repair-1-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 233,
+   "h": 59,
+   "ancla": [
+    224.0,
+    35.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-1-Projectile.png"
+  },
+  "Repair-2-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 152,
+   "h": 153,
+   "ancla": [
+    77.0,
+    76.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-2-Hit.png"
+  },
+  "Repair-2-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 188,
+   "h": 84,
+   "ancla": [
+    32.0,
+    52.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Repair-2-Muzzle.png"
+  },
+  "Repair-2-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 249,
+   "h": 60,
+   "ancla": [
+    224.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-2-Projectile.png"
+  },
+  "Repair-3-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 162,
+   "h": 155,
+   "ancla": [
+    77.0,
+    78.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-3-Hit.png"
+  },
+  "Repair-3-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 198,
+   "h": 71,
+   "ancla": [
+    31.0,
+    39.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Repair-3-Muzzle.png"
+  },
+  "Repair-3-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 240,
+   "h": 86,
+   "ancla": [
+    223.0,
+    40.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-3-Projectile.png"
+  },
+  "Repair-4-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 288,
+   "h": 214,
+   "ancla": [
+    138.0,
+    112.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-4-Hit.png"
+  },
+  "Repair-4-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 191,
+   "h": 107,
+   "ancla": [
+    31.0,
+    62.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Repair-4-Muzzle.png"
+  },
+  "Repair-4-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 247,
+   "h": 72,
+   "ancla": [
+    224.0,
+    38.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-4-Projectile.png"
+  },
+  "Repair-5-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 248,
+   "h": 236,
+   "ancla": [
+    113.0,
+    110.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-5-Hit.png"
+  },
+  "Repair-5-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 220,
+   "h": 120,
+   "ancla": [
+    47.0,
+    52.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Repair-5-Muzzle.png"
+  },
+  "Repair-5-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 248,
+   "h": 83,
+   "ancla": [
+    224.0,
+    54.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Repair-5-Projectile.png"
+  },
+  "Resurrection-Muzzle": {
+   "frames": 18,
+   "fps": 20,
+   "cols": 5,
+   "w": 106,
+   "h": 50,
+   "ancla": [
+    24.0,
+    24.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Resurrection-Muzzle.png"
+  },
+  "Resurrection-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 248,
+   "h": 91,
+   "ancla": [
+    224.0,
+    31.0
+   ],
+   "bucle": true,
+   "aditivo": true,
+   "png": "res://assets/efectos/Resurrection-Projectile.png"
+  },
+  "Sepsis-Hit": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 139,
+   "h": 151,
+   "ancla": [
+    67.0,
+    84.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Sepsis-Hit.png"
+  },
+  "Sepsis-Muzzle": {
+   "frames": 13,
+   "fps": 20,
+   "cols": 4,
+   "w": 110,
+   "h": 69,
+   "ancla": [
+    28.0,
+    40.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Sepsis-Muzzle.png"
+  },
+  "Sepsis-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 259,
+   "h": 81,
+   "ancla": [
+    224.0,
+    24.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Sepsis-Projectile.png"
+  },
+  "Stasis-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 249,
+   "h": 240,
+   "ancla": [
+    121.0,
+    121.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Stasis-Hit.png"
+  },
+  "Stasis-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 249,
+   "h": 70,
+   "ancla": [
+    224.0,
+    30.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Stasis-Projectile.png"
+  },
+  "Stun-Hit": {
+   "frames": 17,
+   "fps": 20,
+   "cols": 5,
+   "w": 169,
+   "h": 126,
+   "ancla": [
+    84.0,
+    63.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Stun-Hit.png"
+  },
+  "Stun-Muzzle": {
+   "frames": 12,
+   "fps": 20,
+   "cols": 4,
+   "w": 125,
+   "h": 86,
+   "ancla": [
+    42.0,
+    43.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/Stun-Muzzle.png"
+  },
+  "Stun-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 243,
+   "h": 43,
+   "ancla": [
+    224.0,
+    25.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Stun-Projectile.png"
+  },
+  "SummonGround-Muzzle": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 174,
+   "h": 61,
+   "ancla": [
+    30.0,
+    30.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonGround-Muzzle.png"
+  },
+  "SummonGround-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 230,
+   "h": 59,
+   "ancla": [
+    220.0,
+    35.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonGround-Projectile.png"
+  },
+  "SummonIce-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 233,
+   "h": 199,
+   "ancla": [
+    127.0,
+    69.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/SummonIce-Hit.png"
+  },
+  "SummonIce-Muzzle": {
+   "frames": 14,
+   "fps": 20,
+   "cols": 4,
+   "w": 207,
+   "h": 123,
+   "ancla": [
+    18.0,
+    59.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonIce-Muzzle.png"
+  },
+  "SummonIce-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 234,
+   "h": 61,
+   "ancla": [
+    224.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonIce-Projectile.png"
+  },
+  "SummonMetal-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 281,
+   "h": 258,
+   "ancla": [
+    153.0,
+    103.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/SummonMetal-Hit.png"
+  },
+  "SummonMetal-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 222,
+   "h": 46,
+   "ancla": [
+    213.0,
+    20.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonMetal-Projectile.png"
+  },
+  "SummonStone-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 284,
+   "h": 247,
+   "ancla": [
+    155.0,
+    84.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/SummonStone-Hit.png"
+  },
+  "SummonStone-Muzzle": {
+   "frames": 16,
+   "fps": 20,
+   "cols": 4,
+   "w": 227,
+   "h": 140,
+   "ancla": [
+    21.0,
+    57.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonStone-Muzzle.png"
+  },
+  "SummonStone-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 237,
+   "h": 54,
+   "ancla": [
+    224.0,
+    28.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonStone-Projectile.png"
+  },
+  "SummonThorns-Hit": {
+   "frames": 19,
+   "fps": 20,
+   "cols": 5,
+   "w": 285,
+   "h": 232,
+   "ancla": [
+    155.0,
+    109.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/SummonThorns-Hit.png"
+  },
+  "SummonThorns-Muzzle": {
+   "frames": 10,
+   "fps": 20,
+   "cols": 4,
+   "w": 203,
+   "h": 91,
+   "ancla": [
+    18.0,
+    55.0
+   ],
+   "bucle": false,
+   "aditivo": true,
+   "png": "res://assets/efectos/SummonThorns-Muzzle.png"
+  },
+  "SummonThorns-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 228,
+   "h": 51,
+   "ancla": [
+    224.0,
+    23.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/SummonThorns-Projectile.png"
+  },
+  "Teleport-Muzzle": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 106,
+   "h": 58,
+   "ancla": [
+    19.0,
+    19.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Teleport-Muzzle.png"
+  },
+  "Water-Hit": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 189,
+   "h": 190,
+   "ancla": [
+    104.0,
+    80.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Water-Hit.png"
+  },
+  "Water-Muzzle": {
+   "frames": 21,
+   "fps": 20,
+   "cols": 5,
+   "w": 136,
+   "h": 186,
+   "ancla": [
+    41.0,
+    59.0
+   ],
+   "bucle": false,
+   "aditivo": false,
+   "png": "res://assets/efectos/Water-Muzzle.png"
+  },
+  "Water-Projectile": {
+   "frames": 8,
+   "fps": 20,
+   "cols": 3,
+   "w": 279,
+   "h": 125,
+   "ancla": [
+    224.0,
+    58.0
+   ],
+   "bucle": true,
+   "aditivo": false,
+   "png": "res://assets/efectos/Water-Projectile.png"
+  }
+ },
+ "familias": {
+  "calm": {
+   "Muzzle": [
+    "Calm-Muzzle"
+   ],
+   "Hit": [
+    "Calm-Hit"
+   ],
+   "Projectile": [
+    "Calm-Projectile"
+   ]
+  },
+  "charm": {
+   "Muzzle": [
+    "Charm-Muzzle"
+   ],
+   "Projectile": [
+    "Charm-Projectile"
+   ]
+  },
+  "cold": {
+   "Muzzle": [
+    "Frost-01-Muzzle",
+    "Frost-02-Muzzle",
+    "Frost-03-Muzzle",
+    "Frost-04-Muzzle",
+    "Frost-05-Muzzle"
+   ],
+   "Hit": [
+    "Frost-01-Hit",
+    "Frost-02-Hit",
+    "Frost-03-Hit",
+    "Frost-04-Hit",
+    "Frost-05-Hit"
+   ],
+   "Projectile": [
+    "Frost-01-Projectile",
+    "Frost-02-Projectile",
+    "Frost-03-Projectile",
+    "Frost-04-Projectile",
+    "Frost-05-Projectile"
+   ]
+  },
+  "damage": {
+   "Muzzle": [
+    "Damage-01-Muzzle",
+    "Damage-02-Muzzle",
+    "Damage-03-Muzzle",
+    "Damage-04-Muzzle",
+    "Damage-05-Muzzle"
+   ],
+   "Hit": [
+    "Damage-01-Hit",
+    "Damage-02-Hit",
+    "Damage-03-Hit",
+    "Damage-04-Hit",
+    "Damage-05-Hit"
+   ],
+   "Projectile": [
+    "Damage-01-Projectile",
+    "Damage-02-Projectile",
+    "Damage-03-Projectile",
+    "Damage-04-Projectile",
+    "Damage-05-Projectile"
+   ]
+  },
+  "fear": {
+   "Muzzle": [
+    "Fear-4-Muzzle"
+   ],
+   "Hit": [
+    "Fear-4-Hit"
+   ],
+   "Projectile": [
+    "Fear-Projectile"
+   ]
+  },
+  "fire": {
+   "Muzzle": [
+    "Fire-1-Muzzle",
+    "Fire-2-Muzzle",
+    "Fire-3-Muzzle",
+    "Fire-5-Muzzle"
+   ],
+   "Hit": [
+    "Fire-1-Hit",
+    "Fire-2-Hit",
+    "Fire-3-Hit",
+    "Fire-4-Hit",
+    "Fire-5-Hit"
+   ],
+   "Projectile": [
+    "Fire-1-Projectile",
+    "Fire-2-Projectile",
+    "Fire-3-Projectile",
+    "Fire-4-Projectile",
+    "Fire-5-Projectile"
+   ]
+  },
+  "force": {
+   "Muzzle": [
+    "Force-1-Muzzle",
+    "Force-2-Muzzle",
+    "Force-3-Muzzle",
+    "Force-4-Muzzle",
+    "Force-5-Muzzle"
+   ],
+   "Hit": [
+    "Force-1-Hit",
+    "Force-2-Hit",
+    "Force-3-Hit",
+    "Force-4-Hit",
+    "Force-5-Hit"
+   ],
+   "Projectile": [
+    "Force-1-Projectile",
+    "Force-2-Projectile",
+    "Force-3-Projectile",
+    "Force-4-Projectile",
+    "Force-5-Projectile"
+   ]
+  },
+  "freeze": {
+   "Muzzle": [
+    "Freeze-Muzzle"
+   ],
+   "Hit": [
+    "Freeze-Hit"
+   ],
+   "Projectile": [
+    "Freeze-Projectile"
+   ]
+  },
+  "lightning": {
+   "Hit": [
+    "LightningStrike-1-Hit",
+    "LightningStrike-2-Hit",
+    "LightningStrike-3-Hit",
+    "LightningStrike-4-Hit",
+    "LightningStrike-5-Hit"
+   ],
+   "Muzzle": [
+    "Lightning-1-Muzzle",
+    "Lightning-2-Muzzle",
+    "Lightning-3-Muzzle",
+    "Lightning-4-Muzzle",
+    "Lightning-5-Muzzle"
+   ]
+  },
+  "spark": {
+   "Muzzle": [
+    "Lightning-1-Muzzle",
+    "Lightning-2-Muzzle",
+    "Lightning-3-Muzzle",
+    "Lightning-4-Muzzle",
+    "Lightning-5-Muzzle"
+   ],
+   "Hit": [
+    "Lightning-1-Hit",
+    "Lightning-2-Hit",
+    "Lightning-3-Hit",
+    "Lightning-4-Hit",
+    "Lightning-5-Hit"
+   ],
+   "Projectile": [
+    "Lightning-1-Projectile",
+    "Lightning-2-Projectile",
+    "Lightning-3-Projectile",
+    "Lightning-4-Projectile",
+    "Lightning-5-Projectile"
+   ]
+  },
+  "oil": {
+   "Muzzle": [
+    "Oil-Muzzle"
+   ],
+   "Hit": [
+    "Oil-Hit"
+   ],
+   "Projectile": [
+    "Oil-Projectile"
+   ]
+  },
+  "poison": {
+   "Muzzle": [
+    "Poison-1-Muzzle",
+    "Poison-2-Muzzle",
+    "Poison-3-Muzzle",
+    "Poison-4-Muzzle",
+    "Poison-5-Muzzle"
+   ],
+   "Hit": [
+    "Poison-1-Hit",
+    "Poison-2-Hit",
+    "Poison-3-Hit",
+    "Poison-4-Hit",
+    "Poison-5-Hit"
+   ],
+   "Projectile": [
+    "Poison-1-Projectile",
+    "Poison-2-Projectile",
+    "Poison-3-Projectile",
+    "Poison-4-Projectile",
+    "Poison-5-Projectile"
+   ]
+  },
+  "poison-finisher-delirium": {
+   "Muzzle": [
+    "Delirium-Muzzle"
+   ],
+   "Hit": [
+    "Delirium-Hit"
+   ],
+   "Projectile": [
+    "Delirium-Projectile"
+   ]
+  },
+  "poison-finisher-sepsis": {
+   "Muzzle": [
+    "Sepsis-Muzzle"
+   ],
+   "Hit": [
+    "Sepsis-Hit"
+   ],
+   "Projectile": [
+    "Sepsis-Projectile"
+   ]
+  },
+  "poison-finisher-toxicbreath": {
+   "Muzzle": [
+    "PoisonGas-Muzzle"
+   ],
+   "Hit": [
+    "PoisonGas-Hit"
+   ],
+   "Projectile": [
+    "PoisonGas-Projectile"
+   ]
+  },
+  "stasis": {
+   "Hit": [
+    "Stasis-Hit"
+   ],
+   "Projectile": [
+    "Stasis-Projectile"
+   ]
+  },
+  "stunning": {
+   "Muzzle": [
+    "Stun-Muzzle"
+   ],
+   "Hit": [
+    "Stun-Hit"
+   ],
+   "Projectile": [
+    "Stun-Projectile"
+   ]
+  },
+  "summon-boulder": {
+   "Muzzle": [
+    "SummonStone-Muzzle"
+   ],
+   "Hit": [
+    "SummonStone-Hit"
+   ],
+   "Projectile": [
+    "SummonStone-Projectile"
+   ]
+  },
+  "summon-icewall": {
+   "Muzzle": [
+    "SummonIce-Muzzle"
+   ],
+   "Hit": [
+    "SummonIce-Hit"
+   ],
+   "Projectile": [
+    "SummonIce-Projectile"
+   ]
+  },
+  "summon-metal-sphere": {
+   "Hit": [
+    "SummonMetal-Hit"
+   ],
+   "Projectile": [
+    "SummonMetal-Projectile"
+   ]
+  },
+  "summon-thornbush": {
+   "Muzzle": [
+    "SummonThorns-Muzzle"
+   ],
+   "Hit": [
+    "SummonThorns-Hit"
+   ],
+   "Projectile": [
+    "SummonThorns-Projectile"
+   ]
+  },
+  "teleport": {
+   "Muzzle": [
+    "Teleport-Muzzle"
+   ]
+  },
+  "water": {
+   "Muzzle": [
+    "Water-Muzzle"
+   ],
+   "Hit": [
+    "Water-Hit"
+   ],
+   "Projectile": [
+    "Water-Projectile"
+   ]
+  },
+  "woodBullet": {
+   "Muzzle": [
+    "Damage-01-Muzzle",
+    "Damage-02-Muzzle",
+    "Damage-03-Muzzle",
+    "Damage-04-Muzzle",
+    "Damage-05-Muzzle"
+   ],
+   "Hit": [
+    "Damage-01-Hit",
+    "Damage-02-Hit",
+    "Damage-03-Hit",
+    "Damage-04-Hit",
+    "Damage-05-Hit"
+   ],
+   "Projectile": [
+    "Damage-01-Projectile",
+    "Damage-02-Projectile",
+    "Damage-03-Projectile",
+    "Damage-04-Projectile",
+    "Damage-05-Projectile"
+   ]
+  },
+  "gun-fire": {
+   "Muzzle": [
+    "Fire-1-Muzzle",
+    "Fire-2-Muzzle",
+    "Fire-3-Muzzle",
+    "Fire-5-Muzzle"
+   ],
+   "Hit": [
+    "Fire-1-Hit",
+    "Fire-2-Hit",
+    "Fire-3-Hit",
+    "Fire-4-Hit",
+    "Fire-5-Hit"
+   ],
+   "Projectile": [
+    "Fire-1-Projectile",
+    "Fire-2-Projectile",
+    "Fire-3-Projectile",
+    "Fire-4-Projectile",
+    "Fire-5-Projectile"
+   ]
+  },
+  "shocker": {
+   "Muzzle": [
+    "Lightning-1-Muzzle",
+    "Lightning-2-Muzzle",
+    "Lightning-3-Muzzle",
+    "Lightning-4-Muzzle",
+    "Lightning-5-Muzzle"
+   ],
+   "Hit": [
+    "Lightning-1-Hit",
+    "Lightning-2-Hit",
+    "Lightning-3-Hit",
+    "Lightning-4-Hit",
+    "Lightning-5-Hit"
+   ],
+   "Projectile": [
+    "Lightning-1-Projectile",
+    "Lightning-2-Projectile",
+    "Lightning-3-Projectile",
+    "Lightning-4-Projectile",
+    "Lightning-5-Projectile"
+   ]
+  },
+  "life": {
+   "Muzzle": [
+    "Life-1-Muzzle",
+    "Life-2-Muzzle",
+    "Life-3-Muzzle",
+    "Life-4-Muzzle",
+    "Life-5-Muzzle"
+   ],
+   "Hit": [
+    "Life-1-Hit",
+    "Life-2-Hit",
+    "Life-3-Hit",
+    "Life-4-Hit",
+    "Life-5-Hit"
+   ],
+   "Projectile": [
+    "Life-1-Projectile",
+    "Life-2-Projectile",
+    "Life-3-Projectile",
+    "Life-4-Projectile",
+    "Life-5-Projectile"
+   ]
+  },
+  "repair": {
+   "Muzzle": [
+    "Repair-1-Muzzle",
+    "Repair-2-Muzzle",
+    "Repair-3-Muzzle",
+    "Repair-4-Muzzle",
+    "Repair-5-Muzzle"
+   ],
+   "Hit": [
+    "Repair-1-Hit",
+    "Repair-2-Hit",
+    "Repair-3-Hit",
+    "Repair-4-Hit",
+    "Repair-5-Hit"
+   ],
+   "Projectile": [
+    "Repair-1-Projectile",
+    "Repair-2-Projectile",
+    "Repair-3-Projectile",
+    "Repair-4-Projectile",
+    "Repair-5-Projectile"
+   ]
+  },
+  "resurrection": {
+   "Muzzle": [
+    "Resurrection-Muzzle"
+   ],
+   "Projectile": [
+    "Resurrection-Projectile"
+   ]
+  },
+  "summon-ground": {
+   "Muzzle": [
+    "SummonGround-Muzzle"
+   ],
+   "Projectile": [
+    "SummonGround-Projectile"
+   ]
+  }
+ }
+}

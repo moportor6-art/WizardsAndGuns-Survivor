@@ -11,6 +11,7 @@ const Balistica := preload("res://scripts/juego/balistica.gd")
 const Objetos := preload("res://scripts/juego/objetos.gd")
 const Mapa := preload("res://scripts/juego/mapa.gd")                 # 0.9: mapas originales
 const EventosMapa := preload("res://scripts/juego/eventos_mapa.gd")  # 0.9: eventos del mapa
+const Efectos := preload("res://scripts/juego/efectos.gd")           # 0.10.2: partículas del original
 
 class BalaEnemiga:
 	var pos: Vector2
@@ -35,6 +36,7 @@ var entidades: Node2D     # orden por Y
 var decor: Node2D          # sombras de los objetos del mapa (bajo las entidades)
 var mapa                   # 0.9: suelo, objetos, obstáculos y eventos de la región
 var ev_mapa                # 0.9: recompensas, campamentos, fallas, altares, emboscadas, recursos
+var efx                    # 0.10.2: disparo, impacto y proyectil del original
 
 var enemigos: Array = []
 var balas: Array = []          # las balas del jugador (las mueve Balistica)
@@ -87,6 +89,7 @@ func _ready() -> void:
 	add_child(capa)
 	bal = Balistica.new(self)
 	balas = bal.balas
+	efx = Efectos.new(self)
 	obj = Objetos.new(self)
 	jugador = Jugador.new()
 	jugador.iniciar(self)
@@ -141,6 +144,7 @@ func _process(dt: float) -> void:
 			if e.vivo:
 				e.position = mapa.resolver(e.position, e.radio * 0.7)
 	ev_mapa.paso(dt)
+	efx.paso(dt)
 	bal.mover(dt)
 	_mover_balas_enemigas(dt)
 	_mover_zonas(dt)
@@ -854,7 +858,10 @@ func _dibujar() -> void:
 				c.draw_rect(Rect2(g[0] - Vector2(2, 6), Vector2(4, 12)), Color.WHITE)
 				c.draw_rect(Rect2(g[0] - Vector2(6, 2), Vector2(12, 4)), Color.WHITE)
 	var alta := str(Opciones.v.get("calidad", "alta")) == "alta"
+	efx.dibujar_proyectiles(c)   # 0.10.2: proyectiles del original (estilo Original)
 	for b in balas:
+		if efx.tiene_proyectil(b):
+			continue
 		var col: Color = b.color
 		if alta:
 			c.draw_line(b.pos - b.vel.normalized() * b.radio * 2.6, b.pos, Color(col, 0.35), b.radio * 1.1)
@@ -870,6 +877,7 @@ func _dibujar() -> void:
 			c.draw_circle(b.pos, b.radio * 1.6, Color(b.color, 0.3))
 			c.draw_circle(b.pos, b.radio, b.color)
 			c.draw_circle(b.pos, b.radio * 0.4, Color(1, 1, 0.9))
+	efx.dibujar(c)   # 0.10.2: disparos e impactos del original (los aditivos van en su capa)
 	for r in rayos:
 		var pts := PackedVector2Array()
 		var n := 7

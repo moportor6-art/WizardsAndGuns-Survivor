@@ -3,7 +3,7 @@
  "anims": {
   "idle": {
    "fps": 6,
-   "frames": 16,
+   "frames": 1,
    "cols": 8,
    "w": 175,
    "h": 178,

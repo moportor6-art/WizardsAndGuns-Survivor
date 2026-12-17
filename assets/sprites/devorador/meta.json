@@ -15,7 +15,7 @@
   },
   "mover": {
    "fps": 4.8,
-   "frames": 16,
+   "frames": 4,
    "cols": 8,
    "w": 314,
    "h": 149,

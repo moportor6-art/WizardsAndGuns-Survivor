@@ -422,6 +422,9 @@ func _cargar(c: Vector2i) -> void:
 				_poner(nombre, pos, r, reg, "e%d_%d_%d" % [c.x, c.y, i])
 			i += 1
 		if not ev_actual.is_empty():
+			# 0.10.2: el cartel de recompensas de la región marca el sitio (antes no se veía nada hasta acercarse)
+			if ev_actual.tipo == "recompensa" and D.get("carteles", {}).has(region) and ev_actual.estado != "hecho":
+				_poner(str(D.carteles[region]), cen + Vector2(0, TH * 1.5), r, reg, "c%d_%d" % [c.x, c.y])
 			if ev_actual.tipo == "falla" and ev_actual.spawns.is_empty():
 				ev_actual.spawns.append(["@falla", cen, "", false])
 			eventos.append(ev_actual)

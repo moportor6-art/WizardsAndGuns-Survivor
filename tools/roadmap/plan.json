@@ -390,7 +390,10 @@
       "estabilidad"
      ],
      "b": [
-      "Capturas de cada objeto, evento, NPC y enemigo"
+      "Capturas de cada objeto, evento, NPC y enemigo",
+      "Prueba _test/visibilidad.gd en cada versión",
+      "Animaciones con fotogramas vacíos recortadas",
+      "Cartel de recompensas en su sitio"
      ]
     }
    ]

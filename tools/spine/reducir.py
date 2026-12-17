@@ -20,3 +20,4 @@ for d in sorted(os.listdir(raiz)):
         a.update(w=w, h=h, cols=cols, pivot=[a["pivot"][0] / 2, a["pivot"][1] / 2])
     json.dump(m, open(os.path.join(raiz, d, "meta.json"), "w"), indent=1)
     print(d, {k: (a["frames"], a["w"], a["h"]) for k, a in m["anims"].items()})
+import subprocess, sys; subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "recortar_vacios.py"), raiz])

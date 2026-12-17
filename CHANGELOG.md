@@ -1,5 +1,26 @@
 # Cambios
 
+## 0.10.2 — Efectos del original y auditoría de visibilidad
+**Llega como capa** desde **Opciones → Actualizador** (sobre la base 0.10.1). Hay que reiniciar (trae código).
+
+- **Partículas originales** en disparos, impactos y proyectiles:
+  - 173 efectos de 30 familias de bala (Daño, Fuego, Escarcha, Veneno, Chispa, Rayo, Fuerza, Aceite, Vida, Orden, Invocaciones...), con sus 5 niveles cuando el original los tiene;
+  - sacados de los ParticleSystem del cliente y pre-renderizados a hojas de fotogramas (`tools/vfx`): en el móvil son sprites, no simulación;
+  - los efectos aditivos (brillos, rayos) se pintan con mezcla aditiva, como en el original.
+- **Opciones → Mod Plus**:
+  - *Estilo de los efectos*: **Original** (las partículas del juego) o **Remaster** (el dibujo del port, más ligero);
+  - *Calidad de partículas*: Alta, Media, Baja (más FPS) o Sin partículas.
+- **Auditoría de visibilidad** (`_test/visibilidad.gd`, va en cada versión):
+  - revisa cada fotograma de los 53 enemigos y jefes, los 304 sprites de objetos del mapa, los efectos e iconos;
+  - en las 4 regiones comprueba que cada evento (recompensa, fragmento, falla, altar) tiene algo visible y que cada enemigo aparece con su sprite.
+- **Arreglos que encontró la auditoría**:
+  - el **devorador** se volvía invisible 3/4 del tiempo al andar; el **ácaro** quieto, **Phibb** huyendo y el **Testigo** en su ataque especial parpadeaban. La animación duraba menos que la hoja: se recortan los fotogramas vacíos (`tools/spine/recortar_vacios.py`, ya en el flujo de Spine);
+  - el sitio de las **recompensas** se marca con el cartel de recompensas de la región (Mechantress, Orion, Kolanna, Talia), visible de lejos.
+- Simplificaciones honestas:
+  - los efectos son animaciones fijas (no reaccionan a viento ni colisiones como en Unity);
+  - Encanto y Teletransporte no tienen impacto en el original: usan el del Remaster;
+  - el disparo de Fuego IV usa el de Fuego V (el original no tiene el IV).
+
 ## 0.10.1 — Actualizaciones pequeñas (solo lo que cambia)
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. No hace falta APK nueva.
 

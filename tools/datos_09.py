@@ -147,6 +147,9 @@ def grupo(n):
     return []
 
 objeto("chaosRift-eventRift-01-Eye")   # la falla del Caos se dibuja en su evento
+# 0.10.2: el cartel de recompensas de cada región (en el original están en la Torre; aquí marcan el sitio del evento)
+CARTEL = {"imperium": "randomizer-bounty-mechantress", "fell": "randomizer-bounty-orion", "wastes": "randomizer-bounty-kolanna", "barrenSea": "randomizer-bounty-talia"}
+for c in CARTEL.values(): objeto(c)
 REG = {"imperium": "imperium", "fell": "fell", "wastes": "wastes", "barrenSea": "barrenSea"}
 def tier(b):
     if "start" in b: return 0
@@ -188,7 +191,7 @@ DECOR_01 = ["statue-broken", "godsmarble-pillar-01", "statue-magus", "statue-sol
 
 out = dict(
     _nota="0.9: generado por tools/datos_09.py desde el worldgen del cliente. Tile = 1 unidad; en pantalla, 32 px de ancho y 32·sin(40°) de alto (cámara del original inclinada 40°).",
-    ppu_props=48, texturas=TEXTURAS, formas=FORMAS, materiales=materiales, regiones=regiones, objetos=objetos, estructuras=estructuras, decor_01=DECOR_01,
+    ppu_props=48, carteles=CARTEL, texturas=TEXTURAS, formas=FORMAS, materiales=materiales, regiones=regiones, objetos=objetos, estructuras=estructuras, decor_01=DECOR_01,
 )
 json.dump(out, open("data/mapas.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("materiales", len(materiales), "texturas", len(TEXTURAS), "formas", len(FORMAS), "objetos", len(objetos), "estructuras", len(estructuras),

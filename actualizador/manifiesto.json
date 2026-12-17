@@ -1,9 +1,9 @@
 {
- "version": "0.12",
+ "version": "0.13",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Pociones automáticas, mejoras automáticas según tu estilo y botón AUTO.",
+ "notas": "3 ranuras de guardado, respaldos automáticos, exportar/importar todo y guardar a mitad de partida (Continuar en el menú).",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "dcd008d2d53ec6064614bfec4017446c87f6d001",
+ "commit": "223bf38e26fdd8ff9a239890388ffaf32d83e0a8",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -357,6 +357,23 @@
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/mejora.gd",
+    "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "0.13",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.13.pck",
+   "tam": 103680,
+   "sha256": "f85e7525253c1c30e36ec24e9584605a31ef22b9a5fa471ae2ada5ad36ed563c",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/balance.json",
+    "res://data/version.json",
+    "res://scripts/core/guardado.gd",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/menu.gd",
     "res://scripts/ui/opciones_ui.gd"
    ]
   }

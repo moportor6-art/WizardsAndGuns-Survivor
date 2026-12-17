@@ -86,6 +86,13 @@ func _initialize() -> void:
 	var primera: String = j.armas[0].familia
 	j.cambiar_arma()
 	_ok(j.armas[0].familia != primera and j.armas[-1].familia == primera, "cambio rápido de arma")
+	for i in 10: j.paso(dt, Vector2.ZERO)
+	_ok(j.spr.sprite_id == "gunmancer_shotgun", "el Gunmancer sostiene el trabuco (%s)" % j.spr.sprite_id)
+	j.esq_cargas = 2.0
+	j.esquivar(Vector2.RIGHT)
+	j.paso(dt, Vector2.ZERO)
+	_ok(j.spr.anim == "esquivar", "voltereta con cualquier arma (%s)" % j.spr.anim)
+	for i in 10: j.paso(dt, Vector2.ZERO)
 	# mando: acciones creadas y la esquiva por acción
 	for a in ["mover_izq", "apuntar_der", "esquivar", "cambiar_arma", "pocion_1", "pocion_4", "pausa"]:
 		_ok(InputMap.has_action(a), "acción %s" % a)

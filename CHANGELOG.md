@@ -1,5 +1,20 @@
 # Cambios
 
+## 0.11.2 — El Gunmancer con cada arma
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **El Gunmancer sostiene el arma de la mano con la pose del original**: Varitralladora, Trabuco, Carabina, Varita cañón, Esquirol y Revientacultos. Cada una tiene quieto, corriendo, de espaldas y retroceso al disparar.
+  - Sale del sistema de apuntado del Spine original, mezclando sus capas: pose del cuerpo, sprite del arma, orden de dibujo y ángulo.
+  - Al usar el cambio rápido de arma, el personaje cambia de pose.
+  - La pistola, la Corona Roja y Wallace usan la pose de pistola de siempre.
+- **Teletransporte**: al caer la bala teletransportadora, el Gunmancer aparece con la animación del original.
+- **Victoria**: el Gunmancer celebra con el emote de victoria del original.
+- Simplificación honesta: el original elige entre 5 ángulos de apuntado (arriba, diagonal, frente, diagonal abajo, abajo). Aquí hay 2, de frente y de espaldas, para no multiplicar por 5 el peso de las hojas.
+- Herramientas:
+  - `tools/spine/render.mjs` acepta capas (`anim1+anim2+...`);
+  - `tools/spine/lote_armas.sh` genera las 6 armas.
+- La auditoría de visibilidad revisa también los fotogramas del Gunmancer con cada arma.
+
 ## 0.11.1 — Animaciones del Gunmancer que faltaban
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

@@ -30,6 +30,8 @@ func _initialize() -> void:
 	var sprites := {}
 	for id in D.enemigos:
 		sprites[str(D.enemigos[id].sprite)] = id
+	for sp in ["gunmancer", "gunmancer_smg", "gunmancer_shotgun", "gunmancer_rifle", "gunmancer_mortar", "gunmancer_minigun", "gunmancer_tommy"]:   # 0.11.2
+		sprites[sp] = "jugador"
 	var n_anim := 0
 	for sp in sprites:
 		var meta: Dictionary = D._json("res://assets/sprites/%s/meta.json" % sp)

@@ -123,6 +123,8 @@ func minuto() -> float:
 
 func _process(dt: float) -> void:
 	if en_pausa or terminada:
+		if terminada and victoria and jugador.vivo:   # 0.11.2: el Gunmancer celebra (emote del original)
+			jugador.spr.avanzar(minf(dt, 0.05))
 		capa.queue_redraw()
 		return
 	dt = minf(dt, 1.0 / 20.0)
@@ -949,6 +951,7 @@ func teletransportar(pos: Vector2) -> void:
 	efx.lanzar("teleport", "Muzzle", 1, jugador.position, 0.0, 1.0)
 	jugador.position = mapa.resolver(pos, jugador.radio * 0.8)
 	jugador.invulnerable = maxf(jugador.invulnerable, 0.3)
+	jugador._especial("tele_in", 0.5, false)   # 0.11.2: aparición del original
 	efx.lanzar("teleport", "Muzzle", 1, jugador.position, 0.0, 1.0)
 	Sonido.efecto("teletransporte", -4, 0.2)
 
@@ -985,6 +988,8 @@ func _terminar(gano: bool) -> void:
 		return
 	terminada = true
 	victoria = gano
+	if gano:
+		jugador.spr.poner("gunmancer", "victoria", true)
 	Sonido.musica("victoria" if gano else "menu")
 	Sonido.ambiente("")
 	if not gano:

@@ -43,12 +43,28 @@ var _empuje := Vector2.ZERO
 var _anim_especial := ""
 var _anim_t := 0.0
 
+## 0.11.2: el Gunmancer sostiene el arma de la mano con la pose del original (sistema de apuntado del Spine);
+## las animaciones sin variante por arma (esquiva, beber, daño, morir...) son las de siempre.
+const SPRITE_ARMA := {"smg": "gunmancer_smg", "shotgun": "gunmancer_shotgun", "rifle": "gunmancer_rifle", "mortar": "gunmancer_mortar",
+	"minigun": "gunmancer_minigun", "tommygun": "gunmancer_tommy"}
+func sprite_actual() -> String:
+	if armas.is_empty():
+		return "gunmancer"
+	return str(SPRITE_ARMA.get(str(armas[0].familia), "gunmancer"))
+
+func _poner_anim(nombre: String, reiniciar := false) -> void:
+	var sp := sprite_actual()
+	if sp != "gunmancer" and spr.tiene_en(sp, nombre):
+		spr.poner(sp, nombre, reiniciar)
+	else:
+		spr.poner("gunmancer", nombre, reiniciar)
+
 func _especial(nombre: String, seg: float, quieto: bool) -> void:
 	if quieto and _ultimo_mv.length() > 0.1:
 		return
 	_anim_especial = nombre
 	_anim_t = seg
-	spr.poner("gunmancer", nombre, true)
+	_poner_anim(nombre, true)
 var _ultimo_mv := Vector2.ZERO
 
 # ---------------------------------------------------------------- 0.11: esquiva, carrera, apuntado y cambio de arma
@@ -497,7 +513,7 @@ func paso(dt: float, entrada: Vector2) -> void:
 		_anim_especial = ""
 	if _esq_t > 0.0:   # 0.11.1: la voltereta del original (actions/dash), al ritmo del salto
 		nombre = "esquivar_atras" if _esq_dir.y < -0.35 else "esquivar"
-	spr.poner("gunmancer", nombre)
+	_poner_anim(nombre)
 	spr.velocidad = 1.0 + mv.length() * (0.6 if corriendo else 0.3)
 	if _esq_t > 0.0 and not spr.hoja.is_empty():
 		spr.velocidad = float(spr.hoja.frames) / float(spr.hoja.fps) / float(Datos.b("jugador", "esquiva_dur", 0.22))

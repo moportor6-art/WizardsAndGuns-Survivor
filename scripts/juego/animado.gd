@@ -32,6 +32,9 @@ func poner(sprite: String, nombre: String, reiniciar: bool = false) -> bool:
 	_aplicar()
 	return true
 
+func tiene_en(sprite: String, nombre: String) -> bool:
+	return not Datos.hoja(sprite, nombre).is_empty()
+
 func tiene(nombre: String) -> bool:
 	return not Datos.hoja(sprite_id, nombre).is_empty()
 

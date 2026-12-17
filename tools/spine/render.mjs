@@ -66,14 +66,18 @@ fs.mkdirSync(out, { recursive: true });
 const meta = { fps, anims: {} };
 for (const par of anims) {
   const [alias, an] = par.includes("=") ? par.split("=") : [par.replace(/[^\w]+/g,"_"), par];
-  const a = data.findAnimation(an); if (!a) { console.error("sin anim", an); continue; }
+  // 0.11.2: capas "base+modificador+..." (sistema de apuntado del original: pose, sprite del arma, orden de dibujo, ángulo)
+  const capas = an.split("+");
+  if (capas.some(c => !data.findAnimation(c))) { console.error("sin anim", an); continue; }
+  const a = data.findAnimation(capas[0]);
+  const poner = (t) => { sk.setToSetupPose(); state.clearTracks(); capas.forEach((c, i) => state.setAnimation(i, c, true)); state.update(t); state.apply(sk); sk.updateWorldTransform(); };
   const total = Math.max(1, Math.round(a.duration * fps));
   const MAXF = +(process.env.MAXF || 24);
   const frames = Math.min(total, MAXF); const fpsReal = frames < total ? frames / a.duration : fps;
   const tf = (f) => frames < total ? f * a.duration / frames : f / fps;
   // límites comunes
   let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9; const off=new spine.Vector2(), size=new spine.Vector2();
-  for (let f=0; f<frames; f++) { sk.setToSetupPose(); state.setAnimation(0, an, true); state.update(tf(f)); state.apply(sk); sk.updateWorldTransform();
+  for (let f=0; f<frames; f++) { poner(tf(f));
     sk.getBounds(off,size,[]); minX=Math.min(minX,off.x);minY=Math.min(minY,off.y);maxX=Math.max(maxX,off.x+size.x);maxY=Math.max(maxY,off.y+size.y); }
   // 0.8: algunas animaciones (aliento, rayos, saltos) tienen efectos que se van muy lejos: el cuadro se recorta alrededor del cuerpo
   const MAXD = +(process.env.MAXDIM || 0);
@@ -83,12 +87,12 @@ for (const par of anims) {
   const cols=Math.max(1,Math.min(frames,8,Math.floor(8192/W))), rows=Math.ceil(frames/cols);
   const sheet = createCanvas(W*cols, H*rows); const sctx = sheet.getContext("2d");
   if (process.env.SIN_AA) sctx.antialias = "none";
-  for (let f=0; f<frames; f++) { sk.setToSetupPose(); state.setAnimation(0, an, true); state.update(tf(f)); state.apply(sk); sk.updateWorldTransform();
+  for (let f=0; f<frames; f++) { poner(tf(f));
     const fx=(f%cols)*W, fy=Math.floor(f/cols)*H; sctx.save(); sctx.beginPath(); sctx.rect(fx,fy,W,H); sctx.clip(); render(sctx, fx+pad-minX, fy+pad+maxY); sctx.restore(); }
   const safe = alias;
   fs.writeFileSync(path.join(out, safe + ".png"), sheet.toBuffer("image/png"));
   // pivote: el origen del esqueleto (pies) dentro del cuadro
-  meta.anims[safe] = { fps: +fpsReal.toFixed(3), frames, cols, w: W, h: H, pivot: [pad-minX, pad+maxY], loop: !/morir|atacar|esquivar|beber|cambiar/.test(alias) };
+  meta.anims[safe] = { fps: +fpsReal.toFixed(3), frames, cols, w: W, h: H, pivot: [pad-minX, pad+maxY], loop: !/morir|atacar|esquivar|beber|cambiar|tele_/.test(alias) };
   console.log(an, frames, W, H);
 }
 fs.writeFileSync(path.join(out, "meta.json"), JSON.stringify(meta, null, 1));

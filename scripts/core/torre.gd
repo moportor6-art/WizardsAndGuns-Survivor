@@ -153,6 +153,7 @@ static func preparar_pocion(id: String) -> bool:
 		return false
 	al[id] = int(al.get(id, 0)) + 1
 	sumar_stat("pociones_hechas", 1)
+	Sonido.efecto("t_pocion", -6)   # 0.23.2
 	guardar()
 	return true
 
@@ -170,6 +171,7 @@ static func coser(eid: String) -> bool:
 	if eid in t().cosidos or not pagar(coste_coser(eid)):
 		return false
 	t().cosidos.append(eid)
+	Sonido.efecto("t_coser", -6)   # 0.23.2
 	guardar()
 	return true
 
@@ -449,6 +451,7 @@ static func construir(id: String) -> bool:
 		return false
 	t().edificios[id] = nivel_edificio(id) + 1
 	sumar_stat("edificios", 1)
+	Sonido.efecto("t_construir" if randf() < 0.5 else "t_construir2", -4)   # 0.23.2
 	guardar()
 	return true
 

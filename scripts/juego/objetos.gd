@@ -81,11 +81,31 @@ func abrir_cofre(c: Dictionary) -> void:
 				p.oro += int(cfg("venta_pocion_llena", 20))
 				p.hud.aviso("Cofre: cinturón lleno, +%d de oro" % int(cfg("venta_pocion_llena", 20)))
 		"hierro", "piedra":
+			_plano_raro(0.12 if c.tipo == "hierro" else 0.35)   # 0.23: planos de armas raras del original
 			# eliges 1 de 3 encantamientos del original (y en el de piedra, además una poción fuerte y oro)
 			if c.tipo == "piedra":
 				p.oro += int(cfg("cofre_piedra_oro", 100))
 				p.jugador.anadir_pocion(str(cfg("cofre_piedra_pocion", "healing-03")))
 			p.abrir_eleccion(ofertas_encantamiento(3), "Cofre de %s: elige un encantamiento" % str(c.tipo))
+
+## 0.23: un cofre puede traer el plano de un arma rara del original: queda conocida (sale al subir de nivel y en la
+## Mesa de carga)
+func _plano_raro(prob: float) -> void:
+	if _rng.randf() >= prob:
+		return
+	var T = load("res://scripts/core/torre.gd")
+	var faltan: Array = []
+	for f in Datos.familias_armas:
+		if bool(Datos.familias_armas[f].get("rara", false)) and not f in T.conocidas("armas"):
+			faltan.append(f)
+	if faltan.is_empty():
+		return
+	var f: String = faltan[_rng.randi() % faltan.size()]
+	T.conocer("armas", f)
+	p.hud.aviso("¡Plano de arma rara: %s!" % str(Datos.familias_armas[f].nombre))
+	var ls: Array = p.get_meta("lineas_jefes", [])
+	ls.append("Plano de arma rara: " + str(Datos.familias_armas[f].nombre))
+	p.set_meta("lineas_jefes", ls)
 
 func pocion_al_azar() -> String:
 	var lista: Array = Datos.pociones_usables()

@@ -126,6 +126,7 @@ func abrir_grieta() -> void:
 	var e = p.aparecer("grieta_emboscada", pos)
 	if e:
 		p.hud.aviso(str(g.get("aviso", "¡Ha aparecido una grieta del caos cerca!")))
+		Sonido.efecto("u_portal", -6)   # 0.23.2
 
 func sumar(seg: float, pos: Vector2 = Vector2.INF) -> void:
 	if not activo or seg <= 0.0:
@@ -158,6 +159,7 @@ func liberar() -> void:
 	if p.hud.has_method("caos_despierta"):
 		p.hud.caos_despierta()
 	Sonido.efecto("caida", -2)
+	Sonido.efecto("t_caos_despierta", -2)   # 0.23.2
 	var pos: Vector2 = p._punto_borde()
 	heraldo = Jefes.aparecer_heraldo(p, pos, nivel)   # 0.19: el Man-o-War del original
 	if heraldo:
@@ -188,7 +190,7 @@ func retroceder() -> void:
 	subir_nivel()
 	p.hud.jefe(p.jefe_actual if is_instance_valid(p.jefe_actual) else null)
 	p.hud.aviso(str(D.get("retrocede", "¡Has hecho retroceder al caos! Por ahora...")))
-	Sonido.efecto("nivel", -2)
+	Sonido.efecto("t_caos_baja", -2)   # 0.23.2
 
 ## Enemigo recién salido: más fuerte con el nivel de Caos y cuando el Caos está libre
 func al_aparecer(e) -> void:

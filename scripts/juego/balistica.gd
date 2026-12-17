@@ -80,6 +80,9 @@ func mods_de(polvoras: Array) -> Dictionary:
 				"max_encantados": m["encanto_max"] = int(m.get("encanto_max", 0)) + int(c)
 				"vida_encantados": m["encanto_vida"] = float(m.get("encanto_vida", 0.0)) + c
 				"dano_encantados": m["encanto_dano"] = float(m.get("encanto_dano", 0.0)) + c
+				"tiempo_invocacion": m["inv_seg"] = float(m.get("inv_seg", 0.0)) + c   # 0.23
+				"vida_invocacion": m["inv_vida"] = float(m.get("inv_vida", 1.0)) * c
+				"estasis": m["inv_estasis"] = true
 		if ef.has("area"):
 			m["area"] = maxf(float(m.get("area", 0.0)), float(ef.area.diametro) * px * 0.5)
 		if ef.has("buscar"):
@@ -121,6 +124,13 @@ func mods_de(polvoras: Array) -> Dictionary:
 			"oil-slowburn": m["aceite_quema_lenta"] = true
 			"telekinesisArea": m["telequinesis"] = true
 			"passthrough-enemy": m["atraviesa"] = true
+			# 0.23: las pólvoras que faltaban
+			"addhealovertime": m["cura_tiempo"] = ef.get("cura_tiempo", {"parte": 0.5, "seg": 6.0})
+			"applyinitialforce": m["inv_rueda"] = true
+			"oil-grounding": m["aceite_conduce"] = true
+			"removefire": m["quita_fuego"] = true
+			"removepoison": m["quita_veneno"] = true
+			"removefear": m["quita_frio"] = true
 	_mods_cache[clave] = m
 	return m
 
@@ -164,6 +174,7 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 		b.dur = clampf(pos.distance_to(destino) / maxf(vel, 1.0) * 1.6, 0.45, 1.3)
 		b.radio = maxf(b.radio, 10.0)
 	balas.append(b)
+	_limpiar_jugador(b.mods)   # 0.23: pólvoras apagafuegos, antídoto y de valor
 	var sonido := str(Datos.mejoras.get("familias", {}).get(b.familia, {}).get("sonido", "disparo"))
 	Sonido.disparo(str(arma.get("id", "pistol")), sonido)   # 0.10: disparo del original según arma y elemento
 	if p.efx and p.tiempo - _fogonazo_t > 0.04:   # 0.10.2: fogonazo del original (uno por disparo)
@@ -190,8 +201,31 @@ func _choque(b: Bala) -> Node2D:
 					return e
 	return null
 
+func _limpiar_jugador(m: Dictionary) -> void:
+	var j = p.jugador
+	if j == null:
+		return
+	if m.get("quita_fuego", false):
+		j.quema_t = 0.0
+	if m.get("quita_veneno", false):
+		j.veneno_pilas = 0
+		j.veneno_t = 0.0
+	if m.get("quita_frio", false):
+		j.frio_t = 0.0
+		j.congelado_t = 0.0
+
+static func es_caos(e: Node2D) -> bool:
+	return str(e.elemento) == "caos" or bool(e.d.get("grieta", false)) or bool(e.d.get("heraldo", false)) or bool(e.d.get("evento_caos", false))
+
+## 0.23: la bala o estela de orden borra el Caos del suelo (charcos de baba y zonas de Caos)
+func _limpiar_caos(pos: Vector2, r: float) -> void:
+	for z in p.zonas:
+		if str(z.get("tipo", "")) == "peligro" and str(z.get("elemento", "")) == "caos" and pos.distance_to(z.pos) < r + float(z.r):
+			z.t = float(z.dur)
+
 func _cumple_filtro(e: Node2D, filtro: int) -> bool:
 	match filtro:
+		7: return es_caos(e)   # 0.23: búsqueda de caos
 		1: return e.congelado > 0
 		2: return e.estasis > 0
 		3: return e.quema > 0
@@ -288,6 +322,10 @@ func _mover_una(b: Bala, dt: float) -> void:
 			p.zonas.append({"pos": b.pos, "r": 26.0, "t": 0.0, "dur": 1.6, "tipo": "estela", "elemento": str(b.mods.estela), "cada": 0.4, "acum": 0.0, "color": _color_estela(str(b.mods.estela))})
 
 func _color_estela(e: String) -> Color:
+	if e == "order":
+		return Color(1.0, 0.92, 0.6, 0.35)
+	if e == "summon-ground":
+		return Color(0.55, 0.42, 0.28, 0.4)
 	match e:
 		"fire": return Color(1.0, 0.45, 0.1, 0.35)
 		"cold": return Color(0.6, 0.9, 1.0, 0.35)
@@ -313,6 +351,11 @@ func efecto_estela(e: Node2D, elemento: String) -> void:
 		"water":
 			e.mojado = maxf(e.mojado, 6.0)
 			e.quema = 0.0
+		"order":   # 0.23: rastro de orden: daña al Caos
+			if es_caos(e):
+				e.herir(14.0 * p.mult_elemento("orden"), Vector2.ZERO, "repair")
+		"summon-ground":   # 0.23: rastro de tierra: frena
+			e.barro = maxf(e.barro, 1.0)
 
 func _al_final(b: Bala) -> void:
 	var ef: Dictionary = b.datos.get("efectos", {})
@@ -351,6 +394,9 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 	var fuerza := 0.0
 	if b.familia == "repair":
 		dano *= p.mult_elemento("orden")   # 0.6: encantamiento de daño de balas de orden
+		if es_caos(e):
+			dano *= float(Datos.b("efectos", "orden_vs_caos", 3.0))   # 0.23: inflige grandes daños al caos
+		_limpiar_caos(e.position, 80.0)
 	if ef.has("fuerza"):
 		dano *= p.mult_elemento("fuerza")
 		fuerza = float(ef.fuerza.velocidad)
@@ -416,6 +462,21 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 			e.encanto_dano = 1.0 + float(m.get("encanto_dano", 0.0))
 			e.vida = minf(e.vida_max * (1.0 + float(m.get("encanto_vida", 0.0))), e.vida + e.vida_max * float(m.get("encanto_vida", 0.0)))
 			p._encantados += 1
+	if ef.has("curar") and b.familia == "life":   # 0.23: la bala curativa te cura a ti una parte
+		var cura: float = float(ef.curar.cantidad) * float(Datos.b("efectos", "curativa_parte", 0.08)) * p.mult_elemento("vida")
+		p.jugador.curar(cura)
+		if m.has("cura_tiempo"):
+			p.jugador.cura_progresiva(cura * float(m.cura_tiempo.parte) * 4.0, float(m.cura_tiempo.seg))
+	if ef.has("resucitar") and not e.jefe and not e.elite and e.vida <= e.vida_max * float(Datos.b("efectos", "reanimar_vida", 0.25)):   # 0.23
+		e.encantado = float(Datos.b("efectos", "reanimar_seg", 20.0)) * b.nivel
+		e.encanto_dano = 1.0
+		e.vida = e.vida_max * float(ef.resucitar.vida)
+		p._encantados += 1
+		p.onda(e.position, 50.0, 0.0, Color(1.0, 0.95, 0.6))
+		dano = 0.0
+	if m.get("aceite_conduce", false) and e.aceite > 0:   # 0.23: aceite conductor
+		dano += 12.0 * p.mult_elemento("electrico")
+		cadena(e, b, {"dano": 18.0, "distancia": 4.0, "mojado": 1.0, "saltos": 2})
 	if ef.has("arco") and b.familia != "lightning":
 		dano += float(ef.arco.dano) * 0.35 * p.mult_elemento("electrico") * (float(ef.arco.mojado) if e.mojado > 0 else 1.0)
 		cadena(e, b, ef.arco)
@@ -467,7 +528,10 @@ func efectos_en_punto(b: Bala, pos: Vector2) -> void:
 		p.zonas.append({"pos": pos, "r": 38.0 + 6.0 * b.nivel, "t": 0.0, "dur": 3.0, "tipo": "charco", "pilas": 1, "cada": 0.5, "acum": 0.0, "color": Color(0.45, 0.85, 0.2, 0.3)})
 	elif ef.has("invocar"):
 		var dir: Vector2 = b.vel.normalized()
+		var n0: int = p.zonas.size()
 		match str(ef.invocar.que):
+			"ground":   # 0.23: losa de suelo: frena a quien la pisa y tapa los abismos (0.23.1)
+				p.zonas.append({"pos": pos, "r": 70.0, "t": 0.0, "dur": float(Datos.b("efectos", "suelo_seg", 8.0)), "tipo": "barro", "cada": 0.25, "acum": 0.0, "color": Color(0.55, 0.42, 0.28, 0.45)})
 			"thornbush":
 				p.zonas.append({"pos": pos, "r": float(Datos.b("efectos", "espinas_radio", 60)), "t": 0.0, "dur": float(Datos.b("efectos", "espinas_seg", 6.0)), "tipo": "espinas", "dano": float(Datos.b("efectos", "espinas_dano", 25)), "cada": 0.5, "acum": 0.0, "color": Color(0.3, 0.75, 0.35, 0.35)})
 			"boulder":
@@ -477,6 +541,17 @@ func efectos_en_punto(b: Bala, pos: Vector2) -> void:
 				p.zonas.append({"pos": pos, "dir": dir.orthogonal(), "largo": 190.0, "r": 26.0, "t": 0.0, "dur": 5.0, "tipo": "hielo", "cada": 0.3, "acum": 0.0, "color": Color(0.7, 0.92, 1.0)})
 			"metal-sphere":
 				p.zonas.append({"pos": pos, "vel": dir * 260.0, "r": 26.0, "t": 0.0, "dur": 6.0, "tipo": "esfera", "dano": 45.0, "cada": 0.0, "acum": 0.0, "golpes": {}, "color": Color(0.62, 0.66, 0.72)})
+		# 0.23: pólvoras de invocación (duración, salud, estasis e inercia)
+		var m: Dictionary = b.mods
+		for i in range(n0, p.zonas.size()):
+			var z: Dictionary = p.zonas[i]
+			z.dur = (float(z.dur) + float(m.get("inv_seg", 0.0))) * float(m.get("inv_vida", 1.0)) * (1.5 if m.get("inv_estasis", false) else 1.0)
+			if z.has("dano"):
+				z.dano = float(z.dano) * float(m.get("inv_vida", 1.0))
+			if m.get("inv_rueda", false) and str(z.tipo) in ["roca", "esfera"]:
+				z["vel"] = dir * 200.0 if not z.has("vel") else z.vel * 1.4
+				if str(z.tipo) == "roca":
+					z["rueda"] = true
 		b.datos = {}
 
 # ---------------------------------------------------------------- estados y reacciones

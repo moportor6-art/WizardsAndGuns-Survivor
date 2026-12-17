@@ -46,8 +46,11 @@ func paso(dt: float) -> void:
 			"objeto_altar":
 				if d < 70:
 					mapa.marcar_hecho(ev)
+					if ev.has("spr") and is_instance_valid(ev.spr):   # 0.23.1: se activa (Spine del original) y queda usado
+						ev.spr.poner("altar_mapa", "activar", true)
+						ev.spr.terminada.connect(func(_a): if is_instance_valid(ev.spr): ev.spr.poner("altar_mapa", "usado"), CONNECT_ONE_SHOT)
 					revelar()
-			"recompensa", "fragmento", "emboscada":
+			"recompensa", "fragmento", "emboscada", "esqueletos":
 				_combate(ev, d, dt)
 			"falla":
 				_falla(ev, d, dt)
@@ -71,7 +74,7 @@ func _combate(ev: Dictionary, d: float, _dt: float) -> void:
 	if ev.estado == "espera":
 		if p.minuto() < float(cfg("desde_min", {}).get(tipo, 0.0)):
 			return   # los eventos fuertes llegan con la partida avanzada
-		var dist := float(cfg("activar_" + tipo, {"recompensa": 300.0, "fragmento": 330.0, "emboscada": 90.0}.get(tipo, 300.0)))
+		var dist := float(cfg("activar_" + tipo, {"recompensa": 300.0, "fragmento": 330.0, "emboscada": 90.0, "esqueletos": float(Datos.mapas.get("esqueletos", {}).get("radio", 220))}.get(tipo, 300.0)))
 		if d > dist:
 			return
 		ev.estado = "activo"
@@ -113,7 +116,12 @@ func _combate(ev: Dictionary, d: float, _dt: float) -> void:
 			if ev.vivos.is_empty():
 				mapa.marcar_hecho(ev)
 				return
-			if tipo == "recompensa":
+			if tipo == "esqueletos":   # 0.23.1
+				p.hud.aviso(str(Datos.mapas.get("esqueletos", {}).get("aviso", "¡Los huesos se levantan!")))
+				var nh = ev.get("nodo")
+				if nh != null and is_instance_valid(nh):
+					nh.queue_free()
+			elif tipo == "recompensa":
 				p.hud.aviso("¡Recompensa! %s" % str(ev.vivos[0].d.get("nombre", "")))
 				Sonido.evento("e_recompensa")
 			else:
@@ -134,13 +142,24 @@ func _emboscada(ev: Dictionary) -> void:
 				tipos.append(t)
 	if tipos.is_empty():
 		tipos = Datos.oleadas[0].tipos.keys()
+	# 0.23.1: emboscadas del original con su texto (mecaguardianes, phibbs, vulfs, cangrejos y el barco pirata)
+	var eo: Dictionary = Datos.mapas.get("emboscadas_originales", {})
+	var aviso := "¡Emboscada!"
+	if _rng.randf() < float(eo.get("prob", 0.0)):
+		var tema: Dictionary = eo.get(Datos.region, {})
+		if eo.has("barco") and _rng.randf() < float(eo.barco.get("prob", 0.25)):
+			tema = eo.barco
+		var vale: Array = tema.get("tipos", []).filter(func(t): return Datos.enemigos.has(str(t)))
+		if not vale.is_empty():
+			tipos = vale
+			aviso = str(tema.get("texto", aviso))
 	for i in n:
 		var pos: Vector2 = p.jugador.position + Vector2(260 + _rng.randf() * 60, 0).rotated(TAU * i / n)
 		var e = p.aparecer(str(tipos[_rng.randi() % tipos.size()]), mapa.resolver(pos, 18))
 		if e:
 			e.evento = ev
 			ev.vivos.append(e)
-	p.hud.aviso("¡Emboscada!")
+	p.hud.aviso(aviso)
 	Sonido.evento("e_emboscada")
 
 func _tipo_oleada() -> String:
@@ -185,9 +204,14 @@ func _premio(ev: Dictionary) -> void:
 			p.obj.poner_cofre(pos, "hierro")
 			_oro(pos, int(cfg("oro_fragmento", 30)))
 			p.hud.aviso("¡Fragmento de mundo! (%d)" % fragmentos)
+			Sonido.efecto("u_fragmento", -4)   # 0.23.2
 		"emboscada":
 			p.obj.poner_cofre(p.jugador.position + Vector2(40, 0), "madera")
 			p.hud.aviso("Emboscada superada")
+		"esqueletos":   # 0.23.1
+			p.obj.poner_cofre(pos, "madera")
+			_oro(pos, 20)
+			p.hud.aviso("Los huesos vuelven a descansar")
 	Sonido.efecto("nivel", -4)
 
 func _oro(pos: Vector2, base: int) -> void:
@@ -271,7 +295,7 @@ func revelar() -> void:
 				mapa.vistos[clave] = {"tipo": str(pl.tipo), "clave": clave, "estado": "espera",
 					"pos": mapa.centro(Vector2i(int(pl.ox) + int(pl.w) / 2, int(pl.oy) + int(pl.h) / 2))}
 	p.hud.aviso("Altar de mapa: los eventos cercanos salen en el minimapa")
-	Sonido.efecto("nivel", -4)
+	Sonido.efecto("u_mapa", -4)   # 0.23.2
 
 func _id(s: String) -> String:
 	if s.ends_with("*"):

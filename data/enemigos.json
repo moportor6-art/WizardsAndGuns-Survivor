@@ -1480,6 +1480,49 @@
    "termino": "Name/NPC/BarbarianGrenadier",
    "velocidad": 95,
    "vida": 2625
+  },
+  "esqueleto_rompedor": {
+   "nombre": "Esqueleto rompedor",
+   "sprite": "esqueleto_rompedor",
+   "ia": "golpe",
+   "velocidad": 95,
+   "vida": 520,
+   "radio": 22,
+   "escala": 0.85,
+   "exp": 3,
+   "oro": 2,
+   "area": 95,
+   "cada": 2.6,
+   "dano_ataque": 70,
+   "elemento": ""
+  },
+  "esqueleto_constructor": {
+   "nombre": "Esqueleto constructor",
+   "sprite": "esqueleto_constructor",
+   "ia": "embestida",
+   "velocidad": 105,
+   "vida": 440,
+   "radio": 22,
+   "escala": 0.85,
+   "exp": 3,
+   "oro": 2,
+   "cada": 3.4,
+   "dano_ataque": 60,
+   "elemento": ""
+  },
+  "bomba_baba": {
+   "nombre": "Bomba de baba",
+   "sprite": "bomba_baba",
+   "ia": "explota",
+   "velocidad": 70,
+   "vida": 260,
+   "radio": 20,
+   "escala": 0.8,
+   "exp": 2,
+   "oro": 1,
+   "area": 110,
+   "dano_ataque": 140,
+   "elemento": "caos"
   }
  },
  "jefes": [

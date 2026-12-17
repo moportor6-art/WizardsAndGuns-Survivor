@@ -1,5 +1,49 @@
 # Cambios
 
+## 0.23.2 — Audio restante (capa 0.23.2, con la 0.23 y la 0.23.1)
+**Llega como una sola capa 0.23.2** desde **Opciones → Actualizador** (trae la 0.23, la 0.23.1 y la 0.23.2). Hay que reiniciar.
+
+- **Música por capas del original**, como los parámetros de FMOD. Cada tema de región suena con sus capas sincronizadas:
+  - **tambores de combate** (12 temas): suben con los enemigos cerca y a tope con un jefe;
+  - **lamentos del Caos** (14 temas): suben cuando el reloj del Caos se acaba y a tope con el Caos libre;
+  - **versión de noche** (14 temas): el tema cambia a su versión nocturna en el mismo punto.
+  - Las capas se funden en 1,5 s. Se apagan en Opciones → Mod Plus.
+- **Ciclo de día y noche** ligero: 4 min de día y 1,5 min de noche.
+  - La noche tiñe el mapa de azul (el HUD no) y suenan las señales de anochecer y amanecer del original.
+  - De noche salen más grietas del Caos y se gana un 10 % más de experiencia.
+  - Va con el reloj de la partida, así que se respeta al continuar. Se apaga en Opciones → Mod Plus.
+- **Sonidos nuevos del original**:
+  - Torre: construir, Horno, compostador, evaporador, caldero, costura e investigación;
+  - Caos: despierta, retrocede y grietas que se abren;
+  - mapa: altar, fragmentos de mundo, libros y NPC;
+  - voces de los esqueletos y de la bomba de baba.
+- Herramienta `tools/audio_232.py` (noche a 44 kb/s; capas a 24 kb/s mono, para que pesen poco).
+- Nueva prueba `_test/audio232.gd`.
+
+## 0.23.1 — Mundo restante
+- **Procesado en la Torre** (sección nueva, cada estación con sus recetas del original):
+  - **Horno** (con el edificio): carbón, acero y plomo;
+  - **Horno de hechicero** (receta investigada): lingotes de cobalto y la forja de **planos de armas raras**;
+  - **Compostador**: vitae;
+  - **Evaporador**: sal y helecho.
+  - Recursos nuevos: carbón y lingote de cobalto.
+- **Abismos y puentes** (`region-chasm`): grietas en el suelo por región, con puente el 75 % de las veces.
+  - No se pueden cruzar salvo por el puente.
+  - Un enemigo normal empujado dentro cae al vacío; jefes y élites salen despedidos fuera.
+- **Esqueletos del original** (Spine): montones de huesos que se levantan al acercarte (rompedores y constructores). Si los vences, dan cofre y oro.
+- **Bomba de baba** nueva, que sale también cuando el Caos está libre.
+- **Altar de mapa animado** (se activa y queda usado).
+- **Emboscadas del original** por región, con su texto y, a veces, desde un barco.
+- Nueva prueba `_test/mundo231.gd`.
+
+## 0.23 — Contenido restante I
+- **Balas nuevas**: reparación (x3 contra el Caos y limpia sus charcos), electrochoque I–V, vida (te cura), resurrección (convierte enemigos débiles en aliados) e invocar barro.
+- **14 familias de pólvora más** (74 jugables): curación progresiva, empuje inicial, rastreo caótico y ondulante, aceite conductor, atravesar, quitar miedo, fuego o veneno, estasis y duración y vida de lo invocado, estelas de orden y de barro.
+- **Armas de jefe**: Propagaplagas (Orión), Martillo de Solus (Kolanna), Tercer ojo (Talia) y Acusación (Osiris, del mago en ámbar). **Wallace** con fases.
+- **41 armas raras**: se aprenden con planos (cofres de hierro y piedra, o forja) y salen desde el nivel 12. Esquirol y Revientacultos llegan a 5 niveles.
+- **Estaciones de investigación de elemento** (+6 % al elemento cada una) y **venenos** en el caldero (veneno mental y venenos II–IV).
+- Nueva prueba `_test/contenido23.gd`.
+
 ## 0.20.1 — Pulido de historia y jefes (capa 0.22.2)
 **Llega como capa 0.22.2** desde **Opciones → Actualizador** (sale después de la 0.22.1, así que la capa lleva un número mayor). Hay que reiniciar.
 

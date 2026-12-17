@@ -50,7 +50,8 @@ const SPRITE_ARMA := {"smg": "gunmancer_smg", "shotgun": "gunmancer_shotgun", "r
 func sprite_actual() -> String:
 	if armas.is_empty():
 		return "gunmancer"
-	return str(SPRITE_ARMA.get(str(armas[0].familia), "gunmancer"))
+	var f := str(armas[0].familia)
+	return str(SPRITE_ARMA.get(f, SPRITE_ARMA.get(str(Datos.familias_armas.get(f, {}).get("pose", "")), "gunmancer")))   # 0.23: armas raras y de jefe: la pose de su tipo
 
 func _poner_anim(nombre: String, reiniciar := false) -> void:
 	var sp := sprite_actual()
@@ -426,6 +427,14 @@ func usar_pocion(i: int) -> bool:
 					partida.caos.sifon(float(ef.cantidad))
 			"agua":
 				partida.obj.salpicar(position, float(ef.radio) * float(Datos.b("mundo", "px_por_unidad", 32)) * 2.0)
+			"veneno":   # 0.23: veneno arrojadizo (recetas especiales de la investigación)
+				var r := float(ef.radio)
+				for e in partida.vecinos(position, r):
+					if e.vivo and e.encantado <= 0:
+						partida.bal.envenenar(e, int(ef.pilas), 70, {})
+						if ef.has("miedo") and not e.jefe:
+							e.miedo = maxf(e.miedo, float(ef.miedo))
+				partida.zonas.append({"pos": position, "r": r, "t": 0.0, "dur": 0.6, "tipo": "destello", "color": Color(0.45, 0.9, 0.3, 0.45)})
 	espera_pocion = float(d.get("recarga", 1.5))
 	p.n = int(p.n) - 1
 	if int(p.n) <= 0:
@@ -468,6 +477,9 @@ func empujar(v: Vector2) -> void:
 	_empuje += v * maxf(0.2, 1.0 - pasiva("res_fuerza"))
 
 func _elementales(dt: float) -> void:
+	if _cura_prog_t > 0:   # 0.23
+		_cura_prog_t -= dt
+		curar(_cura_prog_ps * dt)
 	if quema_t > 0:
 		quema_t -= dt
 		vida -= quema_dps * dt
@@ -601,6 +613,13 @@ func herir(cant: float) -> bool:
 		vibrar(400, 1.0)
 		spr.poner("gunmancer", "morir")
 	return true
+
+## 0.23: curación progresiva (pólvora de la bala curativa): cura «total» repartido en «seg»
+var _cura_prog_t := 0.0
+var _cura_prog_ps := 0.0
+func cura_progresiva(total: float, seg: float) -> void:
+	_cura_prog_ps = maxf(_cura_prog_ps if _cura_prog_t > 0 else 0.0, total / maxf(seg, 0.1))
+	_cura_prog_t = seg
 
 func curar(cant: float) -> void:
 	if partida.get("desafio_ef") is Dictionary and partida.desafio_ef.has("sin_curacion"):   # 0.16: desafío

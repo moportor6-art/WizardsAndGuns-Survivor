@@ -93,7 +93,7 @@
  "applyinitialforce-1": {
   "cadencia": 0.0,
   "coste": 1,
-  "desc": "Aplica una fuerza leve a los objetos creados por esta bala. Reduce considerablemente el alcance de la bala.",
+  "desc": "Las invocaciones de esta bala salen rodando (pedruscos y esferas) y los impactos empujan más.",
   "efectos": {
    "fuerza_mod": "ApplyInitialForce"
   },
@@ -106,7 +106,7 @@
  "applyinitialforce-2": {
   "cadencia": 0.0,
   "coste": 1,
-  "desc": "Aplica una fuerza moderada a los objetos creados por esta bala. Reduce considerablemente el alcance de la bala.",
+  "desc": "Las invocaciones de esta bala salen rodando (pedruscos y esferas) y los impactos empujan más.",
   "efectos": {
    "fuerza_mod": "ApplyInitialForce"
   },
@@ -1149,7 +1149,7 @@
  "removefear": {
   "cadencia": 0.0,
   "coste": 1,
-  "desc": "Elimina el efecto de miedo del objetivo.",
+  "desc": "Cada disparo te quita el frío y la congelación.",
   "efectos": {
    "anade": 0,
    "quitar_estado": 256
@@ -1158,12 +1158,12 @@
   "icono": "item-powder-removefear",
   "id": "removefear",
   "nivel": 1,
-  "nombre": "Elimina el efecto de miedo del objetivo"
+  "nombre": "Pólvora de valor"
  },
  "removefire": {
   "cadencia": 0.0,
   "coste": 1,
-  "desc": "Elimina fuego del objetivo.",
+  "desc": "Cada disparo te quita el fuego de encima.",
   "efectos": {
    "anade": 0,
    "quitar_estado": 1
@@ -1172,12 +1172,12 @@
   "icono": "item-powder-removefire",
   "id": "removefire",
   "nivel": 1,
-  "nombre": "Elimina fuego del objetivo"
+  "nombre": "Pólvora apagafuegos"
  },
  "removepoison": {
   "cadencia": 0.0,
   "coste": 1,
-  "desc": "Elimina veneno del objetivo.",
+  "desc": "Cada disparo te quita el veneno.",
   "efectos": {
    "anade": 0,
    "quitar_estado": 4
@@ -1186,7 +1186,7 @@
   "icono": "item-powder-removepoison",
   "id": "removepoison",
   "nivel": 1,
-  "nombre": "Elimina veneno del objetivo"
+  "nombre": "Pólvora antídoto"
  },
  "reverseForceDirection": {
   "cadencia": 0.0,

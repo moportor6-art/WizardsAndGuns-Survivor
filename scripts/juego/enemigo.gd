@@ -32,6 +32,7 @@ var aturdido := 0.0
 var calma := 0.0
 var encantado := 0.0
 var aceite := 0.0
+var barro := 0.0          # 0.23: suelo invocado (losa de tierra): frena
 var mojado := 0.0
 var empuje := Vector2.ZERO
 var golpe_flash := 0.0
@@ -75,7 +76,7 @@ func _reiniciar() -> void:
 	vivo = true
 	muriendo = 0.0
 	quema = 0.0; quema_dps = 0.0; veneno = 0; veneno_t = 0.0; frio = 0.0
-	congelado = 0.0; estasis = 0.0; miedo = 0.0; aturdido = 0.0; calma = 0.0; encantado = 0.0
+	congelado = 0.0; estasis = 0.0; miedo = 0.0; aturdido = 0.0; calma = 0.0; encantado = 0.0; barro = 0.0
 	aceite = 0.0; mojado = 0.0; empuje = Vector2.ZERO; golpe_flash = 0.0
 	dano_hielo = 0.0; frio_t = 0.0; marcas = {}; encanto_dano = 1.0; _propaga_t = 0.0
 	_toque = 0.0; _estado = ""; _estado_t = 0.0; _dir_carga = Vector2.ZERO; _rafaga = 0; _fase = 1; _alt = 0
@@ -185,6 +186,17 @@ func _modificadores(dt: float) -> void:
 func es_inmune(estado: String) -> bool:
 	return estado in inmunidades
 
+## 0.23.1: empujado al abismo, cae al vacío (los jefes y las élites se agarran al borde)
+func _caer_abismo() -> void:
+	if not vivo or partida.mapa == null or partida.mapa.abismos.is_empty() or not partida.mapa.cae(position):
+		return
+	if jefe or elite:
+		position = partida.mapa._fuera_abismo(position, radio)
+		return
+	partida.numeros.append([position + Vector2(0, -60), "¡Al vacío!", 1.0, Color(0.75, 0.7, 1.0)])
+	_aguante = 1e12
+	herir(vida * 10.0 + 1.0, Vector2.ZERO, "vacio", false)
+
 func frenado() -> bool:
 	return congelado > 0 or estasis > 0 or aturdido > 0
 
@@ -210,12 +222,16 @@ func paso(dt: float) -> void:
 	if frenado():
 		position += empuje * dt
 		empuje = empuje.move_toward(Vector2.ZERO, 900 * dt)
+		_caer_abismo()
 		return
 	var lento := 1.0 - frio
 	if miedo > 0 and marcas.get("miedo_lento", false):
 		lento *= 0.6
 	if aceite > 0 and marcas.get("aceite_lento", false):
 		lento *= 0.7
+	if barro > 0.0:   # 0.23
+		barro -= dt
+		lento *= 0.5
 	spr.avanzar(dt * lento)
 	var objetivo: Vector2 = partida.jugador.position
 	if encantado > 0:
@@ -246,6 +262,8 @@ func paso(dt: float) -> void:
 		"jefe_original": Jefes.paso(self, dt, dir, dist, lento)   # 0.18
 		"mano_caos": Jefes.paso_mano(self, dt)   # 0.19: manos del Dios exiliado
 	position += empuje * dt
+	if empuje.length() > 120.0:
+		_caer_abismo()
 	empuje = empuje.move_toward(Vector2.ZERO, 900 * dt)
 	if _estado == "" and absf(dir.x) > 0.15:
 		spr.mirar(dir.x > 0)
@@ -263,6 +281,8 @@ func paso(dt: float) -> void:
 
 func _mover(dir: Vector2, vel: float, dt: float) -> void:
 	position += dir * vel * dt * (partida.mapa.velocidad_en(position) if partida.mapa else 1.0)   # 0.9: agua profunda, caminos
+	if partida.mapa and not partida.mapa.abismos.is_empty():   # 0.23.1: rodean los abismos (o cruzan por el puente)
+		position = partida.mapa._fuera_abismo(position, radio)
 	if spr.anim != "mover" and spr.tiene("mover") and _estado == "":
 		spr.poner(spr.sprite_id, "mover")
 

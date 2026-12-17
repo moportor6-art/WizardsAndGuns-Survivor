@@ -160,6 +160,8 @@ func _pestana_mod_plus() -> Control:
 	# 0.17: el Caos
 	c.add_child(_texto("El Caos"))
 	c.add_child(_check("Reloj del Caos (grietas, niveles de Caos y el Heraldo)", "reloj_caos"))
+	c.add_child(_check("Ciclo de día y noche (la noche trae más grietas)", "ciclo_noche"))
+	c.add_child(_check("Música por capas (tambores en combate, lamentos del Caos)", "capas_musica"))
 	c.add_child(_check("NPC del original en el mapa (Bardo, Darnaby, la Abuela...)", "npc_mapa"))
 	c.add_child(_opcion("estilo_vineta", ["original", "comic"], ["Diálogos: marco del original", "Diálogos: viñeta de cómic blanca"]))
 	c.add_child(_check("Voces de los NPC al hablar", "voces_npc"))

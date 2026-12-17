@@ -56,7 +56,12 @@
  "audio": {
   "max_voces": 14,
   "musica_db": -8,
-  "efectos_db": -6
+  "efectos_db": -6,
+  "capa_combate_db": -2,
+  "capa_caos_db": -3,
+  "fundido_seg": 1.5,
+  "combate_radio": 420,
+  "combate_enemigos": 14
  },
  "investigacion": {
   "_nota": "0.5: arcana por partida (bajas, minutos, jefes, victoria) y coste mínimo de las recetas que en el original solo piden recursos",
@@ -263,5 +268,18 @@
  "guardado": {
   "_nota": "0.13: cada cuánto se guarda la partida a medias (s)",
   "cada_seg": 60.0
+ },
+ "noche": {
+  "_nota": "0.23.2: ciclo de día y noche ligero (como el del original): la noche tiñe el mapa, cambia a la versión nocturna de los temas y abre más grietas del Caos",
+  "dia_seg": 240,
+  "noche_seg": 90,
+  "transicion_seg": 6,
+  "color": [
+   0.52,
+   0.56,
+   0.82
+  ],
+  "grietas_mult": 1.6,
+  "exp_mult": 1.1
  }
 }

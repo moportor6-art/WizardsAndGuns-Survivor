@@ -337,7 +337,7 @@ func _investigar() -> void:
 		if dev > 0:
 			Datos.progreso["arcana"] = int(Datos.progreso.get("arcana", 0)) + dev
 			Datos.guardar_progreso()
-		Sonido.efecto("nivel", -4)
+		Sonido.efecto("t_investigar", -2)   # 0.23.2
 		_refrescar()
 
 func _cerrar() -> void:

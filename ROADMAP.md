@@ -53,9 +53,9 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | 0.20.1 | **Pulido de historia y jefes**: marcos de viñeta del original como textura, tareas de cada NPC (chatarra y horno de Hilda, planos del Armero, liberar a Darnaby con el Creasuelos, escaneos de Faunaby, tripulación de Barnaby), voces de los NPC (FMOD), **Snarl, Bill y Jynx** como minijefes propios y los constructos que faltan; revisar el inicio de partida (el bot de 8 min muere a veces entre los minutos 3 y 5) | ✅ |
 | **0.22** | **Libros**: los libros del original (49 con texto real; los otros huecos del cliente están vacíos) (alquimista, mago, nigromante, hechicero, brujo), los diarios de Hilda y los carteles de «Se busca», con lector y su receta o bono al leerlos | ✅ |
 | 0.22.1 | **Grimorio**: la wiki interna del original (enemigos, jefes, aliados, edificios, Caos) con porcentaje descubierto por escaneo y bonos por completar cada página | ✅ |
-| **0.23** | **Contenido restante I**: balas y pólvoras raras (las 30 familias de pólvora que aún no se juegan), recetas especiales y armas de jefe | ⬜ |
-| 0.23.1 | **Mundo restante**: objetos de procesamiento (vitae, cobalto, carbón) en el Horno, **abismos y puentes** (`region-chasm`), objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) y eventos del mapa que falten | ⬜ |
-| 0.23.2 | **Audio restante**: capas de la música del original (noche, combate y Caos, mezcladas como los parámetros de FMOD), sonidos de eventos y de la Torre que falten | ⬜ |
+| **0.23** | **Contenido restante I**: balas y pólvoras raras (las 30 familias de pólvora que aún no se juegan), recetas especiales y armas de jefe | ✅ |
+| 0.23.1 | **Mundo restante**: objetos de procesamiento (vitae, cobalto, carbón) en el Horno, **abismos y puentes** (`region-chasm`), objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) y eventos del mapa que falten | ✅ |
+| 0.23.2 | **Audio restante**: capas de la música del original (noche, combate y Caos, mezcladas como los parámetros de FMOD), sonidos de eventos y de la Torre que falten | ✅ |
 | **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ⬜ |
 | 0.25 | **Revisión antes de la 1.0**: comparación completa con el original, balance de las 4 regiones y las 5 dificultades con el bot, auditoría de visibilidad con capturas, rendimiento en móvil y acumulado nuevo de capas | ⬜ |
 | **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
@@ -73,7 +73,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 | Tanda | Versiones | Qué trae |
 |---|---|---|
 | 1 ✅ | **0.20.1 ✅ · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
-| 2 | **0.23 · 0.23.1 · 0.23.2** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
+| 2 ✅ | **0.23 ✅ · 0.23.1 ✅ · 0.23.2 ✅** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
 | 3 | **0.24 · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
 | 5 | **1.2.1 · 2.0** | Los 274 *glamours*; juego completo en Android con la APK optimizada de menos de 100 MB |
@@ -237,6 +237,12 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.23, 0.23.1 y 0.23.2 en detalle: contenido, mundo y audio restantes (hechas, una sola capa 0.23.2)
+- **0.23**: balas reparación, electrochoque, vida, resurrección e invocar barro; 14 familias de pólvora más (74 jugables; quedan fuera base, random, wavy, removedamage y homing-friendly, que no hacen nada en un survivor); armas de jefe de Orión, Kolanna, Talia y Osiris; Wallace por fases; 41 armas raras por planos; estaciones de investigación de elemento y venenos (`tools/contenido_23.py`).
+- **0.23.1**: procesado de la Torre (Horno, Horno de hechicero, compostador y evaporador, `scripts/core/procesado.gd`); abismos y puentes en `mapa.gd` (caer al vacío por empuje); esqueletos y bomba de baba con Spine; altar animado; emboscadas del original (`tools/mundo_231.py`).
+- **0.23.2**: capas de la música (noche, combate y Caos) sincronizadas y fundidas en `sonido.gd`; ciclo de día y noche en `scripts/juego/dia_noche.gd` (`balance.json` → `noche`); sonidos de la Torre, del Caos y del mapa (`tools/audio_232.py`).
+- Pruebas: `contenido23.gd`, `mundo231.gd` y `audio232.gd`.
 
 ## 0.20.1 en detalle: pulido de historia y jefes (hecha después de la 0.22.1; publicada como capa 0.22.2)
 - `tools/npc_201.py` (después de `historia_20.py` y `jefes_19.py`):

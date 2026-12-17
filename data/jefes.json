@@ -91,7 +91,7 @@
    "dano_ataque": 105,
    "elemento": "veneno",
    "prueba": "orion",
-   "arma": "minigun",
+   "arma": "jefe_orion",
    "voz": "orion",
    "fases": [
     {
@@ -178,7 +178,7 @@
    "dano_ataque": 120,
    "elemento": "frio",
    "prueba": "kolanna",
-   "arma": "redcrown",
+   "arma": "jefe_kolanna",
    "voz": "kolanna",
    "fases": [
     {
@@ -257,7 +257,7 @@
    "dano_ataque": 115,
    "elemento": "",
    "prueba": "talia",
-   "arma": "tommygun",
+   "arma": "jefe_talia",
    "intro": [
     "Tú.",
     "Por fin vas a ser un desafío.",

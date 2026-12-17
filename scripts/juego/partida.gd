@@ -96,6 +96,7 @@ var jefe_final_id := ""
 var _recomp_t := 0.0
 const Caos := preload("res://scripts/juego/caos.gd")   # 0.17: el Caos
 var caos
+var dia                    # 0.23.2: día y noche y capas de la música
 var fin_caos := false
 const Jefes := preload("res://scripts/juego/jefes.gd")   # 0.18: jefes originales
 var sala: Dictionary = {}   # sala del jefe final (círculo sin salida)   # la partida acabó porque el Caos devoró el mundo
@@ -133,6 +134,7 @@ func _ready() -> void:
 	balas = bal.balas
 	efx = Efectos.new(self)
 	caos = Caos.new(self)
+	dia = load("res://scripts/juego/dia_noche.gd").new(self)
 	obj = Objetos.new(self)
 	jugador = Jugador.new()
 	jugador.iniciar(self)
@@ -142,6 +144,7 @@ func _ready() -> void:
 	mapa.cargar_todo_cerca()
 	ev_mapa = EventosMapa.new(self)
 	npc_mapa = NpcMapa.new(self)   # 0.20
+	_preparar_estaciones()   # 0.23
 	libros_mapa = LibrosMapa.new(self)   # 0.22: atriles con libros
 	camara = Camera2D.new()
 	camara.zoom = Vector2.ONE * 0.85
@@ -222,6 +225,7 @@ func _process(dt: float) -> void:
 				e.position = mapa.resolver(e.position, e.radio * 0.7)
 	ev_mapa.paso(dt)
 	caos.paso(dt)   # 0.17: reloj del Caos
+	dia.paso(dt)   # 0.23.2
 	_recomp_t += dt
 	if _recomp_t >= 2.0:   # 0.16: aviso del contrato
 		_recomp_t = 0.0
@@ -489,7 +493,16 @@ func enemigo_cercano(pos: Vector2, r: float, excluir = null, solo_hostiles: bool
 
 # ---------------------------------------------------------------- balas del jugador
 func mult_elemento(k: String) -> float:
-	return 1.0 + jugador.pasiva(k)
+	return 1.0 + jugador.pasiva(k) + float(_bono_estaciones.get(k, 0.0))
+
+## 0.23: estaciones de investigación investigadas (recetas especiales): +6 % de daño de su elemento
+var _bono_estaciones: Dictionary = {}
+func _preparar_estaciones() -> void:
+	_bono_estaciones = {}
+	for r in Torre.D().get("estaciones_investigacion", {}):
+		if Datos.investigada(r):
+			var ei: Dictionary = Torre.D().estaciones_investigacion[r]
+			_bono_estaciones[str(ei.elemento)] = float(_bono_estaciones.get(str(ei.elemento), 0.0)) + float(ei.bono)
 
 func tope_balas() -> int:
 	return int(Opciones.v.get("tope_proyectiles", Datos.b("mundo", "tope_proyectiles", 900)))
@@ -623,7 +636,19 @@ func _mover_zonas(dt: float) -> void:
 					for e in vecinos(z.pos, z.r):
 						if e.vivo and e.encantado <= 0:
 							bal.efecto_estela(e, str(z.elemento))
+					if str(z.elemento) == "order":   # 0.23: el rastro de orden borra el Caos del suelo
+						bal._limpiar_caos(z.pos, z.r)
+			"barro":   # 0.23: losa de suelo invocada: frena a quien la pisa
+				for e in vecinos(z.pos, z.r):
+					if e.vivo and not e.jefe:
+						e.barro = maxf(e.barro, 0.3)
 			"roca", "hielo":
+				if z.get("rueda", false) and z.has("vel"):   # 0.23: pólvora de inercia: el pedrusco sale rodando
+					z.pos += z.vel * dt
+					z.vel = z.vel.move_toward(Vector2.ZERO, 120.0 * dt)
+					for e in vecinos(z.pos, z.r):
+						if e.vivo and not e.jefe and e.encantado <= 0 and z.vel.length() > 40.0:
+							e.herir(18.0 * dt * 10.0, z.vel.normalized() * 120.0, "force", false)
 				# bloquean el paso: empujan fuera a los enemigos (el muro de hielo además los congela poco a poco)
 				var hielo: bool = z.tipo == "hielo"
 				var centro: Vector2 = z.pos
@@ -700,7 +725,7 @@ func _gemas(dt: float) -> void:
 			quitar.append(g)
 			match int(g[2]):
 				0:
-					experiencia += float(g[1]) * (1.0 + float(jugador.torre_bono.get("experiencia", 0.0)))
+					experiencia += float(g[1]) * (1.0 + float(jugador.torre_bono.get("experiencia", 0.0))) * dia.mult_exp()
 					Sonido.efecto("recoger", -14, 0.05)
 				1:
 					oro += int(round(float(g[1]) * (1.0 + float(jugador.torre_bono.get("oro", 0.0)))))
@@ -771,7 +796,11 @@ func opciones_mejora() -> Array:
 			var fa: Dictionary = Datos.familias_armas[f]
 			if j.tiene_arma(f):
 				continue
-			if bool(fa.especial):
+			if bool(fa.get("rara", false)) or bool(fa.get("jefe", false)) and f != "wallace":
+				# 0.23: armas raras y de jefe: solo las que conoces (planos de cofres, pruebas de caza), desde el nivel 12
+				if nivel >= 12 and f in Torre.conocidas("armas"):
+					todas.append({"tipo": "arma_nueva", "familia": f, "peso": 1})
+			elif bool(fa.especial):
 				if nivel >= 18:
 					todas.append({"tipo": "arma_nueva", "familia": f, "peso": 1})
 			else:
@@ -933,6 +962,12 @@ func _dibujar() -> void:
 		var k2: float = z.t / z.dur
 		if z.tipo == "estela":
 			c.draw_circle(z.pos, z.r * (1.0 - k2 * 0.4), Color(z.color, z.color.a * (1.0 - k2)))
+		elif z.tipo == "barro":   # 0.23
+			var ab := 1.0 - maxf(0.0, (k2 - 0.8) / 0.2)
+			c.draw_set_transform(z.pos, 0.0, Vector2(1.0, 0.6))
+			c.draw_circle(Vector2.ZERO, z.r, Color(0.5, 0.38, 0.24, 0.55 * ab))
+			c.draw_arc(Vector2.ZERO, z.r, 0, TAU, 32, Color(0.32, 0.22, 0.12, 0.8 * ab), 4.0)
+			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		elif z.tipo == "roca":
 			var desg: float = 1.0 - k2 * 0.35
 			c.draw_circle(z.pos + Vector2(4, 6), z.r * desg, Color(0, 0, 0, 0.3))
@@ -1113,6 +1148,7 @@ func _terminar(gano: bool) -> void:
 		return
 	terminada = true
 	victoria = gano
+	Sonido.capas(0.0, 0.0)   # 0.23.2
 	if gano:
 		jugador.spr.poner("gunmancer", "victoria", true)
 	Sonido.musica("victoria" if gano else "menu")

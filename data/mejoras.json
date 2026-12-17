@@ -119,6 +119,31 @@
    "color": "c8a070",
    "nombre_corto": "Madera",
    "sonido": "disparo"
+  },
+  "repair": {
+   "color": "ffe6a0",
+   "nombre_corto": "Orden",
+   "sonido": "disparo"
+  },
+  "shocker": {
+   "color": "9fc4ff",
+   "nombre_corto": "Electrificante",
+   "sonido": "disparo_chispa"
+  },
+  "life": {
+   "color": "9cff9c",
+   "nombre_corto": "Curativa",
+   "sonido": "disparo"
+  },
+  "resurrection": {
+   "color": "f6f0b0",
+   "nombre_corto": "Reanimación",
+   "sonido": "disparo"
+  },
+  "summon-ground": {
+   "color": "b08a5a",
+   "nombre_corto": "Suelo",
+   "sonido": "disparo"
   }
  },
  "pasivas": {
@@ -194,7 +219,7 @@
   }
  },
  "polvoras": {
-  "_nota": "Pólvoras que funcionan en la partida (0.4) y a qué balas se cargan solas. Las de aliados, Caos e invocaciones llegan en 0.14-0.16.",
+  "_nota": "Pólvoras que funcionan en la partida (0.4) y a qué balas se cargan solas. Las de aliados, Caos e invocaciones llegan en 0.14-0.16. 0.23: +14 familias (quedan fuera 5 de relleno del cliente).",
   "afinidad": {
    "charmlevel": [
     "charm"
@@ -260,8 +285,7 @@
     "charm"
    ],
    "oil": [
-    "oil",
-    "fire"
+    "oil-grounding"
    ],
    "poison": [
     "poison",
@@ -274,6 +298,22 @@
    ],
    "strength": [
     "charm"
+   ],
+   "life": [
+    "addhealovertime",
+    "removefire",
+    "removepoison",
+    "removefear"
+   ],
+   "summon": [
+    "summonedEntityDuration",
+    "summonedEntityHealth",
+    "stasis-on-summoned",
+    "applyinitialforce"
+   ],
+   "repair": [
+    "trail-order",
+    "homing-chaos"
    ]
   },
   "jugables": [
@@ -336,7 +376,21 @@
    "trail-oil",
    "trail-poison",
    "trail-water",
-   "telekinesisArea"
+   "telekinesisArea",
+   "addhealovertime",
+   "applyinitialforce",
+   "homing-chaos",
+   "homing-wavy",
+   "oil-grounding",
+   "passthrough",
+   "removefear",
+   "removefire",
+   "removepoison",
+   "stasis-on-summoned",
+   "summonedEntityDuration",
+   "summonedEntityHealth",
+   "trail-order",
+   "trail-summon-ground"
   ]
  }
 }

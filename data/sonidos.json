@@ -442,6 +442,21 @@
    "ataque": "v_bombardero_acero_ataque",
    "muerte": "v_bombardero_acero_muerte",
    "alerta": "v_bombardero_acero_alerta"
+  },
+  "esqueleto_rompedor": {
+   "alerta": "v_esqueleto_alerta",
+   "ataque": "v_esqueleto_ataque",
+   "muerte": "v_esqueleto_muerte"
+  },
+  "esqueleto_constructor": {
+   "alerta": "v_esqueleto_alerta",
+   "ataque": "v_esqueleto_ataque",
+   "muerte": "v_esqueleto_muerte"
+  },
+  "bomba_baba": {
+   "alerta": "v_baba_ataque",
+   "ataque": "v_baba_ataque",
+   "muerte": "v_baba_muerte"
   }
  },
  "eventos": {
@@ -733,6 +748,141 @@
   "e_elite": "Enemy_Suspicion_Defense_Cue.ogg",
   "i_cofre": "open chest 1.ogg",
   "i_oro": "Arcane Pickup - 03.ogg",
-  "i_nivel": "Upgrade + Unlock.ogg"
+  "i_nivel": "Upgrade + Unlock.ogg",
+  "imperium_noche": "The Way of the Gear (Night).ogg",
+  "imperium_caos": "The Way of the Gear Chaos Wails.ogg",
+  "m_imperium_2_noche": "It's Your Turn Now, Kid (night).ogg",
+  "m_imperium_2_combate": "It's Your Turn Now Kid combat rhythm layer.ogg",
+  "m_imperium_2_caos": "It's Your Turn chaos wails.ogg",
+  "m_imperium_4_noche": "Overgrowth (night version).ogg",
+  "m_imperium_4_combate": "Overgrowth combat layers.ogg",
+  "m_imperium_4_caos": "Overgrowth chaos wails.ogg",
+  "menu_noche": "Of Wands and Wanderers (night).ogg",
+  "menu_caos": "Of Wands And Wanderers Chaos Wails.ogg",
+  "m_fell_1_noche": "Ballad of the Bog (Night Version).ogg",
+  "m_fell_1_combate": "Ballad of the Bog combat drums.ogg",
+  "m_fell_1_caos": "Ballad Chaos Wails.ogg",
+  "m_fell_2_noche": "Cauldron of Moss and Bone (night version).ogg",
+  "m_fell_2_combate": "Cauldron combat layer.ogg",
+  "m_fell_2_caos": "Cauldron wails.ogg",
+  "m_fell_3_noche": "What's Buried Should Stay - Night Version.ogg",
+  "m_fell_3_combate": "What's Buried Should Stay combat layer.ogg",
+  "m_fell_3_caos": "What's Buried Chaos Wails.ogg",
+  "m_wastes_1_noche": "Frozen Age - Night Version (cold) - v2.ogg",
+  "m_wastes_1_combate": "Frozen Age - combat drums (cold) - v2.ogg",
+  "m_wastes_1_caos": "Frozen Age Chaos Wails.ogg",
+  "m_wastes_2_noche": "Snowdrifter - Night Version (cold) - v2.ogg",
+  "m_wastes_2_combate": "Snowdrifter combat drums (cold) - v2.ogg",
+  "m_wastes_2_caos": "Snowdrifter Chaos Wails.ogg",
+  "m_wastes_3_noche": "Heavytread - Night Version (cold) - v2.ogg",
+  "m_wastes_3_combate": "Heavytread combat layer (cold) - v2.ogg",
+  "m_wastes_3_caos": "Heavytread Chaos Wails.ogg",
+  "m_wastes_4_noche": "The Snow and the Silence (Night) (cold) - v2.ogg",
+  "m_wastes_4_combate": "The Snow and the Silence - combat drums (cold) - v2.ogg",
+  "m_wastes_4_caos": "The Snow And the Silence Chaos Wails.ogg",
+  "m_barrensea_1_noche": "43 Tidebreaker (Night).ogg",
+  "m_barrensea_1_combate": "Tidebreaker - combat drums.ogg",
+  "m_barrensea_1_caos": "Tidebreaker Chaos Wails.ogg",
+  "m_barrensea_2_noche": "The Ghost of Salt and Spray - night music.ogg",
+  "m_barrensea_2_combate": "The Ghost of Salt and Spray - combat drums.ogg",
+  "m_barrensea_2_caos": "Ghost of Salt Chaos Wails.ogg",
+  "m_barrensea_3_noche": "And Vultures Yet Circle - Night Version.ogg",
+  "m_barrensea_3_combate": "And Vultures Yet Circle combat drums.ogg",
+  "m_barrensea_3_caos": "Vultures Chaos Wails.ogg",
+  "t_construir": "Build Furnace.ogg",
+  "t_construir2": "Build Cauldron.ogg",
+  "t_horno": "Furnace Processing Finish.ogg",
+  "t_compost": "Composter End.ogg",
+  "t_evap": "Evap Finish All.ogg",
+  "t_pocion": "Potion Station.ogg",
+  "t_coser": "Sewing Mechana.ogg",
+  "t_investigar": "Research Page Turn - 01.ogg",
+  "t_libro": "Book In (magic).ogg",
+  "t_sello": "process bounty - stamp main.ogg",
+  "t_tablon": "Bounty Booth - arm - 01.ogg",
+  "t_caos_despierta": "Chaos Awakens.ogg",
+  "t_caos_baja": "Chaos Reduced v2.ogg",
+  "u_mapa": "Map Reveal.ogg",
+  "u_fragmento": "Fragment Pickup.ogg",
+  "u_libro": "First Edition Pickup.ogg",
+  "u_npc": "Chronomancer Appears.ogg",
+  "u_anochece": "Nightfall Transition cue.ogg",
+  "u_amanece": "Daybreak Transition cue.ogg",
+  "u_portal": "Portal Open v8.ogg",
+  "v_esqueleto_alerta": "skeleton hammer cough 01.ogg",
+  "v_esqueleto_ataque": "skeleton hammer hit 01.ogg",
+  "v_esqueleto_muerte": "skeleton hammer death.ogg",
+  "v_baba_ataque": "Goobombs - Splash - 02.ogg",
+  "v_baba_muerte": "Goobomb Splasshes - 01.ogg"
+ },
+ "capas": {
+  "imperium": {
+   "noche": "imperium_noche",
+   "caos": "imperium_caos"
+  },
+  "m_imperium_2": {
+   "noche": "m_imperium_2_noche",
+   "combate": "m_imperium_2_combate",
+   "caos": "m_imperium_2_caos"
+  },
+  "m_imperium_4": {
+   "noche": "m_imperium_4_noche",
+   "combate": "m_imperium_4_combate",
+   "caos": "m_imperium_4_caos"
+  },
+  "menu": {
+   "noche": "menu_noche",
+   "caos": "menu_caos"
+  },
+  "m_fell_1": {
+   "noche": "m_fell_1_noche",
+   "combate": "m_fell_1_combate",
+   "caos": "m_fell_1_caos"
+  },
+  "m_fell_2": {
+   "noche": "m_fell_2_noche",
+   "combate": "m_fell_2_combate",
+   "caos": "m_fell_2_caos"
+  },
+  "m_fell_3": {
+   "noche": "m_fell_3_noche",
+   "combate": "m_fell_3_combate",
+   "caos": "m_fell_3_caos"
+  },
+  "m_wastes_1": {
+   "noche": "m_wastes_1_noche",
+   "combate": "m_wastes_1_combate",
+   "caos": "m_wastes_1_caos"
+  },
+  "m_wastes_2": {
+   "noche": "m_wastes_2_noche",
+   "combate": "m_wastes_2_combate",
+   "caos": "m_wastes_2_caos"
+  },
+  "m_wastes_3": {
+   "noche": "m_wastes_3_noche",
+   "combate": "m_wastes_3_combate",
+   "caos": "m_wastes_3_caos"
+  },
+  "m_wastes_4": {
+   "noche": "m_wastes_4_noche",
+   "combate": "m_wastes_4_combate",
+   "caos": "m_wastes_4_caos"
+  },
+  "m_barrensea_1": {
+   "noche": "m_barrensea_1_noche",
+   "combate": "m_barrensea_1_combate",
+   "caos": "m_barrensea_1_caos"
+  },
+  "m_barrensea_2": {
+   "noche": "m_barrensea_2_noche",
+   "combate": "m_barrensea_2_combate",
+   "caos": "m_barrensea_2_caos"
+  },
+  "m_barrensea_3": {
+   "noche": "m_barrensea_3_noche",
+   "combate": "m_barrensea_3_combate",
+   "caos": "m_barrensea_3_caos"
+  }
  }
 }

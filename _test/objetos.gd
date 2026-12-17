@@ -1,6 +1,6 @@
 extends SceneTree
 ## 0.6/0.7: objetos y HUD original. Comprueba:
-## 1) datos: 18 pociones y 43 encantamientos con nombre, icono y efecto;
+## 1) datos: 22 pociones (0.23: +4 venenos) y 43 encantamientos con nombre, icono y efecto;
 ## 2) cada poción usable hace lo suyo (curar, regenerar, velocidad, mojar) y respeta su recarga;
 ## 3) cada encantamiento usable se equipa en su ranura, cambia su número y se quita;
 ## 4) cofres de madera, hierro y piedra; élites y jefes los sueltan;
@@ -20,7 +20,7 @@ func _initialize():
 	D.sin_guardar = true
 	var O: Dictionary = D.objetos
 	# 1) datos
-	_ok(O.pociones.size() == 18, "18 pociones (hay %d)" % O.pociones.size())
+	_ok(O.pociones.size() == 22, "22 pociones (hay %d)" % O.pociones.size())
 	_ok(O.encantamientos.size() == 43, "43 encantamientos (hay %d)" % O.encantamientos.size())
 	for k in O.pociones:
 		_ok(str(O.pociones[k].nombre) != "", "poción %s sin nombre" % k)

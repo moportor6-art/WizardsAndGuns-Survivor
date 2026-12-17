@@ -40,6 +40,7 @@ func paso(_dt: float) -> void:
 
 func hablar() -> void:
 	hablado = true
+	Sonido.efecto("u_npc", -6)   # 0.23.2
 	var g := ""
 	var cv: Dictionary = H.conversar(id)   # 0.20.1: con sus encargos
 	var ls: Array = cv.lineas
@@ -54,6 +55,11 @@ func hablar() -> void:
 		p.ev_mapa.arcana += arc
 		var txt := "%s: +%d arcana" % [H.nombre(id).split(",")[0], arc]
 		var muda := H.al_hablar_mapa(id, g)
+		if id == "mago_ambar":   # 0.23: Osiris te enseña su arma, la Acusación
+			var T = load("res://scripts/core/torre.gd")
+			if not "jefe_osiris" in T.conocidas("armas"):
+				T.conocer("armas", "jefe_osiris")
+				muda += (" · " if muda != "" else "") + "aprendes a cargar la Acusación"
 		if muda != "":
 			txt += " · " + muda
 		p.hud.aviso(txt)

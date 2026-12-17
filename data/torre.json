@@ -60,6 +60,16 @@
    "nombre": "Corazón del Caos",
    "icono": "res://assets/torre/ui-resource-chaos-heart.png",
    "desc": "De los jefes, las élites, las fallas y los fragmentos."
+  },
+  "carbon": {
+   "nombre": "Carbón",
+   "icono": "res://assets/torre/ui-resource-charcoal.png",
+   "desc": "Madera quemada en el Horno."
+  },
+  "cobalto_lingote": {
+   "nombre": "Lingote de cobalto",
+   "icono": "res://assets/torre/ui-resource-cobalt-ingot.png",
+   "desc": "Chatarra de cobalto fundida en el Horno de hechicero."
   }
  },
  "fuentes": [
@@ -260,6 +270,23 @@
    "caos": 2,
    "ojos": 1,
    "vitae": 1
+  },
+  "mindpoison-01": {
+   "helecho": 2,
+   "ojos": 1
+  },
+  "poison-02": {
+   "helecho": 3,
+   "vitae": 1
+  },
+  "poison-03": {
+   "helecho": 4,
+   "vitae": 2
+  },
+  "poison-04": {
+   "helecho": 4,
+   "vitae": 2,
+   "caos": 1
   }
  },
  "polvoras": [
@@ -1199,5 +1226,220 @@
  ],
  "suelo": "res://assets/torre/ground-texture-floorboards.png",
  "icono_escaner": "res://assets/torre/scannable-icon.png",
- "icono_torre": "res://assets/torre/tower.png"
+ "icono_torre": "res://assets/torre/tower.png",
+ "estaciones_investigacion": {
+  "building-fire": {
+   "elemento": "fuego",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de fuego"
+  },
+  "building-frost": {
+   "elemento": "frio",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de escarcha"
+  },
+  "building-lightning": {
+   "elemento": "electrico",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de electricidad"
+  },
+  "building-poison": {
+   "elemento": "veneno",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de veneno"
+  },
+  "building-fear": {
+   "elemento": "miedo",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de enfermedades"
+  },
+  "building-force": {
+   "elemento": "fuerza",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de física"
+  },
+  "building-order": {
+   "elemento": "orden",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de orden"
+  },
+  "building-life": {
+   "elemento": "vida",
+   "bono": 0.06,
+   "nombre": "Estación de investigación de vida"
+  }
+ },
+ "venenos": {
+  "mindpoison-01": {
+   "nombre": "Veneno mental débil",
+   "coste": {
+    "helecho": 2,
+    "ojos": 1
+   },
+   "pilas": 3,
+   "radio": 120,
+   "miedo": 2.0
+  },
+  "poison-02": {
+   "nombre": "Veneno moderado",
+   "coste": {
+    "helecho": 3,
+    "vitae": 1
+   },
+   "pilas": 5,
+   "radio": 130
+  },
+  "poison-03": {
+   "nombre": "Veneno potente",
+   "coste": {
+    "helecho": 4,
+    "vitae": 2
+   },
+   "pilas": 8,
+   "radio": 150
+  },
+  "poison-04": {
+   "nombre": "Veneno letal",
+   "coste": {
+    "helecho": 4,
+    "vitae": 2,
+    "caos": 1
+   },
+   "pilas": 12,
+   "radio": 170
+  }
+ },
+ "procesado": {
+  "horno": {
+   "nombre": "Horno",
+   "sprite": "res://assets/torre/estacion-horno.png",
+   "requiere": {
+    "edificio": "horno"
+   },
+   "pide": "Construye el Horno en los Planos (o cumple el encargo de Hilda).",
+   "recetas": [
+    {
+     "id": "carbon",
+     "da": {
+      "carbon": 1
+     },
+     "coste": {
+      "madera": 3
+     }
+    },
+    {
+     "id": "acero",
+     "da": {
+      "acero": 1
+     },
+     "coste": {
+      "hierro": 2,
+      "carbon": 1
+     }
+    },
+    {
+     "id": "plomo",
+     "da": {
+      "plomo": 2
+     },
+     "coste": {
+      "hierro": 1,
+      "sal": 1,
+      "carbon": 1
+     }
+    }
+   ]
+  },
+  "horno_hechicero": {
+   "nombre": "Horno de hechicero",
+   "sprite": "res://assets/torre/estacion-horno-hechicero.png",
+   "requiere": {
+    "receta": "building-lightningfurnace"
+   },
+   "pide": "Investiga el Horno eléctrico en la investigación.",
+   "recetas": [
+    {
+     "id": "cobalto_lingote",
+     "da": {
+      "cobalto_lingote": 1
+     },
+     "coste": {
+      "cobalto": 2,
+      "carbon": 1
+     }
+    },
+    {
+     "id": "plano_raro",
+     "da": {
+      "plano_raro": 1
+     },
+     "coste": {
+      "cobalto_lingote": 3,
+      "acero": 2,
+      "arcana": 60
+     },
+     "nombre": "Forjar un plano de arma rara",
+     "desc": "Aprendes un arma rara del original que no conocías."
+    }
+   ]
+  },
+  "compostador": {
+   "nombre": "Compostador",
+   "sprite": "res://assets/torre/estacion-compostador.png",
+   "requiere": {
+    "receta": "building-composter"
+   },
+   "pide": "Investiga el Compostador.",
+   "recetas": [
+    {
+     "id": "vitae",
+     "da": {
+      "vitae": 1
+     },
+     "coste": {
+      "helecho": 3
+     }
+    },
+    {
+     "id": "vitae2",
+     "da": {
+      "vitae": 2
+     },
+     "coste": {
+      "ojos": 2,
+      "pelaje": 1
+     }
+    }
+   ]
+  },
+  "evaporador": {
+   "nombre": "Evaporador",
+   "sprite": "res://assets/torre/estacion-evaporador.png",
+   "requiere": {
+    "receta": "building-evaporator"
+   },
+   "pide": "Investiga el Evaporador.",
+   "recetas": [
+    {
+     "id": "sal",
+     "da": {
+      "sal": 3
+     },
+     "coste": {
+      "vitae": 1
+     }
+    },
+    {
+     "id": "helecho",
+     "da": {
+      "helecho": 2
+     },
+     "coste": {
+      "sal": 1,
+      "vitae": 1
+     }
+    }
+   ]
+  }
+ }
 }

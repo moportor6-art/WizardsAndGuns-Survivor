@@ -11,6 +11,14 @@ var volumen_musica := 0.0
 var tabla: Dictionary = {}          # 0.10: data/sonidos.json (música por región y jefe, armas, voces de enemigos, eventos)
 var _lista: Array = []              # 0.10: lista de temas de la región que se van alternando
 var _idx := 0
+# 0.23.2: capas de la música del original (como los parámetros de FMOD): versión de noche, tambores de combate y
+# lamentos del Caos, sincronizadas con el tema que suena y fundidas según la partida (data/sonidos.json "capas")
+var _capa_c: AudioStreamPlayer
+var _capa_x: AudioStreamPlayer
+var _base := ""
+var es_noche := false
+var _obj := Vector2.ZERO    # x combate, y caos (0..1)
+var _vol := Vector2.ZERO
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -25,6 +33,10 @@ func _ready() -> void:
 	add_child(_musica)
 	_ambiente = AudioStreamPlayer.new()
 	add_child(_ambiente)
+	_capa_c = AudioStreamPlayer.new()
+	add_child(_capa_c)
+	_capa_x = AudioStreamPlayer.new()
+	add_child(_capa_x)
 	tabla = Datos._json("res://data/sonidos.json")
 	_musica.finished.connect(_siguiente)
 
@@ -57,13 +69,16 @@ func efecto(nombre: String, db: float = 0.0, intervalo_min: float = 0.045) -> vo
 func musica(nombre: String) -> void:
 	_lista = []
 	var s := _stream(nombre)
-	if s == null or _musica.stream == s and _musica.playing:
+	if s == null or _base == nombre and _musica.playing:
 		return
-	if s is AudioStreamOggVorbis:
-		(s as AudioStreamOggVorbis).loop = true
-	_musica.stream = s
+	_base = nombre
+	var sn := _version(nombre)
+	if sn is AudioStreamOggVorbis:
+		(sn as AudioStreamOggVorbis).loop = true
+	_musica.stream = sn
 	_musica.volume_db = volumen_musica
 	_musica.play()
+	_arrancar_capas()
 
 ## Sonido ambiente en bucle bajo la música. Vacío = sin ambiente.
 func ambiente(nombre: String) -> void:
@@ -96,12 +111,70 @@ func musica_region(region: String) -> void:
 	_tocar_lista()
 
 func _tocar_lista() -> void:
-	var s := _stream(str(_lista[_idx]))
+	_base = str(_lista[_idx])
+	var s := _version(_base)
 	if s is AudioStreamOggVorbis:
 		(s as AudioStreamOggVorbis).loop = _lista.size() == 1
 	_musica.stream = s
 	_musica.volume_db = volumen_musica
 	_musica.play()
+	_arrancar_capas()
+
+# ---------------------------------------------------------------- 0.23.2: capas y noche
+func capa_de(base: String, k: String) -> String:
+	return str(tabla.get("capas", {}).get(base, {}).get(k, ""))
+
+## El tema o su versión de noche
+func _version(base: String) -> AudioStream:
+	if es_noche:
+		var n := capa_de(base, "noche")
+		if n != "" and _stream(n) != null:
+			return _stream(n)
+	return _stream(base)
+
+func _arrancar_capas() -> void:
+	for par in [[_capa_c, "combate"], [_capa_x, "caos"]]:
+		var pl: AudioStreamPlayer = par[0]
+		var k := capa_de(_base, str(par[1]))
+		var s: AudioStream = _stream(k) if k != "" and bool(Opciones.v.get("capas_musica", true)) else null
+		if s == null:
+			pl.stop()
+			pl.stream = null
+			continue
+		if s is AudioStreamOggVorbis:
+			(s as AudioStreamOggVorbis).loop = true
+		pl.stream = s
+		pl.volume_db = -80.0
+		pl.play(fmod(_musica.get_playback_position(), maxf(s.get_length(), 1.0)))
+	_vol = Vector2.ZERO
+
+## Intensidad de las capas (0..1): combate (tambores) y caos (lamentos). La partida las pone cada poco.
+func capas(combate: float, caos: float) -> void:
+	_obj = Vector2(clampf(combate, 0, 1), clampf(caos, 0, 1))
+
+## Noche: cambia el tema a su versión nocturna en el mismo punto
+func noche(si: bool) -> void:
+	if si == es_noche:
+		return
+	es_noche = si
+	if _base == "" or not _musica.playing:
+		return
+	var s := _version(_base)
+	if s == null or s == _musica.stream:
+		return
+	var pos := _musica.get_playback_position()
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = (_musica.stream as AudioStreamOggVorbis).loop if _musica.stream is AudioStreamOggVorbis else true
+	_musica.stream = s
+	_musica.play(fmod(pos, maxf(s.get_length(), 1.0)))
+
+func _process(dt: float) -> void:
+	if _capa_c == null or (_capa_c.stream == null and _capa_x.stream == null):
+		return
+	var v := float(Datos.b("audio", "fundido_seg", 1.5))
+	_vol = _vol.move_toward(_obj, dt / maxf(v, 0.05))
+	_capa_c.volume_db = linear_to_db(maxf(_vol.x, 0.0001)) + volumen_musica + float(Datos.b("audio", "capa_combate_db", -2))
+	_capa_x.volume_db = linear_to_db(maxf(_vol.y, 0.0001)) + volumen_musica + float(Datos.b("audio", "capa_caos_db", -3))
 
 func _siguiente() -> void:
 	if _lista.is_empty():
@@ -113,6 +186,8 @@ func musica_jefe(region: String) -> void:
 	musica(str(tabla.get("musica_jefe", {}).get(region, "jefe")))
 
 func musica_titulo() -> void:
+	es_noche = false   # 0.23.2
+	_obj = Vector2.ZERO
 	var k := str(tabla.get("musica_titulo", "menu"))
 	musica(k if _stream(k) != null else "menu")
 
@@ -152,5 +227,8 @@ func ajustar_musica() -> void:
 
 func parar_musica() -> void:
 	_musica.stop()
+	_capa_c.stop()
+	_capa_x.stop()
+	_base = ""
 	if _ambiente:
 		_ambiente.stop()

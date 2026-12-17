@@ -41,7 +41,7 @@ func coger(a: Dictionary) -> void:
 		return
 	var txt := "Libro encontrado: %s (léelo en la Biblioteca de la Torre)" % titulo
 	p.hud.aviso(txt)
-	Sonido.efecto("nivel", -6)
+	Sonido.efecto("u_libro", -4)   # 0.23.2
 	var ls: Array = p.get_meta("lineas_jefes", [])
 	ls.append("Libro: " + titulo)
 	p.set_meta("lineas_jefes", ls)

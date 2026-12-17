@@ -1063,6 +1063,75 @@
    "traduccion_propia": true,
    "uso": 0.1,
    "valor": 5
+  },
+  "mindpoison-01": {
+   "desc": "Un débil veneno que sirve para producir alucinaciones y visiones aterradoras. Lánzala y envenena a los enemigos de alrededor.",
+   "efectos": [
+    {
+     "tipo": "veneno",
+     "pilas": 3,
+     "radio": 120,
+     "miedo": 2.0
+    }
+   ],
+   "id": "mindpoison-01",
+   "nombre": "Veneno mental débil",
+   "pila": 5,
+   "rareza": 1,
+   "recarga": 1.5,
+   "uso": 0.3,
+   "valor": 11
+  },
+  "poison-02": {
+   "desc": "Un veneno que afecta al hígado. Puede ser letal. Lánzala y envenena a los enemigos de alrededor.",
+   "efectos": [
+    {
+     "tipo": "veneno",
+     "pilas": 5,
+     "radio": 130
+    }
+   ],
+   "id": "poison-02",
+   "nombre": "Veneno moderado",
+   "pila": 5,
+   "rareza": 2,
+   "recarga": 1.5,
+   "uso": 0.3,
+   "valor": 13
+  },
+  "poison-03": {
+   "desc": "Un potente veneno que impide respirar. Lánzala y envenena a los enemigos de alrededor.",
+   "efectos": [
+    {
+     "tipo": "veneno",
+     "pilas": 8,
+     "radio": 150
+    }
+   ],
+   "id": "poison-03",
+   "nombre": "Veneno potente",
+   "pila": 5,
+   "rareza": 2,
+   "recarga": 1.5,
+   "uso": 0.3,
+   "valor": 16
+  },
+  "poison-04": {
+   "desc": "Un potente veneno que para el corazón. Lánzala y envenena a los enemigos de alrededor.",
+   "efectos": [
+    {
+     "tipo": "veneno",
+     "pilas": 12,
+     "radio": 170
+    }
+   ],
+   "id": "poison-04",
+   "nombre": "Veneno letal",
+   "pila": 5,
+   "rareza": 3,
+   "recarga": 1.5,
+   "uso": 0.3,
+   "valor": 20
   }
  }
 }

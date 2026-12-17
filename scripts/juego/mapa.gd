@@ -49,6 +49,9 @@ var revelado := false                         # altar de mapa: el minimapa ense�
 var vistos: Dictionary = {}                   # eventos conocidos (para el minimapa), por clave
 var _sombra_tex: Texture2D
 var _cfg: Dictionary = {}                     # balance.json "mapa" (copia: el hilo no toca nodos)
+## 0.23.1: abismos (region-chasm): {pos, rx, ry, puente (dir o Vector2.ZERO), ancho, trozo}; el dibujo va en _capa_abismo
+var abismos: Array = []
+var _capa_abismo: Node2D
 
 func _exit_tree() -> void:
 	if _tarea >= 0:
@@ -330,6 +333,8 @@ func velocidad_en(pos: Vector2) -> float:
 
 ## Saca un círculo de radio r (px) de los obstáculos sólidos (huella elíptica por la inclinación de la cámara)
 func resolver(pos: Vector2, r: float) -> Vector2:
+	if not abismos.is_empty():
+		pos = _fuera_abismo(pos, r)
 	if obst.is_empty():
 		return pos
 	var k := Vector2i(floori(pos.x / CELDA_OB), floori(pos.y / CELDA_OB))
@@ -351,11 +356,98 @@ func resolver(pos: Vector2, r: float) -> Vector2:
 					pos = o[0] + Vector2(nd.x, nd.y / esc)
 	return pos
 
+# ---------------------------------------------------------------- 0.23.1: abismos y puentes
+## ¿Está el punto (con margen m) dentro del óvalo del abismo?
+static func _dentro_abismo(ab: Dictionary, pos: Vector2, m: float = 0.0) -> bool:
+	var d: Vector2 = pos - ab.pos
+	var nx: float = d.x / (float(ab.rx) + m)
+	var ny: float = d.y / (float(ab.ry) + m * 0.6)
+	return nx * nx + ny * ny < 1.0
+
+static func en_puente(ab: Dictionary, pos: Vector2) -> bool:
+	if ab.puente == Vector2.ZERO:
+		return false
+	var d: Vector2 = pos - ab.pos
+	return absf(d.dot(Vector2(ab.puente).orthogonal())) < float(ab.ancho) * 0.5
+
+## Losa de suelo invocada (bala de invocación de suelo): tapa el abismo mientras dura
+func _en_losa(pos: Vector2) -> bool:
+	for z in partida.zonas:
+		if str(z.get("tipo", "")) == "barro" and pos.distance_to(z.pos) < float(z.r):
+			return true
+	return false
+
+## El abismo es el borde del mundo: nadie entra andando (salvo por el puente o una losa de suelo)
+func _fuera_abismo(pos: Vector2, r: float) -> Vector2:
+	for ab in abismos:
+		if not _dentro_abismo(ab, pos, r * 0.6) or en_puente(ab, pos) or _en_losa(pos):
+			continue
+		var d: Vector2 = pos - ab.pos
+		var a := atan2(d.y / float(ab.ry), d.x / float(ab.rx))
+		pos = Vector2(ab.pos) + Vector2(cos(a) * (float(ab.rx) + r * 0.6 + 1.0), sin(a) * (float(ab.ry) + r * 0.36 + 1.0))
+	return pos
+
+## ¿Cae al vacío? (empujado dentro del abismo, sin puente ni losa)
+func cae(pos: Vector2) -> bool:
+	for ab in abismos:
+		if _dentro_abismo(ab, pos, -8.0) and not en_puente(ab, pos) and not _en_losa(pos):
+			return true
+	return false
+
+## La capa del dibujo de los abismos (se crea cuando ya existe la capa de decorado de la partida)
+func _redibujar_abismos() -> void:
+	if _capa_abismo == null or not is_instance_valid(_capa_abismo):
+		if partida.get("decor") == null:
+			return
+		_capa_abismo = Node2D.new()
+		_capa_abismo.z_index = -5
+		_capa_abismo.draw.connect(_dibujar_abismos)
+		partida.decor.add_child(_capa_abismo)
+	_capa_abismo.queue_redraw()
+
+func _dibujar_abismos() -> void:
+	var ab_cfg: Dictionary = D.get("abismos", {})
+	var negro := Color(str(ab_cfg.get("color", "07060c")))
+	var borde := Color(str(ab_cfg.get("borde", "3a2c22")))
+	var tex_p: Texture2D = Datos.textura(str(ab_cfg.get("puente", "")))
+	for ab in abismos:
+		var pts := PackedVector2Array()
+		var pts2 := PackedVector2Array()
+		for i in 40:
+			var a := TAU * i / 40.0
+			var w := 1.0 + 0.06 * sin(a * 5.0 + float(ab.rx))   # borde irregular
+			pts.append(Vector2(ab.pos) + Vector2(cos(a) * float(ab.rx) * w, sin(a) * float(ab.ry) * w))
+			pts2.append(Vector2(ab.pos) + Vector2(cos(a) * float(ab.rx) * w * 1.07, sin(a) * float(ab.ry) * w * 1.1 + 6.0))
+		_capa_abismo.draw_colored_polygon(pts2, borde)
+		_capa_abismo.draw_colored_polygon(pts, negro)
+		# paredes: degradado hacia dentro
+		for k in range(1, 4):
+			var pk := PackedVector2Array()
+			for q in pts:
+				pk.append(Vector2(ab.pos) + (q - Vector2(ab.pos)) * (1.0 - 0.08 * k) + Vector2(0, 6.0 * k))
+			_capa_abismo.draw_colored_polygon(pk, Color(negro.lightened(0.04 * (4 - k)), 0.5))
+		if ab.puente != Vector2.ZERO:
+			var dir: Vector2 = ab.puente
+			var largo: float = 2.0 * sqrt(1.0 / (pow(dir.x / float(ab.rx), 2) + pow(dir.y / float(ab.ry), 2))) + 40.0
+			_capa_abismo.draw_set_transform(Vector2(ab.pos), dir.angle(), Vector2.ONE)
+			if tex_p:
+				var n := int(ceil(largo / 64.0))
+				for i in n:
+					_capa_abismo.draw_texture_rect(tex_p, Rect2(Vector2(-largo / 2.0 + i * 64.0, -float(ab.ancho) / 2.0), Vector2(66, ab.ancho)), false)
+			else:
+				_capa_abismo.draw_rect(Rect2(Vector2(-largo / 2.0, -float(ab.ancho) / 2.0), Vector2(largo, ab.ancho)), Color(0.45, 0.32, 0.2))
+			_capa_abismo.draw_line(Vector2(-largo / 2.0, -float(ab.ancho) / 2.0), Vector2(largo / 2.0, -float(ab.ancho) / 2.0), Color(0.2, 0.14, 0.1), 4.0)
+			_capa_abismo.draw_line(Vector2(-largo / 2.0, float(ab.ancho) / 2.0), Vector2(largo / 2.0, float(ab.ancho) / 2.0), Color(0.2, 0.14, 0.1), 4.0)
+			_capa_abismo.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
 func bloqueado(pos: Vector2, r: float) -> bool:
 	return resolver(pos, r) != pos
 
 # ---------------------------------------------------------------- cada cuadro
 func paso(_dt: float) -> void:
+	for ev in eventos:   # 0.23.1: los altares de mapa animados
+		if ev.has("spr") and is_instance_valid(ev.spr):
+			ev.spr.avanzar(_dt)
 	var jp: Vector2 = partida.jugador.position
 	var t := tile_de(jp)
 	# ventana: recentrar en un hilo antes de llegar al borde
@@ -429,6 +521,47 @@ func _cargar(c: Vector2i) -> void:
 				ev_actual.spawns.append(["@falla", cen, "", false])
 			eventos.append(ev_actual)
 			reg.eventos.append(ev_actual)
+	# 0.23.1: abismo (a veces con su puente de plomo), en los trozos sin estructura
+	var ab_cfg: Dictionary = D.get("abismos", {})
+	var dist_c := Vector2(c.x + 0.5, (c.y + 0.5) * TH / TW).length()
+	if pl.is_empty() and dist_c > float(ab_cfg.get("desde_trozos", 2.2)) and r.randf() < float(ab_cfg.get("prob", {}).get(region, 0.0)):
+		var rx := r.randf_range(float(ab_cfg.rx[0]), float(ab_cfg.rx[1]))
+		var cen_a := centro(Vector2i(c.x * CHUNK + CHUNK / 2, c.y * CHUNK + CHUNK / 2)) + Vector2(r.randf_range(-60, 60), r.randf_range(-40, 40))
+		var ab := {"pos": cen_a, "rx": rx, "ry": rx * float(ab_cfg.get("ry_prop", 0.6)), "puente": Vector2.ZERO, "ancho": float(ab_cfg.get("ancho_puente", 54)), "trozo": c}
+		if r.randf() < float(ab_cfg.get("prob_puente", 0.75)):
+			ab.puente = Vector2.RIGHT.rotated(r.randf_range(-0.5, 0.5) + (PI / 2.0 if r.randf() < 0.3 else 0.0))
+		abismos.append(ab)
+		reg["abismo"] = ab
+		_redibujar_abismos.call_deferred()
+	# 0.23.1: huesos que se levantan (esqueletos del original)
+	var hu: Dictionary = D.get("esqueletos", {})
+	if pl.is_empty() and dist_c > 1.8 and not reg.has("abismo") and r.randf() < float(hu.get("prob", 0.0)):
+		var pos_h := centro(Vector2i(c.x * CHUNK + r.randi_range(4, CHUNK - 5), c.y * CHUNK + r.randi_range(4, CHUNK - 5)))
+		var clave_h := "hu%d_%d" % [c.x, c.y]
+		var evh := {"tipo": "esqueletos", "pos": pos_h, "clave": clave_h, "estado": "hecho" if _gastados.has(clave_h) else "espera", "guardias": [], "spawns": [],
+			"nombre": "esqueletos", "trozo": c, "r": 80.0}
+		var nn: int = r.randi_range(int(hu.n[0]), int(hu.n[1]))
+		for i in nn:
+			evh.spawns.append(["@enemigo", pos_h + Vector2(60, 0).rotated(TAU * i / nn), str(hu.tipos[i % hu.tipos.size()]), false])
+		if evh.estado != "hecho":
+			var hs := Datos.hoja("esqueleto_rompedor", "morir")
+			if not hs.is_empty():
+				var at := AtlasTexture.new()
+				at.atlas = hs.tex
+				var fr: int = int(hs.frames) - 1
+				at.region = Rect2((fr % int(hs.cols)) * float(hs.w), (fr / int(hs.cols)) * float(hs.h), float(hs.w), float(hs.h))
+				var spr := Sprite2D.new()
+				spr.texture = at
+				spr.centered = false
+				spr.offset = -Vector2(hs.pivot[0], hs.pivot[1])
+				spr.scale = Vector2.ONE * 0.85
+				spr.modulate = Color(0.85, 0.82, 0.78)
+				spr.position = pos_h
+				partida.entidades.add_child(spr)
+				reg.nodos.append(spr)
+				evh["nodo"] = spr
+		eventos.append(evh)
+		reg.eventos.append(evh)
 	# objetos del bioma por densidad
 	var b: Dictionary = biomas[bioma_en(c.x * CHUNK + CHUNK / 2, c.y * CHUNK + CHUNK / 2)]
 	var pesos := {}
@@ -451,6 +584,8 @@ func _cargar(c: Vector2i) -> void:
 		if not decorado and tipo == "decor":
 			continue
 		var pos := centro(t) + Vector2(r.randf_range(-0.3, 0.3) * TW, r.randf_range(-0.3, 0.3) * TH)
+		if reg.has("abismo") and _dentro_abismo(reg.abismo, pos, 40.0):
+			continue
 		_poner(nombre, pos, r, reg, "b%d_%d_%d" % [c.x, c.y, i])
 	# 0.1: la estatuaria del Imperium sigue en sus ruinas
 	if region == "imperium" and decorado and "ruin" in str(b.id) and r.randf() < 0.6:
@@ -463,6 +598,23 @@ func _poner(nombre: String, pos: Vector2, r: RandomNumberGenerator, reg: Diction
 	if o.is_empty() or o.sprites.is_empty() or _gastados.has(clave):
 		return
 	var sp: Dictionary = o.sprites[r.randi() % o.sprites.size()]
+	if str(o.tipo) == "altar" and not Datos.hoja("altar_mapa", "idle").is_empty():   # 0.23.1: el altar de mapa animado (Spine del original)
+		var al = load("res://scripts/juego/animado.gd").new()
+		al.poner("altar_mapa", "idle")
+		al.scale = Vector2.ONE * 0.9
+		al.position = pos
+		var nodo_al := Node2D.new()
+		nodo_al.position = pos
+		partida.entidades.add_child(nodo_al)
+		al.position = Vector2.ZERO
+		nodo_al.add_child(al)
+		reg.nodos.append(nodo_al)
+		var it_al := {"tipo": "objeto_altar", "pos": pos, "clave": clave, "estado": "espera", "nodo": nodo_al, "spr": al, "nombre": nombre, "t": 0.0}
+		eventos.append(it_al)
+		reg.eventos.append(it_al)
+		if reg.has("escan"):
+			reg.escan.append([pos, nombre])
+		return
 	var s := Sprite2D.new()
 	s.texture = Datos.textura(str(sp.png))
 	s.centered = false
@@ -513,6 +665,9 @@ func _estatua(nombre: String, pos: Vector2, r: RandomNumberGenerator, reg: Dicti
 
 func _descargar(c: Vector2i) -> void:
 	var reg: Dictionary = _cargados[c]
+	if reg.has("abismo"):
+		abismos.erase(reg.abismo)
+		_redibujar_abismos()
 	for n in reg.nodos:
 		if is_instance_valid(n):
 			n.queue_free()

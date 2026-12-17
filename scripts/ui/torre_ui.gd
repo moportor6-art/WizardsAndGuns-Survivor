@@ -13,6 +13,7 @@ const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion"
 const Lib := preload("res://scripts/core/libros.gd")   # 0.22
 const Gri := preload("res://scripts/core/grimorio.gd")   # 0.22.1
 const Lector := preload("res://scripts/ui/lector.gd")
+const Proc := preload("res://scripts/core/procesado.gd")   # 0.23.1
 const R := preload("res://scripts/core/recompensas.gd")   # 0.16
 const ESTACIONES_II := ["construir", "tienda", "logros"]
 
@@ -150,6 +151,13 @@ func _pintar() -> void:
 	_cuerpo.add_child(_rejilla(hab))
 	_cuerpo.add_child(_seccion("Estaciones"))
 	_cuerpo.add_child(_rejilla(ESTACIONES_I.map(func(k): return _tarjeta_estacion(k))))
+	# 0.23.1: procesado (Horno, Horno de hechicero, Compostador y Evaporador)
+	var proc: Array = []
+	for k in Proc.estaciones():
+		var ed: Dictionary = Proc.estaciones()[k]
+		proc.append(_tarjeta(str(ed.sprite), str(ed.nombre), "Procesar" if Proc.abierta(k) else "Cerrada", func(): _ver_procesado(k), 0.9))
+	_cuerpo.add_child(_seccion("Procesado"))
+	_cuerpo.add_child(_rejilla(proc))
 	_cuerpo.add_child(_seccion("La Torre"))
 	_cuerpo.add_child(_rejilla(ESTACIONES_II.map(func(k): return _tarjeta_estacion(k))))
 	# salas construidas
@@ -286,6 +294,21 @@ func _ver_grimorio(lista: VBoxContainer) -> void:
 		l.custom_minimum_size = Vector2(118, 0)
 		c.add_child(l)
 		rej.add_child(c)
+
+## 0.23.1: una estación de procesado
+func _ver_procesado(k: String) -> void:
+	var ed: Dictionary = Proc.estaciones()[k]
+	var lista := _abrir_ventana(str(ed.nombre), "" if Proc.abierta(k) else "Cerrada: " + str(ed.get("pide", "")))
+	for r in ed.recetas:
+		var rid := str(r.id)
+		var da: Dictionary = r.get("da", {})
+		var ic: Texture2D = T.icono_recurso(str(da.keys()[0])) if not da.has("plano_raro") else Datos.textura("res://assets/iconos/armas/pistol-zodiac-1.png")
+		lista.add_child(_fila(ic, Proc.nombre_receta(r), "Cuesta: " + T.texto_coste(r.coste) + (" · " + str(r.desc) if r.has("desc") else ""), "Procesar", func():
+			var txt: String = Proc.procesar(k, rid)
+			if txt != "":
+				_aviso(txt)
+				Sonido.efecto({"compostador": "t_compost", "evaporador": "t_evap"}.get(k, "t_horno"), -4)   # 0.23.2
+			_ver_procesado(k), Proc.abierta(k) and T.puede_pagar(r.coste)))
 
 ## 0.20: las 16 misiones de la historia
 func _ver_historia() -> void:
@@ -604,7 +627,7 @@ func _ver_costura(lista: VBoxContainer) -> void:
 func _ver_caldero(lista: VBoxContainer) -> void:
 	_texto(lista, "Almacén: %d/%d. Las pociones preparadas van al cinturón al empezar (hasta %d por partida)." % [T._cuenta(T.t().almacen.pociones), T.capacidad_almacen(), T.max_pociones_inicio()])
 	for pid in T.D().pociones:
-		var conocida: bool = pid == "healing-01" or pid in T.conocidas("pociones")
+		var conocida: bool = pid == "healing-01" or pid in T.conocidas("pociones") or (T.D().get("venenos", {}).has(pid) and Datos.investigada(pid))   # 0.23: venenos investigados
 		var po: Dictionary = Datos.objetos.pociones.get(pid, {})
 		var coste := T.coste_pocion(pid)
 		if not conocida:

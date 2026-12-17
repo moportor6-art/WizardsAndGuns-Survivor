@@ -1131,7 +1131,7 @@
   "coste": 1,
   "critico": 0.0,
   "dano": 0.0,
-  "desc": "Una bala que cura a lo que impacta. Funciona con criaturas, mecanas y plantas.",
+  "desc": "Una bala que cura a lo que impacta. En el survivor, cada impacto te cura a ti una parte.",
   "efectos": {
    "curar": {
     "cantidad": 50.0,
@@ -2077,7 +2077,7 @@
   "coste": 1,
   "critico": 0.0,
   "dano": 0.0,
-  "desc": "Revive a un compañero caído con una pequeña cantidad de salud.",
+  "desc": "Reanima a un enemigo herido de muerte como aliado durante un rato (solo enemigos comunes con poca vida).",
   "efectos": {
    "resucitar": {
     "vida": 0.25
@@ -2100,7 +2100,7 @@
   "coste": 1,
   "critico": 0.0,
   "dano": 0.0,
-  "desc": "Revive a un compañero caído y le aplica una curación moderada.",
+  "desc": "Reanima a un enemigo herido de muerte como aliado durante un rato (solo enemigos comunes con poca vida).",
   "efectos": {
    "resucitar": {
     "vida": 0.5
@@ -2164,7 +2164,7 @@
   "id": "shocker-2",
   "mult_critico": 1.5,
   "nivel": 2,
-  "nombre": "Bala electrificante I",
+  "nombre": "Bala electrificante II",
   "perfora": 0,
   "tamano": 0.5,
   "tiros_max": 100,
@@ -2190,7 +2190,7 @@
   "id": "shocker-3",
   "mult_critico": 1.5,
   "nivel": 3,
-  "nombre": "Bala electrificante I",
+  "nombre": "Bala electrificante III",
   "perfora": 0,
   "tamano": 0.5,
   "tiros_max": 100,
@@ -2216,7 +2216,7 @@
   "id": "shocker-4",
   "mult_critico": 1.5,
   "nivel": 4,
-  "nombre": "Bala electrificante I",
+  "nombre": "Bala electrificante IV",
   "perfora": 0,
   "tamano": 0.5,
   "tiros_max": 100,
@@ -2242,7 +2242,7 @@
   "id": "shocker-5",
   "mult_critico": 1.5,
   "nivel": 5,
-  "nombre": "Bala electrificante I",
+  "nombre": "Bala electrificante V",
   "perfora": 0,
   "tamano": 0.5,
   "tiros_max": 100,
@@ -2613,7 +2613,7 @@
   "coste": 1,
   "critico": 0.0,
   "dano": 0.0,
-  "desc": "Bala de invocación de suelo",
+  "desc": "Invoca una losa de suelo: frena a los enemigos que la pisan y tapa los abismos (puente).",
   "efectos": {
    "invocar": {
     "que": "ground"

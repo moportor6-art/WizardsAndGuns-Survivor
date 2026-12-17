@@ -23,6 +23,8 @@ var v := {
 	"joystick_apuntar": false,     # 0.11: segundo joystick táctil para apuntar (mitad derecha)
 	"modo_libre": false,
 	"reloj_caos": true,            # 0.17: reloj del Caos, grietas y el Heraldo
+	"ciclo_noche": true,           # 0.23.2: ciclo de día y noche
+	"capas_musica": true,          # 0.23.2: capas de combate y del Caos en la música
 	"cinematicas": true,           # 0.20: cinemáticas del Oculus y de los finales
 	"cinematicas_una_vez": false,  # 0.20: verlas solo la primera vez
 	"npc_mapa": true,

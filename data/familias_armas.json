@@ -59,27 +59,624 @@
   "niveles": [
    "shotgun-redcrown-1"
   ],
-  "especial": true
+  "especial": true,
+  "pose": "shotgun"
  },
  "minigun": {
   "nombre": "Esquirol",
   "niveles": [
-   "minigun-1"
+   "minigun-1",
+   "minigun-2",
+   "minigun-3",
+   "minigun-4",
+   "minigun-5"
   ],
-  "especial": true
+  "especial": true,
+  "pose": "minigun"
  },
  "tommygun": {
   "nombre": "Revientacultos de Fidrow",
   "niveles": [
-   "smg2h-tommygun-1"
+   "smg2h-tommygun-1",
+   "smg2h-tommygun-2",
+   "smg2h-tommygun-3",
+   "smg2h-tommygun-4",
+   "smg2h-tommygun-5"
   ],
-  "especial": true
+  "especial": true,
+  "pose": "tommygun"
  },
  "wallace": {
   "nombre": "Wallace",
   "niveles": [
-   "shotgun-mechantress-base"
+   "shotgun-mechantress-base",
+   "shotgun-mechantress-phase1",
+   "shotgun-mechantress-phase2",
+   "shotgun-mechantress-phase3",
+   "shotgun-mechantress-phase4",
+   "shotgun-mechantress-phase5"
   ],
-  "especial": true
+  "especial": true,
+  "jefe": true
+ },
+ "jefe_orion": {
+  "nombre": "Propagaplagas",
+  "niveles": [
+   "minigun-orion-base",
+   "minigun-orion-2",
+   "minigun-orion-3",
+   "minigun-orion-4",
+   "minigun-orion-5"
+  ],
+  "especial": true,
+  "rara": false,
+  "jefe": true,
+  "pose": "minigun"
+ },
+ "jefe_kolanna": {
+  "nombre": "Martillo de Solus",
+  "niveles": [
+   "mortar-kolanna-base",
+   "mortar-kolanna-phase3",
+   "mortar-kolanna-phase4",
+   "mortar-kolanna-phase5"
+  ],
+  "especial": true,
+  "rara": false,
+  "jefe": true,
+  "pose": "mortar"
+ },
+ "jefe_talia": {
+  "nombre": "Tercer ojo",
+  "niveles": [
+   "rifle-huntress-base",
+   "rifle-huntress-phase4",
+   "rifle-huntress-phase5"
+  ],
+  "especial": true,
+  "rara": false,
+  "jefe": true,
+  "pose": "rifle"
+ },
+ "jefe_osiris": {
+  "nombre": "Acusación",
+  "niveles": [
+   "pistol-osiris-base",
+   "pistol-osiris-phase5"
+  ],
+  "especial": true,
+  "rara": false,
+  "jefe": true,
+  "pose": "pistol"
+ },
+ "r_pistol_artdeco": {
+  "nombre": "Nimbo de HC",
+  "niveles": [
+   "pistol-artdeco-1",
+   "pistol-artdeco-2",
+   "pistol-artdeco-3",
+   "pistol-artdeco-4",
+   "pistol-artdeco-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_demon": {
+  "nombre": "Condenación",
+  "niveles": [
+   "pistol-demon-1",
+   "pistol-demon-2",
+   "pistol-demon-3",
+   "pistol-demon-4",
+   "pistol-demon-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_zodiac": {
+  "nombre": "Reventadora de Wonk",
+  "niveles": [
+   "pistol-zodiac-1",
+   "pistol-zodiac-2",
+   "pistol-zodiac-3",
+   "pistol-zodiac-4",
+   "pistol-zodiac-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_repair": {
+  "nombre": "Índice de Odden",
+  "niveles": [
+   "pistol-repair-1",
+   "pistol-repair-2",
+   "pistol-repair-3",
+   "pistol-repair-4",
+   "pistol-repair-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_heart": {
+  "nombre": "La pareja enfrentada",
+  "niveles": [
+   "pistol-heart-1",
+   "pistol-heart-2",
+   "pistol-heart-3",
+   "pistol-heart-4",
+   "pistol-heart-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_magnum": {
+  "nombre": "Revólver cochambroso",
+  "niveles": [
+   "pistol-magnum-1",
+   "pistol-magnum-2",
+   "pistol-magnum-3",
+   "pistol-magnum-4",
+   "pistol-magnum-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_handcannon": {
+  "nombre": "El cañón de mano",
+  "niveles": [
+   "pistol-handcannon-4",
+   "pistol-handcannon-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_barnacle": {
+  "nombre": "Marinero malhumorado",
+  "niveles": [
+   "pistol-barnacle-4",
+   "pistol-barnacle-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_dragon": {
+  "nombre": "Dragón de Scarpath",
+  "niveles": [
+   "pistol-dragon-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_godsmarble": {
+  "nombre": "Pistola de mármol divino",
+  "niveles": [
+   "pistol-godsmarble-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_lava": {
+  "nombre": "Furia volcánica",
+  "niveles": [
+   "pistol-lava-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_pistol_star": {
+  "nombre": "Polaris",
+  "niveles": [
+   "pistol-star-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "pistol"
+ },
+ "r_rifle_artdeco": {
+  "nombre": "Rayo de HC",
+  "niveles": [
+   "rifle-artdeco-1",
+   "rifle-artdeco-2",
+   "rifle-artdeco-3",
+   "rifle-artdeco-4",
+   "rifle-artdeco-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_crystal": {
+  "nombre": "Locus de cristal",
+  "niveles": [
+   "rifle-crystal-1",
+   "rifle-crystal-2",
+   "rifle-crystal-3",
+   "rifle-crystal-4",
+   "rifle-crystal-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_demonic": {
+  "nombre": "Anatema",
+  "niveles": [
+   "rifle-demonic-1",
+   "rifle-demonic-2",
+   "rifle-demonic-3",
+   "rifle-demonic-4",
+   "rifle-demonic-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_zodiac": {
+  "nombre": "Disparalejos de Wonk",
+  "niveles": [
+   "rifle-zodiac-1",
+   "rifle-zodiac-2",
+   "rifle-zodiac-3",
+   "rifle-zodiac-4",
+   "rifle-zodiac-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_repair": {
+  "nombre": "Dedo corazón de Odden",
+  "niveles": [
+   "rifle-repair-1",
+   "rifle-repair-2",
+   "rifle-repair-3",
+   "rifle-repair-4",
+   "rifle-repair-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_ice": {
+  "nombre": "Venganza fría",
+  "niveles": [
+   "rifle-ice-3",
+   "rifle-ice-4",
+   "rifle-ice-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_vulf": {
+  "nombre": "Fusil de francotirador colmillolargo",
+  "niveles": [
+   "rifle-vulf-3",
+   "rifle-vulf-4",
+   "rifle-vulf-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_rifle_fishskull": {
+  "nombre": "Fusil de cráneo de pez",
+  "niveles": [
+   "rifle-fishskull-4",
+   "rifle-fishskull-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "rifle"
+ },
+ "r_shotgun_artdeco": {
+  "nombre": "Ciclón de HC",
+  "niveles": [
+   "shotgun-artdeco-1",
+   "shotgun-artdeco-2",
+   "shotgun-artdeco-3",
+   "shotgun-artdeco-4",
+   "shotgun-artdeco-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_demonic": {
+  "nombre": "El mal presagio",
+  "niveles": [
+   "shotgun-demonic-1",
+   "shotgun-demonic-2",
+   "shotgun-demonic-3",
+   "shotgun-demonic-4",
+   "shotgun-demonic-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_zodiac": {
+  "nombre": "Multidisparo de Wonk",
+  "niveles": [
+   "shotgun-zodiac-1",
+   "shotgun-zodiac-2",
+   "shotgun-zodiac-3",
+   "shotgun-zodiac-4",
+   "shotgun-zodiac-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_repair": {
+  "nombre": "Dedo anular de Odden",
+  "niveles": [
+   "shotgun-repair-1",
+   "shotgun-repair-2",
+   "shotgun-repair-3",
+   "shotgun-repair-4",
+   "shotgun-repair-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_electric": {
+  "nombre": "El conmocionador",
+  "niveles": [
+   "shotgun-electric-1",
+   "shotgun-electric-2",
+   "shotgun-electric-3",
+   "shotgun-electric-4",
+   "shotgun-electric-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_sawedoff": {
+  "nombre": "Recortada Fidrow",
+  "niveles": [
+   "shotgun-sawedoff-1",
+   "shotgun-sawedoff-2",
+   "shotgun-sawedoff-3",
+   "shotgun-sawedoff-4",
+   "shotgun-sawedoff-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_poison": {
+  "nombre": "Vitriolo",
+  "niveles": [
+   "shotgun-poison-2",
+   "shotgun-poison-3",
+   "shotgun-poison-4",
+   "shotgun-poison-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_serpent": {
+  "nombre": "Colmillos de víbora",
+  "niveles": [
+   "shotgun-serpent-2",
+   "shotgun-serpent-3",
+   "shotgun-serpent-4",
+   "shotgun-serpent-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_shotgun_bejeweled": {
+  "nombre": "Escopeta enjoyada",
+  "niveles": [
+   "shotgun-bejeweled-3",
+   "shotgun-bejeweled-4",
+   "shotgun-bejeweled-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "shotgun"
+ },
+ "r_smg_artdeco": {
+  "nombre": "Tifón de HC",
+  "niveles": [
+   "smg-artdeco-1",
+   "smg-artdeco-2",
+   "smg-artdeco-3",
+   "smg-artdeco-4",
+   "smg-artdeco-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_demonic": {
+  "nombre": "Portadora de maldiciones",
+  "niveles": [
+   "smg-demonic-1",
+   "smg-demonic-2",
+   "smg-demonic-3",
+   "smg-demonic-4",
+   "smg-demonic-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_zodiac": {
+  "nombre": "Dispersor de Wonk",
+  "niveles": [
+   "smg-zodiac-1",
+   "smg-zodiac-2",
+   "smg-zodiac-3",
+   "smg-zodiac-4",
+   "smg-zodiac-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_repair": {
+  "nombre": "Meñique de Odden",
+  "niveles": [
+   "smg-repair-1",
+   "smg-repair-2",
+   "smg-repair-3",
+   "smg-repair-4",
+   "smg-repair-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_rotten": {
+  "nombre": "Arma de repetición putrefacta",
+  "niveles": [
+   "smg-rotten-2",
+   "smg-rotten-3",
+   "smg-rotten-4",
+   "smg-rotten-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_ice": {
+  "nombre": "Vial de escarcha",
+  "niveles": [
+   "smg-ice-3",
+   "smg-ice-4",
+   "smg-ice-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_fire": {
+  "nombre": "Escupefuego",
+  "niveles": [
+   "smg-fire-4",
+   "smg-fire-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg_soul": {
+  "nombre": "Prisión del alma",
+  "niveles": [
+   "smg-soul-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "smg"
+ },
+ "r_smg2h_artdeco": {
+  "nombre": "Huracán de HC",
+  "niveles": [
+   "smg2h-artdeco-1",
+   "smg2h-artdeco-2",
+   "smg2h-artdeco-3",
+   "smg2h-artdeco-4"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "tommygun"
+ },
+ "r_mortar_demonic": {
+  "nombre": "Perdición",
+  "niveles": [
+   "mortar-demonic-1",
+   "mortar-demonic-2",
+   "mortar-demonic-3",
+   "mortar-demonic-4",
+   "mortar-demonic-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "mortar"
+ },
+ "r_mortar_repair": {
+  "nombre": "Pulgar de Odden",
+  "niveles": [
+   "mortar-repair-1",
+   "mortar-repair-2",
+   "mortar-repair-3",
+   "mortar-repair-4",
+   "mortar-repair-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "mortar"
+ },
+ "r_mortar_rotten": {
+  "nombre": "El tronco podrido",
+  "niveles": [
+   "mortar-rotten-1",
+   "mortar-rotten-2",
+   "mortar-rotten-3",
+   "mortar-rotten-4",
+   "mortar-rotten-5"
+  ],
+  "especial": true,
+  "rara": true,
+  "jefe": false,
+  "pose": "mortar"
  }
 }

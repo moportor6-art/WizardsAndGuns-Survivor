@@ -51,6 +51,7 @@ func _ready() -> void:
 	tabs.add_child(_pestana_guardado())
 	tabs.add_child(_pestana_actualizador())
 	tabs.add_child(_pestana_partida())   # 0.5 (al final, para no mover la pestaña del actualizador)
+	tabs.add_child(_pestana_mod_plus())  # 0.10 (de MagicCraft 2.1.9): todo lo que añade el port
 	if Actualizador.aviso_arranque != "" or get_meta("abrir_actualizador", false):
 		tabs.current_tab = 3
 
@@ -81,6 +82,7 @@ func _check(s: String, clave: String) -> CheckButton:
 
 func _caja(nombre: String) -> VBoxContainer:
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	sc.name = nombre
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var c := VBoxContainer.new()
@@ -129,11 +131,20 @@ func _pestana_graficos() -> Control:
 	c.add_child(_check("Números de daño", "numeros"))
 	c.add_child(_check("Animación de muerte de los enemigos", "muertes"))
 	c.add_child(_check("Decorado del mapa (árboles, rocas y ruinas del original)", "decorado"))
-	c.add_child(_check("Minimapa", "minimapa"))
 	c.add_child(_check("Bordes entintados del suelo (más lento en móviles modestos)", "suelo_detallado"))
+	c.add_child(_texto("Lo que añade el port y no está en el juego original (minimapa, FPS, vibración, editor de HUD...) está en la pestaña Mod Plus.", 18))
+	return c.get_parent()
+
+## 0.10 (de MagicCraft Survivors 2.1.9): en un solo sitio, todo lo que añade el port y no viene del original
+func _pestana_mod_plus() -> Control:
+	var c := _caja("Mod Plus")
+	c.add_child(_texto("Funciones del port que no están en Wizard with a Gun:", 18))
+	c.add_child(_check("Minimapa con eventos y flecha al jefe", "minimapa"))
 	c.add_child(_check("Mostrar FPS", "mostrar_fps"))
 	c.add_child(_check("Vibración", "vibracion"))
-	c.add_child(_texto("El HUD se edita desde la pausa de la partida (Editar HUD): mueve y escala cada bloque, con un perfil para horizontal y otro para vertical."))
+	c.add_child(_texto("Editor de HUD: desde la pausa de la partida (Editar HUD). Cada pieza (vida, nivel, reloj, cronómetro, bajas, oro...) se mueve por separado; flechas para el ajuste fino, Centrar, imán a guías y Pegar al grupo. Hay un perfil para horizontal y otro para vertical.", 18))
+	c.add_child(_texto("Dificultad ★ a ★★★★★: se elige en la ventana de región al pulsar Jugar.", 18))
+	c.add_child(_texto("Editor del tambor: desde la pausa.", 18))
 	return c.get_parent()
 
 ## 0.5: cómo se juega la investigación
@@ -141,7 +152,7 @@ func _pestana_partida() -> Control:
 	var c := _caja("Partida")
 	c.add_child(_check("Bloqueos de investigación del original", "bloqueos_investigacion"))
 	c.add_child(_texto("Activado: en la subida de nivel solo salen las balas y pólvoras que ya investigaste en los árboles (como en el original). Desactivado: sale todo, como hasta la 0.4. Los niveles «+» de las balas cuentan siempre.", 18))
-	return c
+	return c.get_parent()   # 0.10: devolvía la caja interior (ya tenía padre) y la pestaña no salía
 
 func _pestana_guardado() -> Control:
 	var c := _caja("Guardado")

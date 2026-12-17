@@ -60,6 +60,7 @@ func _ready() -> void:
 	cab.add_child(x)
 	# pestañas: una por árbol
 	var sp := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sp)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	sp.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sp.custom_minimum_size = Vector2(0, 62)
 	raiz.add_child(sp)
@@ -81,6 +82,7 @@ func _ready() -> void:
 	cuerpo.add_theme_constant_override("separation", 10)
 	raiz.add_child(cuerpo)
 	_scroll = ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(_scroll)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	cuerpo.add_child(_scroll)
@@ -114,6 +116,7 @@ func _ready() -> void:
 	_det_nombre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fila.add_child(_det_nombre)
 	var sd := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sd)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	sd.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sd.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	dv.add_child(sd)

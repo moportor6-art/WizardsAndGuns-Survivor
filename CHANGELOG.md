@@ -1,5 +1,66 @@
 # Cambios
 
+## 0.10 — Audio original, HUD por piezas y menús para el móvil
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
+
+### Arreglos (lo que se veía mal en el móvil)
+- **El cronómetro ya cae dentro del reloj del Caos**. Antes el marco se estiraba sin mantener su proporción (420 × 135) y los números quedaban fuera, debajo de la ventana.
+  - Ahora el marco conserva su forma.
+  - Los números se ajustan solos a la ventana, a la izquierda de la calavera.
+  - La ventana se va llenando de rojo hacia la calavera según avanza la partida, como el reloj del Caos del original.
+- Pie del menú, título de la subida de nivel y avisos de la partida: en vertical se salían de la pantalla; ahora bajan de línea.
+- La pestaña **Partida** de Opciones no salía (fallo desde la 0.5: devolvía su caja interior, que ya tenía padre).
+
+### Funcionalidades
+- **Editor de HUD por piezas** (como MagicCraft 2.1.2):
+  - cada parte se mueve y escala por separado: vida (corazón), nivel y experiencia, vida en texto, reloj, cronómetro, bajas, oro, pausa, tambor, pociones, minimapa y barra de jefe;
+  - las piezas nuevas van **pegadas a su grupo** (el cronómetro al reloj, el nivel a la vida, el oro a las bajas), así que encajan en cualquier pantalla. Al arrastrar una se suelta y queda libre;
+  - **flechas** para mover de 2 en 2 píxeles, **Centrar** (en la pantalla o en su grupo), **imán** a guías (centro de pantalla y centros de las otras piezas, con línea de guía), **Pegar al grupo** y **Restablecer**;
+  - los perfiles guardados de antes se migran solos.
+- **Audio original "tal cual"** de los 19 bancos FMOD del cliente (unas 8.000 muestras extraídas, 280 convertidas):
+  - **música de cada región**, de 3 a 4 temas del original que se van alternando:
+    - Imperium: The Way of the Gear, It's Your Turn Now Kid, Overgrowth, Of Wands and Wanderers;
+    - El Páramo: Ballad of the Bog, Cauldron of Moss and Bone, What's Buried Should Stay;
+    - Los Yermos: Frozen Age, Snowdrifter, Heavytread, The Snow and the Silence (versiones frías);
+    - El mar Árido: Tidebreaker, The Ghost of Salt and Spray, And Vultures Yet Circle;
+  - **música de jefe por región** y la del **golpe al fragmento** mientras peleas en un campamento del culto;
+  - **Inheritor**, el tema de la pantalla de título, en el menú;
+  - **ambiente de cada región** (bosque, pantano, viento helado, viento del desierto) y el del Vacío mientras una falla del Caos está abierta;
+  - **disparo según el tipo de arma y el elemento**: pistola, trabuco, carabina, varitralladora, varita cañón y ametralladora, cada una en base, fuego, hielo, veneno, chispa, fuerza y aceite. Cada tipo de arma tiene su **recarga**;
+  - **voz de cada enemigo** del original (alerta al aparecer élites y jefes, ataque y muerte) para los enemigos de las 4 regiones, el Caos y los cultos;
+  - **eventos**: la falla se abre y se rompe, el aviso de recompensa, la emboscada y la apertura de cofres.
+- **Menús para el móvil** (como MagicCraft 2.1.4, 2.1.6 y 2.1.9):
+  - las **listas se arrastran con el dedo** aunque empiece encima de un botón, con inercia, y soltar no pulsa el botón. Está en investigación, tienda, opciones, editor del tambor y pausa, y usa el mismo código que en MagicCraft;
+  - pestaña **Mod Plus** en Opciones con lo que añade el port y no está en el original: minimapa, FPS, vibración y explicaciones del editor de HUD, la dificultad y el tambor.
+- Roadmap: las correcciones 2.1.x de MagicCraft Survivors entran en su versión de este port (sección «Tomado de MagicCraft Survivors 2.1.x»).
+
+### Herramientas nuevas
+- `tools/audio_10.py`: elige y convierte del cliente la música, los ambientes, los disparos y recargas, las voces y los eventos, y escribe `data/sonidos.json`.
+  - La música va a 56 kbps (32 kHz) para que el parche no pese de más.
+  - Los temas que ya estaban de la 0.1 se reutilizan.
+- `scripts/ui/arrastre.gd`: traído de MagicCraft Survivors.
+
+### Pruebas
+- **`_test/menus_movil.gd` (nueva, como en MagicCraft)**: en **720 × 1560 (vertical), 1560 × 720 y 1280 × 720** revisa el menú, la ventana de región, cada pestaña de Opciones, el HUD, la mejora, la pausa, la tienda, el editor del tambor y el editor de HUD. Comprueba que nada se sale y que el cronómetro cae dentro del reloj.
+  - Encontró y arregló 4 cosas que se salían en vertical.
+- **`_test/audio.gd` (nueva)**: 274 sonidos de `sonidos.json` existen y cargan. También comprueba que cada región tiene su lista de música, su jefe y su ambiente, cada arma suena con cada elemento y tiene recarga, cada enemigo tiene muerte, y que la lista de música avanza.
+- Todo `_test/todas.sh` pasa. El bot de 36 minutos gana en el Imperium. Prueba de estrés: 3,5 ms por cuadro.
+
+### Simplificaciones (honestas)
+- **Música**:
+  - el original mezcla capas por parámetros de FMOD (noche, combate, Caos). Aquí suena el tema base; las capas de combate, Caos y noche no entran;
+  - las músicas de jefe por región son elección del port (Bedlam's Last Breath, Blizzard of Woe, Eye for an Eye), porque el banco no dice qué tema va con cada uno de estos jefes;
+  - en el Imperium se mantiene Take Your Shot.
+- **Voces de enemigos**: los nombres de muestra del banco no dicen a qué evento pertenecen, así que la voz de cada enemigo se eligió por su nombre: Cousin, Swuncle, Angler, Fiddler Crab, Mite, Slug, Witness...
+  - Los pistoleros de los cultos usan el disparo de su arma.
+  - Los saqueadores del Páramo y del mar usan voces de saqueador del cliente.
+- **Calidad**: música a 56 kbps (32 kHz). El parche crece unos 28 MB por la música y los ambientes.
+- Las **partículas originales** (que el roadmap ponía en la 0.10) pasan a la **0.10.1**.
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+- Los perfiles de HUD de antes se migran a las piezas nuevas. Si el reloj o el cronómetro quedaron raros, «Restablecer» en el editor los devuelve a su sitio.
+
 ## 0.9 — Mapas originales
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
 

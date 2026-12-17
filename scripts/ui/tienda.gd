@@ -86,6 +86,7 @@ func _ready() -> void:
 		pes.add_child(cerrar)
 	v.add_child(Estilo.separador())
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)

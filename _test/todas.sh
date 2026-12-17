@@ -19,6 +19,8 @@ correr investigacion "INVESTIGACION OK"
 correr objetos "OBJETOS OK"
 correr enemigos "ENEMIGOS OK"
 correr mapas "MAPAS OK"
+correr audio "AUDIO OK"
+correr menus_movil "MENUS MOVIL OK"
 correr estres "ESTRES tope=900 enemigos=2[0-9][0-9] .*cuadro_medio=[0-5]\.[0-9]+ms" 900
 correr bot "FIN .*victoria=true" 36 inmortal
 correr bot "FIN tiempo=" 8

@@ -27,7 +27,9 @@ func _ready() -> void:
 	add_child(cont)
 	var t := Estilo.titulo(titulo, 40)
 	t.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	t.offset_left = -500; t.offset_right = 500; t.offset_top = maxf(10.0, vp.y / 2 - alto / 2 - 40)
+	var mt := minf(500.0, vp.x / 2.0 - 12.0)   # 0.10: el título cabe en vertical
+	t.offset_left = -mt; t.offset_right = mt; t.offset_top = maxf(10.0, vp.y / 2 - alto / 2 - 40)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(t)
 	for op in opciones:
 		cont.add_child(_tarjeta(op))

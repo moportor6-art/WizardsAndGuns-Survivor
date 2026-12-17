@@ -68,6 +68,7 @@ func al_morir(e: Node2D) -> void:
 func abrir_cofre(c: Dictionary) -> void:
 	cofres.erase(c)
 	Sonido.efecto("nivel", -6)
+	Sonido.evento("i_cofre", -4)
 	var oro: Array = cfg("cofre_oro", [15, 30])
 	match str(c.tipo):
 		"madera":

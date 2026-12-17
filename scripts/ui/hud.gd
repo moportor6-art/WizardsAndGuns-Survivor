@@ -12,8 +12,12 @@ const Tienda := preload("res://scripts/ui/tienda.gd")           # 0.6: tienda de
 var partida: Node2D
 var raiz: Control
 var _estado: Control
+var _nivel: Control
+var _vida_texto: Control
 var _reloj: Control
-var _lb_datos: Label
+var _crono: Control
+var _lb_bajas: Label
+var _lb_oro: Label
 var _tambor: Control
 var _jefe_box: Control
 var _jefe: Node2D
@@ -34,10 +38,15 @@ var _joy_origen := Vector2.ZERO
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa"}
+const NOMBRES := {"vida": "Vida (corazón)", "nivel": "Nivel y experiencia", "vida_texto": "Vida en texto", "reloj": "Reloj", "cronometro": "Cronómetro",
+	"bajas": "Bajas", "oro": "Oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa"}
+## Cada bloque: [x, y, escala] (centro en fracción de pantalla) o, 0.10, pegado a otro: {"padre", "off": [px, px], "esc"}.
+## Los pegados siguen a su padre (encajan en cualquier pantalla); al arrastrarlos en el editor quedan sueltos.
+const PEGADOS := {"nivel": {"padre": "vida", "off": [240, 18]}, "vida_texto": {"padre": "vida", "off": [242, 92]},
+	"cronometro": {"padre": "reloj", "off": [110, 10]}, "oro": {"padre": "bajas", "off": [150, 0]}}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.16, 0.11, 1.0], "tiempo": [0.5, 0.07, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "joystick": "libre"},
-	"vertical": {"estado": [0.3, 0.06, 1.0], "tiempo": [0.5, 0.17, 1.0], "datos": [0.74, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "joystick": "libre"},
+	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "joystick": "libre"},
+	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -51,7 +60,25 @@ func perfil() -> Dictionary:
 	var o := orientacion()
 	if not perfiles.has(o):
 		perfiles[o] = POR_DEFECTO[o].duplicate(true)
+		for k in PEGADOS:
+			perfiles[o][k] = PEGADOS[k].duplicate(true)
 	return perfiles[o]
+
+## 0.10: valores por defecto de un bloque (suelto o pegado)
+func defecto(k: String) -> Variant:
+	if PEGADOS.has(k):
+		return PEGADOS[k].duplicate(true)
+	return POR_DEFECTO[orientacion()].get(k, [0.5, 0.5, 1.0]).duplicate()
+
+func pegado(k: String) -> bool:
+	return perfil().get(k) is Dictionary
+
+## Escala con la que se dibuja un bloque (los pegados heredan la de su padre)
+func escala_de(k: String) -> float:
+	var d = perfil().get(k, defecto(k))
+	if d is Dictionary:
+		return clampf(escala_de(str(d.padre)) * float(d.get("esc", 1.0)), 0.4, 2.5)
+	return clampf(float(d[2]), 0.5, 2.0)
 
 func _cargar_perfiles() -> void:
 	perfiles = {}
@@ -62,9 +89,25 @@ func _cargar_perfiles() -> void:
 	for o in POR_DEFECTO:
 		if not perfiles.has(o):
 			perfiles[o] = POR_DEFECTO[o].duplicate(true)
+		var pf: Dictionary = perfiles[o]
+		# 0.10: los bloques de la 0.2–0.9 se reparten en piezas (vida/nivel, reloj/cronómetro, bajas/oro)
+		if pf.has("estado"):
+			var e: Array = pf["estado"]
+			pf["vida"] = [float(e[0]) - 77.0 / 1280.0, float(e[1]), float(e[2])]
+			pf.erase("estado")
+		if pf.has("tiempo"):
+			pf["reloj"] = pf["tiempo"]
+			pf.erase("tiempo")
+		if pf.has("datos"):
+			var d: Array = pf["datos"]
+			pf["bajas"] = [float(d[0]) - 60.0 / 1280.0, float(d[1]), float(d[2])]
+			pf.erase("datos")
 		for k in POR_DEFECTO[o]:
-			if not perfiles[o].has(k):
-				perfiles[o][k] = POR_DEFECTO[o][k]
+			if not pf.has(k):
+				pf[k] = POR_DEFECTO[o][k]
+		for k in PEGADOS:
+			if not pf.has(k):
+				pf[k] = PEGADOS[k].duplicate(true)
 
 func guardar_perfiles() -> void:
 	var f := FileAccess.open(ARCHIVO_HUD, FileAccess.WRITE)
@@ -82,17 +125,43 @@ func tam_bloque(k: String) -> Vector2:
 ## Coloca cada bloque según el perfil (centro en fracción de pantalla + escala), sin salirse de la pantalla.
 func aplicar_perfil() -> void:
 	var vp := get_viewport().get_visible_rect().size
+	if _aviso:   # 0.10: el aviso cabe en vertical
+		var ma := minf(480.0, vp.x / 2.0 - 12.0)
+		_aviso.offset_left = -ma; _aviso.offset_right = ma
 	var pf := perfil()
-	for k in bloques:
-		var d: Array = pf.get(k, POR_DEFECTO[orientacion()][k])
-		var b: Control = bloques[k]
-		var esc := clampf(float(d[2]), 0.5, 2.0)
-		b.scale = Vector2(esc, esc)
-		var t := tam_bloque(k) * esc
-		var pos := Vector2(float(d[0]) * vp.x, float(d[1]) * vp.y) - t / 2.0
-		pos.x = clampf(pos.x, 4.0, maxf(4.0, vp.x - t.x - 4.0))
-		pos.y = clampf(pos.y, 4.0, maxf(4.0, vp.y - t.y - 4.0))
-		b.position = pos
+	var hechos := {}
+	# primero los sueltos, luego los pegados (siguen a su padre ya colocado)
+	for vuelta in 3:
+		for k in bloques:
+			if hechos.has(k):
+				continue
+			var d = pf.get(k, defecto(k))
+			var b: Control = bloques[k]
+			var esc := escala_de(k)
+			b.scale = Vector2(esc, esc)
+			if d is Dictionary:
+				var padre := str(d.padre)
+				if not hechos.has(padre):
+					continue
+				var pb: Control = bloques[padre]
+				b.position = pb.position + Vector2(float(d.off[0]), float(d.off[1])) * pb.scale.x
+			else:
+				var t := tam_bloque(k) * esc
+				var pos := Vector2(float(d[0]) * vp.x, float(d[1]) * vp.y) - t / 2.0
+				pos.x = clampf(pos.x, 4.0, maxf(4.0, vp.x - t.x - 4.0))
+				pos.y = clampf(pos.y, 4.0, maxf(4.0, vp.y - t.y - 4.0))
+				b.position = pos
+			hechos[k] = true
+
+## 0.10: suelta un bloque pegado dejándolo donde está (para moverlo a mano)
+func soltar(k: String) -> void:
+	var pf := perfil()
+	if not (pf.get(k) is Dictionary):
+		return
+	var vp := get_viewport().get_visible_rect().size
+	var b: Control = bloques[k]
+	var c := b.position + tam_bloque(k) * b.scale / 2.0
+	pf[k] = [c.x / vp.x, c.y / vp.y, escala_de(k)]
 
 func _bloque(k: String) -> Control:
 	var b := Control.new()
@@ -129,22 +198,33 @@ func _ready() -> void:
 	_senales = Piezas.Senales.new()
 	_senales.hud = self
 	raiz.add_child(_senales)
-	# vida y nivel: figura encapuchada y corazón del original
-	_estado = Piezas.Estado.new()
+	# vida y nivel: figura encapuchada y corazón del original (0.10: en piezas)
+	_estado = Piezas.Estado.new("vida")
 	_estado.hud = self
-	_bloque("estado").add_child(_estado)
+	_bloque("vida").add_child(_estado)
+	_nivel = Piezas.Estado.new("nivel")
+	_nivel.hud = self
+	_bloque("nivel").add_child(_nivel)
+	_vida_texto = Piezas.Estado.new("vida_texto")
+	_vida_texto.hud = self
+	_bloque("vida_texto").add_child(_vida_texto)
 	_lb_fps = _texto(14)
 	_lb_fps.position = Vector2(0, 152)
-	bloques["estado"].add_child(_lb_fps)
-	# tiempo: el reloj del Caos del original
+	bloques["vida"].add_child(_lb_fps)
+	# tiempo: el reloj del Caos del original y, aparte, los números
 	_reloj = Piezas.Reloj.new()
 	_reloj.hud = self
-	_bloque("tiempo").add_child(_reloj)
+	_bloque("reloj").add_child(_reloj)
+	_crono = Piezas.Cronometro.new()
+	_crono.hud = self
+	_bloque("cronometro").add_child(_crono)
 	# bajas y oro
-	_lb_datos = _texto(26)
-	_lb_datos.custom_minimum_size = Vector2(260, 34)
-	_lb_datos.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_bloque("datos").add_child(_lb_datos)
+	_lb_bajas = _texto(26)
+	_lb_bajas.custom_minimum_size = Vector2(140, 34)
+	_bloque("bajas").add_child(_lb_bajas)
+	_lb_oro = _texto(26)
+	_lb_oro.custom_minimum_size = Vector2(130, 34)
+	_bloque("oro").add_child(_lb_oro)
 	# pausa: botón cuadrado del original
 	var pausa := Button.new()
 	pausa.text = "II"
@@ -233,12 +313,16 @@ func _process(dt: float) -> void:
 	if partida == null:
 		return
 	var j = partida.jugador
-	_lb_datos.text = "Bajas %d   Oro %d" % [partida.bajas, partida.oro]
+	_lb_bajas.text = "Bajas %d" % partida.bajas
+	_lb_oro.text = "Oro %d" % partida.oro
 	_lb_fps.text = ("%d FPS · %d enemigos · %d balas" % [Engine.get_frames_per_second(), partida.enemigos.size(), partida.balas.size()]) if bool(Opciones.v.get("mostrar_fps", false)) else ""
 	if not (_jefe and is_instance_valid(_jefe) and _jefe.vivo) and _jefe_box.visible and editor == null:
 		_jefe_box.visible = false
 	_estado.queue_redraw()
+	_nivel.queue_redraw()
+	_vida_texto.queue_redraw()
 	_reloj.queue_redraw()
+	_crono.queue_redraw()
 	_cinturon.queue_redraw()
 	_senales.queue_redraw()
 	if _jefe_box.visible:
@@ -344,6 +428,7 @@ func abrir_pausa() -> void:
 	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	_pausa_menu.add_child(panel)
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sc.custom_minimum_size = Vector2(ancho - 92, minf(vp.y - 130, 860.0))
 	panel.add_child(sc)
@@ -443,7 +528,7 @@ func abrir_editor_tambor() -> void:
 	_ed_tambor.jugador = partida.jugador
 	_ed_tambor.cerrado.connect(func():
 		_ed_tambor = null
-		if _pausa_menu:
+		if is_instance_valid(_pausa_menu):
 			_pausa_menu.visible = true
 		else:
 			partida.en_pausa = false)
@@ -459,6 +544,6 @@ func abrir_editor() -> void:
 	editor.hud = self
 	editor.tree_exited.connect(func():
 		editor = null
-		if _pausa_menu:
+		if is_instance_valid(_pausa_menu):
 			_pausa_menu.visible = true)
 	raiz.add_child(editor)

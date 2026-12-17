@@ -49,6 +49,7 @@ func _ready() -> void:
 	_info.add_theme_color_override("font_color", Color(1, 0.88, 0.6))
 	v.add_child(_info)
 	var sc := ScrollContainer.new()
+	preload("res://scripts/ui/arrastre.gd").activar(sc)   # 0.10: arrastrar la lista aunque el dedo empiece en un botón
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	v.add_child(sc)

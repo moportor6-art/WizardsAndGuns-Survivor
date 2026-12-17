@@ -112,8 +112,10 @@ func _combate(ev: Dictionary, d: float, _dt: float) -> void:
 				return
 			if tipo == "recompensa":
 				p.hud.aviso("¡Recompensa! %s" % str(ev.vivos[0].d.get("nombre", "")))
+				Sonido.evento("e_recompensa")
 			else:
 				p.hud.aviso("Campamento del culto: ¡derrótalos por el fragmento de mundo!")
+				_musica_golpe(true)   # 0.10: la música del golpe al fragmento del original
 		Sonido.efecto("grito_saqueador", -6)
 	elif ev.estado == "activo":
 		ev.vivos = ev.vivos.filter(func(e): return is_instance_valid(e) and e.vivo and not e.quitado and is_same(e.evento, ev))
@@ -136,6 +138,7 @@ func _emboscada(ev: Dictionary) -> void:
 			e.evento = ev
 			ev.vivos.append(e)
 	p.hud.aviso("¡Emboscada!")
+	Sonido.evento("e_emboscada")
 
 func _tipo_oleada() -> String:
 	var tipos: Array = []
@@ -147,9 +150,19 @@ func _tipo_oleada() -> String:
 		tipos = Datos.oleadas[0].tipos.keys()
 	return str(tipos[_rng.randi() % tipos.size()])
 
+func _musica_golpe(si: bool) -> void:
+	if p.jefe_actual != null:
+		return
+	if si:
+		Sonido.musica(str(Sonido.tabla.get("musica_golpe", "")))
+	else:
+		Sonido.musica_region(Datos.region)
+
 func _premio(ev: Dictionary) -> void:
 	mapa.marcar_hecho(ev)
 	var tipo := str(ev.tipo)
+	if tipo == "fragmento":
+		_musica_golpe(false)
 	var pos: Vector2 = ev.pos
 	match tipo:
 		"recompensa":
@@ -186,6 +199,8 @@ func _falla(ev: Dictionary, d: float, dt: float) -> void:
 			ev.vivos = []
 			p.hud.aviso("¡Se abre una falla del Caos!")
 			Sonido.efecto("caida", -4)
+			Sonido.evento("e_falla_abre", -2)
+			Sonido.ambiente(str(Sonido.tabla.get("ambiente_caos", "")))
 	elif ev.estado == "activo":
 		ev.t = float(ev.t) - dt
 		ev.cada = float(ev.cada) - dt
@@ -206,6 +221,8 @@ func _falla(ev: Dictionary, d: float, dt: float) -> void:
 			for i in 6:
 				p._soltar(ev.pos + Vector2(36, 0).rotated(TAU * i / 6.0), 4 + int(p.minuto()), 0)
 			p.hud.aviso("Falla del Caos cerrada")
+			Sonido.evento("e_falla_cierra", -2)
+			Sonido.ambiente_region(Datos.region)
 			if ev.has("nodo") and is_instance_valid(ev.nodo):
 				var tw: Tween = ev.nodo.create_tween()
 				tw.tween_property(ev.nodo, "scale", Vector2.ZERO, 0.6)

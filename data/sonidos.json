@@ -1,0 +1,738 @@
+{
+ "_nota": "0.10: generado por tools/audio_10.py desde los bancos FMOD del cliente. Música por región (lista que se va alternando), por jefe y de eventos; ambiente por región; disparo por tipo de arma y elemento; recarga por tipo; voz de cada enemigo (alerta, ataque, muerte); eventos e interfaz.",
+ "musica_regiones": {
+  "imperium": [
+   "imperium",
+   "m_imperium_2",
+   "m_imperium_4",
+   "menu"
+  ],
+  "fell": [
+   "m_fell_1",
+   "m_fell_2",
+   "m_fell_3"
+  ],
+  "wastes": [
+   "m_wastes_1",
+   "m_wastes_2",
+   "m_wastes_3",
+   "m_wastes_4"
+  ],
+  "barrenSea": [
+   "m_barrensea_1",
+   "m_barrensea_2",
+   "m_barrensea_3"
+  ]
+ },
+ "musica_jefe": {
+  "imperium": "jefe",
+  "fell": "m_jefe_fell",
+  "wastes": "m_jefe_wastes",
+  "barrenSea": "m_jefe_barrensea"
+ },
+ "musica_titulo": "m_titulo",
+ "musica_caos": "m_caos",
+ "musica_golpe": "m_golpe",
+ "ambiente_regiones": {
+  "imperium": "a_imperium",
+  "fell": "a_fell",
+  "wastes": "a_wastes",
+  "barrenSea": "a_barrensea"
+ },
+ "ambiente_caos": "a_caos",
+ "armas": {
+  "pistol": {
+   "base": "arma_pistol_base",
+   "fuego": "arma_pistol_fuego",
+   "hielo": "arma_pistol_hielo",
+   "veneno": "arma_pistol_veneno",
+   "chispa": "arma_pistol_chispa",
+   "fuerza": "arma_pistol_fuerza",
+   "aceite": "arma_pistol_aceite"
+  },
+  "shotgun": {
+   "base": "arma_shotgun_base",
+   "fuego": "arma_shotgun_fuego",
+   "hielo": "arma_shotgun_hielo",
+   "veneno": "arma_shotgun_veneno",
+   "chispa": "arma_shotgun_chispa",
+   "fuerza": "arma_shotgun_fuerza",
+   "aceite": "arma_shotgun_aceite"
+  },
+  "rifle": {
+   "base": "arma_rifle_base",
+   "fuego": "arma_rifle_fuego",
+   "hielo": "arma_rifle_hielo",
+   "veneno": "arma_rifle_veneno",
+   "chispa": "arma_rifle_chispa",
+   "fuerza": "arma_rifle_fuerza",
+   "aceite": "arma_rifle_aceite"
+  },
+  "smg": {
+   "base": "arma_smg_base",
+   "fuego": "arma_smg_fuego",
+   "hielo": "arma_smg_hielo",
+   "veneno": "arma_smg_veneno",
+   "chispa": "arma_smg_chispa",
+   "fuerza": "arma_smg_fuerza",
+   "aceite": "arma_smg_aceite"
+  },
+  "mortar": {
+   "base": "arma_mortar_base",
+   "fuego": "arma_mortar_fuego",
+   "hielo": "arma_mortar_hielo",
+   "veneno": "arma_mortar_veneno",
+   "chispa": "arma_mortar_chispa",
+   "fuerza": "arma_mortar_fuerza",
+   "aceite": "arma_mortar_aceite"
+  },
+  "minigun": {
+   "base": "arma_minigun_base",
+   "fuego": "arma_minigun_fuego",
+   "hielo": "arma_minigun_hielo",
+   "veneno": "arma_minigun_veneno",
+   "chispa": "arma_minigun_chispa",
+   "fuerza": "arma_minigun_fuerza",
+   "aceite": "arma_minigun_aceite"
+  }
+ },
+ "recargas": {
+  "pistol": "recarga_pistol",
+  "shotgun": "recarga_shotgun",
+  "rifle": "recarga_rifle",
+  "smg": "recarga_smg",
+  "mortar": "recarga_mortar",
+  "minigun": "recarga_minigun"
+ },
+ "elemento_de_sonido": {
+  "disparo": "base",
+  "disparo_fuego": "fuego",
+  "disparo_hielo": "hielo",
+  "disparo_veneno": "veneno",
+  "disparo_chispa": "chispa",
+  "disparo_fuerza": "fuerza"
+ },
+ "enemigos": {
+  "acaro": {
+   "ataque": "v_acaro_ataque",
+   "muerte": "v_acaro_muerte",
+   "alerta": "v_acaro_alerta"
+  },
+  "ojo_caos": {
+   "ataque": "v_ojo_caos_ataque",
+   "muerte": "v_ojo_caos_muerte",
+   "alerta": "v_ojo_caos_alerta"
+  },
+  "devorador": {
+   "ataque": "v_devorador_ataque",
+   "muerte": "v_devorador_muerte",
+   "alerta": "v_devorador_alerta"
+  },
+  "emisario": {
+   "ataque": "v_emisario_ataque",
+   "muerte": "v_emisario_muerte",
+   "alerta": "v_emisario_alerta"
+  },
+  "testigo": {
+   "ataque": "v_testigo_ataque",
+   "muerte": "v_testigo_muerte",
+   "alerta": "v_testigo_alerta"
+  },
+  "phibb": {
+   "ataque": "v_phibb_ataque",
+   "muerte": "v_phibb_muerte",
+   "alerta": "v_phibb_alerta"
+  },
+  "mama_phibb": {
+   "ataque": "v_mama_phibb_ataque",
+   "muerte": "v_mama_phibb_muerte",
+   "alerta": "v_mama_phibb_alerta"
+  },
+  "rrana": {
+   "ataque": "v_rrana_ataque",
+   "muerte": "v_rrana_muerte",
+   "alerta": "v_rrana_alerta"
+  },
+  "rrana_putrefacta": {
+   "ataque": "v_rrana_putrefacta_ataque",
+   "muerte": "v_rrana_putrefacta_muerte",
+   "alerta": "v_rrana_putrefacta_alerta"
+  },
+  "tio": {
+   "ataque": "v_tio_ataque",
+   "muerte": "v_tio_muerte",
+   "alerta": "v_tio_alerta"
+  },
+  "miliciano": {
+   "ataque": "v_miliciano_ataque",
+   "muerte": "v_miliciano_muerte",
+   "alerta": "v_miliciano_alerta"
+  },
+  "primo": {
+   "ataque": "v_primo_ataque",
+   "muerte": "v_primo_muerte",
+   "alerta": "v_primo_alerta"
+  },
+  "anarquista": {
+   "ataque": "v_anarquista_ataque",
+   "muerte": "v_anarquista_muerte",
+   "alerta": "v_anarquista_alerta"
+  },
+  "granadero_paramo": {
+   "ataque": "v_granadero_paramo_ataque",
+   "muerte": "v_granadero_paramo_muerte",
+   "alerta": "v_granadero_paramo_alerta"
+  },
+  "saqueador_pantano": {
+   "ataque": "v_saqueador_pantano_ataque",
+   "muerte": "v_saqueador_pantano_muerte",
+   "alerta": "v_saqueador_pantano_alerta"
+  },
+  "molybdos": {
+   "ataque": "v_molybdos_ataque",
+   "muerte": "v_molybdos_muerte",
+   "alerta": "v_molybdos_alerta"
+  },
+  "vulf": {
+   "ataque": "v_vulf_ataque",
+   "muerte": "v_vulf_muerte",
+   "alerta": "v_vulf_alerta"
+  },
+  "vulf_viejo": {
+   "ataque": "v_vulf_viejo_ataque",
+   "muerte": "v_vulf_viejo_muerte",
+   "alerta": "v_vulf_viejo_alerta"
+  },
+  "vulf_real": {
+   "ataque": "v_vulf_real_ataque",
+   "muerte": "v_vulf_real_muerte",
+   "alerta": "v_vulf_real_alerta"
+  },
+  "colmillolargo": {
+   "ataque": "v_colmillolargo_ataque",
+   "muerte": "v_colmillolargo_muerte",
+   "alerta": "v_colmillolargo_alerta"
+  },
+  "colmillolargo_viejo": {
+   "ataque": "v_colmillolargo_viejo_ataque",
+   "muerte": "v_colmillolargo_viejo_muerte",
+   "alerta": "v_colmillolargo_viejo_alerta"
+  },
+  "cachorro": {
+   "ataque": "v_cachorro_ataque",
+   "muerte": "v_cachorro_muerte",
+   "alerta": "v_cachorro_alerta"
+  },
+  "cachorro_colmillo": {
+   "ataque": "v_cachorro_colmillo_ataque",
+   "muerte": "v_cachorro_colmillo_muerte",
+   "alerta": "v_cachorro_colmillo_alerta"
+  },
+  "explorador": {
+   "ataque": "v_explorador_ataque",
+   "muerte": "v_explorador_muerte",
+   "alerta": "v_explorador_alerta"
+  },
+  "guardia_rey": {
+   "ataque": "v_guardia_rey_ataque",
+   "muerte": "v_guardia_rey_muerte",
+   "alerta": "v_guardia_rey_alerta"
+  },
+  "general_magna": {
+   "ataque": "v_general_magna_ataque",
+   "muerte": "v_general_magna_muerte",
+   "alerta": "v_general_magna_alerta"
+  },
+  "granadero_barbaro": {
+   "ataque": "v_granadero_barbaro_ataque",
+   "muerte": "v_granadero_barbaro_muerte",
+   "alerta": "v_granadero_barbaro_alerta"
+  },
+  "zyra": {
+   "ataque": "v_zyra_ataque",
+   "muerte": "v_zyra_muerte",
+   "alerta": "v_zyra_alerta"
+  },
+  "automata": {
+   "ataque": "v_automata_ataque",
+   "muerte": "v_automata_muerte",
+   "alerta": "v_automata_alerta"
+  },
+  "automata_averiada": {
+   "ataque": "v_automata_averiada_ataque",
+   "muerte": "v_automata_averiada_muerte",
+   "alerta": "v_automata_averiada_alerta"
+  },
+  "saqueador_nieve": {
+   "ataque": "v_saqueador_nieve_ataque",
+   "muerte": "v_saqueador_nieve_muerte",
+   "alerta": "v_saqueador_nieve_alerta"
+  },
+  "ermitano": {
+   "ataque": "v_ermitano_ataque",
+   "muerte": "v_ermitano_muerte",
+   "alerta": "v_ermitano_alerta"
+  },
+  "violinista": {
+   "ataque": "v_violinista_ataque",
+   "muerte": "v_violinista_muerte",
+   "alerta": "v_violinista_alerta"
+  },
+  "obsidiana": {
+   "ataque": "v_obsidiana_ataque",
+   "muerte": "v_obsidiana_muerte",
+   "alerta": "v_obsidiana_alerta"
+  },
+  "patibulo": {
+   "ataque": "v_patibulo_ataque",
+   "muerte": "v_patibulo_muerte",
+   "alerta": "v_patibulo_alerta"
+  },
+  "rape": {
+   "ataque": "v_rape_ataque",
+   "muerte": "v_rape_muerte",
+   "alerta": "v_rape_alerta"
+  },
+  "rape_joven": {
+   "ataque": "v_rape_joven_ataque",
+   "muerte": "v_rape_joven_muerte",
+   "alerta": "v_rape_joven_alerta"
+  },
+  "reina_rape": {
+   "ataque": "v_reina_rape_ataque",
+   "muerte": "v_reina_rape_muerte",
+   "alerta": "v_reina_rape_alerta"
+  },
+  "cazamagos": {
+   "ataque": "v_cazamagos_ataque",
+   "muerte": "v_cazamagos_muerte",
+   "alerta": "v_cazamagos_alerta"
+  },
+  "cazamagos_elite": {
+   "ataque": "v_cazamagos_elite_ataque",
+   "muerte": "v_cazamagos_elite_muerte",
+   "alerta": "v_cazamagos_elite_alerta"
+  },
+  "percebe": {
+   "ataque": "v_percebe_ataque",
+   "muerte": "v_percebe_muerte",
+   "alerta": "v_percebe_alerta"
+  },
+  "rey_pirata": {
+   "ataque": "v_rey_pirata_ataque",
+   "muerte": "v_rey_pirata_muerte",
+   "alerta": "v_rey_pirata_alerta"
+  },
+  "canon_pirata": {
+   "ataque": "v_canon_pirata_ataque",
+   "muerte": "v_canon_pirata_muerte",
+   "alerta": "v_canon_pirata_alerta"
+  },
+  "saqueador": {
+   "alerta": "v_saqueador_alerta"
+  },
+  "mecana_corrupta": {
+   "muerte": "v_mecana_corrupta_muerte"
+  },
+  "constructora_archimaga": {
+   "muerte": "v_constructora_archimaga_muerte",
+   "alerta": "v_constructora_archimaga_alerta"
+  },
+  "jeremy": {
+   "ataque": "v_jeremy_ataque",
+   "muerte": "v_jeremy_muerte",
+   "alerta": "v_jeremy_alerta"
+  },
+  "pistolero_hierro_pistol": {
+   "ataque": "v_pistolero_hierro_pistol_ataque",
+   "muerte": "v_pistolero_hierro_pistol_muerte",
+   "alerta": "v_pistolero_hierro_pistol_alerta"
+  },
+  "pistolero_hierro_rifle": {
+   "ataque": "v_pistolero_hierro_rifle_ataque",
+   "muerte": "v_pistolero_hierro_rifle_muerte",
+   "alerta": "v_pistolero_hierro_rifle_alerta"
+  },
+  "pistolero_hierro_shotgun": {
+   "ataque": "v_pistolero_hierro_shotgun_ataque",
+   "muerte": "v_pistolero_hierro_shotgun_muerte",
+   "alerta": "v_pistolero_hierro_shotgun_alerta"
+  },
+  "pistolero_hierro_smg": {
+   "ataque": "v_pistolero_hierro_smg_ataque",
+   "muerte": "v_pistolero_hierro_smg_muerte",
+   "alerta": "v_pistolero_hierro_smg_alerta"
+  },
+  "bombardero_hierro": {
+   "ataque": "v_bombardero_hierro_ataque",
+   "muerte": "v_bombardero_hierro_muerte",
+   "alerta": "v_bombardero_hierro_alerta"
+  },
+  "pistolero_plomo_pistol": {
+   "ataque": "v_pistolero_plomo_pistol_ataque",
+   "muerte": "v_pistolero_plomo_pistol_muerte",
+   "alerta": "v_pistolero_plomo_pistol_alerta"
+  },
+  "pistolero_plomo_rifle": {
+   "ataque": "v_pistolero_plomo_rifle_ataque",
+   "muerte": "v_pistolero_plomo_rifle_muerte",
+   "alerta": "v_pistolero_plomo_rifle_alerta"
+  },
+  "pistolero_plomo_shotgun": {
+   "ataque": "v_pistolero_plomo_shotgun_ataque",
+   "muerte": "v_pistolero_plomo_shotgun_muerte",
+   "alerta": "v_pistolero_plomo_shotgun_alerta"
+  },
+  "pistolero_plomo_smg": {
+   "ataque": "v_pistolero_plomo_smg_ataque",
+   "muerte": "v_pistolero_plomo_smg_muerte",
+   "alerta": "v_pistolero_plomo_smg_alerta"
+  },
+  "bombardero_plomo": {
+   "ataque": "v_bombardero_plomo_ataque",
+   "muerte": "v_bombardero_plomo_muerte",
+   "alerta": "v_bombardero_plomo_alerta"
+  },
+  "pistolero_cobalto_pistol": {
+   "ataque": "v_pistolero_cobalto_pistol_ataque",
+   "muerte": "v_pistolero_cobalto_pistol_muerte",
+   "alerta": "v_pistolero_cobalto_pistol_alerta"
+  },
+  "pistolero_cobalto_rifle": {
+   "ataque": "v_pistolero_cobalto_rifle_ataque",
+   "muerte": "v_pistolero_cobalto_rifle_muerte",
+   "alerta": "v_pistolero_cobalto_rifle_alerta"
+  },
+  "pistolero_cobalto_shotgun": {
+   "ataque": "v_pistolero_cobalto_shotgun_ataque",
+   "muerte": "v_pistolero_cobalto_shotgun_muerte",
+   "alerta": "v_pistolero_cobalto_shotgun_alerta"
+  },
+  "pistolero_cobalto_smg": {
+   "ataque": "v_pistolero_cobalto_smg_ataque",
+   "muerte": "v_pistolero_cobalto_smg_muerte",
+   "alerta": "v_pistolero_cobalto_smg_alerta"
+  },
+  "bombardero_cobalto": {
+   "ataque": "v_bombardero_cobalto_ataque",
+   "muerte": "v_bombardero_cobalto_muerte",
+   "alerta": "v_bombardero_cobalto_alerta"
+  },
+  "pistolero_acero_pistol": {
+   "ataque": "v_pistolero_acero_pistol_ataque",
+   "muerte": "v_pistolero_acero_pistol_muerte",
+   "alerta": "v_pistolero_acero_pistol_alerta"
+  },
+  "pistolero_acero_rifle": {
+   "ataque": "v_pistolero_acero_rifle_ataque",
+   "muerte": "v_pistolero_acero_rifle_muerte",
+   "alerta": "v_pistolero_acero_rifle_alerta"
+  },
+  "pistolero_acero_shotgun": {
+   "ataque": "v_pistolero_acero_shotgun_ataque",
+   "muerte": "v_pistolero_acero_shotgun_muerte",
+   "alerta": "v_pistolero_acero_shotgun_alerta"
+  },
+  "pistolero_acero_smg": {
+   "ataque": "v_pistolero_acero_smg_ataque",
+   "muerte": "v_pistolero_acero_smg_muerte",
+   "alerta": "v_pistolero_acero_smg_alerta"
+  },
+  "bombardero_acero": {
+   "ataque": "v_bombardero_acero_ataque",
+   "muerte": "v_bombardero_acero_muerte",
+   "alerta": "v_bombardero_acero_alerta"
+  }
+ },
+ "eventos": {
+  "e_falla_abre": "e_falla_abre",
+  "e_falla_cierra": "e_falla_cierra",
+  "e_falla_idle": "e_falla_idle",
+  "e_recompensa": "e_recompensa",
+  "e_emboscada": "e_emboscada",
+  "e_invoca": "e_invoca",
+  "e_elite": "e_elite",
+  "i_cofre": "i_cofre",
+  "i_oro": "i_oro",
+  "i_nivel": "i_nivel"
+ },
+ "origen": {
+  "m_imperium_2": "It's Your Turn Now, Kid.ogg",
+  "m_imperium_4": "Overgrowth.ogg",
+  "m_fell_1": "Ballad of the Bog.ogg",
+  "m_fell_2": "Cauldron of Moss and Bone.ogg",
+  "m_fell_3": "What's Buried Should Stay.ogg",
+  "m_wastes_1": "Frozen Age (cold) - v2.ogg",
+  "m_wastes_2": "Snowdrifter (cold) - v2.ogg",
+  "m_wastes_3": "Heavytread (cold) - v2.ogg",
+  "m_wastes_4": "The Snow and the Silence (cold) - v2.ogg",
+  "m_barrensea_1": "Tidebreaker.ogg",
+  "m_barrensea_2": "The Ghost of Salt and Spray.ogg",
+  "m_barrensea_3": "And Vultures Yet Circle.ogg",
+  "m_jefe_fell": "Bedlam's Last Breaeth (guitar loop).ogg",
+  "m_jefe_wastes": "Blizzard of Woe (looping second half).ogg",
+  "m_jefe_barrensea": "Eye for an Eye (Blind Huntress music).ogg",
+  "m_caos": "Chaos Reigns (end of the world).ogg",
+  "m_golpe": "Heist STATIC layer (loop).ogg",
+  "m_titulo": "Inheritor (2nd half, loop).ogg",
+  "a_imperium": "forest amb 1.ogg",
+  "a_fell": "fell loop 3.ogg",
+  "a_wastes": "Wastes Atmos Base.ogg",
+  "a_barrensea": "Desert Wind Base - 01.ogg",
+  "a_caos": "Void Ambience L2.ogg",
+  "arma_pistol_base": "HC Pistol v1 - 01.ogg",
+  "arma_pistol_fuego": "Pistol Fire 1 Base - 01.ogg",
+  "arma_pistol_hielo": "Ice Pistol L3 - 01.ogg",
+  "arma_pistol_veneno": "Poison Pistol L4 - 01.ogg",
+  "arma_pistol_chispa": "Spark Pistol L5 - 01.ogg",
+  "arma_pistol_fuerza": "force bullet L2 - 01.ogg",
+  "arma_pistol_aceite": "Oil Base.ogg",
+  "arma_shotgun_base": "New Shotgun 01.ogg",
+  "arma_shotgun_fuego": "Fire Shotgun 1 final - 01.ogg",
+  "arma_shotgun_hielo": "Ice Shotgun L3 - 01.ogg",
+  "arma_shotgun_veneno": "Poison Shotgun 1 - 01.ogg",
+  "arma_shotgun_chispa": "Spark Shotgun L5 - 01.ogg",
+  "arma_shotgun_fuerza": "Force Shotgun L2 - 01.ogg",
+  "arma_shotgun_aceite": "Oil Shotgun - 01.ogg",
+  "arma_rifle_base": "Rifle Main - 01.ogg",
+  "arma_rifle_fuego": "Fire Rifle 1 final - 01.ogg",
+  "arma_rifle_hielo": "Ice Rifle L3 - 01.ogg",
+  "arma_rifle_veneno": "Poison Rifle L4 - 01.ogg",
+  "arma_rifle_chispa": "Spark Rifle L5 - 01.ogg",
+  "arma_rifle_fuerza": "Force Rifle L1 Base - 02.ogg",
+  "arma_rifle_aceite": "Oil Rifle - 01.ogg",
+  "arma_smg_base": "SMG Base Final - 01.ogg",
+  "arma_smg_fuego": "SMG Fire Shot 3f - 01.ogg",
+  "arma_smg_hielo": "Ice SMG L3 - 01.ogg",
+  "arma_smg_veneno": "L4 Poison SMG - 01.ogg",
+  "arma_smg_chispa": "Spark SMG L5 - 01.ogg",
+  "arma_smg_fuerza": "SMG Stasis Base.ogg",
+  "arma_smg_aceite": "Oil SMG - 01.ogg",
+  "arma_mortar_base": "Mortar Fire L2.ogg",
+  "arma_mortar_fuego": "Mortar Fire L2.ogg",
+  "arma_mortar_hielo": "Kolanna Mortar base - 01.ogg",
+  "arma_mortar_veneno": "Rotten Log Mortar Fire - 01.ogg",
+  "arma_mortar_chispa": "Mortar Fire L2.ogg",
+  "arma_mortar_fuerza": "Kolanna - Mortar Fire - 01.ogg",
+  "arma_mortar_aceite": "Mortar Fire L2.ogg",
+  "arma_minigun_base": "Minigun Mech - 01.ogg",
+  "arma_minigun_fuego": "Minigun Mech - 01.ogg",
+  "arma_minigun_hielo": "Minigun Mech - 01.ogg",
+  "arma_minigun_veneno": "Minigun Mech - 01.ogg",
+  "arma_minigun_chispa": "Minigun Mech - 01.ogg",
+  "arma_minigun_fuerza": "Minigun Mech - 01.ogg",
+  "arma_minigun_aceite": "Minigun Mech - 01.ogg",
+  "recarga_pistol": "New Pistol Reload v4 - Full - 01.ogg",
+  "recarga_shotgun": "Shotgun-reload-02-full.ogg",
+  "recarga_rifle": "New Rifle Reload - Full v2 (no magic).ogg",
+  "recarga_smg": "SMG Reload-all.ogg",
+  "recarga_mortar": "Mortar Reload - full.ogg",
+  "recarga_minigun": "Minigun Reload v2.ogg",
+  "v_acaro_ataque": "Mite Explode Attack (Start).ogg",
+  "v_acaro_muerte": "Mite Vocals - 01.ogg",
+  "v_acaro_alerta": "Mite Spawn - 01.ogg",
+  "v_ojo_caos_ataque": "chaos eye beam charge pt 2 loop.ogg",
+  "v_ojo_caos_muerte": "CE_death_splat.ogg",
+  "v_ojo_caos_alerta": "Chaos Eye Blink - 01.ogg",
+  "v_devorador_ataque": "Slug Barf (full) - 01.ogg",
+  "v_devorador_muerte": "Slug Death.ogg",
+  "v_devorador_alerta": "Slug Whip-1-tell.ogg",
+  "v_emisario_ataque": "Harpoon-1-Tell.ogg",
+  "v_emisario_muerte": "Emissary Death.ogg",
+  "v_emisario_alerta": "Emissary Alert Vocals - 01.ogg",
+  "v_testigo_ataque": "Witness multi beam start.ogg",
+  "v_testigo_muerte": "Witness death v2.ogg",
+  "v_testigo_alerta": "Alert Vocal - 01.ogg",
+  "v_phibb_ataque": "bite vocal - 01.ogg",
+  "v_phibb_muerte": "death v2.ogg",
+  "v_phibb_alerta": "GenericAlertBurble.ogg",
+  "v_mama_phibb_ataque": "big phibb - bubble throw - 01.ogg",
+  "v_mama_phibb_muerte": "Big phibb -- death pt1.ogg",
+  "v_mama_phibb_alerta": "Big phibb Alert.ogg",
+  "v_rrana_ataque": "spit base.ogg",
+  "v_rrana_muerte": "Death pt1 - 01.ogg",
+  "v_rrana_alerta": "aggro-L2.ogg",
+  "v_rrana_putrefacta_ataque": "spit base.ogg",
+  "v_rrana_putrefacta_muerte": "Death pt2 - 01.ogg",
+  "v_rrana_putrefacta_alerta": "aggro-L2.ogg",
+  "v_tio_ataque": "Shieldbash-0-prep.ogg",
+  "v_tio_muerte": "Swuncle Death + shield.ogg",
+  "v_tio_alerta": "swuncle - idle greetings - 01.ogg",
+  "v_miliciano_ataque": "spear-0-prep.ogg",
+  "v_miliciano_muerte": "Swuncle Death + shield.ogg",
+  "v_miliciano_alerta": "swuncle - idle greetings - 01.ogg",
+  "v_primo_ataque": "Cousin bite 1.ogg",
+  "v_primo_muerte": "Cousin death.ogg",
+  "v_primo_alerta": "Cousin screech - 01.ogg",
+  "v_anarquista_ataque": "Fell bandit - Knife-1-charge - 01.ogg",
+  "v_anarquista_muerte": "Fell Bandit Death - pt1.ogg",
+  "v_anarquista_alerta": "Fell Bandit - Battlecry - 01.ogg",
+  "v_granadero_paramo_ataque": "Grenade Warning.ogg",
+  "v_granadero_paramo_muerte": "Fell Bandit Death - pt1.ogg",
+  "v_granadero_paramo_alerta": "Fell Bandit - Battlecry - 01.ogg",
+  "v_saqueador_pantano_ataque": "Scavenger Grenade - 01.ogg",
+  "v_saqueador_pantano_muerte": "Death (Hit).ogg",
+  "v_saqueador_pantano_alerta": "scavenger - alert vocal - 01.ogg",
+  "v_molybdos_ataque": "SMG Base Final - 01.ogg",
+  "v_molybdos_muerte": "Death (Fall).ogg",
+  "v_molybdos_alerta": "Gun Spin.ogg",
+  "v_vulf_ataque": "01-bite-tell.ogg",
+  "v_vulf_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_vulf_alerta": "howl - 01.ogg",
+  "v_vulf_viejo_ataque": "01-bite-tell.ogg",
+  "v_vulf_viejo_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_vulf_viejo_alerta": "howl - 01.ogg",
+  "v_vulf_real_ataque": "frostbreath-1-tell-v2.ogg",
+  "v_vulf_real_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_vulf_real_alerta": "howl - 01.ogg",
+  "v_colmillolargo_ataque": "frostbreath-1-tell-v2.ogg",
+  "v_colmillolargo_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_colmillolargo_alerta": "howl - 01.ogg",
+  "v_colmillolargo_viejo_ataque": "01-bite-tell.ogg",
+  "v_colmillolargo_viejo_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_colmillolargo_viejo_alerta": "howl - 01.ogg",
+  "v_cachorro_ataque": "bite-01-tell.ogg",
+  "v_cachorro_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_cachorro_alerta": "pup howl (full).ogg",
+  "v_cachorro_colmillo_ataque": "bite-01-tell.ogg",
+  "v_cachorro_colmillo_muerte": "vulf death (no squeaks) - 01.ogg",
+  "v_cachorro_colmillo_alerta": "pup howl (full).ogg",
+  "v_explorador_ataque": "barbarian warrior sword raise 1.ogg",
+  "v_explorador_muerte": "Barb Death - pt1 vocal - 01.ogg",
+  "v_explorador_alerta": "BG Aggro Alert - 01.ogg",
+  "v_guardia_rey_ataque": "kingsguard vocal - Axe Swing 01.ogg",
+  "v_guardia_rey_muerte": "kingsguard vocal - Death 01.ogg",
+  "v_guardia_rey_alerta": "kingsguard vocal - Axe Up 01.ogg",
+  "v_general_magna_ataque": "Kingsguard - clusterbomb - 01.ogg",
+  "v_general_magna_muerte": "kingsguard vocal - Death 01.ogg",
+  "v_general_magna_alerta": "kingsguard vocal - Axe Up 01.ogg",
+  "v_granadero_barbaro_ataque": "grenade-1-throw -  01.ogg",
+  "v_granadero_barbaro_muerte": "Barb Death - pt1 - 02.ogg",
+  "v_granadero_barbaro_alerta": "BG Aggro Alert - 01.ogg",
+  "v_zyra_ataque": "Ice Blast-1-tell.ogg",
+  "v_zyra_muerte": "Barb Death - pt2 vocal - 01.ogg",
+  "v_zyra_alerta": "GenericAlertFemale2.ogg",
+  "v_automata_ataque": "smash-0-prep (base).ogg",
+  "v_automata_muerte": "LM - death impact - 01.ogg",
+  "v_automata_alerta": "pre-slam tell.ogg",
+  "v_automata_averiada_ataque": "smash-0-prep (base).ogg",
+  "v_automata_averiada_muerte": "LM - death impact - 01.ogg",
+  "v_automata_averiada_alerta": "pre-slam tell.ogg",
+  "v_saqueador_nieve_ataque": "Rockthrow Rocks - 01.ogg",
+  "v_saqueador_nieve_muerte": "Death pt1.ogg",
+  "v_saqueador_nieve_alerta": "scavenger - alert vocal - 01.ogg",
+  "v_ermitano_ataque": "claw-0-prep-vocal.ogg",
+  "v_ermitano_muerte": "death v2.ogg",
+  "v_ermitano_alerta": "hide-reveal (claw) v2.ogg",
+  "v_violinista_ataque": "Fiddler Crab Attack Vocals (Charge Cue Only) - 01.ogg",
+  "v_violinista_muerte": "Death v3.ogg",
+  "v_violinista_alerta": "Fiddler Crab Attack Vocals (Spotted Cue Only) - 01.ogg",
+  "v_obsidiana_ataque": "fiddler spray - prep.ogg",
+  "v_obsidiana_muerte": "Death v3.ogg",
+  "v_obsidiana_alerta": "Fiddler Crab Attack Vocals (Spotted Cue Only) - 01.ogg",
+  "v_patibulo_ataque": "fiddler spray - prep.ogg",
+  "v_patibulo_muerte": "Death v3.ogg",
+  "v_patibulo_alerta": "Fiddler Crab Attack Vocals (Spotted Cue Only) - Long - 01.ogg",
+  "v_rape_ataque": "chomp-01-tell - 01.ogg",
+  "v_rape_muerte": "Angler death pt1 - 01.ogg",
+  "v_rape_alerta": "Angler Battlecry - 01.ogg",
+  "v_rape_joven_ataque": "speeder chomp-01-tell - 01.ogg",
+  "v_rape_joven_muerte": "Speeder Death pt1 - 01.ogg",
+  "v_rape_joven_alerta": "Speeder Battlecry - 01.ogg",
+  "v_reina_rape_ataque": "spit-02-tell - 01.ogg",
+  "v_reina_rape_muerte": "Angler death pt2 - 01.ogg",
+  "v_reina_rape_alerta": "Angler Battlecry - 01.ogg",
+  "v_cazamagos_ataque": "mage-hunter pistol - 01.ogg",
+  "v_cazamagos_muerte": "MH - Death - Hit + Vocal 01.ogg",
+  "v_cazamagos_alerta": "hide-reveal (rise).ogg",
+  "v_cazamagos_elite_ataque": "mage hunter - melee-0-prep.ogg",
+  "v_cazamagos_elite_muerte": "MH - Death - Hit + Vocal 01.ogg",
+  "v_cazamagos_elite_alerta": "hide-reveal (rise).ogg",
+  "v_percebe_ataque": "Scavenger Grenade - 01.ogg",
+  "v_percebe_muerte": "Death.ogg",
+  "v_percebe_alerta": "scavenger - alert vocal - 01.ogg",
+  "v_rey_pirata_ataque": "Scavenger Grenade - 01.ogg",
+  "v_rey_pirata_muerte": "Death.ogg",
+  "v_rey_pirata_alerta": "scavenger - alert vocal - 01.ogg",
+  "v_canon_pirata_ataque": "shoot-0-prep (end).ogg",
+  "v_canon_pirata_muerte": "LM - death impact - 01.ogg",
+  "v_canon_pirata_alerta": "Turret Alert - 01.ogg",
+  "v_saqueador_alerta": "scavenger - alert vocal - 01.ogg",
+  "v_mecana_corrupta_muerte": "Small Mechana Death 01.ogg",
+  "v_constructora_archimaga_muerte": "LM - death impact - 01.ogg",
+  "v_constructora_archimaga_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_jeremy_ataque": "swipe-0-prep (vocal).ogg",
+  "v_jeremy_muerte": "Death pt2 - Rake.ogg",
+  "v_jeremy_alerta": "GenericAlertBurble.ogg",
+  "v_pistolero_hierro_pistol_ataque": "Pistol Shot (Basic) - 02.ogg",
+  "v_pistolero_hierro_pistol_muerte": "Death (Fall).ogg",
+  "v_pistolero_hierro_pistol_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_hierro_rifle_ataque": "Rifle Base - 01.ogg",
+  "v_pistolero_hierro_rifle_muerte": "Death (Fall).ogg",
+  "v_pistolero_hierro_rifle_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_hierro_shotgun_ataque": "New Shotgun 01.ogg",
+  "v_pistolero_hierro_shotgun_muerte": "Death (Fall).ogg",
+  "v_pistolero_hierro_shotgun_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_hierro_smg_ataque": "SMG Base Final - 01.ogg",
+  "v_pistolero_hierro_smg_muerte": "Death (Fall).ogg",
+  "v_pistolero_hierro_smg_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_bombardero_hierro_ataque": "Grenade Warning.ogg",
+  "v_bombardero_hierro_muerte": "Death (Fall).ogg",
+  "v_bombardero_hierro_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_plomo_pistol_ataque": "Pistol Shot (Basic) - 02.ogg",
+  "v_pistolero_plomo_pistol_muerte": "Death (Fall).ogg",
+  "v_pistolero_plomo_pistol_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_plomo_rifle_ataque": "Rifle Base - 01.ogg",
+  "v_pistolero_plomo_rifle_muerte": "Death (Fall).ogg",
+  "v_pistolero_plomo_rifle_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_plomo_shotgun_ataque": "New Shotgun 01.ogg",
+  "v_pistolero_plomo_shotgun_muerte": "Death (Fall).ogg",
+  "v_pistolero_plomo_shotgun_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_plomo_smg_ataque": "SMG Base Final - 01.ogg",
+  "v_pistolero_plomo_smg_muerte": "Death (Fall).ogg",
+  "v_pistolero_plomo_smg_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_bombardero_plomo_ataque": "Grenade Warning.ogg",
+  "v_bombardero_plomo_muerte": "Death (Fall).ogg",
+  "v_bombardero_plomo_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_cobalto_pistol_ataque": "Pistol Shot (Basic) - 02.ogg",
+  "v_pistolero_cobalto_pistol_muerte": "Death (Fall).ogg",
+  "v_pistolero_cobalto_pistol_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_cobalto_rifle_ataque": "Rifle Base - 01.ogg",
+  "v_pistolero_cobalto_rifle_muerte": "Death (Fall).ogg",
+  "v_pistolero_cobalto_rifle_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_cobalto_shotgun_ataque": "New Shotgun 01.ogg",
+  "v_pistolero_cobalto_shotgun_muerte": "Death (Fall).ogg",
+  "v_pistolero_cobalto_shotgun_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_cobalto_smg_ataque": "SMG Base Final - 01.ogg",
+  "v_pistolero_cobalto_smg_muerte": "Death (Fall).ogg",
+  "v_pistolero_cobalto_smg_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_bombardero_cobalto_ataque": "Grenade Warning.ogg",
+  "v_bombardero_cobalto_muerte": "Death (Fall).ogg",
+  "v_bombardero_cobalto_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_acero_pistol_ataque": "Pistol Shot (Basic) - 02.ogg",
+  "v_pistolero_acero_pistol_muerte": "Death (Fall).ogg",
+  "v_pistolero_acero_pistol_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_acero_rifle_ataque": "Rifle Base - 01.ogg",
+  "v_pistolero_acero_rifle_muerte": "Death (Fall).ogg",
+  "v_pistolero_acero_rifle_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_acero_shotgun_ataque": "New Shotgun 01.ogg",
+  "v_pistolero_acero_shotgun_muerte": "Death (Fall).ogg",
+  "v_pistolero_acero_shotgun_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_pistolero_acero_smg_ataque": "SMG Base Final - 01.ogg",
+  "v_pistolero_acero_smg_muerte": "Death (Fall).ogg",
+  "v_pistolero_acero_smg_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "v_bombardero_acero_ataque": "Grenade Warning.ogg",
+  "v_bombardero_acero_muerte": "Death (Fall).ogg",
+  "v_bombardero_acero_alerta": "Wizgun Enemy Alert Cue Final.ogg",
+  "e_falla_abre": "event rift - Hatch.ogg",
+  "e_falla_cierra": "Rift Death shatter.ogg",
+  "e_falla_idle": "event rift - idle base.ogg",
+  "e_recompensa": "Wizgun Enemy Alert Cue Final.ogg",
+  "e_emboscada": "Ambush Rift Base.ogg",
+  "e_invoca": "enemy summoned 1.ogg",
+  "e_elite": "Enemy_Suspicion_Defense_Cue.ogg",
+  "i_cofre": "open chest 1.ogg",
+  "i_oro": "Arcane Pickup - 03.ogg",
+  "i_nivel": "Upgrade + Unlock.ogg"
+ }
+}

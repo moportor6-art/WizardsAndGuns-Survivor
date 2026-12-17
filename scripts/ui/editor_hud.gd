@@ -1,5 +1,7 @@
 extends Control
 ## Editor de HUD: arrastra cada bloque, cambia su tamaño, elige preajustes y el lado del joystick.
+## 0.10: piezas sueltas (vida, nivel, vida en texto, reloj, cronómetro, bajas, oro...): las pegadas siguen a su grupo
+## hasta que las arrastras; flechas para mover de píxel en píxel, centrar, imán a guías y "Pegar al grupo".
 ## Hay un perfil para horizontal y otro para vertical (se edita el de la orientación actual).
 
 var hud: Node
@@ -11,6 +13,9 @@ var _lb_sel: Label
 var _slider: HSlider
 var _bt_joy: Button
 var _preajustes: OptionButton
+var _bt_pegar: Button
+var _guias: Array = []          # líneas del imán [desde, hasta]
+const IMAN := 10.0
 
 const PREAJUSTES := ["Predeterminado", "Compacto", "Grande", "Zurdo", "Mínimo"]
 
@@ -55,14 +60,15 @@ func _barra_inferior() -> void:
 	p.add_theme_stylebox_override("panel", st)
 	p.set_anchors_preset(Control.PRESET_CENTER)
 	var ancho := minf(vp.x - 20.0, 860.0)
+	var alto := 150.0 if vp.x > 820 else 190.0
 	p.offset_left = -ancho / 2; p.offset_right = ancho / 2
-	p.offset_top = -120; p.offset_bottom = 120
+	p.offset_top = -alto; p.offset_bottom = alto
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	var t := Label.new()
-	t.text = "Editar HUD (%s) · arrastra los recuadros" % hud.orientacion()
+	t.text = "Editar HUD (%s) · arrastra cada pieza" % hud.orientacion()
 	t.add_theme_font_size_override("font_size", 20)
 	v.add_child(t)
 	var f1 := HBoxContainer.new()
@@ -77,6 +83,19 @@ func _barra_inferior() -> void:
 	_slider.custom_minimum_size = Vector2(0, 44)
 	_slider.value_changed.connect(_al_escala)
 	f1.add_child(_slider)
+	# 0.10: ajuste fino de la pieza elegida
+	var f3 := HFlowContainer.new()   # en vertical se parte en dos filas
+	f3.add_theme_constant_override("h_separation", 6)
+	f3.add_theme_constant_override("v_separation", 6)
+	v.add_child(f3)
+	for fl in [["◀", Vector2(-2, 0)], ["▲", Vector2(0, -2)], ["▼", Vector2(0, 2)], ["▶", Vector2(2, 0)]]:
+		var b := _boton(str(fl[0]), _mover.bind(fl[1]))
+		b.custom_minimum_size = Vector2(64, 52)
+		f3.add_child(b)
+	f3.add_child(_boton("Centrar", _centrar))
+	_bt_pegar = _boton("Pegar al grupo", _pegar)
+	f3.add_child(_bt_pegar)
+	f3.add_child(_boton("Restablecer", _restablecer))
 	var f2 := HBoxContainer.new()
 	f2.add_theme_constant_override("separation", 8)
 	v.add_child(f2)
@@ -96,9 +115,9 @@ func _barra_inferior() -> void:
 		var arriba := p.offset_top < -get_viewport().get_visible_rect().size.y * 0.25
 		var h := get_viewport().get_visible_rect().size.y
 		if arriba:
-			p.offset_top = -120; p.offset_bottom = 120
+			p.offset_top = -150; p.offset_bottom = 150
 		else:
-			p.offset_top = -h * 0.5 + 20; p.offset_bottom = -h * 0.5 + 260)
+			p.offset_top = -h * 0.5 + 20; p.offset_bottom = -h * 0.5 + 320)
 	v.add_child(mover)
 
 func _boton(s: String, f: Callable) -> Button:
@@ -124,16 +143,59 @@ func _refrescar() -> void:
 
 func _seleccionar(k: String) -> void:
 	_sel = k
-	_lb_sel.text = hud.NOMBRES.get(k, k)
-	_slider.set_value_no_signal(float(hud.perfil()[k][2]))
+	_lb_sel.text = hud.NOMBRES.get(k, k) + (" (pegada)" if hud.pegado(k) else "")
+	_slider.set_value_no_signal(hud.escala_de(k))
+	_bt_pegar.disabled = not hud.PEGADOS.has(k) or hud.pegado(k)
 	_refrescar()
 
 func _al_escala(x: float) -> void:
 	if _sel == "":
 		return
-	var d: Array = hud.perfil()[_sel]
-	d[2] = x
+	var d = hud.perfil()[_sel]
+	if d is Dictionary:
+		d["esc"] = x / maxf(0.1, hud.escala_de(str(d.padre)))
+	else:
+		d[2] = x
 	_refrescar()
+
+## Mueve la pieza unos píxeles (la suelta si estaba pegada)
+func _mover(px: Vector2) -> void:
+	if _sel == "":
+		return
+	hud.soltar(_sel)
+	var vp := get_viewport().get_visible_rect().size
+	var d: Array = hud.perfil()[_sel]
+	d[0] = clampf(float(d[0]) + px.x / vp.x, 0.0, 1.0)
+	d[1] = clampf(float(d[1]) + px.y / vp.y, 0.0, 1.0)
+	_seleccionar(_sel)
+
+## Centra la pieza en horizontal; si está pegada, en su grupo
+func _centrar() -> void:
+	if _sel == "":
+		return
+	var d = hud.perfil()[_sel]
+	if d is Dictionary:
+		var tp: Vector2 = hud.tam_bloque(str(d.padre))
+		var t: Vector2 = hud.tam_bloque(_sel) * float(d.get("esc", 1.0))
+		d.off[0] = (tp.x - t.x) / 2.0
+	else:
+		d[0] = 0.5
+	_seleccionar(_sel)
+
+func _pegar() -> void:
+	if hud.PEGADOS.has(_sel):
+		hud.perfil()[_sel] = hud.PEGADOS[_sel].duplicate(true)
+		_seleccionar(_sel)
+
+func _restablecer() -> void:
+	if _sel == "":
+		return
+	hud.perfil()[_sel] = hud.defecto(_sel)
+	_seleccionar(_sel)
+
+func _draw() -> void:
+	for g in _guias:
+		draw_line(g[0], g[1], Color(0.3, 1.0, 0.9, 0.9), 2.0)
 
 func _cambiar_joystick() -> void:
 	var pf: Dictionary = hud.perfil()
@@ -156,8 +218,8 @@ func _aplicar_preajuste(n: String) -> void:
 		"Zurdo":
 			# tambor a la izquierda y joystick a la derecha
 			base["tambor"][0] = 1.0 - float(base["tambor"][0])
-			base["estado"][0] = 1.0 - float(base["estado"][0])
-			base["datos"][0] = 1.0 - float(base["datos"][0])
+			base["vida"][0] = 1.0 - float(base["vida"][0]) - 0.1
+			base["bajas"][0] = 1.0 - float(base["bajas"][0]) - 0.08
 			base["joystick"] = "derecha"
 		"Mínimo":
 			for k in base:
@@ -189,13 +251,45 @@ func _gui_input(ev: InputEvent) -> void:
 				break
 	elif mueve and _arrastre != -1 and _sel != "":
 		var vp := get_viewport().get_visible_rect().size
+		if hud.pegado(_sel):
+			hud.soltar(_sel)
+			_lb_sel.text = hud.NOMBRES.get(_sel, _sel)
+			_bt_pegar.disabled = not hud.PEGADOS.has(_sel)
 		var d: Array = hud.perfil()[_sel]
 		d[0] = clampf(float(d[0]) + (pos.x - _ultimo.x) / vp.x, 0.0, 1.0)
 		d[1] = clampf(float(d[1]) + (pos.y - _ultimo.y) / vp.y, 0.0, 1.0)
 		_ultimo = pos
+		_iman(d, vp)
 		_refrescar()
 	elif suelto:
 		_arrastre = -1
+		_guias = []
+		queue_redraw()
+
+## Imán: el centro de la pieza se engancha al centro de la pantalla y a los centros de las otras piezas
+func _iman(d: Array, vp: Vector2) -> void:
+	_guias = []
+	var c := Vector2(float(d[0]) * vp.x, float(d[1]) * vp.y)
+	var xs := [vp.x / 2.0]
+	var ys := [vp.y / 2.0]
+	for k in hud.bloques:
+		if k == _sel or not hud.bloques[k].visible:
+			continue
+		var b: Control = hud.bloques[k]
+		var cc: Vector2 = b.position + hud.tam_bloque(k) * b.scale / 2.0
+		xs.append(cc.x)
+		ys.append(cc.y)
+	for x in xs:
+		if absf(c.x - x) < IMAN:
+			d[0] = x / vp.x
+			_guias.append([Vector2(x, 0), Vector2(x, vp.y)])
+			break
+	for y in ys:
+		if absf(c.y - y) < IMAN:
+			d[1] = y / vp.y
+			_guias.append([Vector2(0, y), Vector2(vp.x, y)])
+			break
+	queue_redraw()
 
 func _cerrar() -> void:
 	hud.guardar_perfiles()

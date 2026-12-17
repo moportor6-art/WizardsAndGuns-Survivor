@@ -119,7 +119,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	tiros -= 1
 	if tiros <= 0:
 		recargando = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga"))
-		Sonido.efecto("recarga", -10, 0.3)
+		Sonido.recarga(str(datos.get("id", "pistol")))   # 0.10: recarga del original según el arma
 	return true
 
 ## Para guardar/restaurar y el editor de tambor

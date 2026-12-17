@@ -280,9 +280,16 @@ func _ia_tirador(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 		_estado_t = 0.45
 		_alt += 1
 		if spr.tiene("atacar"):
-			spr.poner(spr.sprite_id, "atacar", true)
+			_anim_ataque("atacar")
+
+## 0.10: animación de ataque con la voz de ataque del original de este enemigo
+func _anim_ataque(anim: String) -> void:
+	spr.poner(spr.sprite_id, anim, true)
+	Sonido.voz(id, "ataque", -9.0 if not (jefe or elite) else -5.0, 0.3)
 
 func _disparar(dir: Vector2) -> void:
+	if not spr.tiene("atacar"):
+		Sonido.voz(id, "ataque", -10.0, 0.3)
 	var n := int(d.get("rafaga", 1))
 	var vel := float(d.get("bala_vel", 260))
 	var dano_b := dano
@@ -310,7 +317,7 @@ func _ia_torreta(dt: float, dir: Vector2, dist: float) -> void:
 		_cd = float(d.get("cada", 2.6))
 		_estado = "aviso"
 		_estado_t = 0.5
-		spr.poner(spr.sprite_id, "atacar", true)
+		_anim_ataque("atacar")
 		Sonido.efecto("torreta", -10, 0.4)
 
 func _ia_embestida(dt: float, dir: Vector2, dist: float, lento: float) -> void:
@@ -337,7 +344,7 @@ func _ia_embestida(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 				_dir_carga = dir
 				spr.mirar(dir.x > 0)
 				if spr.tiene("atacar"):
-					spr.poner(spr.sprite_id, "atacar", true)
+					_anim_ataque("atacar")
 				Sonido.efecto("cabra", -6, 0.5)
 
 func _ia_golpe(dt: float, dir: Vector2, dist: float, lento: float) -> void:
@@ -357,7 +364,7 @@ func _ia_golpe(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 		_estado_t = 0.8
 		partida.aviso_area(position, area, 0.8)
 		if spr.tiene("atacar"):
-			spr.poner(spr.sprite_id, "atacar", true)
+			_anim_ataque("atacar")
 
 func _ia_jefe_aojato(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 	_ia_embestida(dt, dir, dist, lento)
@@ -432,7 +439,7 @@ func _ia_mecantadora(dt: float, dir: Vector2, dist: float, lento: float) -> void
 					_estado_t = 0.5
 					_rafaga = 2
 					spr.mirar(dir.x > 0)
-					spr.poner(spr.sprite_id, "atacar", true)
+					_anim_ataque("atacar")
 	_invoca -= dt
 	if _invoca <= 0:
 		_invoca = 16.0 - 3.0 * _fase
@@ -465,7 +472,7 @@ func _ia_salto(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 				_estado_t = 0.4
 				_dir_carga = dir
 				spr.mirar(dir.x > 0)
-				spr.poner(spr.sprite_id, "salto" if spr.tiene("salto") else "atacar", true)
+				_anim_ataque("salto" if spr.tiene("salto") else "atacar")
 
 ## Aliento en cono (cangrejos violinistas, vulf real, Colmillolargo): se acerca, avisa y sopla balas cortas del elemento
 func _ia_aliento(dt: float, dir: Vector2, dist: float, lento: float) -> void:
@@ -513,7 +520,7 @@ func _ia_aliento(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 				_dir_carga = dir
 				spr.mirar(dir.x > 0)
 				partida.aviso_linea(position, dir, 260.0, 0.6)
-				spr.poner(spr.sprite_id, "especial" if spr.tiene("especial") else "atacar", true)
+				_anim_ataque("especial" if spr.tiene("especial") else "atacar")
 
 ## Francotirador (rifles de los cultos, cazamagos): guarda mucha distancia, apunta con una línea y dispara rápido
 func _ia_francotirador(dt: float, dir: Vector2, dist: float, lento: float) -> void:
@@ -539,7 +546,7 @@ func _ia_francotirador(dt: float, dir: Vector2, dist: float, lento: float) -> vo
 		partida.aviso_linea(position + Vector2(0, -26), dir, minf(dist + 120.0, 900.0), 0.9)
 		spr.mirar(dir.x > 0)
 		if spr.tiene("atacar"):
-			spr.poner(spr.sprite_id, "atacar", true)
+			_anim_ataque("atacar")
 
 ## Escondido (cangrejo ermitaño en su concha, cazamagos, el Primo enterrado): casi no recibe daño
 ## hasta que el jugador se acerca; entonces sale y ataca con su IA (ia_revelado)
@@ -596,7 +603,7 @@ func _ia_explota(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 		_estado = "aviso"
 		_estado_t = 0.6
 		partida.aviso_area(position, area, 0.6)
-		spr.poner(spr.sprite_id, "atacar", true)
+		_anim_ataque("atacar")
 
 ## Rayo: guarda distancia, apunta con una línea y lanza un rayo del elemento (Ojo y Testigo del Caos, autómatas, Reina rape)
 func _ia_rayo(dt: float, dir: Vector2, dist: float, lento: float) -> void:
@@ -631,7 +638,7 @@ func _ia_rayo(dt: float, dir: Vector2, dist: float, lento: float) -> void:
 		partida.aviso_linea(position + Vector2(0, -radio), _dir_carga, minf(quiere + 260.0, 900.0), 0.8)
 		spr.mirar(dir.x > 0)
 		if spr.tiene("atacar"):
-			spr.poner(spr.sprite_id, "atacar", true)
+			_anim_ataque("atacar")
 
 ## Invocador (Mamá phibb, Reina rape, Devorador del Caos): su IA base y cada cierto tiempo llama a sus crías
 func _ia_invocador(dt: float, dir: Vector2, dist: float, lento: float) -> void:

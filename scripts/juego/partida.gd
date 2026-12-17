@@ -105,7 +105,8 @@ func _ready() -> void:
 	hud = Hud.new()
 	hud.partida = self
 	add_child(hud)
-	Sonido.musica("imperium")
+	Sonido.musica_region(Datos.region)   # 0.10: los temas de la región del original
+	Sonido.ambiente_region(Datos.region)
 
 func minuto() -> float:
 	return tiempo / 60.0
@@ -165,7 +166,7 @@ func _aparecer(dt: float) -> void:
 				e.hacer_elite(_mod_al_azar())   # 0.8: las élites de los minutos 15 y 25 llevan un modificador del original
 			if not bool(j.get("elite", false)):
 				jefe_actual = e
-				Sonido.musica("jefe")
+				Sonido.musica_jefe(Datos.region)
 			hud.aviso("¡%s!" % str(j.nombre))
 	if enemigos.size() >= int(Datos.b("mundo", "tope_enemigos", 220)):
 		return
@@ -245,6 +246,8 @@ func aparecer(tipo: String, pos: Vector2, extra: Dictionary = {}) -> Node2D:
 	e.position = pos
 	e.iniciar(self, tipo, datos, minuto())
 	enemigos.append(e)
+	if e.jefe or e.elite or bool(datos.get("elite", false)):
+		Sonido.voz(tipo, "alerta", -6, 0.6)
 	if e.jefe:
 		hud.jefe(e)
 	return e
@@ -275,7 +278,9 @@ func al_morir(e: Node2D) -> void:
 		_soltar(e.position + Vector2(12, 6), int(e.d.get("oro", 1)) * (10 if e.jefe else 1), 1)
 	if _rng.randf() < 0.012:
 		_soltar(e.position + Vector2(-12, 6), 1, 2)
-	var s := "muerte"
+	var s := Sonido.voz_de(e.id, "muerte")   # 0.10: la muerte de cada enemigo del original
+	if s == "":
+		s = "muerte"
 	match e.id:
 		"mecana", "torreta": s = "muerte_mecana"
 		"aojato": s = "muerte_aojato"
@@ -291,7 +296,7 @@ func al_morir(e: Node2D) -> void:
 	if e == jefe_actual:
 		jefe_actual = null
 		hud.jefe(null)
-		Sonido.musica("imperium")
+		Sonido.musica_region(Datos.region)
 		Sonido.efecto("nivel", -2)
 		if bool(e.d.get("final", false)):
 			_terminar(true)
@@ -912,6 +917,7 @@ func _terminar(gano: bool) -> void:
 	terminada = true
 	victoria = gano
 	Sonido.musica("victoria" if gano else "menu")
+	Sonido.ambiente("")
 	if not gano:
 		Sonido.efecto("caida", -2)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)

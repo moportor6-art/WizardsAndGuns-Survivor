@@ -32,22 +32,43 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ✅ |
 | **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ✅ |
 | **0.9** | **Mapas originales**: las 4 regiones (Frozen Wastes, Barren Sea, The Fell e Imperium) con sus tiles, decorados y biomas de `worldgen`; **eventos** del original: carteles de recompensas, fallas del Caos, fragmentos de mundo, altares de mapa, depósitos de recursos; minimapa con flecha al jefe y dificultad ★ → ★★★★★ | ✅ |
-| **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz) y los efectos de partículas originales de balas e impactos (versión ligera para móvil) | ⬜ |
-| **0.11** | **La Torre y la progresión**: la base del original como pantalla de campamento (estaciones de fabricación: mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos | ⬜ |
-| **0.12** | **Guardado, recompensas y desafíos**: 3 ranuras, respaldo, exportar/importar, guardar a mitad de partida; el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ⬜ |
-| **0.13** | **Controles avanzados**: el original es *twin-stick*, así que llega el **apuntado manual** con un segundo joystick (opcional; si no, apuntan solas), esquiva y carrera con su recarga, cambio rápido de arma, botones de pociones, vibración y **mando Bluetooth** | ⬜ |
+| **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz); **de MagicCraft 2.1.x**: **HUD por piezas sueltas** (vida, nivel, vida en texto, reloj, cronómetro, bajas y oro se mueven por separado, con flechas de ajuste fino, centrar, imán a guías y «pegar al grupo»), menús que caben en vertical con listas que se arrastran con el dedo, **prueba automática de todas las pantallas en vertical, horizontal y PC** y pestaña **Mod Plus** en Opciones | ✅ |
+| 0.10.1 | **Efectos de partículas originales** de balas e impactos (versión ligera para móvil), con estilo Original o Remaster y calidad de partículas (como MagicCraft 2.1.8) | ⬜ |
+| **0.11** | **La Torre y la progresión**: la base del original como pantalla de campamento (estaciones de fabricación: mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos; **de MagicCraft 2.1.x**: **progresión por orden** (ganar la región anterior abre la siguiente, y la dificultad anterior abre la siguiente) y baúl pequeño en la Torre para lo que sobra al terminar (o venta barata) | ⬜ |
+| **0.12** | **Guardado, recompensas y desafíos**: 3 ranuras, respaldo, exportar/importar, guardar a mitad de partida; el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa; **de MagicCraft 2.1.x**: **actualizador por capas** (solo se descarga lo que cambia; datos, texturas y sonidos sin reiniciar). Necesita una APK nueva, porque el código que carga los parches no se puede parchear | ⬜ |
+| **0.13** | **Controles avanzados**: el original es *twin-stick*, así que llega el **apuntado manual** con un segundo joystick (opcional; si no, apuntan solas), esquiva y carrera con su recarga, cambio rápido de arma, botones de pociones, vibración y **mando Bluetooth**; **de MagicCraft 2.1.x**: **automatización** (pociones automáticas según la situación, mejoras automáticas según el estilo) con **botón flotante AUTO** editable en el HUD y desactivable | ⬜ |
 | **0.14** | **El Caos**: el reloj del Caos y sus **niveles de dificultad por fragmento** (el mundo se acaba al llegar a cero y hay que volver a la Torre), las fallas de desafío y de emboscada, la baba del Caos y su resistencia, pociones para reducir el Caos | ⬜ |
-| **0.15** | **Jefes originales**: Mechantress (Isa), Orion (el Mago Desquiciado), Kolanna (la Heredera que Abdicó), la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**, cada uno con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; y los minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros, Gunslingers jefe y los jefes de evento del Caos) | ⬜ |
-| **0.16** | **NPC e historia**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar; las **16 misiones** y los **141 diálogos** en español; **cinemáticas** con botón Saltar; **jefes encantables** (bala de Encanto) y los finales bueno y malo | ⬜ |
+| **0.15** | **Jefes originales**: Mechantress (Isa), Orion (el Mago Desquiciado), Kolanna (la Heredera que Abdicó), la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**, cada uno con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; y los minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros, Gunslingers jefe y los jefes de evento del Caos); **de MagicCraft 2.1.x**: **tope de daño por segundo a los jefes**, para que siempre duren un mínimo aunque acumules pasivas | ⬜ |
+| **0.16** | **NPC e historia**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar; las **16 misiones** y los **141 diálogos** en español; **cinemáticas** con botón Saltar; **jefes encantables** (bala de Encanto) y los finales bueno y malo; **de MagicCraft 2.1.x**: diálogos en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla | ⬜ |
 | **0.17** | **Libros y enciclopedia**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo) y la **wiki interna** (enemigos, jefes, aliados, edificios, Caos) como Grimorio con porcentaje descubierto y bonos | ⬜ |
 | **0.18** | **Todo el contenido restante** que falte tras comparar con el original: balas y pólvoras raras, recetas especiales, objetos de procesamiento (vitae, cobalto, carbón), armas de jefe y eventos | ⬜ |
 | **0.19** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ⬜ |
-| **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
+| **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos; **de MagicCraft 2.1.x**: dificultad por defecto que sea un reto y economía (oro y botín) revisada con el bot | ⬜ |
 | 1.1 | **Modo clásico**: el original *twin-stick* por regiones (explorar, recoger, construir y volver a la Torre antes de que el Caos acabe con el mundo), con las armas y balas del survivor | ⬜ |
 | 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) y los **274 *glamours*** (aspectos de sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas) | ⬜ |
 | 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre | ⬜ |
 | **2.1** | **Port a PC (Windows)**, al final del desarrollo: teclado y ratón (apuntado con el ratón, como el original), mando, pantalla completa y resoluciones, opciones gráficas de PC, perfil de HUD de PC y el mismo actualizador; el progreso pasa entre Android y PC con exportar/importar | ⬜ |
 | 2.2 | **Crossover con MagicCraft Survivors**: el Gunmancer jugable allí (sus armas como varitas especiales, sus balas como hechizos) y el mago de Magicraft jugable aquí (sus varitas como armas especiales), con una región de cada juego como mapa extra y el mismo actualizador | ⬜ |
+
+## Tomado de MagicCraft Survivors 2.1.x (y dónde entra)
+Las correcciones 2.1.x de [MagicCraft Survivors](https://github.com/moportor6-art/MagicCraft-Survivors) salieron de jugarlo en el móvil. Aquí se meten en su versión **desde el plan**, en lugar de arreglarlas al final:
+
+| Función en MagicCraft | Aquí | Versión |
+|---|---|---|
+| 2.1.2 / 2.1.3 HUD por piezas sueltas | Vida, nivel, vida en texto, reloj, cronómetro, bajas, oro (y cada arma cuando haya varias en el HUD) se mueven por separado. Las piezas van pegadas a su grupo hasta que las arrastras | **0.10** ✅ |
+| 2.1.2 / 2.1.6 Menús que caben en el móvil | Textos que bajan de línea, nada más ancho que la pantalla y prueba automática de todas las pantallas en vertical, horizontal y PC | **0.10** ✅ |
+| 2.1.4 Listas que se arrastran con el dedo | Sin pulsar botones por error al desplazar (investigación, tienda, opciones, tambor, pausa) | **0.10** ✅ |
+| 2.1.9 Pestaña Mod Plus | Todo lo que no viene del original (minimapa, FPS, vibración, editor de HUD, dificultad...) en una pestaña de Opciones | **0.10** ✅ |
+| 2.1.11 Progresión por orden | Ganar la región anterior abre la siguiente, y la dificultad anterior abre la siguiente | 0.11 |
+| 2.1.7 Lo que sobra al terminar | Baúl pequeño en la Torre o venta barata, para que no se pierda pero no haga rico al jugador | 0.11 |
+| 2.1.13 Actualizador por capas | Solo se descarga lo que cambia; datos, texturas y sonidos sin reiniciar. Va con APK nueva | 0.12 |
+| 2.1.7 / 2.1.12 Automatización | Pociones y mejoras automáticas, botón flotante AUTO en el HUD | 0.13 |
+| 2.1.4 Tope de daño por segundo a jefes | Los jefes siempre duran un mínimo | 0.15 |
+| 2.1.4 Diálogos en viñeta de cómic | Bocadillo que crece hacia arriba y nunca se sale | 0.16 |
+| 2.1.5 Más reto | Dificultad por defecto exigente y economía revisada con el bot | 1.0 |
+| 2.1.1 Auditoría de visibilidad | Cada versión con arte se revisa con capturas: cada objeto, NPC, evento y enemigo se ve con su sprite | Regla de cada versión |
+| 2.1.8 Partículas originales | Efectos del cliente con estilo Original o Remaster y calidad de partículas | 0.10.1 |
+| 2.2 Crossover | El Gunmancer en MagicCraft y el mago de Magicraft aquí | 2.2 |
 
 ## Plan de las próximas versiones
 
@@ -175,6 +196,18 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.10 en detalle: audio original, HUD por piezas y menús para el móvil (hecha)
+- **Audio de los 19 bancos FMOD**:
+  - música de cada región (de 3 a 4 temas que se alternan), de los jefes de cada región, del título y del golpe al fragmento;
+  - ambiente de cada región y del Caos;
+  - disparo por tipo de arma y elemento, y recarga por arma;
+  - voz de alerta, ataque y muerte de cada enemigo; sonidos de eventos.
+- **HUD por piezas** (de MagicCraft 2.1.2): el cronómetro va dentro de la ventana del reloj. Vida, nivel, vida en texto, reloj, cronómetro, bajas y oro se mueven por separado, con ajuste fino, centrar, imán y «pegar al grupo».
+- **Menús para el móvil** (de MagicCraft 2.1.4, 2.1.6 y 2.1.9): listas que se arrastran con el dedo, prueba de todas las pantallas en 3 resoluciones y pestaña Mod Plus.
+- **Pendiente**:
+  - partículas originales (0.10.1);
+  - la capa nocturna de la música y sus capas de combate y del Caos (el original las mezcla por parámetros de FMOD).
 
 ## 0.9 en detalle: mapas originales (hecha)
 - **Mapa generado como el worldgen del cliente**: los biomas de cada región por anillos de tier y celdas de Voronoi.

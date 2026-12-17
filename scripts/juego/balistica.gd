@@ -162,7 +162,7 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 		b.radio = maxf(b.radio, 10.0)
 	balas.append(b)
 	var sonido := str(Datos.mejoras.get("familias", {}).get(b.familia, {}).get("sonido", "disparo"))
-	Sonido.efecto(sonido, -10, 0.06)
+	Sonido.disparo(str(arma.get("id", "pistol")), sonido)   # 0.10: disparo del original según arma y elemento
 
 # ---------------------------------------------------------------- movimiento y choques
 func _choque(b: Bala) -> Node2D:

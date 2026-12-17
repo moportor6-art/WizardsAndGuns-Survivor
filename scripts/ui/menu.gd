@@ -78,10 +78,12 @@ func _ready() -> void:
 	ver.text = "v%s · fangame sin fines de lucro de Wizard with a Gun (Galvanic / Devolver Digital)" % Actualizador.version_actual
 	ver.add_theme_font_size_override("font_size", 15)
 	ver.add_theme_color_override("font_color", Color(1, 1, 1, 0.7))
-	ver.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	ver.offset_left = 20; ver.offset_top = -34; ver.offset_right = 1000
+	ver.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)   # 0.10: cabe en vertical (baja de línea)
+	ver.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	ver.offset_left = 20; ver.offset_top = -54; ver.offset_right = -20; ver.offset_bottom = -6
+	ver.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	add_child(ver)
-	Sonido.musica("menu")
+	Sonido.musica_titulo()   # 0.10: Inheritor, la música de la pantalla de título del original
 	Actualizador.confirmar_arranque()
 	if Actualizador.aviso_arranque != "":
 		_mostrar_aviso(Actualizador.aviso_arranque)

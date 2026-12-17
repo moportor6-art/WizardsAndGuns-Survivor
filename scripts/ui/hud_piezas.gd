@@ -30,11 +30,16 @@ static func relleno_horizontal(c: CanvasItem, tx: Texture2D, r: Rect2, frac: flo
 	c.draw_texture_rect_region(tx, Rect2(r.position, Vector2(r.size.x * frac, r.size.y)), Rect2(0, 0, w, tx.get_height()), col)
 
 
-## Vida y nivel: la figura encapuchada y el corazón del original, con la vida llenándolo; debajo, la experiencia
+
+## Vida y nivel del original. 0.10: en piezas sueltas para el editor de HUD:
+##  "vida" figura encapuchada y corazón con la vida · "nivel" nivel y barra de experiencia · "vida_texto" vida / vida máxima
 class Estado extends Control:
 	var hud: Node
-	func _init() -> void:
-		custom_minimum_size = Vector2(390, 150)
+	var parte := "vida"
+	const TAM := {"vida": Vector2(236, 150), "nivel": Vector2(150, 70), "vida_texto": Vector2(150, 30)}
+	func _init(p: String = "vida") -> void:
+		parte = p
+		custom_minimum_size = TAM[parte]
 		size = custom_minimum_size
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _draw() -> void:
@@ -43,63 +48,85 @@ class Estado extends Control:
 		var p = hud.partida
 		var j = p.jugador
 		var H = load("res://scripts/ui/hud_piezas.gd")
-		var fig: Texture2D = H._t("hud-bottombar-hoodedfigure01")
-		if fig:
-			draw_texture_rect(fig, Rect2(0, 22, 128, 124), false, Color(1, 1, 1, 0.95))
-		# corazón: marco, relleno (verde con regeneración de poción, amarillo con poca vida) y aviso de poca vida
-		var frac: float = j.vida / maxf(1.0, j.vida_max)
-		var rc := Rect2(84, 10, 150, 128)
-		var bajo: Texture2D = H._t("hud-bottombar-health-lowhealth")
-		if frac < 0.25 and bajo:
-			draw_texture_rect(bajo, Rect2(rc.position - Vector2(22, 16), rc.size + Vector2(44, 34)), false, Color(1, 1, 1, 0.55 + 0.45 * sin(p.tiempo * 7.0)))
-		var fill := "hud-bottombar-health-fill"
-		for e in j.estados:
-			if str(e.get("tipo", "")) == "regen":
-				fill = "hud-bottombar-health-fill-green"
-		if frac < 0.25:
-			fill = "hud-bottombar-health-fill-yellow"
-		# el marco del original es el corazón vacío: el relleno (154x121) va encima, centrado en él (178x151)
-		var marco: Texture2D = H._t("hud-bottombar-health-frame")
-		if marco:
-			draw_texture_rect(marco, rc, false)
-		var interior := Rect2(rc.position + rc.size * Vector2(12.0 / 178.0, 15.0 / 151.0), rc.size * Vector2(154.0 / 178.0, 121.0 / 151.0))
-		H.relleno_vertical(self, H._t(fill), interior, frac)
-		H.texto(self, rc.position + Vector2(0, rc.size.y * 0.6), "%d" % int(j.vida), 30, Color(1, 1, 1), rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, true)
-		# nivel y experiencia: barra de vida de NPC del original, en naranja
-		var bx := Rect2(240, 54, 146, 30)
-		var fr: Texture2D = H._t("hud-npchealthbar-frame")
-		var fx: Texture2D = H._t("hud-npchealthbar-fill-orange")
-		if fr:
-			draw_texture_rect(fr, bx, false)
-		H.relleno_horizontal(self, fx, Rect2(bx.position + Vector2(8, 8), bx.size - Vector2(16, 16)), p.experiencia / maxf(1.0, p.exp_sig))
-		H.texto(self, Vector2(242, 46), "Nivel %d" % p.nivel, 26, Estilo.ORO, -1, HORIZONTAL_ALIGNMENT_LEFT, true)
-		H.texto(self, Vector2(242, 112), "%d / %d" % [int(j.vida), int(j.vida_max)], 19, Color(0.95, 0.85, 0.8))
-		# efectos activos (pociones): icono y segundos
-		var x := 242.0
-		for e in j.estados:
-			var ic: Texture2D = H._t("speed-up" if str(e.get("tipo", "")) == "velocidad" else "hud-staticon-heal")
-			if ic:
-				draw_texture_rect(ic, Rect2(x, 120, 22, 28), false)
-			H.texto(self, Vector2(x + 22, 144), "%d" % int(ceil(float(e.t))), 16)
-			x += 52.0
+		match parte:
+			"vida":
+				var fig: Texture2D = H._t("hud-bottombar-hoodedfigure01")
+				if fig:
+					draw_texture_rect(fig, Rect2(0, 22, 128, 124), false, Color(1, 1, 1, 0.95))
+				# corazón: marco, relleno (verde con regeneración de poción, amarillo con poca vida) y aviso de poca vida
+				var frac: float = j.vida / maxf(1.0, j.vida_max)
+				var rc := Rect2(84, 10, 150, 128)
+				var bajo: Texture2D = H._t("hud-bottombar-health-lowhealth")
+				if frac < 0.25 and bajo:
+					draw_texture_rect(bajo, Rect2(rc.position - Vector2(22, 16), rc.size + Vector2(44, 34)), false, Color(1, 1, 1, 0.55 + 0.45 * sin(p.tiempo * 7.0)))
+				var fill := "hud-bottombar-health-fill"
+				for e in j.estados:
+					if str(e.get("tipo", "")) == "regen":
+						fill = "hud-bottombar-health-fill-green"
+				if frac < 0.25:
+					fill = "hud-bottombar-health-fill-yellow"
+				# el marco del original es el corazón vacío: el relleno (154x121) va encima, centrado en él (178x151)
+				var marco: Texture2D = H._t("hud-bottombar-health-frame")
+				if marco:
+					draw_texture_rect(marco, rc, false)
+				var interior := Rect2(rc.position + rc.size * Vector2(12.0 / 178.0, 15.0 / 151.0), rc.size * Vector2(154.0 / 178.0, 121.0 / 151.0))
+				H.relleno_vertical(self, H._t(fill), interior, frac)
+				H.texto(self, rc.position + Vector2(0, rc.size.y * 0.6), "%d" % int(j.vida), 30, Color(1, 1, 1), rc.size.x, HORIZONTAL_ALIGNMENT_CENTER, true)
+			"nivel":
+				# nivel y experiencia: barra de vida de NPC del original, en naranja
+				var bx := Rect2(0, 36, 146, 30)
+				var fr: Texture2D = H._t("hud-npchealthbar-frame")
+				var fx: Texture2D = H._t("hud-npchealthbar-fill-orange")
+				if fr:
+					draw_texture_rect(fr, bx, false)
+				H.relleno_horizontal(self, fx, Rect2(bx.position + Vector2(8, 8), bx.size - Vector2(16, 16)), p.experiencia / maxf(1.0, p.exp_sig))
+				H.texto(self, Vector2(2, 28), "Nivel %d" % p.nivel, 26, Estilo.ORO, -1, HORIZONTAL_ALIGNMENT_LEFT, true)
+			"vida_texto":
+				H.texto(self, Vector2(0, 22), "%d / %d" % [int(j.vida), int(j.vida_max)], 19, Color(0.95, 0.85, 0.8))
 
 
-## Reloj del Caos del original con el tiempo de la partida
+## Reloj del Caos del original: el marco y, en su ventana, cómo avanza la partida hacia la calavera.
+## 0.10: el marco mantiene su proporción (420x135); los números van aparte (Cronometro) y caben en la ventana.
 class Reloj extends Control:
 	var hud: Node
+	const VENTANA := Rect2(128.0 / 420.0, 12.0 / 135.0, 164.0 / 420.0, 58.0 / 135.0)
 	func _init() -> void:
-		custom_minimum_size = Vector2(300, 96)
+		custom_minimum_size = Vector2(360, 116)
 		size = custom_minimum_size
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _draw() -> void:
 		if hud == null or hud.partida == null:
 			return
 		var H = load("res://scripts/ui/hud_piezas.gd")
+		var v := Rect2(VENTANA.position * size, VENTANA.size * size)
+		draw_rect(v, Color(0.05, 0.02, 0.04, 0.9))
+		var lim := float(Datos.b("mundo", "duracion_min", 30)) * 60.0
+		var frac := clampf(float(hud.partida.tiempo) / lim, 0.0, 1.0)
+		draw_rect(Rect2(v.position, Vector2(v.size.x * frac, v.size.y)), Color(0.55, 0.1, 0.22, 0.75))
 		var fr: Texture2D = H._t("hud-chaosclock-normal-frame")
 		if fr:
 			draw_texture_rect(fr, Rect2(Vector2.ZERO, size), false)
+
+
+## 0.10: los números del cronómetro (pieza suelta; por defecto, pegada a la ventana del reloj)
+class Cronometro extends Control:
+	var hud: Node
+	func _init() -> void:
+		custom_minimum_size = Vector2(80, 54)
+		size = custom_minimum_size
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw() -> void:
+		if hud == null or hud.partida == null:
+			return
+		var H = load("res://scripts/ui/hud_piezas.gd")
 		var t := int(hud.partida.tiempo)
-		H.texto(self, Vector2(size.x * 0.17, size.y * 0.8), "%02d:%02d" % [t / 60, t % 60], 38, Color(1, 0.92, 0.82), size.x * 0.52, HORIZONTAL_ALIGNMENT_CENTER, true)
+		var s := "%02d:%02d" % [t / 60, t % 60]
+		var f := Estilo.fuente(true)
+		var tam := 40
+		while tam > 14 and f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > size.x - 4:
+			tam -= 1
+		var alto := f.get_ascent(tam) - f.get_descent(tam) * 0.3
+		H.texto(self, Vector2(0, (size.y + alto) * 0.5), s, tam, Color(1, 0.92, 0.82), size.x, HORIZONTAL_ALIGNMENT_CENTER, true)
 
 
 ## Barra de jefe del original (marco con calavera) con su nombre

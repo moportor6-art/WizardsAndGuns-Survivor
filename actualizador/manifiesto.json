@@ -1,9 +1,9 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.1: las balas vuelven a verse en el estilo Original",
+ "notas": "1.0.2: estilo adaptativo con botón ADAPT y tienda sola del Armero",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "3fffa3bb822006a818782ecaf621caf0ddb15ac9",
+ "commit": "2039554ad80448a2a88abcfea3905d504087484e",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1367,6 +1367,21 @@
    "archivos": [
     "res://data/version.json",
     "res://scripts/juego/partida.gd"
+   ]
+  },
+  {
+   "version": "1.0.2",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.2.pck",
+   "tam": 62736,
+   "sha256": "b392a6ef1696a633ee59e3e82b2376aef657a167c2f1834d31996eafe064740d",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/auto.gd",
+    "res://scripts/juego/objetos.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/opciones_ui.gd"
    ]
   }
  ],

@@ -160,6 +160,9 @@ func _pestana_mod_plus() -> Control:
 	# 0.17: el Caos
 	c.add_child(_texto("El Caos"))
 	c.add_child(_check("Reloj del Caos (grietas, niveles de Caos y el Heraldo)", "reloj_caos"))
+	c.add_child(_check("NPC del original en el mapa (Bardo, Darnaby, la Abuela...)", "npc_mapa"))
+	c.add_child(_check("Cinemáticas (el Oculus y los finales)", "cinematicas"))
+	c.add_child(_check("Cinemáticas solo la primera vez", "cinematicas_una_vez"))
 	c.add_child(_texto("El reloj cuenta atrás; las grietas, recompensas, fragmentos, jefes y sifones lo hacen retroceder. A cero, el Caos despierta: derrota al Heraldo del caos en 2 minutos o el mundo se acaba y vuelves a la Torre con lo que llevabas.", 18))
 	# 0.12: automatización
 	c.add_child(_texto("Automático"))

@@ -85,6 +85,12 @@ var contrato_avisado := false
 var pruebas_partida: Dictionary = {}
 var jefes_minutos: Array = []      # minutos de los jefes derrotados
 var lineas_recompensas: Array = []
+const Historia := preload("res://scripts/core/historia.gd")   # 0.20: NPC, historia, encanto y finales
+const NpcMapa := preload("res://scripts/juego/npc_mapa.gd")
+const Dialogo := preload("res://scripts/ui/dialogo.gd")
+var npc_mapa = null
+var final_historia := ""   # 0.20: "bueno" o "malo" al vencer al Dios exiliado
+var jefe_final_id := ""
 var _recomp_t := 0.0
 const Caos := preload("res://scripts/juego/caos.gd")   # 0.17: el Caos
 var caos
@@ -133,6 +139,7 @@ func _ready() -> void:
 		Guardado.aplicar_mapa(self, get_meta("continuar"))
 	mapa.cargar_todo_cerca()
 	ev_mapa = EventosMapa.new(self)
+	npc_mapa = NpcMapa.new(self)   # 0.20
 	camara = Camera2D.new()
 	camara.zoom = Vector2.ONE * 0.85
 	camara.position_smoothing_enabled = true
@@ -156,6 +163,10 @@ func _ready() -> void:
 	if has_meta("continuar"):
 		Guardado.aplicar(self, get_meta("continuar"))
 		hud.aviso("Partida continuada (%02d:%02d)" % [int(tiempo) / 60, int(tiempo) % 60])
+	elif Jefes.modo_activo() == "oculus" and Historia.mostrar_cinematica("oculus"):   # 0.20: cinemática del Oculus
+		(func():
+			var ci: Dictionary = Historia.D().cinematicas.oculus
+			Dialogo.abrir(hud, Historia.lineas_cinematica("oculus"), func(): Historia.cinematica_vista("oculus"), {"titulo": str(ci.titulo), "fondo": str(ci.fondo)})).call_deferred()
 
 func minuto() -> float:
 	return tiempo / 60.0
@@ -222,6 +233,7 @@ func _process(dt: float) -> void:
 	_mover_zonas(dt)
 	_gemas(dt)
 	obj.paso(dt)
+	npc_mapa.paso(dt)   # 0.20
 	_efimeros(dt)
 	capa.queue_redraw()
 	if not jugador.vivo and not terminada:
@@ -395,6 +407,7 @@ func al_morir(e: Node2D) -> void:
 		Sonido.musica_region(Datos.region)
 		Sonido.efecto("nivel", -2)
 		if bool(e.d.get("final", false)):
+			jefe_final_id = str(e.d.get("jefe_id", ""))   # 0.20
 			_terminar(true)
 
 func _soltar(pos: Vector2, valor: int, tipo: int) -> void:
@@ -947,6 +960,7 @@ func _dibujar() -> void:
 		else:
 			c.draw_circle(z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
 	obj.dibujar(c)
+	npc_mapa.dibujar(c)   # 0.20
 	# 0.8: aura de las élites con el color de su modificador
 	for e in enemigos:
 		if e.vivo and not e.mods.is_empty() and vis.has_point(e.position):
@@ -1117,10 +1131,39 @@ func _terminar(gano: bool) -> void:
 	if not Datos.sin_guardar:
 		logros_nuevos = Torre.revisar_logros()   # 0.15
 	Guardado.respaldar("fin de partida")
+	lineas_recompensas.append_array(Historia.revisar_misiones())   # 0.20
+	# 0.20: el Dios exiliado vencido: final bueno (los cuatro Jinetes encantados y el Batel reparado) o malo
+	if gano and str(jefe_final_id) == "dios":
+		final_historia = "bueno" if Historia.listo_final_bueno() else "malo"
+		lineas_recompensas.append("Final %s de la historia" % final_historia)
+		var cid := "final_" + final_historia
+		if Historia.mostrar_cinematica(cid):
+			var ci: Dictionary = Historia.D().cinematicas[cid]
+			Dialogo.abrir(hud, Historia.lineas_cinematica(cid), func():
+				Historia.cinematica_vista(cid)
+				_mostrar_fin(), {"titulo": str(ci.titulo), "fondo": str(ci.fondo)})
+			return
+	_mostrar_fin()
+
+func _mostrar_fin() -> void:
 	var f := Fin.new()
 	f.partida = self
 	hud.add_child(f)
 	Mando.enfocar(f)
+
+## 0.20: bala de Encanto contra un Jinete con poca vida: dice sus líneas y se une a Hilda (cuenta como vencido)
+func encantar_jinete(e) -> void:
+	e.invulnerable_t = 99.0
+	var k := str(e.d.get("jefe_id", ""))
+	var ls: Array = Historia.lineas_encanto(k)
+	var lineas: Array = get_meta("lineas_jefes", [])
+	lineas.append("%s se une a Hilda (encantada con la bala de Encanto)" % Historia.nombre(k))
+	set_meta("lineas_jefes", lineas)
+	Dialogo.abrir(hud, ls if not ls.is_empty() else [[k, "..."]], func():
+		if is_instance_valid(e) and e.vivo:
+			e.invulnerable_t = 0.0
+			e._aguante = 1e12
+			e.herir(e.vida_max * 10.0, Vector2.ZERO, "encanto", false))
 
 func salir_al_menu() -> void:
 	get_tree().change_scene_to_file("res://escenas/menu.tscn")

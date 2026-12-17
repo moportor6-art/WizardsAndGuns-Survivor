@@ -1,0 +1,2022 @@
+{
+ "_nota": "0.20: NPC e historia (tools/historia_20.py)",
+ "npcs": {
+  "hilda": {
+   "nombre": "Hilda",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "torre",
+   "retrato": "res://assets/historia/hilda.png"
+  },
+  "criptomante": {
+   "nombre": "Criptomante",
+   "marco": "res://assets/historia/dialogue-cryptomancer.png",
+   "donde": "torre",
+   "retrato": "res://assets/historia/criptomante.png"
+  },
+  "armero": {
+   "nombre": "Joven Joshua, el Armero",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "torre",
+   "retrato": "res://assets/historia/armero.png"
+  },
+  "bardo": {
+   "nombre": "El Último bardo",
+   "marco": "res://assets/historia/dialogue-bard.png",
+   "donde": "mapa",
+   "regiones": [
+    "imperium",
+    "fell",
+    "wastes",
+    "barrenSea"
+   ],
+   "se_muda": true,
+   "retrato": "res://assets/historia/bardo.png"
+  },
+  "barnaby": {
+   "nombre": "Barnaby",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "barrenSea"
+   ],
+   "retrato": "res://assets/historia/barnaby.png"
+  },
+  "faunaby": {
+   "nombre": "Faunaby",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "fell"
+   ],
+   "retrato": "res://assets/historia/faunaby.png"
+  },
+  "darnaby": {
+   "nombre": "Darnaby",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "imperium"
+   ],
+   "se_muda": true,
+   "retrato": "res://assets/historia/darnaby.png"
+  },
+  "marnaby": {
+   "nombre": "Marnaby",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "wastes"
+   ],
+   "retrato": "res://assets/historia/marnaby.png"
+  },
+  "abuela": {
+   "nombre": "La Abuela del Páramo",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "fell"
+   ],
+   "retrato": "res://assets/historia/abuela.png"
+  },
+  "bartender": {
+   "nombre": "Viejo Joshua, el Tabernero",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "fell"
+   ],
+   "retrato": "res://assets/historia/bartender.png"
+  },
+  "barbaro": {
+   "nombre": "Viejo bárbaro",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "mapa",
+   "regiones": [
+    "wastes"
+   ],
+   "retrato": "res://assets/historia/barbaro.png"
+  },
+  "mago_ambar": {
+   "nombre": "El mago en ámbar",
+   "marco": "res://assets/historia/dialogue-amberwizard.png",
+   "donde": "mapa",
+   "regiones": [
+    "imperium",
+    "fell",
+    "wastes",
+    "barrenSea"
+   ],
+   "se_muda": true,
+   "raro": true,
+   "retrato": "res://assets/historia/mago_ambar.png"
+  },
+  "voidskimmer": {
+   "nombre": "El Batel del Vacío",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "torre",
+   "retrato": "res://assets/historia/voidskimmer.png"
+  },
+  "tablon": {
+   "nombre": "El Tablón de recompensas",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "torre",
+   "retrato": "res://assets/historia/tablon.png"
+  },
+  "isa": {
+   "nombre": "Isa Gladwell",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "jinete",
+   "retrato": "res://assets/historia/isa.png"
+  },
+  "orion": {
+   "nombre": "Orión",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "jinete",
+   "retrato": "res://assets/historia/orion.png"
+  },
+  "kolanna": {
+   "nombre": "Kolanna",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "jinete",
+   "retrato": "res://assets/historia/kolanna.png"
+  },
+  "talia": {
+   "nombre": "Talia",
+   "marco": "res://assets/historia/dialogue-hilda.png",
+   "donde": "jinete",
+   "retrato": "res://assets/historia/talia.png"
+  },
+  "dios": {
+   "nombre": "Caos, el Dios exiliado",
+   "marco": "res://assets/historia/dialogue-cryptomancer.png",
+   "donde": "ninguno",
+   "retrato": "res://assets/historia/dios.png"
+  }
+ },
+ "conversaciones": {
+  "Bard-0": {
+   "npc": "bardo",
+   "lineas": [
+    "¿Esa vieja fantasma te ha dicho que el destino del mundo está en tus manos?",
+    "Ya he oído eso antes.",
+    "Es una gran responsabilidad para cualquiera.",
+    "No te estreses demasiado, aprendiz. Si fracasas, no quedará nadie para echarte la culpa.",
+    "Buena suerte, aprendiz."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": true
+  },
+  "Bard-1": {
+   "npc": "bardo",
+   "lineas": [
+    "Te doy la bienvenida al Imperium, aprendiz. O a lo que queda de él.",
+    "Los magos solían vivir en chapiteles de piedra abarrotados tan altos como sus ambiciones.",
+    "Pero ahora solo quedan los escombros.",
+    "Tampoco es que me encantase su época dorada. Ahora es todo mucho más tranquilo.",
+    "Eso sí, ten cuidado con la mecana."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": true
+  },
+  "Bard-2": {
+   "npc": "bardo",
+   "lineas": [
+    "El viejo Valle, que cayó en la ruina.",
+    "Magus le dio a mi pueblo el don de la vida y un pozo interminable de agua pura.",
+    "Pero los magi querían vivir para siempre... y envenenaron el pozo. Puede que por accidente. O quizá no.",
+    "Ahora solo quedan monstruos, al menos a juzgar por su aspecto. El viejo Joshua hace un buen aguardiente, eso es verdad.",
+    "Tú no te metas en el agua."
+   ],
+   "tipo": "historia",
+   "etapa": 1,
+   "principal": true
+  },
+  "Bard-3": {
+   "npc": "bardo",
+   "lineas": [
+    "Antes de que el mundo se rompiese, doce tribus gobernaban Kolojo bajo la sombra del árbol Kolbara.",
+    "Solus, la diosa maga de la destrucción, les enseñó a destruir y a luchar.",
+    "Juntas, alimentaron las raíces del árbol Kolbara con la sangre de sus enemigos.",
+    "Ahora solo dos tribus sobreviven en los Yermos gélidos, lideradas por un padre y su descendiente, que están en guerra.",
+    "Y la nieve cubierta de sangre sigue sin conocer la paz.",
+    "Cubre tu rastro, aprendiz."
+   ],
+   "tipo": "historia",
+   "etapa": 2,
+   "principal": true
+  },
+  "Bard-4": {
+   "npc": "bardo",
+   "lineas": [
+    "Nunca navegué por el abundante mar Aldern, ni probé los placeres de Alders.",
+    "Pero las gentes del desierto son muy diferentes de sus progenitoras.",
+    "Mucho menos amistosas. Mucho más toscas. Tan inhospitalarias como el calor y los cangrejos.",
+    "Y no les gusta la magia.",
+    "Mantente alerta, aprendiz."
+   ],
+   "tipo": "historia",
+   "etapa": 3,
+   "principal": true
+  },
+  "bard-dialogue-0": {
+   "npc": "bardo",
+   "lineas": [
+    "Todo llega a su fin, aprendiz.",
+    "Tenemos los mejores asientos para disfrutar del espectáculo."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "bard-dialogue-greet": {
+   "npc": "bardo",
+   "lineas": [
+    "Hola.",
+    "Nos vemos."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Bartender-0-farewell": {
+   "npc": "bartender",
+   "lineas": [
+    "Ve en paz.",
+    "No te mojes.",
+    "No te estreses.",
+    "Que te vaya bien.",
+    "Cuídate."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Bartender-0-greeting": {
+   "npc": "bartender",
+   "lineas": [
+    "Te doy la bienvenida, cañomante.",
+    "Siéntate, cañomante.",
+    "Te doy la bienvenida al Camino bajo, cañomante.",
+    "¿Quieres algo de beber, cañomante?",
+    "¿Qué puedo hacer por ti, cañomante?"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Bartender-0-quest-0": {
+   "npc": "bartender",
+   "lineas": [
+    "¿Vienes a saciar tu sed? ¿O buscas trabajo?",
+    "La verdad es que me iría bien un cañomante como tú.",
+    "Nos estamos quedando sin suministros y no quiero que los otros clientes se alteren demasiado.",
+    "¿Puedes traerme suministros? Te lo compensaré bien."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Cryptomancer-0": {
+   "npc": "criptomante",
+   "lineas": [
+    "Ah, bien... [i]Tú[/i] aún sigues con vida.",
+    "No eres mi primera opción, pero mi primera opción está muerta.",
+    "No es ideal... No te pediría que hicieses esto si tuviese otra opción.",
+    "Queda poco tiempo antes de que el mundo se acabe.",
+    "Tendrás que entrar en la [b]Torre[/b] y hacer retroceder el tiempo hasta antes de que el [b]caos[/b] empiece a arrasarlo todo.",
+    "Hay una [b]puerta[/b] cerca de aquí; solo tienes que seguir el camino."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": true
+  },
+  "Cryptomancer-1": {
+   "npc": "criptomante",
+   "lineas": [
+    "Está muerta. Ya no hay recompensa que cobrar por ella.",
+    "Todas las puertas están cerradas otra vez... Las de toda la Torre.",
+    "Ella las abrió todas. Quizá tú también puedas hacerlo, pero... vas a necesitar [b]arcana[b].",
+    "El caos no es más que energía mágica, sin mente pero maligna. Necesitarás enfrentarte a él para conseguir un poco de arcana.",
+    "Para hacerle frente, necesitarás un... ¿Cómo lo llamaba ella? Ah, sí, una [b]arma[/b]."
+   ],
+   "tipo": "historia",
+   "etapa": 1,
+   "principal": true
+  },
+  "Cryptomancer-2": {
+   "npc": "criptomante",
+   "lineas": [
+    "En su estado actual, cuesta imaginarlo, pero esto solía ser una tienda preciosa.",
+    "Vendían túnicas y sombreros de la mejor calidad cerca de la Academia. Yo solía venir aquí con demasiada frecuencia...",
+    "Antes de que todo se desmoronase, había mecanas para todo: limpiar, cocinar, construir, matar...",
+    "En la tienda hay una mecana que puede coser y encantar ropa.",
+    "Úsala para hacerte más fuerte y escanéala para usarla en la Torre."
+   ],
+   "tipo": "historia",
+   "etapa": 1,
+   "principal": true
+  },
+  "Cryptomancer-3": {
+   "npc": "criptomante",
+   "lineas": [
+    "Yo solía regentar un bar aquí, hace mucho tiempo.",
+    "En los tiempos en que los secretos era un negocio... Y quienes comerciaban con ellos lucían esta máscara.",
+    "Todo el mundo sabía que trabajábamos para el Imperium, pero los clientes me contaban sus secretos igualmente.",
+    "Un par de tragos y unas palabras amables... y soltaban de todo.",
+    "Los sellos criptográficos ya no pueden romperse, o eso dijeron."
+   ],
+   "tipo": "historia",
+   "etapa": 2,
+   "principal": true
+  },
+  "cryptomancer-dialogue-0": {
+   "npc": "criptomante",
+   "lineas": [
+    "Ah, bien... [i]Tú[/i] aún sigues con vida.",
+    "No eres mi primera opción, pero mi primera opción está muerta."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-1": {
+   "npc": "criptomante",
+   "lineas": [
+    "¡Deprisa! ¡Ábrete camino hasta la puerta!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-chaosmeter": {
+   "npc": "criptomante",
+   "lineas": [
+    "La Rueda ha podido hacer retroceder el tiempo hasta antes de que el caos destruyese el mundo.",
+    "Sin embargo, el caos se está fortaleciendo. Pronto volverá a consumir el mundo otra vez.",
+    "Aprovecha al máximo tu tiempo antes de que el caos destruya el mundo."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-chaosrift-0": {
+   "npc": "criptomante",
+   "lineas": [
+    "Cuando esta grieta se abra, liberará caos. Sin embargo, puedes cerrarla si eres lo bastante fuerte.",
+    "Cuando la cierres, la grieta liberará arcana y otros ingredientes de caos que puedes usar.",
+    "Podrían serte útiles en tu investigación."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-death": {
+   "npc": "criptomante",
+   "lineas": [
+    "He visto que te han derrotado. El Vínculo de alma ha protegido todo tu equipo...",
+    "Pero todos los objetos que llevabas en tu inventario se quedaron en el lugar de tu muerte.",
+    "Puedes recuperarlos antes de que el mundo se acabe."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-greet": {
+   "npc": "criptomante",
+   "lineas": [
+    "Hola.",
+    "Adiós."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-tutorial-danger-ahead-1": {
+   "npc": "criptomante",
+   "lineas": [
+    "¡Ten cuidado! Hay seres de caos puro surgiendo de las grietas que hay más adelante.",
+    "Derrótalos para conseguir arcana y abrir la puerta."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-tutorial-danger-ahead-2": {
+   "npc": "criptomante",
+   "lineas": [
+    "El caos es una fuerza implacable, pero le has plantado cara.",
+    "Vuelve a la puerta para abrir la Torre."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-tutorial-repair-portal-1": {
+   "npc": "criptomante",
+   "lineas": [
+    "Ahora que tienes una arma, puedes reunir arcana para abrir la puerta. Te llevará a un lugar seguro.",
+    "Los monstruos del caos soltarán arcana al morir."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-dialogue-tutorial-repair-portal-2": {
+   "npc": "criptomante",
+   "lineas": [
+    "Usa la arcana que has obtenido para reparar la puerta."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Cryptomancer-Farewell": {
+   "npc": "criptomante",
+   "lineas": [
+    "Yo no puedo seguirte al interior de la Torre. Adiós."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Cryptomancer-Tutorial-BuildGun": {
+   "npc": "criptomante",
+   "lineas": [
+    "Deberías construir una arma antes de continuar..."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "DarnabyGreetAgain": {
+   "npc": "darnaby",
+   "lineas": [
+    "¡Hola otra vez!"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "DarnabyThanksAgain": {
+   "npc": "darnaby",
+   "lineas": [
+    "¡Gracias de nuevo!"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Farewell": {
+   "npc": "barbaro",
+   "lineas": [
+    "Adiós."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Granny-0-farewell": {
+   "npc": "abuela",
+   "lineas": [
+    "Cuídate.",
+    "Adiós, cielo.",
+    "¡Vuelve pronto!",
+    "Adiós, cariño."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Granny-0-greeting": {
+   "npc": "abuela",
+   "lineas": [
+    "Ven aquí, cielo.",
+    "¿Qué te preocupa?",
+    "Acércate para que pueda verte."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Granny-0-interaction": {
+   "npc": "abuela",
+   "lineas": [
+    "¿Buscas una poción?"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Granny-0-dialogue-0": {
+   "npc": "abuela",
+   "lineas": [
+    "Eres cañomante, ¿eh? ¿Estás con Hilda? ¿O eres de esos rufianes?",
+    "Habla más alto, cielo.",
+    "Bueno, pareces buena gente.",
+    "¿Por qué no te quedas un rato y me haces compañía?"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Gunslinger": {
+   "npc": "barbaro",
+   "lineas": [
+    "Cañomante."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-0": {
+   "npc": "hilda",
+   "lineas": [
+    "Asegúrate de construir una mesa de carga en tu Torre. Te servirá hasta el fin de los tiempos.",
+    "¡¿Tú?! Ah, eres mi reemplazo. De toda la gente de la Rotura... vienes tú.",
+    "Dioses, espero que sepa lo que hace...",
+    "Empiezo a estar demasiado vieja para esto, pero si vas a sustituirme, lo mínimo es que lo hagas bien.",
+    "Hace doscientos años, el mundo se fragmentó, dejando paso a la Rotura.",
+    "Desde entonces, las cosas fueron mayormente estables... Hasta que abrimos la Torre y dejamos salir al caos.",
+    "El caos sigue destruyendo el mundo, sin importar cuántas veces hagamos girar la Rueda.",
+    "Ahora, el caos ha roto la Rueda. Para reconstruir el mundo, primero tendrás que reconstruir la Rueda reuniendo todos los [b]engranajes ancestrales[/b].",
+    "Es posible que mis aliados, [b]los Jinetes[/b], tengan algunas de las partes, pero no se fiarán de ti. Esta es la primera vez que tú nos ves, pero no la primera que nosotros te vemos a ti.",
+    "Cuando vuelvas a hacer retroceder el tiempo, no recordaré nada de esto.",
+    "Toma el [b]engranaje ancestral[/b] y vuelve a la Torre.",
+    "Lo primero es lo primero: vamos a recargar tu arma. Acércate a la mesa de carga."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": true
+  },
+  "Hilda-1": {
+   "npc": "hilda",
+   "lineas": [
+    "¡¿Tú?! Oh, tú eres mi reemp... Ya hemos hablado antes sobre esto, ¿verdad?",
+    "Entonces, te has atascado en un bucle. ¿Cuántas veces has retrocedido?",
+    "Déjalo, no me lo digas. Total, me voy a olvidar.",
+    "Buena suerte. Te deseo lo mejor, cañomante."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": true
+  },
+  "Hilda-2": {
+   "npc": "hilda",
+   "lineas": [
+    "¿Has derrotado a Isa? No me extraña que te recibiese así.",
+    "No te preocupes por ella: mientras su alma esté vinculada, volverá. Aunque un poco más enfadada que antes, eso sí.",
+    "El engranaje que tenía lleva al Páramo, un pantano tóxico. La magia ya había causado estragos allí antes de que el mundo se fragmentase.",
+    "Mi amigo, Orión, tiene una Torre en la que estudia el origen de la magia que está corrompiendo el Páramo.",
+    "Pero primero tendrás que encontrar la forma de sobrevivir al pantano tóxico."
+   ],
+   "tipo": "historia",
+   "etapa": 1,
+   "principal": true
+  },
+  "Hilda-3": {
+   "npc": "hilda",
+   "lineas": [
+    "Ah, espero que Orión no te haya dado mucha guerra.",
+    "Es posible que vuestra pelea le diese un buen descanso de su infructuosa investigación. Eso sí, espero que no le hayas hecho perder nada.",
+    "Ahora has encontrado el camino a Kolojo, los Yermos gélidos.",
+    "Kolanna, que debería haber heredado el trono de los bárbaros, lidera a un grupo de curtidos guerreros contra su padre y miles de años de tradición.",
+    "El frío y los vulfs de los yermos no deberían ser rival para alguien con tanta destreza para la cañomancia como tú."
+   ],
+   "tipo": "historia",
+   "etapa": 2,
+   "principal": true
+  },
+  "Hilda-4": {
+   "npc": "hilda",
+   "lineas": [
+    "Has derrotado a Kolanna. Eso significa que has encontrado el camino hasta el mar Árido...",
+    "Allí manda Talia la Visionaria, y nunca le han gustado los buitres como tú.",
+    "Sus cazamagos están bien preparados para dar caza a los saqueadores del continente, así que mantente alerta.",
+    "Y por si eso no fuera suficiente, las arenas esconden muchos peligros secretos.",
+    "..."
+   ],
+   "tipo": "historia",
+   "etapa": 3,
+   "principal": true
+  },
+  "Hilda-5": {
+   "npc": "hilda",
+   "lineas": [
+    "Oh, dulce Talia. Estoy segura de que te dio un buen par de tiros antes de que la matases.",
+    "¿Te llevaste algún trofeo para poder reclamar tus recompensas? Es posible que puedas solicitarlas ahora.",
+    "No te veía capaz de conseguir lo que nosotros no pudimos hacer, pero así es la vida.",
+    "El avatar del caos anda suelto por el mundo. Tendrás que encontrar una forma de invocarlo.",
+    "No sé qué puede hacer esa cosa, pero lo último que recuerdo es morir a sus manos."
+   ],
+   "tipo": "historia",
+   "etapa": 4,
+   "principal": true
+  },
+  "Hilda-Book": {
+   "npc": "hilda",
+   "lineas": [
+    "Bonita bala. Parece que no has encontrado la Primera edición; ve a buscarla a la Torre.",
+    "Con suerte, seguiré estando aquí cuando hagas retroceder el tiempo otra vez."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-BuildBullet": {
+   "npc": "hilda",
+   "lineas": [
+    "Antes de que continuemos, vuelve a la mesa de carga y aprende a usarla."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-dialogue-0-craft-bullet": {
+   "npc": "hilda",
+   "lineas": [
+    "Ah, un sencillo hechizo de destrucción. Un clásico.",
+    "La próxima vez que estés en la Torre, echa un vistazo a la mecana de investigación. Te ayudará a crear mejores hechizos.",
+    "Debes aprender a construir tu propia mesa de carga. La próxima vez que hagas girar la Rueda, es posible que yo no esté aquí."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-dialogue-0-final": {
+   "npc": "hilda",
+   "lineas": [
+    "Buen trabajo. Ahora puedes aprender a construir cualquier cosa.",
+    "Construye esa mesa de carga en tu Torre y podrás usarla hasta el fin de los tiempos.",
+    "Puede que tengas alguna posibilidad si devuelves los engranajes a la Rueda y la fortaleces. Yo he encontrado uno, pero el resto están dispersos por todo el mundo.",
+    "Coloca eso en la Rueda y te permitirá retroceder aún más en el tiempo.",
+    "Es probable que ahora el caos te esté vigilando.",
+    "Los otros Jinetes tienen los engranajes. Tendrás que arrebatárselos.",
+    "Buena suerte, aprendiz. Ven a buscarme otra vez... En el pasado."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-dialogue-0-find-scrap": {
+   "npc": "hilda",
+   "lineas": [
+    "Así que tú eres mi reemplazo.",
+    "Estoy demasiado vieja para esto.",
+    "Vas a tener que ponerte al día rápidamente. Ve a buscar chatarra metálica y tráela aquí.",
+    "Tráeme chatarra metálica. La necesitarás para fabricar más balas.",
+    "¿Que dónde puedes encontrarla? Rompe algunas cosas, que para algo tienes una pistola."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-dialogue-0-furniture-gun": {
+   "npc": "hilda",
+   "lineas": [
+    "Gracias por conseguir esa arcana.",
+    "Dije que te daría un regalo. Aquí tienes: tu propio cañón de mobiliario.",
+    "Deberías probar a usarlo para escanear mi mesa de carga.",
+    "Deberías probar a escanear mi mesa de carga con el cañón de mobiliario."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-dialogue-0-gather-arcana": {
+   "npc": "hilda",
+   "lineas": [
+    "Bonita bala.",
+    "Una última tarea. Ve a por un poco de arcana y a cambio te daré un regalo.",
+    "Ve a por un poco de arcana y veré si te puedo conseguir un cañón de mobiliario."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-dialogue-greet": {
+   "npc": "hilda",
+   "lineas": [
+    "Hola.",
+    "Buen viaje."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-Furnace": {
+   "npc": "hilda",
+   "lineas": [
+    "Apuesto a que a estas alturas ya nos hemos visto varias veces.",
+    "Ese horno puede fundir metales y otras cosas para transformarlos en materiales de construcción útiles.",
+    "Puedes escanearlo, igual que cualquier otro mobiliario.",
+    "Oh. Qué raro. Un déjà vu.",
+    "¡Nos vemos la próxima vez que hagas girar la Rueda!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-Furniture-Gun": {
+   "npc": "hilda",
+   "lineas": [
+    "Genial. El libro debería haberte enseñado una receta para una de estas armas. Venga, fabrica una."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-LoadingBench": {
+   "npc": "hilda",
+   "lineas": [
+    "Ah, recuerdo cuando fabriqué mi primer cañón de mobiliario...",
+    "La Primera edición será útil para aprender más sobre las construcciones que puedes crear en la Torre. Úsalo para escanear esa mesa de carga de ahí.",
+    "Cuando tengas suficientes ingredientes, vuelve a la Torre y encuentra un buen sitio donde construirla.",
+    "Es mejor que la construyas ahí o desaparecerá la próxima vez que hagas girar la Rueda.",
+    "No dudes en usar la mesa de carga."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-Mechantress": {
+   "npc": "hilda",
+   "lineas": [
+    "Nos hemos debido de ver antes, porque tienes mi arma.",
+    "Los otros Jinetes tienen los engranajes. Tendrás que enfrentarte a ellos."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-PotionStation": {
+   "npc": "hilda",
+   "lineas": [
+    "¿Sabes cómo construir una estación de pociones? Tengo una ahí mismo.",
+    "Puedes escanearla, igual que cualquier otro mobiliario.",
+    "El caos te está vigilando. Tienes un tiempo limitado en este mundo, así que aprovéchalo al máximo.",
+    "¡Salúdame de mi parte la próxima vez que me veas!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-Scan": {
+   "npc": "hilda",
+   "lineas": [
+    "Veo que has encontrado la Primera edición. Bien.",
+    "Ese libro es más inteligente de lo que te imaginas. Si dejas que eche un buen vistazo a algo, puede enseñarte mucho.",
+    "Deja que me eche un vistazo a mí. Te enseñará cómo fabricar un Construyemundos, un cañón de mobiliario."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Isa-0": {
+   "npc": "isa",
+   "lineas": [
+    "¿Cómo has entrado en mi biblioteca?",
+    "¡Idiota irritante! ¿Quién crees que te va a dar una recompensa por mí cuando el mundo haya acabado?",
+    "¿Quién crees que te va a dar una recompensa por mí cuando el mundo haya acabado?",
+    "¡¿Te piensas que quedará algún sitio donde gastarla?!",
+    "Bah, estoy malgastando mi energía hablando contigo, cañomante.",
+    "Solo recuerda que mis padres me quieren viva, no muerta...",
+    "¡Y te voy a poner eso muy difícil!"
+   ],
+   "tipo": "intro",
+   "etapa": 0,
+   "principal": false
+  },
+  "Kolanna-0": {
+   "npc": "kolanna",
+   "lineas": [
+    "¡Cazarrecompensas! Nunca te había visto atravesar la nieve.",
+    "¿Y has averiguado cómo abrir la puerta? Vaya.",
+    "A Hilda no le va a gustar eso... ¿La has visto recientemente?",
+    "Las cosas se pusieron un poco feas; fue el peor giro de la Rueda que jamás haya visto.",
+    "Me siento como si llevase semanas aquí. El tiempo es una cosa muy rara, ¿verdad?",
+    "Seguramente no sepas de qué estoy hablando.",
+    "En cualquier caso, vayamos al grano.",
+    "No soy como mi padre; matarte no me da ningún placer...",
+    "Acabemos con esto para que pueda seguir mirando al vacío."
+   ],
+   "tipo": "intro",
+   "etapa": 0,
+   "principal": false
+  },
+  "Mechantress": {
+   "npc": "isa",
+   "lineas": [
+    "Vaya, mira quién ha vuelto.",
+    "¡No toques mis libros!",
+    "X"
+   ],
+   "tipo": "intro",
+   "etapa": 0,
+   "principal": false
+  },
+  "Orion-0": {
+   "npc": "orion",
+   "lineas": [
+    "Ah, volvemos a encontrarnos, aunque en extrañas circunstancias...",
+    "¿No lo recuerdas, verdad?",
+    "¿Cómo deben de ser las cosas para ti? Bailando en círculos. Viviendo el mismo día una y otra vez. Siempre estorbando.",
+    "¿Acaso esta es una visita cordial? ¿Has venido a dar un paseo? ¿Has venido a arreglar el pozo?",
+    "¿Has venido a arreglar el pozo?",
+    "No, has venido a bailar.",
+    "Te lo advierto: si mueres aquí... morirás fuera del tiempo y el espacio. La Rueda te olvidará.",
+    "Podrías abandonar la Torre y disfrutar de tus últimos minutos antes de que la Rueda te haga retroceder.",
+    "¿No? Parece que no quieres aceptar mi oferta, así que... bailemos.",
+    "Bailemos."
+   ],
+   "tipo": "intro",
+   "etapa": 0,
+   "principal": false
+  },
+  "Talia-0": {
+   "npc": "talia",
+   "lineas": [
+    "Tú.",
+    "He oído cómo los engranajes de la Rueda giraban a través del vacío. ¿Has sido tú?",
+    "Entonces, debes de estar buscando lo que tengo.",
+    "¿Has reemplazado a Hilda? ¿La has matado?",
+    "Da igual... Ya me acuerdo de ti. No te creería aunque me respondieses.",
+    "¡Has cambiado! Tu aura es mucho más... brillante. Has lanzado tantos hechizos desde la primera vez que luchamos...",
+    "Por fin vas a ser un desafío.",
+    "¿Empezamos?"
+   ],
+   "tipo": "intro",
+   "etapa": 0,
+   "principal": false
+  },
+  "tutorial-dialogue-loading-bench": {
+   "npc": "hilda",
+   "lineas": [
+    "Acércate a la mesa de carga para crear nuevos hechizos.",
+    "Usa  para equipar el cañón de mobiliario.",
+    "Usa  para aprender esta receta de construcción."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "tutorial-dialogue-oneshots": {
+   "npc": "criptomante",
+   "lineas": [
+    "El cañón de mobiliario se puede usar para deconstruir objetos .",
+    "El cañón de mobiliario también puede construir objetos. Abre el menú de construcción con  y después coloca mobiliario usando .",
+    "Puedes construir suelos usando el cañón de suelos. Abre el menú de construcción con  y después coloca baldosas usando .",
+    "El cañón de suelos también se puede usar para deconstruir suelos usando .",
+    "El mundo está sumido en el caos. Usa la Rueda de cronomancia para hacer retroceder el tiempo.",
+    "Aunque al morir conservarás tu equipo, soltarás tu inventario.\n¡Recupera esos objetos antes de que el mundo acabe o desaparecerán junto a él!",
+    "Reduce el daño de caos sufrido en {0}.",
+    "Usa  para volver al Vínculo de alma desde cualquier lugar de la Torre.",
+    "Si te atascas, puedes usar  para teletransportarte de vuelta al Vínculo de alma.",
+    "Acércate a la mesa de carga para crear nuevos hechizos.",
+    "Antes de proceder, todos los jugadores deben estar en la Torre."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "wizardinamber-dialogue-greet": {
+   "npc": "mago_ambar",
+   "lineas": [
+    "¡Largo! ¡Fuera! ESPERA, no, vuelve aquí.",
+    "¡Espera! ¡No te vayas!"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "wizardinamber-dialogue-tower": {
+   "npc": "mago_ambar",
+   "lineas": [
+    "¡TÚ! Eres la primera persona que veo en... cinco... DIEZ... ¿MILENIOS? ¿Desde el alba de los tiempos?",
+    "No sabes lo que es estar aquí, FUERA DEL TIEMPO. Los susurros de TUS PROPIOS PENSAMIENTOS. Recordándote, recordándote constantemente que JAMÁS LE DES LA ESPALDA a una... una... bruja.",
+    "¡Déjame salir, por favor! Por favor, por favor, por favor. Mi padre es RICO. ¡Te dará lo que quieras! ¿Te gustan los... HUESOS? Puede conseguirte huesos. ¿Qué tal CENIZA o... POLVO? ¡Con dinero se puede comprar LO QUE SEA!",
+    "No sabes lo que es estar aquí, FUERA DEL TIEMPO. Los susurros de TUS PROPIOS PENSAMIENTOS. Recordándote, recordándote constantemente que JAMÁS LE DES LA ESPALDA a una... maldita... bruja."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "cryptomancer-oculus-1": {
+   "npc": "criptomante",
+   "lineas": [
+    "La criatura que protegía el Oculus ha sido derrotada.",
+    "Sin embargo, aún queda mucho por hacer antes de reparar el Oculus y derrotar a lo que quiera que haya al otro lado. ¡Mantente alerta!"
+   ],
+   "tipo": "historia",
+   "etapa": 6,
+   "principal": true
+  },
+  "Gunsmith-0-farewell": {
+   "npc": "armero",
+   "lineas": [
+    "Ve en paz.",
+    "No te mojes.",
+    "No te estreses.",
+    "Que te vaya bien.",
+    "Cuídate."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Gunsmith-0-greeting": {
+   "npc": "armero",
+   "lineas": [
+    "Te doy la bienvenida, cañomante.",
+    "Te doy la bienvenida a la forja. O a lo que queda de ella.",
+    "¿Qué puedo hacer por ti, cañomante?",
+    "¿Qué puedo hacer por ti, cañomante?"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Gunsmith-0-interaction": {
+   "npc": "armero",
+   "lineas": [
+    "¿Necesitas una arma? Soy tu hombre."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Gunsmith-0-dialogue-0": {
+   "npc": "armero",
+   "lineas": [
+    "Perdí todos mis planos de armas en la Rotura.",
+    "Si encuentras algo de ese saber ahí fuera, puedo fabricarte armas de calidad.",
+    "Es posible que esos rufianes de los cultos tengan alguno.",
+    "¿Cómo arrebatarles ese conocimiento? Tal vez puedas usar ese libro tan especial tuyo."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Gunsmith-0-dialogue-1": {
+   "npc": "armero",
+   "lineas": [
+    "Parece que has encontrado algunos planos de armas de calidad.",
+    "He estado reconstruyendo todo lo bien que puedo en estos días ignaros...",
+    "Has hecho que vuelva a sentirme orgulloso de ser armero."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Cryptomancer-2a": {
+   "npc": "criptomante",
+   "lineas": [
+    "Recuerda usar la Primera edición para aprender más encantamientos.",
+    "Ten cuidado. Una criatura del caos hiberna en la siguiente sala.",
+    "Su potencial destructivo es superior al de cualquier otra que hayas visto.",
+    "Usa el poder que has obtenido para destruirla y arrebatarle el engranaje ancestral que esconde."
+   ],
+   "tipo": "historia",
+   "etapa": 1,
+   "principal": true
+  },
+  "Marnaby-dialogue-0": {
+   "npc": "marnaby",
+   "lineas": [
+    "¡Hola! ¡Me llamo Marnaby! ¿Cómo te llamas tú?",
+    "¡Preparo sopa!",
+    "¿Quieres sopa? ¡Toma sopa!",
+    "Me encanta la sopa.",
+    "¿Quieres más sopa? ¡Aquí tienes!",
+    "¡Lo siento! ¡Ya no puedo darte más sopa! ¡Necesito guardar un poco para esa gente de fuera!",
+    "Espero que estén bien...",
+    "En fin, ¡nos vemos!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "dialogue-bartender-farewell": {
+   "npc": "bartender",
+   "lineas": [
+    "Ven a verme cuando encuentres nuevos planos de armas."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "dialogue-bartender-greet": {
+   "npc": "bartender",
+   "lineas": [
+    "¿Necesitas una arma? Soy tu hombre."
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "dialogue-hilda-6-0-killed-bosses": {
+   "npc": "hilda",
+   "lineas": [
+    "Nunca creí que llegarías tan lejos. El jefe del caos te espera. Buena suerte."
+   ],
+   "tipo": "historia",
+   "etapa": 4,
+   "principal": true
+  },
+  "Barnaby": {
+   "npc": "barnaby",
+   "lineas": [
+    "¡Ah del barco! ¡Te doy la bienvenida al mar Árido! ¿No es ALUCINANTE?",
+    "¡He oído que por aquí viven piratas! Tenía la ilusión de unirme a ellos, pero no he encontrado a ninguno.",
+    "¿Quieres unirte a mi tripulación? ¡Necesitarás un sombrero de corsario!",
+    "¡Veo que tienes una Primera edición! ¡Deja que eche un vistazo a mi sombrero y podrás fabricarte uno para ti!",
+    "¡Vuelve cuando tengas un sombrero y podremos ser una tripulación pirata de verdad!",
+    "¡Lo has logrado! ¡Te queda genial! ¡Te doy la bienvenida a mi tripulación!",
+    "¡Toma un poco de mi tesoro pirata!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Faunaby": {
+   "npc": "faunaby",
+   "lineas": [
+    "Saludos, trotamundos. Te doy la bienvenida al Páramo.",
+    "He oído que hay una plétora de criaturas fascinantes en estos pantanos.",
+    "Estoy aquí para investigar y catalogar a dichas criaturas. Por la ciencia, por supuesto.",
+    "Sin embargo, no me esperaba que los pantanos fuesen tan... venenosos.",
+    "Veo que tienes una Primera edición. Es un complemento de investigación excepcional.",
+    "¿Te gustaría ayudarme escaneando a algunas de las criaturas de la zona y compartiendo conmigo lo que averigües?",
+    "Te lo compensaré bien, cómo no.",
+    "Ajá, has vuelto de una pieza, ¡y con la información que te pedí!",
+    "¡Esto me será de gran ayuda en mi investigación! Te lo agradeceré eternamente. Por favor, acepta esto como muestra de mi gratitud.",
+    "¡Adiós, trotamundos!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Cryptomancer-6": {
+   "npc": "criptomante",
+   "lineas": [
+    "Lo has hecho bien por ahora.",
+    "Espero que triunfes allí donde otros, como yo, fracasamos.",
+    "A partir de ahora, el caos intentará frenar tus avances.",
+    "Reúne los engranajes ancestrales desaparecidos para expandir el mundo y seguir explorando la Rotura.",
+    "Pronto encontrarás la puerta de la Mecantadora. Ella también tiene un engranaje ancestral."
+   ],
+   "tipo": "historia",
+   "etapa": 2,
+   "principal": true
+  },
+  "Cryptomancer-7": {
+   "npc": "criptomante",
+   "lineas": [
+    "Has derrotado a la Mecantadora y abierto un camino hacia el Páramo.",
+    "Encontrarás el pantano al este del Imperium.",
+    "Es un lugar peligroso, salvaje y sin ley. Orión, el antiguo sanador, posee otro engranaje ancestral.",
+    "Ten cuidado con el veneno. Un paso en falso podría resultar fatal.",
+    "Busca a la Abuela Bogfen. Ella también practica las artes de la sanación y puede que te ayude. A cambio de un precio."
+   ],
+   "tipo": "historia",
+   "etapa": 3,
+   "principal": true
+  },
+  "Cryptomancer-8": {
+   "npc": "criptomante",
+   "lineas": [
+    "Has derrotado a Orión y recuperado su engranaje ancestral.",
+    "Kolojo, los Yermos gélidos, está al norte del Imperium.",
+    "Kolanna, que debería haber heredado el trono de los bárbaros, tiene allí un santuario donde está a salvo de la nieve y de su padre.",
+    "Las frías noches en los yermos pueden suponer un viaje extenuante, así que abrígate bien.",
+    "Puede que la Abuela Bogfen, en el Páramo, tenga un elixir para ayudarte."
+   ],
+   "tipo": "historia",
+   "etapa": 3,
+   "principal": true
+  },
+  "Cryptomancer-9": {
+   "npc": "criptomante",
+   "lineas": [
+    "Ahora que tienes el engranaje ancestral de Kolanna, el siguiente camino te llevará al desierto.",
+    "El mar Árido te espera al sur del Imperium.",
+    "El calor del día puede matarte, cañomante. Lleva ropa ligera y agua en abundancia.",
+    "La Cazadora ciega, Talia, posee un engranaje ancestral. Es una adversaria astuta.",
+    "Consigue su engranaje... y te enfrentarás al caos encarnado.",
+    "El fin de tu viaje está cerca."
+   ],
+   "tipo": "historia",
+   "etapa": 3,
+   "principal": true
+  },
+  "Cryptomancer-10": {
+   "npc": "criptomante",
+   "lineas": [
+    "Te alzas ante mí, triunfante. ¿Encontraste a un rival digno en Talia?",
+    "En tu camino ya solo se interpone el Heraldo del caos, la vieja némesis de Hilda.",
+    "Prepárate bien y no te guardes nada. El caos destruirá el mundo a tu alrededor.",
+    "Cuando hayas terminado de prepararte, ve a la grieta en la intersección de las cuatro tierras."
+   ],
+   "tipo": "historia",
+   "etapa": 4,
+   "principal": true
+  },
+  "Cryptomancer-11": {
+   "npc": "criptomante",
+   "lineas": [
+    "¡Lo has conseguido, cañomante!",
+    "Has liberado el mundo del yugo del caos.",
+    "¿Qué viene ahora?",
+    "Disfruta de un momento de paz. Te lo has ganado.",
+    "Algún día abrirás el Oculus y acabarás esta lucha."
+   ],
+   "tipo": "historia",
+   "etapa": 6,
+   "principal": true
+  },
+  "Cryptomancer-11a": {
+   "npc": "criptomante",
+   "lineas": [
+    "Vuelve a la Torre con el engranaje y descansa. Te lo has ganado.",
+    "Ve a verme al Oculus en el siguiente mundo y hablaremos sobre el futuro."
+   ],
+   "tipo": "historia",
+   "etapa": 6,
+   "principal": true
+  },
+  "IsaCharm": {
+   "npc": "isa",
+   "lineas": [
+    "¿No pretendes cobrar mi recompensa? ¿Solo querías el engranaje?",
+    "¿Qué está pasando ahí fuera? ¿Estás colaborando con Hilda? ¿Está viva?",
+    "Dile que venga a verme. Estoy cansada de leerme todos estos libros.",
+    "Toma, puedes quedarte mi arma. Buena suerte, cañomante."
+   ],
+   "tipo": "encanto",
+   "etapa": 0,
+   "principal": false
+  },
+  "IsaReturn": {
+   "npc": "isa",
+   "lineas": [
+    "Hola de nuevo. ¿Has venido a tomar prestado un libro? ¿O estás buscando pelea?"
+   ],
+   "tipo": "vuelta",
+   "etapa": 0,
+   "principal": false
+  },
+  "KolannaCharm": {
+   "npc": "kolanna",
+   "lineas": [
+    "Vaya, nunca había estado bajo los efectos de un hechizo cautivador. Es un poco raro, a la vez que relajante.",
+    "Hubiese sido más fácil matarme. Creo.",
+    "Has cambiado de verdad, cañomante. Si no has venido a matarme, ¿qué es lo que quieres?",
+    "No, no voy a ir contigo, soy capaz de resistir ese anhelo, pero te puedo dar esto."
+   ],
+   "tipo": "encanto",
+   "etapa": 0,
+   "principal": false
+  },
+  "KolannaReturn": {
+   "npc": "kolanna",
+   "lineas": [
+    "¿Por qué has vuelto, cañomante? ¿Te aburres? ¿Quieres mi arma otra vez?"
+   ],
+   "tipo": "vuelta",
+   "etapa": 0,
+   "principal": false
+  },
+  "OrionCharm": {
+   "npc": "orion",
+   "lineas": [
+    "¿Ya no vamos a bailar más? ¡Fascinante! Así es como rompes el ciclo.",
+    "¿Quieres el engranaje? Respeto a alguien que trata de reparar lo irreparable.",
+    "Por eso, déjame continuar con mi trabajo. Puedes irte cuando quieras.",
+    "Sí, puedes llevarte mi arma... Si es que eres capaz de levantarla con esos dos bracitos."
+   ],
+   "tipo": "encanto",
+   "etapa": 0,
+   "principal": false
+  },
+  "OrionReturn": {
+   "npc": "orion",
+   "lineas": [
+    "Has venido a interrumpir mi investigación otra vez, ¿verdad?",
+    "¿Qué quieres? ¿Hablar? ¿Luchar otra vez?"
+   ],
+   "tipo": "vuelta",
+   "etapa": 0,
+   "principal": false
+  },
+  "OsirisCharm": {
+   "npc": "mago_ambar",
+   "lineas": [
+    "Interesante. Este sí que es un recuerdo que quiero tener grabado a fuego en mi mente.",
+    "Podrías haberme reducido a huesos, pero me has perdonado.",
+    "¿Por qué has venido hasta Shyan por un viejo engranaje?"
+   ],
+   "tipo": "encanto",
+   "etapa": 0,
+   "principal": false
+  },
+  "OsirisReturn": {
+   "npc": "mago_ambar",
+   "lineas": [
+    "¡Has vuelto! ¿Has venido a por otro de mis valiosos sermones?"
+   ],
+   "tipo": "vuelta",
+   "etapa": 0,
+   "principal": false
+  },
+  "TaliaCharm": {
+   "npc": "talia",
+   "lineas": [
+    "Vale, te daré el engranaje.",
+    "Vuelve por aquí si alguna vez quieres que nos batamos en duelo otra vez.",
+    "Me ha venido bien el ejercicio.",
+    "Toma, para que recuerdes nuestro combate."
+   ],
+   "tipo": "encanto",
+   "etapa": 0,
+   "principal": false
+  },
+  "TaliaReturn": {
+   "npc": "talia",
+   "lineas": [
+    "Hola de nuevo. ¿Por qué has vuelto?",
+    "Ah, entiendo. Al igual que yo, quieres otro desafío."
+   ],
+   "tipo": "vuelta",
+   "etapa": 0,
+   "principal": false
+  },
+  "BountyDispenserNoBounties": {
+   "npc": "tablon",
+   "lineas": [
+    "¿Has capturado a algún objetivo?"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "BountyDispenserImperium": {
+   "npc": "tablon",
+   "lineas": [
+    "¡Los Gladwell te dan las gracias! ¡Estás cumpliendo con tu parte para hacer que la Rotura sea UN LUGAR MÁS SEGURO!",
+    "¡Gracias de parte de los Gladwell! ¡Sigue así, agente del orden!",
+    "¡Aquí tienes una recompensa de los Gladwell! ¡Úsala para obtener MÁS PRUEBAS DE CAZA!",
+    "¡Gracias, agente del orden, por propagar la LEY Y EL ORDEN por la Rotura!",
+    "¡Ese objetivo parecía difícil! Aquí tienes una RECOMPENSA A LA ALTURA."
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "BountyDispenserFell": {
+   "npc": "tablon",
+   "lineas": [
+    "¡Por favor, quita el veneno a las pruebas de caza del Páramo antes de canjearlas! Los Gladwell te dan las gracias por tu dedicación.",
+    "¡Qué asco! Aquí tienes una recompensa por todo tu DURO TRABAJO y SUFRIMIENTO.",
+    "El Páramo es UN LUGAR MÁS LIMPIO gracias a ti, agente del orden. ¡Aquí tienes tu recompensa!",
+    "¡Espero que esta RECOMPENSA PRÍSTINA haga que haya merecido la pena atravesar el pantano!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "BountyDispenserWastes": {
+   "npc": "tablon",
+   "lineas": [
+    "Qué frío habrás pasado. ¡A lo mejor una BUENA RECOMPENSA te ayuda a entrar en calor!",
+    "La MANO DE LA JUSTICIA nunca se enfría, ¿verdad, agente del orden? ¡Gracias por tu dedicación!",
+    "¡Por favor, quita el hielo a las pruebas de caza de los Yermos gélidos antes de entregarlos! ¡Los Gladwell te dan las gracias!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "BountyDispenserBarrenSea": {
+   "npc": "tablon",
+   "lineas": [
+    "¡Por favor, quita la arena a las pruebas de caza del mar Árido! ¡Gracias por tu colaboración!",
+    "Eres muy valiente por adentrarte en las arenas ardientes. ¡Gracias por tu dedicación, agente del orden!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-7-0-b-no-soul": {
+   "npc": "hilda",
+   "lineas": [
+    "¿Por casualidad has encontrado una alma fracturada entre los restos de la monstruosidad?"
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-8": {
+   "npc": "hilda",
+   "lineas": [
+    "Hará falta un hechizo cautivador realmente potente, pero nos vendría muy bien que convencieses a la Mecantadora de que se una a nosotros.",
+    "La Mecantadora está lista para unirse a nosotros. Si también logras convencer a Orión, nuestras opciones mejorarán con creces.",
+    "Aún podemos convencer a Kolanna para que se una a nuestra misión.",
+    "Talia es la última Jinete a la que debes convencer de que nos ayude. Solo tienes que cautivarla con un hechizo."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "HildaBadEnding": {
+   "npc": "hilda",
+   "lineas": [
+    "Después de todo, no eres tan terrible, aprendiz.",
+    "Supongo que ahora ya puedes ir a cobrar la recompensa por mi cabeza.",
+    "Deja en paz a los otros Jinetes, pero cuéntales qué fue de mí.",
+    "Contendré el Caos todo el tiempo que pueda. Quizá hasta supere el récord de la criptomante.",
+    "Mi vida es un pequeño precio por salvar el mundo."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "HildaGoodEnding": {
+   "npc": "hilda",
+   "lineas": [
+    "Gracias. Has luchado bien.",
+    "Ve en paz. Quiero imaginarme que hay un mundo en el que nos une una gran amistad.",
+    "Puedes considerar la Rotura tu hogar. Me aseguraré de que se te trate bien allí, vayas donde vayas.",
+    "Has desbloqueado la puerta hacia el infinito.",
+    "El honor es tuyo. Cuando tú quieras."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "OrionGoodEnding": {
+   "npc": "orion",
+   "lineas": [
+    "Y así termina el baile. Es sorprendente el daño que puede hacer un alma al corromperse.",
+    "Ahora puedo volver a centrarme en el pozo sin más distracciones."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "TaliaGoodEnding": {
+   "npc": "talia",
+   "lineas": [
+    "Te has vuelto muy fuerte. Ahora brillas como una estrella en el vacío.",
+    "Si alguna vez quieres volver a luchar, estaré preparada."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "IsaGoodEnding": {
+   "npc": "isa",
+   "lineas": [
+    "Algún día te perdonaré por destruir todos esos libros, cazarrecompensas.",
+    "Pero este es un buen comienzo."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "KolannaGoodEnding": {
+   "npc": "kolanna",
+   "lineas": [
+    "Nos has reunido a todos en un mismo lugar, cazarrecompensas. Ahora debes derrotarnos.",
+    "Estoy bromeando. Te destruiríamos."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "ChaosBossIntro": {
+   "npc": "dios",
+   "lineas": [
+    "Libérame, cañomante...",
+    "Y te mostraré los secretos del universo."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-end": {
+   "npc": "hilda",
+   "lineas": [
+    "Hemos llegado. El Oculus. El fin.",
+    "Ahora solo nos queda entrar y enfrentarnos al Caos.",
+    "Prepara tus mejores hechizos. Yo te sigo.",
+    "Me pregunto si podemos hacer algo más para prepararnos...",
+    "Originalmente, cuando las cosas iban mal, teníamos un plan.",
+    "Isa trajo un barco a mi Torre y trazamos un curso a través del vacío para llegar al Oculus.",
+    "Si mis Jinetes no vienen a mí, tal vez...",
+    "No, repararlo llevaría tiempo. Tendrías que encontrar las piezas. Además, tendrías que convencer a mis Jinetes de que no eres el enemigo...",
+    "Deberíamos ponernos en marcha. Se nos acaba el tiempo para ocuparnos del Caos."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-bad-end-cinematic": {
+   "npc": "hilda",
+   "lineas": [
+    "Deja que yo me ocupe, cañomante. Conozco el secreto del Caos...",
+    "Y sé cómo encerrarlo durante otros diez mil años."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "mechantress-good-end-cinematic": {
+   "npc": "isa",
+   "lineas": [
+    "¡Nosotros nos ocupamos, cañomante!"
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "kolanna-good-end-cinematic": {
+   "npc": "kolanna",
+   "lineas": [
+    "¡El Caos morirá hoy!"
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "hilda-good-end-cinematic": {
+   "npc": "hilda",
+   "lineas": [
+    "Es hora de acabar con esto de una vez por todas."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "good-end-confirmation": {
+   "npc": "hilda",
+   "lineas": [
+    "¡Ah del barco, cañomante! ¡El Batel del Vacío nos ha dicho que necesitas ayuda!",
+    "Estamos listos para que comience la acción. ¡Solo tienes que señalarnos el camino!"
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "Hilda-7": {
+   "npc": "hilda",
+   "lineas": [
+    "Debe de ser la mía. Mi pobre alma fracturada.",
+    "Hazme un favor. Vuelve a atarla al Vínculo de alma de tu Torre. La necesitaré para lo que viene a continuación."
+   ],
+   "tipo": "historia",
+   "etapa": 5,
+   "principal": true
+  },
+  "dialogue-hilda-7": {
+   "npc": "hilda",
+   "lineas": [
+    "Por los dioses... Lo has conseguido.",
+    "No sé qué viene ahora, pero ha sido un honor conocerte."
+   ],
+   "tipo": "historia",
+   "etapa": 5,
+   "principal": true
+  },
+  "Hilda-8-inicio": {
+   "npc": "hilda",
+   "lineas": [
+    "Mi aliado en el fin del mundo... ¿eres tú? Menudo viaje has debido de vivir.",
+    "Esto es el Oculus. El fin. Dicho esto, si vas a estar a mi lado, quizá te interese hacer algunas cosas antes de entrar.",
+    "El Batel del Vacío es una aeronave gigante que se encuentra en la Torre. La última vez que la vi, le faltaban varias piezas.",
+    "En cada zona de la Rotura, hay poderosas criaturas que protegen lo que necesito para repararlo. Busca las pruebas de caza doradas.",
+    "También nos podría ir bien la ayuda de mis Jinetes, pero no van a fiarse de ti porque sí... Quizá ya lo sepas.",
+    "Vas a tener que convencer a mis Jinetes de que se unan a nosotros. Pacíficamente."
+   ],
+   "tipo": "historia",
+   "etapa": 5,
+   "principal": true
+  },
+  "Hilda-8-final": {
+   "npc": "hilda",
+   "lineas": [
+    "¡Lo has conseguido! El Batel del Vacío está reparado y mis Jinetes están a bordo.",
+    "Ya solo queda una cosa: atravesar el portal.",
+    "Gracias por todo lo que has hecho. Nos vemos en el otro lado."
+   ],
+   "tipo": "especial",
+   "etapa": 0,
+   "principal": false
+  },
+  "DarnabyAtrapado": {
+   "npc": "darnaby",
+   "lineas": [
+    "¡Ayuda! ¡Estoy atrapado en esta isla y no sé qué hacer!",
+    "Anda, pero ¡si tienes uno de esos libros de mago tan formidables! ¡Deberías usarlo conmigo! A lo mejor me ayuda a volar o algo...",
+    "¡Ayuda! Oh, ¿es que nadie va a ayudarme?",
+    "¡No te vayas!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "DarnabyRescatado": {
+   "npc": "darnaby",
+   "lineas": [
+    "¡Soy libreeeee!",
+    "¡Me has rescatado! ¡Yupi, gracias!",
+    "No tengo nada para darte, salvo esta madera con la que intenté construir un puente...",
+    "¡Ahora puedo vagar por el mundo en busca de mis camaradas!"
+   ],
+   "tipo": "historia",
+   "etapa": 0,
+   "principal": false
+  },
+  "Barnaby-saludo": {
+   "npc": "barnaby",
+   "lineas": [
+    "¡Arr!",
+    "¡Adiós, camarada!"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Faunaby-saludo": {
+   "npc": "faunaby",
+   "lineas": [
+    "¡Saludos!",
+    "¡Adiós!"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  },
+  "Marnaby-saludo": {
+   "npc": "marnaby",
+   "lineas": [
+    "¡Hola!",
+    "¡Nos vemos!"
+   ],
+   "tipo": "saludo",
+   "etapa": 0,
+   "principal": false
+  }
+ },
+ "cinematicas": {
+  "oculus": {
+   "titulo": "El Oculus",
+   "fondo": "res://assets/caos/oculus.png",
+   "lineas": [
+    [
+     "hilda",
+     "Hemos llegado. El Oculus. El fin."
+    ],
+    [
+     "hilda",
+     "Ahora solo nos queda entrar y enfrentarnos al Caos."
+    ],
+    [
+     "hilda",
+     "Prepara tus mejores hechizos. Yo te sigo."
+    ],
+    [
+     "hilda",
+     "Me pregunto si podemos hacer algo más para prepararnos..."
+    ],
+    [
+     "hilda",
+     "Originalmente, cuando las cosas iban mal, teníamos un plan."
+    ],
+    [
+     "hilda",
+     "Isa trajo un barco a mi Torre y trazamos un curso a través del vacío para llegar al Oculus."
+    ],
+    [
+     "hilda",
+     "Si mis Jinetes no vienen a mí, tal vez..."
+    ],
+    [
+     "hilda",
+     "No, repararlo llevaría tiempo. Tendrías que encontrar las piezas. Además, tendrías que convencer a mis Jinetes de que no eres el enemigo..."
+    ],
+    [
+     "hilda",
+     "Deberíamos ponernos en marcha. Se nos acaba el tiempo para ocuparnos del Caos."
+    ],
+    [
+     "dios",
+     "Libérame, cañomante..."
+    ],
+    [
+     "dios",
+     "Y te mostraré los secretos del universo."
+    ]
+   ]
+  },
+  "final_bueno": {
+   "titulo": "Final: la puerta hacia el infinito",
+   "fondo": "res://assets/caos/oculus.png",
+   "lineas": [
+    [
+     "hilda",
+     "Es hora de acabar con esto de una vez por todas."
+    ],
+    [
+     "isa",
+     "Algún día te perdonaré por destruir todos esos libros, cazarrecompensas."
+    ],
+    [
+     "isa",
+     "Pero este es un buen comienzo."
+    ],
+    [
+     "orion",
+     "Y así termina el baile. Es sorprendente el daño que puede hacer un alma al corromperse."
+    ],
+    [
+     "orion",
+     "Ahora puedo volver a centrarme en el pozo sin más distracciones."
+    ],
+    [
+     "kolanna",
+     "Nos has reunido a todos en un mismo lugar, cazarrecompensas. Ahora debes derrotarnos."
+    ],
+    [
+     "kolanna",
+     "Estoy bromeando. Te destruiríamos."
+    ],
+    [
+     "talia",
+     "Te has vuelto muy fuerte. Ahora brillas como una estrella en el vacío."
+    ],
+    [
+     "talia",
+     "Si alguna vez quieres volver a luchar, estaré preparada."
+    ],
+    [
+     "hilda",
+     "Gracias. Has luchado bien."
+    ],
+    [
+     "hilda",
+     "Ve en paz. Quiero imaginarme que hay un mundo en el que nos une una gran amistad."
+    ],
+    [
+     "hilda",
+     "Puedes considerar la Rotura tu hogar. Me aseguraré de que se te trate bien allí, vayas donde vayas."
+    ],
+    [
+     "hilda",
+     "Has desbloqueado la puerta hacia el infinito."
+    ],
+    [
+     "hilda",
+     "El honor es tuyo. Cuando tú quieras."
+    ]
+   ]
+  },
+  "final_malo": {
+   "titulo": "Final: el sacrificio de Hilda",
+   "fondo": "res://assets/caos/oculus.png",
+   "lineas": [
+    [
+     "hilda",
+     "Deja que yo me ocupe, cañomante. Conozco el secreto del Caos..."
+    ],
+    [
+     "hilda",
+     "Y sé cómo encerrarlo durante otros diez mil años."
+    ],
+    [
+     "hilda",
+     "Después de todo, no eres tan terrible, aprendiz."
+    ],
+    [
+     "hilda",
+     "Supongo que ahora ya puedes ir a cobrar la recompensa por mi cabeza."
+    ],
+    [
+     "hilda",
+     "Deja en paz a los otros Jinetes, pero cuéntales qué fue de mí."
+    ],
+    [
+     "hilda",
+     "Contendré el Caos todo el tiempo que pueda. Quizá hasta supere el récord de la criptomante."
+    ],
+    [
+     "hilda",
+     "Mi vida es un pequeño precio por salvar el mundo."
+    ]
+   ]
+  }
+ },
+ "misiones": [
+  {
+   "id": "RegionQuest1",
+   "nombre": "Mago sin arma",
+   "desc": "Ábrete camino hasta la Torre.",
+   "pasos": [
+    {
+     "texto": "Ponte en marcha",
+     "cond": "stat:partidas:1"
+    }
+   ],
+   "premio": {
+    "arcana": 50
+   }
+  },
+  {
+   "id": "OverworldQuest1",
+   "nombre": "Introducción a la cañomancia",
+   "desc": "Ahora que el mundo no va a terminar, quizá haya alguien que pueda explicarte qué está pasando.",
+   "pasos": [
+    {
+     "texto": "Encuentra a Hilda y habla con ella",
+     "cond": "visto:Hilda-0"
+    }
+   ],
+   "premio": {
+    "arcana": 80
+   }
+  },
+  {
+   "id": "TowerQuest1",
+   "nombre": "La Torre",
+   "desc": "Explora y descubre los conceptos básicos de la Torre.",
+   "pasos": [
+    {
+     "texto": "Explora la Torre",
+     "cond": "visto:Cryptomancer-0"
+    },
+    {
+     "texto": "Construye un edificio en la Torre",
+     "cond": "stat:edificios:1"
+    }
+   ],
+   "premio": {
+    "arcana": 100
+   }
+  },
+  {
+   "id": "FirstEdition",
+   "nombre": "La Primera edición",
+   "desc": "Aprende a aprender.",
+   "pasos": [
+    {
+     "texto": "Escanea cinco construcciones",
+     "cond": "stat:escaneos:5"
+    },
+    {
+     "texto": "Escanea veinte cosas",
+     "cond": "stat:escaneos:20"
+    }
+   ],
+   "premio": {
+    "arcana": 120
+   }
+  },
+  {
+   "id": "TheFirstRider",
+   "nombre": "El primer Jinete",
+   "desc": "La Mecantadora tiene un engranaje de la Rueda. Debes recuperarlo.",
+   "pasos": [
+    {
+     "texto": "Encuentra y derrota a la Mecantadora",
+     "cond": "jinete:isa"
+    },
+    {
+     "texto": "Habla con Hilda",
+     "cond": "visto:Hilda-2"
+    }
+   ],
+   "premio": {
+    "arcana": 200
+   }
+  },
+  {
+   "id": "Orion",
+   "nombre": "El hijo del pantano",
+   "desc": "Has descubierto el Páramo. Explora el pantano para encontrar al siguiente Jinete.",
+   "pasos": [
+    {
+     "texto": "Derrota al Magus loco de atar",
+     "cond": "jinete:orion"
+    },
+    {
+     "texto": "Habla con Hilda",
+     "cond": "visto:Hilda-3"
+    }
+   ],
+   "premio": {
+    "arcana": 250
+   }
+  },
+  {
+   "id": "Kolanna",
+   "nombre": "Joven líder",
+   "desc": "Ahora puedes acceder a los Yermos gélidos. El frío y los bárbaros te esperan.",
+   "pasos": [
+    {
+     "texto": "Derrota a Quien reniega del trono",
+     "cond": "jinete:kolanna"
+    },
+    {
+     "texto": "Habla con Hilda",
+     "cond": "visto:Hilda-4"
+    }
+   ],
+   "premio": {
+    "arcana": 300
+   }
+  },
+  {
+   "id": "Huntress",
+   "nombre": "La Cazadora ciega",
+   "desc": "El mar Árido y su señora serán un todo un desafío.",
+   "pasos": [
+    {
+     "texto": "Derrota a la Cazadora ciega",
+     "cond": "jinete:talia"
+    },
+    {
+     "texto": "Habla con Hilda",
+     "cond": "visto:Hilda-5"
+    }
+   ],
+   "premio": {
+    "arcana": 350
+   }
+  },
+  {
+   "id": "FinalChaos",
+   "nombre": "Puerta del caos",
+   "desc": "Has encontrado todos los engranajes de la Rueda. Ahora, enfréntate al caos.",
+   "pasos": [
+    {
+     "texto": "Derrota al Heraldo del caos.",
+     "cond": "alma"
+    }
+   ],
+   "premio": {
+    "arcana": 500
+   }
+  },
+  {
+   "id": "BQ6",
+   "nombre": "Hacia el Oculus",
+   "desc": "Has recuperado un alma fracturada por derrotar al Caos. Deberías llevársela a Hilda.",
+   "pasos": [
+    {
+     "texto": "Muestra el alma fracturada a Hilda.",
+     "cond": "visto:Hilda-7"
+    },
+    {
+     "texto": "Derrota al Dios exiliado.",
+     "cond": "vencido:dios"
+    }
+   ],
+   "premio": {
+    "arcana": 800
+   }
+  },
+  {
+   "id": "FindHildaAgain",
+   "nombre": "Encuentra a Hilda otra vez.",
+   "desc": "Has encontrado una mecana perdida llamada Darnaby. Deberías liberarla de su prisión.",
+   "pasos": [
+    {
+     "texto": "Libera a Darnaby",
+     "cond": "visto:DarnabyRescatado"
+    }
+   ],
+   "premio": {
+    "arcana": 150
+   }
+  },
+  {
+   "id": "TheMechanaSmith",
+   "nombre": "La forjadora de mecanas",
+   "desc": "Convence a Isa Gladwell con un hechizo cautivador.",
+   "pasos": [
+    {
+     "texto": "Encanta a la Mecantadora con una bala de Encanto",
+     "cond": "encantado:isa"
+    }
+   ],
+   "premio": {
+    "arcana": 300
+   }
+  },
+  {
+   "id": "TQ5",
+   "nombre": "Moda encantada",
+   "desc": "Aprende a crear encantamientos defensivos.",
+   "pasos": [
+    {
+     "texto": "Construye la Sastrería en la Torre",
+     "cond": "edificio:sastreria"
+    }
+   ],
+   "premio": {
+    "arcana": 150
+   }
+  },
+  {
+   "id": "BarnabyQuest",
+   "nombre": "Únete a la tripulación de Barnaby",
+   "desc": "¿Quién no querría ser pirata?",
+   "pasos": [
+    {
+     "texto": "Habla con Barnaby en el mar Árido",
+     "cond": "visto:Barnaby"
+    }
+   ],
+   "premio": {
+    "arcana": 150
+   }
+  },
+  {
+   "id": "FaunabyQuest",
+   "nombre": "Ayuda a Faunaby en su investigación",
+   "desc": "Escanea a la fauna local. ¡Por la ciencia!",
+   "pasos": [
+    {
+     "texto": "Habla con Faunaby en el Páramo",
+     "cond": "visto:Faunaby"
+    },
+    {
+     "texto": "Escanea cincuenta cosas",
+     "cond": "stat:escaneos:50"
+    }
+   ],
+   "premio": {
+    "arcana": 200
+   }
+  },
+  {
+   "id": "TQ6",
+   "nombre": "Se busca vivo o muerto",
+   "desc": "Conviértete en cazarrecompensas.",
+   "pasos": [
+    {
+     "texto": "Recoge la prueba de caza.",
+     "cond": "stat:pruebas_canjeadas:1"
+    }
+   ],
+   "premio": {
+    "arcana": 150
+   }
+  }
+ ],
+ "voidskimmer": {
+  "piezas": {
+   "imperium": [
+    "sail",
+    "Vela del Batel"
+   ],
+   "fell": [
+    "airbag",
+    "Globo del Batel"
+   ],
+   "wastes": [
+    "wheel",
+    "Timón del Batel"
+   ],
+   "barrenSea": [
+    "book",
+    "Cuaderno de bitácora del Batel"
+   ]
+  },
+  "texto": "El Batel del Vacío es una aeronave gigante que se encuentra en la Torre. La última vez que la vi, le faltaban varias piezas."
+ },
+ "encuentro": {
+  "desde_seg": 120,
+  "hasta_seg": 420,
+  "dist": 520,
+  "radio": 70,
+  "arcana": 25
+ },
+ "encanto": {
+  "vida_max": 0.2,
+  "jinetes": [
+   "isa",
+   "orion",
+   "kolanna",
+   "talia"
+  ]
+ },
+ "etapas": [
+  "El comienzo",
+  "Isa vencida",
+  "Orión vencido",
+  "Kolanna vencida",
+  "Los cuatro Jinetes",
+  "El alma fracturada",
+  "El Dios exiliado"
+ ]
+}

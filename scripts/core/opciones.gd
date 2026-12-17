@@ -23,6 +23,9 @@ var v := {
 	"joystick_apuntar": false,     # 0.11: segundo joystick táctil para apuntar (mitad derecha)
 	"modo_libre": false,
 	"reloj_caos": true,            # 0.17: reloj del Caos, grietas y el Heraldo
+	"cinematicas": true,           # 0.20: cinemáticas del Oculus y de los finales
+	"cinematicas_una_vez": false,  # 0.20: verlas solo la primera vez
+	"npc_mapa": true,              # 0.20: NPC del original en el mapa (Bardo, Darnaby, la Abuela...)
 	"ranura": 1,                   # 0.13: ranura de guardado activa (1..3)
 	"autoguardado": true,          # 0.13: guardar la partida a medias cada minuto
 	# 0.12: automatización

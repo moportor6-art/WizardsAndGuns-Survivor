@@ -48,8 +48,8 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.17** | **El Caos**: el reloj del Caos y sus **niveles de dificultad por fragmento** (el mundo se acaba al llegar a cero y hay que volver a la Torre), las fallas de desafío y de emboscada, la baba del Caos y su resistencia, pociones para reducir el Caos; el Acólito, el Heraldo y las grietas | ✅ |
 | **0.18** | **Jefes originales I**: Mechantress (Isa), Orion (el Mago Desquiciado) y Kolanna (la Heredera que Abdicó), cada una con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros y Gunslingers jefe) | ✅ |
 | **0.19** | **Jefes originales II**: la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**; los jefes de evento del Caos | ✅ |
-| **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ⬜ |
-| 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ⬜ |
+| **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ✅ |
+| 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ✅ (llegó junto a la 0.20) |
 | **0.22** | **Libros y enciclopedia**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo) y la **wiki interna** (enemigos, jefes, aliados, edificios, Caos) como Grimorio con porcentaje descubierto y bonos | ⬜ |
 | **0.23** | **Todo el contenido restante** que falte tras comparar con el original: balas y pólvoras raras, recetas especiales, objetos de procesamiento (vitae, cobalto, carbón), armas de jefe, eventos, abismos y puentes del mapa, objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) | ⬜ |
 | **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ⬜ |
@@ -216,6 +216,29 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.20 en detalle: NPC e historia I (hecha)
+- Retratos: `ext_nombres.py /tmp/npc20 "(?i)barnaby|faunaby|darnaby|marnaby|gunsmith|bartender|voidskim|amber|granny|portrait|hilda|cryptomanc|bard|barbarian|npc"`.
+  - Joven Joshua usa su icono de mapa; los Jinetes y el Dios, el primer cuadro de su idle.
+  - Los marcos `dialogue-*` se copian para más adelante.
+- `tools/historia_20.py` → `data/historia.json`:
+  - 19 NPC (dónde viven, regiones, si se mudan a la Torre);
+  - 122 conversaciones (436 líneas, agrupadas por clave i2, con tipo: historia, saludo, intro, encanto, vuelta o especial; etapa y si son de la historia principal);
+  - 3 cinemáticas, 16 misiones (pasos con condición `stat:`, `visto:`, `jinete:`, `encantado:`, `vencido:`, `alma`, `edificio:`), Batel, encuentro y encanto;
+  - además, `assets/historia/` y los iconos de flecha `assets/ui/map-icon-npc-*`.
+- `scripts/core/historia.gd`: etapa, conversación siguiente, vecinos, NPC de la región, misiones, encanto, piezas, finales y cinemáticas (estado en la Torre: `historia`).
+- `scripts/ui/dialogo.gd`: viñeta de cómic (la viñeta se recoloca al cambiar de tamaño, así crece hacia arriba).
+- `scripts/juego/npc_mapa.gd`: el NPC de la partida.
+- Enganches:
+  - `partida.gd`: NPC, cinemática del Oculus, `encantar_jinete`, final bueno o malo y `_mostrar_fin`;
+  - `balistica.gd`: encanto de los Jinetes;
+  - `caos.gd`: piezas del Batel;
+  - `jefes.gd`: diálogo previo de los Jinetes;
+  - `objetos.gd`: flecha del NPC;
+  - `torre_ui.gd`: Habitantes e Historia;
+  - `opciones`: `npc_mapa`, `cinematicas` y `cinematicas_una_vez`.
+- Incluye lo que era la 0.21 (16 misiones, cinemáticas, Jinetes encantables y finales).
+- Pendiente: los marcos de viñeta del original como textura, más tareas por NPC (la chatarra de Hilda, el horno, los planos del Armero) y voces.
 
 ## 0.19 en detalle: jefes originales II (hecha)
 - Render: `/tmp/j19/todo.sh` (con `/tmp/j18/render_jefe.sh`, ya arreglado: perdía la primera animación al juntar los metas) y `/tmp/j19/faltan.sh <esqueleto> <carpeta> <skin> alias=anim` para añadir animaciones a una carpeta ya hecha.

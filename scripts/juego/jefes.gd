@@ -372,6 +372,13 @@ static func abrir_sala(p: Node2D, e) -> void:
 	p.sala = {"centro": p.jugador.position, "r": float(s.get("radio", 640)), "color": Color(str(s.get("color", "ff6a3c"))), "jefe": e,
 		"intro": datos_jefe(e).get("intro", []).duplicate(), "intro_t": 2.6}
 	e.position = p.jugador.position + (e.position - p.jugador.position).limit_length(float(s.get("radio", 640)) * 0.7)
+	# 0.20: la primera vez, el Jinete habla antes de pelear (diálogo del original en viñeta)
+	var H = load("res://scripts/core/historia.gd")
+	var g: String = {"isa": "Isa-0", "orion": "Orion-0", "kolanna": "Kolanna-0", "talia": "Talia-0"}.get(str(e.d.get("jefe_id", "")), "")
+	if g != "" and not H.vista(g) and not H.lineas(g).is_empty() and p.get("hud") != null:
+		p.sala.intro = []
+		H.marcar(g)
+		load("res://scripts/ui/dialogo.gd").abrir(p.hud, H.lineas(g))
 	p.hud.aviso("¡%s! Su sala no tiene salida hasta que caiga" % str(e.d.get("nombre", "")).split(",")[0])
 
 static func paso_sala(p: Node2D) -> void:

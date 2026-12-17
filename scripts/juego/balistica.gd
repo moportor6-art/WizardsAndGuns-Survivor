@@ -406,6 +406,9 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 		_marcar(e, m, ["aceite_amp", "aceite_gotea", "aceite_lento", "aceite_quema_lenta"])
 	if ef.has("agua"):
 		mojar(e)
+	if ef.has("encanto") and e.jefe and e.d.has("jefe_id") and p.has_method("encantar_jinete"):   # 0.20: encantar a un Jinete
+		if load("res://scripts/core/historia.gd").intentar_encanto(e):
+			p.encantar_jinete(e)
 	if ef.has("encanto") and not e.jefe and not e.elite:
 		var tope := int(ef.encanto.max) + b.nivel - 1 + int(m.get("encanto_max", 0))
 		if p._encantados < tope:

@@ -7,6 +7,8 @@ signal cerrado
 signal jugar
 const Estilo := preload("res://scripts/ui/estilo.gd")
 const T := preload("res://scripts/core/torre.gd")
+const H := preload("res://scripts/core/historia.gd")   # 0.20
+const Dialogo := preload("res://scripts/ui/dialogo.gd")
 const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion", "baul", "bestiario", "tablon", "mecana"]
 const R := preload("res://scripts/core/recompensas.gd")   # 0.16
 const ESTACIONES_II := ["construir", "tienda", "logros"]
@@ -129,6 +131,20 @@ func _pintar() -> void:
 		_recursos.add_child(f)
 	for h in _cuerpo.get_children():
 		h.queue_free()
+	# 0.20: los habitantes de la Torre (NPC del original) y la historia
+	var hab: Array = []
+	for id in H.vecinos():
+		var sub := "Hablar"
+		if id == "voidskimmer":
+			sub = "Piezas %d/%d" % [H.piezas(), H.D().voidskimmer.piezas.size()]
+		elif H.D().npcs[id].get("donde", "") == "jinete":
+			sub = "Encantada" if id in ["isa", "kolanna", "talia"] else "Encantado"
+		elif H.tiene_nuevo(id):
+			sub = "¡Tiene algo que contarte!"
+		hab.append(_tarjeta(str(H.D().npcs[id].retrato), H.nombre(id).split(",")[0], sub, func(): _hablar(id), 0.9))
+	hab.append(_tarjeta("res://assets/historia/pieza-book.png", "Historia", "Misiones %d/%d · %s" % [H.misiones_hechas(), H.misiones().size(), str(H.D().etapas[H.etapa()])], func(): _ver_historia(), 0.9))
+	_cuerpo.add_child(_seccion("Habitantes de la Torre"))
+	_cuerpo.add_child(_rejilla(hab))
 	_cuerpo.add_child(_seccion("Estaciones"))
 	_cuerpo.add_child(_rejilla(ESTACIONES_I.map(func(k): return _tarjeta_estacion(k))))
 	_cuerpo.add_child(_seccion("La Torre"))
@@ -150,6 +166,53 @@ func _pintar() -> void:
 		var info := T.deco_info(did)
 		huecos.append(_tarjeta(str(info.get("sprite", "")), str(info.get("nombre", "Hueco libre")), "Tocar para cambiar", func(): _elegir_deco(i), 0.8))
 	_cuerpo.add_child(_rejilla(huecos))
+
+## 0.20: hablar con un habitante: su siguiente conversación en viñeta de cómic
+func _hablar(id: String) -> void:
+	var ls: Array = []
+	var g := ""
+	match id:
+		"voidskimmer":
+			ls = [["hilda", str(H.D().voidskimmer.get("texto", ""))]]
+			var faltan: Array = []
+			for r in H.D().voidskimmer.piezas:
+				var pz: Array = H.D().voidskimmer.piezas[r]
+				if not bool(H.t().piezas.get(r, false)):
+					faltan.append("%s (%s)" % [str(pz[1]), str(Datos.regiones.get(r, {}).get("nombre", r))])
+			ls.append(["hilda", "Faltan: " + ", ".join(faltan) + ". Las guardan los jefes de evento del Caos de cada región." if not faltan.is_empty() else "¡El Batel del Vacío está reparado!"])
+		"isa", "orion", "kolanna", "talia":
+			g = H.siguiente_jinete(id)
+			ls = H.lineas(g)
+		"tablon":
+			var reg := str(Datos.progreso.get("region", "imperium"))
+			g = {"imperium": "BountyDispenserImperium", "fell": "BountyDispenserFell", "wastes": "BountyDispenserWastes", "barrenSea": "BountyDispenserBarrenSea"}.get(reg, "BountyDispenserNoBounties")
+			ls = H.lineas(g)
+		_:
+			g = H.siguiente(id)
+			ls = H.lineas(g)
+			if id == "hilda" and H.etapa() >= 5 and H.vista("Hilda-8-inicio") and str(H.conv(g).get("tipo", "")) == "saludo":
+				var l8: Array = H.lineas("Hilda-8")   # el Jinete que falta por convencer
+				if not l8.is_empty():
+					ls = l8
+	if ls.is_empty():
+		ls = [[id, "..."]]
+	Dialogo.abrir(self, ls, func():
+		H.marcar(g)
+		for m in H.revisar_misiones():
+			_aviso(m)
+		_pintar())
+
+## 0.20: las 16 misiones de la historia
+func _ver_historia() -> void:
+	var lista := _abrir_ventana("Historia", "Etapa: %s. Habla con los habitantes de la Torre y con los NPC del mapa." % str(H.D().etapas[H.etapa()]))
+	for m in H.misiones():
+		var hecha: bool = bool(H.t().misiones.get(str(m.id), false))
+		var n: int = H.pasos_hechos(m)
+		var txt := ("✓ " if hecha else "· ") + str(m.nombre) + "\n   " + str(m.desc)
+		for j in m.pasos.size():
+			txt += "\n   " + ("✓ " if j < n else "  · ") + str(m.pasos[j].texto)
+		txt += "\n   Premio: %d arcana" % int(m.premio.get("arcana", 0))
+		_texto(lista, txt, 17, Color(0.7, 1.0, 0.7) if hecha else Color(0.9, 0.85, 0.78))
 
 func _seccion(t: String) -> Label:
 	var l := Label.new()

@@ -11,6 +11,8 @@ func _initialize():
 			root.get_node("Datos").region = str(a).substr(7)
 		if str(a).begins_with("dif="):   # 0.10.3: dificultad 1..5
 			root.get_node("Datos").dificultad = int(str(a).substr(4))
+	if args.has("sin_npc"):   # 0.20: sin NPC del mapa
+		root.get_node("Opciones").v["npc_mapa"] = false
 	var minutos := float(args[0]) if args.size() > 0 else 31.0
 	var inmortal := args.has("inmortal")
 	var p: Node2D = load("res://escenas/partida.tscn").instantiate()

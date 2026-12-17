@@ -262,6 +262,8 @@ func senales() -> Array:
 	var r: Array = []
 	if not armero.is_empty():
 		r.append([armero.pos, "map-icon-young-joshua"])
+	if p.get("npc_mapa") != null:   # 0.20
+		r.append_array(p.npc_mapa.senal())
 	for cf in cofres:
 		r.append([cf.pos, "map-icon-chest-" + {"madera": "wood", "hierro": "iron", "piedra": "stone"}[cf.tipo]])
 	return r

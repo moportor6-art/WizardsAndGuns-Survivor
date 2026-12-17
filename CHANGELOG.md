@@ -1,5 +1,36 @@
 # Cambios
 
+## 0.20 — NPC e historia I
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Viñeta de cómic** para todos los diálogos (como MagicCraft 2.1.4):
+  - retrato del NPC del cliente y viñeta blanca con borde y rabito hacia él;
+  - la viñeta crece hacia arriba con el texto y nunca se sale de la pantalla (si no cabe, la letra se achica);
+  - el texto sale letra a letra; tocar lo completa o pasa a la siguiente línea; botón **Saltar**;
+  - pausa la partida mientras se habla; funciona en vertical y en horizontal, con mando (aceptar y cancelar).
+- **Los diálogos del original en español**: 436 líneas en 122 conversaciones (las de una línea que iban seguidas se juntan).
+  Cada NPC dice la siguiente que te toca según la etapa de la historia (Jinetes vencidos o encantados, alma fracturada, Dios exiliado); si no queda ninguna, saluda.
+- **Habitantes de la Torre** (sección nueva de la Torre):
+  - Hilda, el Criptomante, Joven Joshua el Armero, el Batel del Vacío, el Tablón de recompensas;
+  - los que se mudan desde el mapa: el Último bardo, Darnaby (cuando lo rescatas) y el mago en ámbar;
+  - los Jinetes que encantes;
+  - «¡Tiene algo que contarte!» cuando hay conversación nueva.
+- **NPC en el mapa**: uno por partida, entre los minutos 2 y 7, con su flecha en el borde de la pantalla y su «!»:
+  - el Bardo y el mago en ámbar (raro) en cualquier región; Darnaby en el Imperium;
+  - la Abuela, el Viejo Joshua (Tabernero) y Faunaby en el Páramo; Marnaby y el Viejo bárbaro en los Yermos; Barnaby en el mar Árido;
+  - hablar con ellos da 25 de arcana.
+  - Se apaga en Opciones → Mod Plus.
+- **Los Jinetes hablan antes de pelear** la primera vez (Isa, Orión, Kolanna y Talia, con sus diálogos del original).
+- **Encantar a los Jinetes**: una bala de Encanto con su vida por debajo del 20 % los convence. Dicen sus líneas del original, la pelea se gana y pasan a vivir en la Torre.
+- **El Batel del Vacío**: cada jefe de evento del Caos suelta, una vez por región, una pieza (vela, globo, timón y cuaderno de bitácora).
+- **Las 16 misiones de la historia** (ventana «Historia» de la Torre), con sus pasos, comprobados con tu progreso, y su premio en arcana: Mago sin arma, Introducción a la cañomancia, La Torre, La Primera edición, los cuatro Jinetes, Puerta del caos, Hacia el Oculus, Encuentra a Hilda otra vez, La forjadora de mecanas, Moda encantada, Barnaby, Faunaby y Se busca vivo o muerto.
+- **Cinemáticas** con botón Saltar:
+  - la llegada al Oculus;
+  - **final bueno** (los cuatro Jinetes encantados y el Batel reparado);
+  - **final malo** (Hilda se sacrifica) al vencer al Dios exiliado.
+  - En Opciones → Mod Plus: apagarlas o verlas solo la primera vez.
+- Nueva prueba `_test/historia.gd`.
+
 ## 0.19 — Jefes originales II
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

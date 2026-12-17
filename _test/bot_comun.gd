@@ -6,6 +6,9 @@ const ORDEN := ["subir", "arma", "bala", "recamara", "arma_nueva", "encantamient
 ## Elige en la pantalla de mejora o de cofre, compra en la tienda y bebe pociones. Devuelve true si hizo algo con la pausa.
 static func turno(p: Node2D) -> bool:
 	var j = p.jugador
+	for n in p.hud.get_children():   # 0.20: el bot lee los diálogos de un toque (NPC del mapa, Jinetes)
+		if n.has_method("avanzar") and n.has_method("terminar"):
+			n.terminar()
 	if j.vida < j.vida_max * 0.35:
 		for i in j.pociones.size():
 			if str(j.pociones[i].id).begins_with("healing") or str(j.pociones[i].id) == "regen-weak":

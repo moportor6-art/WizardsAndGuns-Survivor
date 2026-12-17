@@ -215,6 +215,12 @@ func al_morir(e) -> void:
 	if bool(e.d.get("evento_caos", false)):   # 0.19: jefe de evento: retrocede el Caos y prueba de la región
 		sumar(float(Jefes.D().get("eventos", {}).get("gana", 90)), e.position)
 		Recompensas.dar_prueba_partida(p, Datos.region, e.position)
+		var pieza: String = load("res://scripts/core/historia.gd").dar_pieza(Datos.region)   # 0.20: pieza del Batel del Vacío
+		if pieza != "":
+			p.hud.aviso("¡%s! Llévala a la Torre" % pieza)
+			var ls: Array = p.get_meta("lineas_jefes", [])
+			ls.append("Pieza del Batel del Vacío: " + pieza)
+			p.set_meta("lineas_jefes", ls)
 		if not is_instance_valid(p.jefe_actual) or p.jefe_actual == null:
 			p.hud.jefe(null)
 		else:

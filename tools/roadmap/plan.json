@@ -350,20 +350,65 @@
    ]
   },
   {
-   "v": "0.11",
-   "titulo": "La Torre y la progresión",
-   "desc": "La base del original entre partidas.",
+   "v": "0.10.1",
+   "titulo": "Actualizador por capas",
+   "desc": "Solo se descarga lo que cambia (de MagicCraft 2.1.13).",
    "issues": [
     {
-     "t": "La Torre",
+     "t": "Capas",
      "l": [
-      "meta"
+      "sistema"
      ],
      "b": [
-      "Campamento entre partidas",
-      "Estaciones: mesa de carga, mortero, mesa de encantamiento y estación de pociones",
-      "Escanear enemigos y edificios para investigar",
-      "Construir y decorar la Torre (versión ligera)"
+      "Base acumulada y capas pequeñas",
+      "Datos, texturas y sonidos sin reiniciar",
+      "Vuelta atrás si una capa no arranca",
+      "Prueba de punta a punta (_test/capas.sh)"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.10.2",
+   "titulo": "Efectos y visibilidad",
+   "desc": "Partículas originales y auditoría con capturas.",
+   "issues": [
+    {
+     "t": "Partículas",
+     "l": [
+      "audio"
+     ],
+     "b": [
+      "Efectos originales de balas e impactos",
+      "Estilo Original o Remaster",
+      "Calidad de partículas"
+     ]
+    },
+    {
+     "t": "Visibilidad",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Capturas de cada objeto, evento, NPC y enemigo"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.10.3",
+   "titulo": "Reto y progresión",
+   "desc": "Balance con el bot y progresión por orden (MagicCraft 2.1.4, 2.1.5, 2.1.11).",
+   "issues": [
+    {
+     "t": "Balance",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Tope de daño por segundo a los jefes",
+      "Dificultad por defecto que sea un reto",
+      "Economía revisada con el bot"
      ]
     },
     {
@@ -372,43 +417,14 @@
       "meta"
      ],
      "b": [
-      "Recursos de la partida",
-      "Logros y desbloqueos",
-      "Tienda permanente"
+      "Ganar la región anterior abre la siguiente",
+      "Cada dificultad abre la siguiente"
      ]
     }
    ]
   },
   {
-   "v": "0.12",
-   "titulo": "Guardado, recompensas y desafíos",
-   "desc": "Guardado completo y el tablón de recompensas.",
-   "issues": [
-    {
-     "t": "Guardado",
-     "l": [
-      "estabilidad"
-     ],
-     "b": [
-      "3 ranuras, respaldo y exportar/importar",
-      "Guardar y salir a mitad de partida"
-     ]
-    },
-    {
-     "t": "Recompensas y desafíos",
-     "l": [
-      "meta"
-     ],
-     "b": [
-      "Tablón de recompensas con objetivos, modificadores y botín",
-      "Desafíos con multiplicador",
-      "Misiones por mapa"
-     ]
-    }
-   ]
-  },
-  {
-   "v": "0.13",
+   "v": "0.11",
    "titulo": "Controles avanzados",
    "desc": "El original es twin-stick: apuntado manual opcional, esquiva y mando.",
    "issues": [
@@ -428,7 +444,98 @@
    ]
   },
   {
+   "v": "0.12",
+   "titulo": "Automatización",
+   "desc": "Pociones y mejoras automáticas y botón AUTO (MagicCraft 2.1.7 y 2.1.12).",
+   "issues": [
+    {
+     "t": "Automatización",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Pociones automáticas",
+      "Mejoras automáticas según el estilo",
+      "Botón flotante AUTO en el HUD"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.13",
+   "titulo": "Guardado",
+   "desc": "Ranuras, respaldo y exportar/importar.",
+   "issues": [
+    {
+     "t": "Guardado",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "3 ranuras, respaldo y exportar/importar",
+      "Guardar y salir a mitad de partida"
+     ]
+    }
+   ]
+  },
+  {
    "v": "0.14",
+   "titulo": "La Torre I",
+   "desc": "Campamento con estaciones y escaneo.",
+   "issues": [
+    {
+     "t": "La Torre I",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Campamento entre partidas",
+      "Estaciones: mesa de carga, mortero, mesa de encantamiento y estación de pociones",
+      "Escanear enemigos y edificios para investigar",
+      "Baúl pequeño para lo que sobra al terminar, o venta barata"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.15",
+   "titulo": "La Torre II",
+   "desc": "Construir, logros y tienda permanente.",
+   "issues": [
+    {
+     "t": "Torre II",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Construir y decorar la Torre (versión ligera)",
+      "Recursos de la partida",
+      "Logros y desbloqueos",
+      "Tienda permanente"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.16",
+   "titulo": "Recompensas y desafíos",
+   "desc": "Tablón de recompensas, desafíos y misiones.",
+   "issues": [
+    {
+     "t": "Recompensas",
+     "l": [
+      "meta"
+     ],
+     "b": [
+      "Tablón de recompensas del original",
+      "Desafíos con multiplicador",
+      "Misiones por mapa"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.17",
    "titulo": "El Caos",
    "desc": "El reloj y los niveles del Caos del original.",
    "issues": [
@@ -448,9 +555,9 @@
    ]
   },
   {
-   "v": "0.15",
-   "titulo": "Jefes originales",
-   "desc": "Los jefes del original con sus fases.",
+   "v": "0.18",
+   "titulo": "Jefes originales I",
+   "desc": "Mechantress, Orion, Kolanna y minijefes.",
    "issues": [
     {
      "t": "Jefes",
@@ -481,9 +588,28 @@
    ]
   },
   {
-   "v": "0.16",
-   "titulo": "NPC e historia",
-   "desc": "Los aliados, las misiones y los diálogos del original con cinemáticas.",
+   "v": "0.19",
+   "titulo": "Jefes originales II",
+   "desc": "La Cazadora, Man-o-War, el jefe del Caos y el Caos verdadero.",
+   "issues": [
+    {
+     "t": "Jefes II",
+     "l": [
+      "enemigos"
+     ],
+     "b": [
+      "La Cazadora (Talia)",
+      "Man-o-War",
+      "Jefe del Caos y Caos verdadero",
+      "Jefes de evento del Caos"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.20",
+   "titulo": "NPC e historia I",
+   "desc": "NPC y diálogos en viñeta de cómic.",
    "issues": [
     {
      "t": "NPC y misiones",
@@ -510,7 +636,26 @@
    ]
   },
   {
-   "v": "0.17",
+   "v": "0.21",
+   "titulo": "NPC e historia II",
+   "desc": "Misiones, cinemáticas, jefes encantables y finales.",
+   "issues": [
+    {
+     "t": "Historia II",
+     "l": [
+      "historia"
+     ],
+     "b": [
+      "16 misiones",
+      "Cinemáticas con botón Saltar",
+      "Jefes encantables",
+      "Finales bueno y malo"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.22",
    "titulo": "Libros y enciclopedia",
    "desc": "Los libros y la wiki del original.",
    "issues": [
@@ -528,7 +673,7 @@
    ]
   },
   {
-   "v": "0.18",
+   "v": "0.23",
    "titulo": "Todo el contenido restante",
    "desc": "Lo que falte tras comparar con el original.",
    "issues": [
@@ -546,7 +691,7 @@
    ]
   },
   {
-   "v": "0.19",
+   "v": "0.24",
    "titulo": "Modo Sin Fin",
    "desc": "Oleadas del Caos sin fin.",
    "issues": [

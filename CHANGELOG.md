@@ -1,5 +1,48 @@
 # Cambios
 
+## 0.10.1 — Actualizaciones pequeñas (solo lo que cambia)
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. No hace falta APK nueva.
+
+- **El actualizador ya no baja el juego entero en cada versión.** Hasta ahora cada versión era un parche acumulado desde la APK: 66 MB en la 0.10, y cada vez más cerca del límite de 100 MB por archivo de GitHub. Desde esta versión se publican **capas** con solo los archivos que cambiaron, normalmente de unos KB a pocos MB.
+  - Esta 0.10.1 es la **última descarga grande** (~66 MB): deja instalada la base. Las siguientes ya son capas.
+  - Si te saltas varias versiones, bajas solo las capas que te faltan, una tras otra.
+- **Sin reiniciar cuando se puede**: si la actualización solo trae datos, texturas o sonidos (ajustes de balance, imágenes...), se aplica en el momento y vuelves al menú con la versión nueva.
+- **Si trae código hay que reiniciar**: en Android el juego se cierra y lo vuelves a abrir tú.
+- **Seguridad**:
+  - cada capa se comprueba con SHA-256 antes de instalarla;
+  - si una capa no deja arrancar el juego dos veces seguidas, se quita sola y vuelves a la versión anterior.
+- Opciones → Actualizador y el aviso del menú dicen cuánto vas a bajar; la versión instalada muestra cuántas capas llevas.
+- Es el mismo sistema de MagicCraft Survivors 2.1.13 (`capas.gd`, `hacer_capa.py`, `pck.py`). El cargador de capas va dentro del parche, así que la APK 0.1 sigue sirviendo.
+
+### Roadmap reorganizado
+- Las versiones pendientes se parten en **etapas más cortas**, ordenadas **por urgencia**:
+  - 0.10.2: efectos y visibilidad;
+  - 0.10.3: reto y progresión por orden;
+  - 0.11: controles;
+  - 0.12: automatización;
+  - 0.13: guardado;
+  - 0.14 y 0.15: la Torre I y II;
+  - 0.16: recompensas y desafíos;
+  - 0.17: el Caos;
+  - 0.18 y 0.19: jefes I y II;
+  - 0.20 y 0.21: NPC e historia I y II;
+  - 0.22: libros;
+  - 0.23: contenido restante;
+  - 0.24: Sin Fin.
+- No se pierde nada del plan; solo cambia el orden y el tamaño de cada paso. `tools/roadmap/plan.json` sigue el mismo orden.
+
+### Pruebas
+- **`_test/capas.sh` (nueva)**: en un clon temporal hace la base 0.10.1, una capa de datos (0.10.2, 5 KB) y una de código (0.10.3, 4 KB). Luego comprueba en el juego que:
+  - con la base instalada solo baja 9,8 KB;
+  - al reiniciar carga las dos capas, con el dato y el código nuevos;
+  - la capa de datos se aplica sin reiniciar;
+  - un juego en la 0.10 ve la base como un parche normal.
+- Todo `_test/todas.sh` pasa. El bot de 36 minutos gana en el Imperium. Prueba de estrés: 3,6 ms por cuadro.
+
+### Compatibilidad
+- Funciona sobre la APK 0.1 y con guardados y perfiles de HUD de antes.
+- Si estás en la 0.9 o antes, bajas directamente la 0.10.1 (trae todo lo de la 0.10).
+
 ## 0.10 — Audio original, HUD por piezas y menús para el móvil
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
 

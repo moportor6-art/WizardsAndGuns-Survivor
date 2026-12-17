@@ -72,7 +72,7 @@ def efecto_estado(s, dur_frames=0):
     return e
 
 # lo que el survivor aún no tiene: el efecto llega en una versión posterior
-LLEGA = {"temperatura": "0.9", "caos": "0.14", "torre": "0.11", "seguridad": "0.11"}
+LLEGA = {"temperatura": "0.9", "torre": "0.11", "seguridad": "0.11"}   # 0.17: los sifones del Caos ya funcionan
 # 0.8: resistencias e inmunidades ya funcionan (los enemigos atacan con elemento)
 
 pociones, encant, iconos = {}, {}, {}

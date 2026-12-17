@@ -86,6 +86,9 @@ var pruebas_partida: Dictionary = {}
 var jefes_minutos: Array = []      # minutos de los jefes derrotados
 var lineas_recompensas: Array = []
 var _recomp_t := 0.0
+const Caos := preload("res://scripts/juego/caos.gd")   # 0.17: el Caos
+var caos
+var fin_caos := false   # la partida acabó porque el Caos devoró el mundo
 var _auto_t := 0.0
 var _esq_pulsado := false
 var _esq_t_pulsado := 0.0
@@ -118,6 +121,7 @@ func _ready() -> void:
 	bal = Balistica.new(self)
 	balas = bal.balas
 	efx = Efectos.new(self)
+	caos = Caos.new(self)
 	obj = Objetos.new(self)
 	jugador = Jugador.new()
 	jugador.iniciar(self)
@@ -199,6 +203,7 @@ func _process(dt: float) -> void:
 			if e.vivo:
 				e.position = mapa.resolver(e.position, e.radio * 0.7)
 	ev_mapa.paso(dt)
+	caos.paso(dt)   # 0.17: reloj del Caos
 	_recomp_t += dt
 	if _recomp_t >= 2.0:   # 0.16: aviso del contrato
 		_recomp_t = 0.0
@@ -315,6 +320,8 @@ func aparecer(tipo: String, pos: Vector2, extra: Dictionary = {}) -> Node2D:
 	e.position = pos
 	e.iniciar(self, tipo, datos, minuto())
 	Recompensas.al_aparecer(self, e)   # 0.16: desafíos
+	if caos:
+		caos.al_aparecer(e)   # 0.17: nivel de Caos
 	enemigos.append(e)
 	if e.jefe or e.elite or bool(datos.get("elite", false)):
 		Sonido.voz(tipo, "alerta", -6, 0.6)
@@ -349,6 +356,7 @@ func al_morir(e: Node2D) -> void:
 	Torre.botin_enemigo(self, e)   # 0.14: recursos para la Torre
 	if e.jefe:
 		Recompensas.al_morir_jefe(self, e)   # 0.16: prueba de caza de jefe
+	caos.al_morir(e)   # 0.17: grietas y jefes hacen retroceder el Caos
 	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
 	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:
 		_oro_resto += float(e.d.get("oro", 1)) * (float(Datos.b("economia", "mult_oro_jefe", 10)) if e.jefe else float(Datos.b("economia", "mult_oro", 1.0)))
@@ -1031,6 +1039,13 @@ func _notification(what: int) -> void:
 		if is_inside_tree() and jugador and not terminada and tiempo > 5.0:
 			Guardado.guardar_partida(self)
 
+## 0.17: el Caos devoró el mundo: vuelves a la Torre con lo que llevabas (no cuenta como victoria)
+func terminar_por_caos() -> void:
+	if terminada:
+		return
+	fin_caos = true
+	_terminar(false)
+
 func guardar_y_salir() -> void:
 	Guardado.guardar_partida(self)
 	get_tree().change_scene_to_file("res://escenas/menu.tscn")
@@ -1080,6 +1095,7 @@ func _terminar(gano: bool) -> void:
 		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
+	mult_premio *= caos.premio()   # 0.17: el nivel de Caos da más premio
 	arcana = int(round(arcana * mult_premio))   # 0.16: los desafíos multiplican la arcana y los recursos
 	for k in recursos_partida:
 		recursos_partida[k] = int(round(int(recursos_partida[k]) * mult_premio))

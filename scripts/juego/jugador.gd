@@ -421,6 +421,9 @@ func usar_pocion(i: int) -> bool:
 				var b := bono_de(ef)
 				estados = estados.filter(func(x): return x.id != str(p.id))
 				estados.append({"clave": b[0], "valor": b[1], "t": float(ef.get("seg", 10.0)), "id": str(p.id), "tipo": str(ef.tipo)})
+			"caos":   # 0.17: sifón de caos
+				if partida.get("caos"):
+					partida.caos.sifon(float(ef.cantidad))
 			"agua":
 				partida.obj.salpicar(position, float(ef.radio) * float(Datos.b("mundo", "px_por_unidad", 32)) * 2.0)
 	espera_pocion = float(d.get("recarga", 1.5))

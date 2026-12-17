@@ -386,3 +386,35 @@ class CambioArma extends Control:
 			draw_texture_rect(t, Rect2(Vector2.ZERO, size), false, Color(1, 1, 1, 0.9))
 		if j.armas.size() >= 2:
 			H.texto(self, Vector2(size.x - 22, size.y - 2), "%d" % j.armas.size(), 20, Color.WHITE, -1, HORIZONTAL_ALIGNMENT_LEFT, true)
+
+
+## 0.17: reloj del Caos (reloj de arena del original, cuenta atrás, nivel de Caos y barra)
+class RelojCaos extends Control:
+	var hud: Node
+	func _init() -> void:
+		custom_minimum_size = Vector2(200, 64)
+		size = custom_minimum_size
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw() -> void:
+		if hud == null or hud.partida == null or hud.partida.get("caos") == null or not hud.partida.caos.activo:
+			return
+		var H = load("res://scripts/ui/hud_piezas.gd")
+		var c = hud.partida.caos
+		var lib: bool = c.liberado
+		var frac: float = clampf(c.t / float(c.D.get("inicio", 720)), 0.0, 1.0)
+		var pulso := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 150.0)
+		draw_rect(Rect2(Vector2(4, 6), Vector2(size.x - 8, size.y - 12)), Color(0.08, 0.02, 0.06, 0.78))
+		var col := Color(0.85, 0.2, 0.55) if not lib else Color(1.0, 0.2 + 0.3 * pulso, 0.5)
+		if lib:
+			draw_rect(Rect2(Vector2(4, size.y - 14), Vector2(size.x - 8, 6)), col)
+		else:
+			draw_rect(Rect2(Vector2(4, size.y - 14), Vector2((size.x - 8) * frac, 6)), col)
+		draw_rect(Rect2(Vector2(4, 6), Vector2(size.x - 8, size.y - 12)), Color(0.85, 0.35, 0.6, 0.8), false, 2.0)
+		var rj: Texture2D = Datos.textura(str(c.D.get("hud", {}).get("reloj", "")))
+		if rj:
+			draw_texture_rect(rj, Rect2(Vector2(10, 10), Vector2(24, 36)), false, col)
+		H.texto(self, Vector2(42, 38), c.texto(), 30, Color(1, 0.85, 0.92) if not (c.t < 60.0 and not lib) else Color(1, 0.4 + 0.4 * pulso, 0.5), -1, HORIZONTAL_ALIGNMENT_LEFT, true)
+		if lib:
+			H.texto(self, Vector2(size.x - 84, 34), "¡CAOS!", 20, Color(1, 0.4 + 0.4 * pulso, 0.6), 76, HORIZONTAL_ALIGNMENT_RIGHT, true)
+		elif c.nivel > 0:
+			H.texto(self, Vector2(size.x - 64, 34), "Caos %d" % c.nivel, 18, Color(1, 0.6, 0.8), 60, HORIZONTAL_ALIGNMENT_RIGHT, true)

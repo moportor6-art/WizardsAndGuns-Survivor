@@ -28,7 +28,7 @@ func _ready() -> void:
 	for j in Datos.regiones.get(Datos.region, {}).get("jefes", []):
 		if bool(j.get("final", false)):
 			jf = str(j.get("nombre", jf))
-	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % jf if partida.victoria else "Has caído", 34 if vp.x > vp.y else 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
+	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % jf if partida.victoria else ("El Caos devoró el mundo" if partida.fin_caos else "Has caído"), 34 if vp.x > vp.y else 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	v.add_child(Estilo.separador())
@@ -48,6 +48,10 @@ func _ready() -> void:
 		est.text += "\nRecursos: " + ", ".join(rec)
 	if not partida.escaneos_partida.is_empty():
 		est.text += "\nEscaneados: %d nuevos" % partida.escaneos_partida.size()
+	if partida.fin_caos:   # 0.17
+		est.text += "\nVuelves a la Torre con todo lo que llevabas."
+	if partida.caos.nivel > 0:
+		est.text += "\nNivel de Caos %d: premio x%.2f" % [partida.caos.nivel, partida.caos.premio()]
 	for ln in partida.lineas_recompensas:   # 0.16
 		est.text += "\n" + str(ln)
 	if partida.mult_premio > 1.0:

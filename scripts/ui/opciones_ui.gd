@@ -157,6 +157,10 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_opcion("estilo_efectos", ["original", "remaster"], ["Original: las partículas del juego", "Remaster: el dibujado del port (más ligero)"]))
 	c.add_child(_texto("Calidad de partículas (cuántos efectos a la vez)"))
 	c.add_child(_opcion("particulas", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (más FPS)", "Sin partículas"]))
+	# 0.17: el Caos
+	c.add_child(_texto("El Caos"))
+	c.add_child(_check("Reloj del Caos (grietas, niveles de Caos y el Heraldo)", "reloj_caos"))
+	c.add_child(_texto("El reloj cuenta atrás; las grietas, recompensas, fragmentos, jefes y sifones lo hacen retroceder. A cero, el Caos despierta: derrota al Heraldo del caos en 2 minutos o el mundo se acaba y vuelves a la Torre con lo que llevabas.", 18))
 	# 0.12: automatización
 	c.add_child(_texto("Automático"))
 	c.add_child(_check("Botón AUTO en la partida", "boton_auto"))

@@ -22,6 +22,7 @@ var v := {
 	"particulas": "alta",          # 0.10.2: alta, media, baja o no (cuántos efectos a la vez)
 	"joystick_apuntar": false,     # 0.11: segundo joystick táctil para apuntar (mitad derecha)
 	"modo_libre": false,
+	"reloj_caos": true,            # 0.17: reloj del Caos, grietas y el Heraldo
 	"ranura": 1,                   # 0.13: ranura de guardado activa (1..3)
 	"autoguardado": true,          # 0.13: guardar la partida a medias cada minuto
 	# 0.12: automatización

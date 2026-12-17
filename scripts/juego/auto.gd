@@ -138,6 +138,8 @@ static func pocion_a_beber(p: Node2D) -> int:
 			return i
 		if _tiene(id, "resistencia") and j.veneno_pilas >= 3:
 			return i
+		if _tiene(id, "caos") and p.get("caos") and p.caos.activo and (p.caos.t < 90.0 and not p.caos.liberado):   # 0.17: sifón antes de que despierte
+			return i
 	return -1
 
 static func _activa(j, id: String) -> bool:

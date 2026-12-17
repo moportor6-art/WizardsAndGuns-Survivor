@@ -251,6 +251,15 @@
   "resistPoison-weak": {
    "ojos": 1,
    "vitae": 1
+  },
+  "reduce-chaos-weak": {
+   "caos": 1,
+   "vitae": 1
+  },
+  "reduce-chaos-med": {
+   "caos": 2,
+   "ojos": 1,
+   "vitae": 1
   }
  },
  "polvoras": [

@@ -45,7 +45,8 @@ OBJETOS_MAPA = [["iron", "hierro"], ["fern", "helecho"], ["mechana", "mecana"], 
 POCIONES = {"healing-01": {"vitae": 1, "helecho": 1}, "healing-02": {"vitae": 2, "helecho": 2}, "healing-03": {"vitae": 3, "pelaje": 2},
     "healing-04": {"vitae": 5, "ojos": 2, "caos": 1}, "regen-weak": {"vitae": 1, "helecho": 2}, "coffee-1": {"helecho": 2, "sal": 1},
     "coffee-2": {"helecho": 3, "sal": 2}, "coffee-3": {"helecho": 4, "sal": 3, "vitae": 1}, "speedUp-1": {"mecana": 2, "vitae": 1},
-    "water-burst-1": {"sal": 3}, "resistPoison-weak": {"ojos": 1, "vitae": 1}}
+    "water-burst-1": {"sal": 3}, "resistPoison-weak": {"ojos": 1, "vitae": 1},
+    "reduce-chaos-weak": {"caos": 1, "vitae": 1}, "reduce-chaos-med": {"caos": 2, "ojos": 1, "vitae": 1}}
 # pólvora (por palabra de su familia) -> coste para molerla en el mortero
 POLVORAS = [["fire", {"madera": 2, "sal": 1}], ["oil", {"madera": 2, "sal": 1}], ["cold", {"sal": 2, "helecho": 1}], ["freeze", {"sal": 2, "helecho": 1}],
     ["electric", {"cobalto": 2, "mecana": 1}], ["lightning", {"cobalto": 2, "mecana": 1}], ["poison", {"ojos": 1, "helecho": 2}],

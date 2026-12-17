@@ -1,0 +1,118 @@
+{
+ "_nota": "0.17: el Caos (tools/caos_17.py). Tiempos en segundos.",
+ "inicio": 900,
+ "acelera_por_nivel": 0.1,
+ "nivel_max": 5,
+ "nivel_vida": 0.08,
+ "nivel_dano": 0.08,
+ "nivel_premio": 0.1,
+ "gana": {
+  "falla": 120,
+  "grieta": 45,
+  "recompensa": 60,
+  "fragmento": 30,
+  "jefe": 240,
+  "heraldo": 360
+ },
+ "sifon_seg_por_unidad": 4.5,
+ "sifon_max": 900,
+ "mensajes": [
+  [
+   420,
+   "El caos está creciendo..."
+  ],
+  [
+   180,
+   "El caos se fortalece..."
+  ],
+  [
+   60,
+   "El fin está cerca..."
+  ],
+  [
+   20,
+   "¡El mundo está llegando a su fin!"
+  ]
+ ],
+ "ayuda": [
+  "¡El caos está haciendo pedazos el mundo!",
+  "Tienes un tiempo limitado hasta que el caos se libere. Cuando esto ocurra, el caos empezará a devorar el mundo y sobrevivir será aún más difícil.",
+  "De noche, aparecerán grietas del caos para tenderte una emboscada. Derrótalas para frenar el avance del caos.",
+  "Despierta grietas latentes y destrúyelas para hacer que el caos retroceda aún más."
+ ],
+ "despierta": "¡El Caos ha despertado!",
+ "retrocede": "¡Por fin has hecho retroceder al caos! Por ahora...",
+ "fin_mundo": "El Caos ha devorado el mundo. Vuelves a la Torre.",
+ "liberado": {
+  "vida": 1.3,
+  "dano": 1.3,
+  "cada": 6.0,
+  "invoca": [
+   "acaro",
+   "ojo_caos"
+  ],
+  "plazo": 120
+ },
+ "grietas": {
+  "cada": 150,
+  "desde_seg": 90,
+  "por_pico": 2,
+  "dist": 330,
+  "aviso": "¡Ha aparecido una grieta del caos cerca!"
+ },
+ "nombres": {
+  "grieta": "Grieta de emboscada",
+  "falla": "Grieta latente",
+  "desc_grieta": "Algo está creando estas pequeñas grietas para obstaculizar tu progreso. Solo aparecen por la noche o durante picos de caos. Son muy molestas, pero al ser derrotadas implosionan, formando un orbe que elimina una pequeña cantidad de caos.",
+  "desc_falla": "Estas grietas del caos latentes se activan cuando detectan tu presencia. Es como si pudiesen oler tu magia. Al ser derrotadas implosionan, formando un orbe que elimina una gran cantidad de caos."
+ },
+ "baba": {
+  "cada": 0.9,
+  "radio": 46,
+  "dur": 4.0,
+  "dano": 0.3
+ },
+ "enemigos": {
+  "grieta_emboscada": {
+   "nombre": "Grieta de emboscada",
+   "sprite": "grieta_emboscada",
+   "ia": "invocador",
+   "base_ia": "cuerpo",
+   "velocidad": 0,
+   "vida": 900,
+   "radio": 40,
+   "escala": 0.75,
+   "exp": 4,
+   "oro": 2,
+   "cada": 4.0,
+   "invoca": "acaro",
+   "invoca_n": 2,
+   "dano_ataque": 0,
+   "elemento": "caos",
+   "grieta": true
+  },
+  "heraldo_caos": {
+   "nombre": "Heraldo del caos",
+   "sprite": "emisario",
+   "ia": "golpe",
+   "velocidad": 120,
+   "vida": 1700,
+   "radio": 52,
+   "escala": 1.35,
+   "exp": 30,
+   "oro": 30,
+   "area": 170,
+   "cada": 2.5,
+   "dano_ataque": 260,
+   "elemento": "caos",
+   "minuto": 0,
+   "tinte": "ff4fa0",
+   "heraldo": true
+  }
+ },
+ "hud": {
+  "marco": "res://assets/caos/hud-chaosclock-normal-frame.png",
+  "marco_cuenta": "res://assets/caos/hud-chaosclock-countdown-frame.png",
+  "reloj": "res://assets/caos/hourglass.png"
+ }
+}

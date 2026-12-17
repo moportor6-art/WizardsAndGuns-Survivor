@@ -1,5 +1,24 @@
 # Cambios
 
+## 0.17 — El Caos
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Reloj del Caos** (pieza nueva del HUD con el reloj de arena del original; se mueve con el editor):
+  - cuenta atrás de 15 minutos, con los avisos del original («El caos está creciendo…», «El fin está cerca…»);
+  - lo hacen retroceder las grietas latentes (2 min), las grietas de emboscada, las recompensas, los fragmentos, los jefes y los **sifones de caos**.
+- **Niveles de Caos por fragmento**: cada fragmento de mundo sube uno (hasta 5). Por nivel, el reloj corre un 10 % más rápido, los enemigos tienen un 8 % más de vida y daño, y el premio de la partida sube un 10 %.
+- **¡El Caos ha despertado!** (animación del Spine chaos-has-awoken):
+  - al llegar a cero, los enemigos nuevos salen un 30 % más fuertes, llegan ácaros y ojos del Caos sin parar y aparece el **Heraldo del caos**, un jefe con su barra;
+  - si lo derrotas en 2 minutos, el Caos retrocede 6 minutos y sube un nivel;
+  - si no, **el Caos devora el mundo** y vuelves a la Torre con todo lo que llevabas (no cuenta como victoria).
+- **Grietas de emboscada** (Spine ambush-rift del original): se abren cerca cada 2,5 min, y el doble de veces en los picos de Caos. Sueltan ácaros hasta que las rompes, y romperlas frena el Caos.
+- **La baba del Caos**: el devorador del caos (la babosa del original) va dejando charcos que hacen daño de Caos. El encantamiento «Reducción de daño de caos» lo reduce.
+- **Sifones de caos** (pequeño y grande; el «enorme» no existe en el original y sigue fuera): ya funcionan. Salen en el Armero, se preparan en el Caldero con corazones del Caos y las pociones automáticas los beben cuando queda poco.
+- La pantalla final muestra el nivel de Caos y su premio.
+- Se apaga en Opciones → Mod Plus → Reloj del Caos.
+- Lo que no está: en los textos del cliente no hay ningún «Acólito», así que este papel lo hacen el Heraldo y las criaturas del Caos que ya había (ácaros, ojos, testigos, emisarios).
+- Nueva prueba `_test/caos.gd`.
+
 ## 0.16 — Recompensas y desafíos
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

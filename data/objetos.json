@@ -917,7 +917,6 @@
     }
    ],
    "id": "reduce-chaos-med",
-   "llega": "0.14",
    "nombre": "Sifón de caos grande",
    "pila": 5,
    "rareza": 0,
@@ -934,14 +933,14 @@
     }
    ],
    "id": "reduce-chaos-strong",
-   "llega": "0.14",
    "nombre": "Sifón de caos enorme",
    "pila": 5,
    "rareza": 0,
    "recarga": 1.5,
    "traduccion_propia": true,
    "uso": 2.0,
-   "valor": 0
+   "valor": 0,
+   "llega": "nunca (no está en el original)"
   },
   "reduce-chaos-weak": {
    "desc": "Una intrincada pieza de un puzle que extrae una pequeña cantidad de caos del mundo para hacerte ganar algo de tiempo.",
@@ -952,7 +951,6 @@
     }
    ],
    "id": "reduce-chaos-weak",
-   "llega": "0.14",
    "nombre": "Sifón de caos pequeño",
    "pila": 5,
    "rareza": 0,

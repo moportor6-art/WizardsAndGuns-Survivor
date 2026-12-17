@@ -175,10 +175,13 @@ func _premio(ev: Dictionary) -> void:
 			_oro(pos, int(cfg("oro_recompensa", 40)))
 			p.hud.aviso("Recompensa cobrada")
 			Recompensas.al_cobrar_recompensa(p, pos)   # 0.16: prueba de caza
+			p.caos.sumar(float(p.caos.D.get("gana", {}).get("recompensa", 45)), pos)   # 0.17
 		"fragmento":
 			fragmentos += 1
 			arcana += int(cfg("arcana_fragmento", 10))
 			Torre.botin_evento(p, ev.pos)
+			p.caos.subir_nivel()   # 0.17: cada fragmento sube el nivel de Caos
+			p.caos.sumar(float(p.caos.D.get("gana", {}).get("fragmento", 30)), ev.pos)
 			p.obj.poner_cofre(pos, "hierro")
 			_oro(pos, int(cfg("oro_fragmento", 30)))
 			p.hud.aviso("¡Fragmento de mundo! (%d)" % fragmentos)
@@ -223,6 +226,7 @@ func _falla(ev: Dictionary, d: float, dt: float) -> void:
 			fallas += 1
 			arcana += int(cfg("arcana_falla", 8))
 			Torre.botin_evento(p, ev.pos)
+			p.caos.sumar(float(p.caos.D.get("gana", {}).get("falla", 90)), ev.pos)   # 0.17: la grieta latente implosiona y frena el Caos
 			_oro(ev.pos, 25)
 			for i in 6:
 				p._soltar(ev.pos + Vector2(36, 0).rotated(TAU * i / 6.0), 4 + int(p.minuto()), 0)

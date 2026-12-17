@@ -6,8 +6,11 @@ const Estilo := preload("res://scripts/ui/estilo.gd")   # 0.7: tarjetas con el m
 
 var opciones: Array = []
 var titulo := "¡Subes de nivel! Elige una mejora"
+var auto: Dictionary = {}       # 0.12: la que elegiría la mejora automática (se marca y se aplica sola)
+var _hecho := false
 
 func _ready() -> void:
+	elegido.connect(func(_o): _hecho = true)   # 0.12: una sola elección aunque la automática y tú coincidáis
 	theme = Estilo.tema()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -32,7 +35,31 @@ func _ready() -> void:
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(t)
 	for op in opciones:
-		cont.add_child(_tarjeta(op))
+		var tj := _tarjeta(op)
+		cont.add_child(tj)
+		if not auto.is_empty() and op == auto:
+			_marcar_auto(tj)
+	if not auto.is_empty():
+		get_tree().create_timer(float(Datos.b("auto", "espera_mejora", 0.9))).timeout.connect(func():
+			if not _hecho and is_inside_tree():
+				_hecho = true
+				elegido.emit(auto))
+
+## 0.12: la tarjeta elegida por la mejora automática brilla y lleva «AUTO»; si tocas otra antes, manda la tuya
+func _marcar_auto(b: Control) -> void:
+	var l := Label.new()
+	l.text = "AUTO"
+	l.add_theme_font_override("font", Estilo.fuente(true))
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", Color(1, 0.85, 0.35))
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 8)
+	l.position = Vector2(12, -18)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(l)
+	var tw := b.create_tween().set_loops(3)
+	tw.tween_property(b, "modulate", Color(1.35, 1.2, 0.9), 0.15)
+	tw.tween_property(b, "modulate", Color.WHITE, 0.15)
 
 func _tarjeta(op: Dictionary) -> Control:
 	var info := describir(op)
@@ -46,8 +73,11 @@ func _tarjeta(op: Dictionary) -> Control:
 	st2.modulate_color = Color(1.25, 1.1, 0.95)
 	b.add_theme_stylebox_override("hover", st2)
 	b.add_theme_stylebox_override("pressed", st2)
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("focus", st2)   # 0.11: con mando se ve cuál está elegida
 	b.pressed.connect(func():
+		if _hecho:
+			return
+		_hecho = true
 		Sonido.efecto("clic", -4)
 		elegido.emit(op))
 	var v := VBoxContainer.new()

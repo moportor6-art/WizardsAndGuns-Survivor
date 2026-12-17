@@ -157,6 +157,16 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_opcion("estilo_efectos", ["original", "remaster"], ["Original: las partículas del juego", "Remaster: el dibujado del port (más ligero)"]))
 	c.add_child(_texto("Calidad de partículas (cuántos efectos a la vez)"))
 	c.add_child(_opcion("particulas", ["alta", "media", "baja", "no"], ["Alta", "Media", "Baja (más FPS)", "Sin partículas"]))
+	# 0.12: automatización
+	c.add_child(_texto("Automático"))
+	c.add_child(_check("Botón AUTO en la partida", "boton_auto"))
+	c.add_child(_check("Elegir las mejoras solo (subida de nivel y cofres)", "auto_mejoras"))
+	c.add_child(_texto("Estilo de las mejoras automáticas", 18))
+	c.add_child(_opcion("auto_estilo", ["equilibrado", "elementos", "potencia", "invocaciones", "defensa"], ["Equilibrado", "Elementos (fuego, hielo, veneno, rayo...)", "Potencia (daño y fuerza)", "Invocaciones", "Defensa (vida y resistencias)"]))
+	c.add_child(_texto("Pociones automáticas", 18))
+	c.add_child(_opcion("auto_pociones", ["inteligente", "emergencias", "no"], ["Inteligente: curación, velocidad, agua y antídoto cuando conviene", "Solo emergencias (curarse con muy poca vida)", "No: solo las bebo yo"]))
+	c.add_child(_texto("Curarse por debajo de", 18))
+	c.add_child(_opcion("auto_umbral", ["0.25", "0.4", "0.55", "0.7"], ["25 % de vida", "40 % de vida", "55 % de vida", "70 % de vida"]))
 	# 0.11: controles
 	c.add_child(_texto("Controles"))
 	c.add_child(_check("Segundo joystick para apuntar (mitad derecha de la pantalla)", "joystick_apuntar"))

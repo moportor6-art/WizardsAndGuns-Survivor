@@ -66,6 +66,8 @@ var victoria := false
 var entrada_tactil := Vector2.ZERO
 var apuntado_tactil := Vector2.ZERO   # 0.11: segundo joystick táctil
 const Mando := preload("res://scripts/core/mando.gd")
+const Auto := preload("res://scripts/juego/auto.gd")   # 0.12: mejoras y pociones automáticas
+var _auto_t := 0.0
 var _esq_pulsado := false
 var _esq_t_pulsado := 0.0
 var mejoras_pendientes := 0
@@ -135,6 +137,12 @@ func _process(dt: float) -> void:
 	if entrada == Vector2.ZERO:   # 0.11: WASD y stick izquierdo
 		entrada = Input.get_vector("mover_izq", "mover_der", "mover_arr", "mover_aba")
 	_controles(dt, entrada)
+	_auto_t -= dt
+	if _auto_t <= 0.0:   # 0.12: pociones automáticas
+		_auto_t = 0.25
+		var ip: int = Auto.pocion_a_beber(self)
+		if ip >= 0:
+			jugador.usar_pocion(ip)
 	jugador.paso(dt, entrada)
 	jugador.position = mapa.resolver(jugador.position, jugador.radio * 0.8)   # 0.9: rocas, árboles, muros
 	camara.position = jugador.position
@@ -635,6 +643,8 @@ func _abrir_mejora() -> void:
 	var m := Mejora.new()
 	m.opciones = ops
 	m.elegido.connect(_al_elegir.bind(m))
+	if Auto.mejoras_activas():
+		m.auto = Auto.elegir(ops, self)
 	hud.add_child(m)
 	Mando.enfocar(m)
 
@@ -652,6 +662,8 @@ func abrir_eleccion(ops: Array, titulo: String) -> void:
 	var m := Mejora.new()
 	m.opciones = ops
 	m.titulo = titulo
+	if Auto.mejoras_activas():
+		m.auto = Auto.elegir(ops, self)
 	m.elegido.connect(func(op):
 		aplicar_mejora(op)
 		m.queue_free()

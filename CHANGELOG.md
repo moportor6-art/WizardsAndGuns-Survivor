@@ -1,5 +1,28 @@
 # Cambios
 
+## 0.12 — Automatización
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Pociones automáticas** (de MagicCraft 2.1.7), en Opciones → Mod Plus → Automático o con el botón AUTO:
+  - **Inteligente** (por defecto):
+    - se cura por debajo del umbral (25, 40, 55 o 70 % de vida), con la poción que mejor cubre lo que falta;
+    - café y poción de velocidad con un jefe encima o rodeado por 14 enemigos o más;
+    - agua con 12 enemigos o más cerca;
+    - antídoto con 3 pilas de veneno o más.
+  - **Solo emergencias**: se cura solo con muy poca vida (25 %).
+  - **No**: solo bebes tú.
+  - Siempre puedes tocar una poción para bebértela tú.
+- **Mejoras automáticas** (de MagicCraft 2.1.12), al subir de nivel y en los cofres. Vienen apagadas.
+  - Primero sube lo que ya llevas, llena las recámaras vacías y te cura si vas con poca vida.
+  - Después tira hacia tu **estilo**: Equilibrado, Elementos (fuego, hielo, veneno, rayo y sus pólvoras), Potencia (daño, fuerza, armas y recámaras), Invocaciones o Defensa (vida, regeneración y resistencias).
+  - La tarjeta elegida brilla con «AUTO» un momento antes de aplicarse. Si tocas otra antes, manda la tuya.
+- **Botón flotante AUTO** (arriba a la derecha):
+  - abre el panel con mejoras, estilo, pociones y umbral;
+  - dice «AUTO ✓» cuando eliges las mejoras en automático;
+  - se mueve con el editor de HUD y se oculta desde Mod Plus.
+- Con mando, la tarjeta de mejora con el foco ahora se ve resaltada.
+- Nueva prueba `_test/auto.gd`.
+
 ## 0.11.2 — El Gunmancer con cada arma
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

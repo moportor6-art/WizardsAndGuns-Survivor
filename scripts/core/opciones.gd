@@ -21,7 +21,13 @@ var v := {
 	"estilo_efectos": "original",  # 0.10.2: original (partículas del juego) o remaster (dibujado del port)
 	"particulas": "alta",          # 0.10.2: alta, media, baja o no (cuántos efectos a la vez)
 	"joystick_apuntar": false,     # 0.11: segundo joystick táctil para apuntar (mitad derecha)
-	"modo_libre": false,           # 0.10.3: abre todas las regiones y dificultades (Mod Plus > Pruebas)
+	"modo_libre": false,
+	# 0.12: automatización
+	"auto_mejoras": false,         # elegir solo las mejoras (subida de nivel y cofres)
+	"auto_estilo": "equilibrado",  # equilibrado, elementos, potencia, invocaciones o defensa
+	"auto_pociones": "inteligente",  # inteligente, emergencias o no
+	"auto_umbral": 0.4,            # vida (fracción) por debajo de la cual se cura
+	"boton_auto": true,            # botón flotante AUTO en el HUD           # 0.10.3: abre todas las regiones y dificultades (Mod Plus > Pruebas)
 	# 0.5
 	"bloqueos_investigacion": false,   # true: solo salen las balas y pólvoras investigadas (como en el original)
 }

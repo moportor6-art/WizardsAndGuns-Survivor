@@ -31,6 +31,8 @@ var _pausa_menu: Control
 var _lb_fps: Label
 var _esquiva: Control       # 0.11
 var _arma: Control
+var _auto: Button          # 0.12
+var _panel_auto: Control
 
 const RADIO_JOY := 90.0
 var _joy_base: Control
@@ -42,14 +44,14 @@ var _joy_origen := Vector2.ZERO
 const ARCHIVO_HUD := "user://hud.json"
 const NOMBRES := {"vida": "Vida (corazón)", "nivel": "Nivel y experiencia", "vida_texto": "Vida en texto", "reloj": "Reloj", "cronometro": "Cronómetro",
 	"bajas": "Bajas", "oro": "Oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa",
-	"esquiva": "Esquiva", "arma": "Cambio de arma"}
+	"esquiva": "Esquiva", "arma": "Cambio de arma", "auto": "Botón AUTO"}
 ## Cada bloque: [x, y, escala] (centro en fracción de pantalla) o, 0.10, pegado a otro: {"padre", "off": [px, px], "esc"}.
 ## Los pegados siguen a su padre (encajan en cualquier pantalla); al arrastrarlos en el editor quedan sueltos.
 const PEGADOS := {"nivel": {"padre": "vida", "off": [240, 18]}, "vida_texto": {"padre": "vida", "off": [242, 92]},
 	"cronometro": {"padre": "reloj", "off": [110, 10]}, "oro": {"padre": "bajas", "off": [150, 0]}}
 const POR_DEFECTO := {
-	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "joystick": "libre"},
-	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "joystick": "libre"},
+	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "joystick": "libre"},
+	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "auto": [0.75, 0.035, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -260,6 +262,15 @@ func _ready() -> void:
 	_arma = Piezas.CambioArma.new()
 	_arma.hud = self
 	_bloque("arma").add_child(_arma)
+	# 0.12: botón flotante AUTO (mejoras y pociones automáticas)
+	_auto = Button.new()
+	_auto.add_theme_font_override("font", Estilo.fuente(true))
+	_auto.add_theme_font_size_override("font_size", 24)
+	_auto.custom_minimum_size = Vector2(110, 58)
+	_auto.size = Vector2(110, 58)
+	_auto.focus_mode = Control.FOCUS_NONE
+	_auto.pressed.connect(abrir_auto)
+	_bloque("auto").add_child(_auto)
 	# 0.9: minimapa
 	var mini := Piezas.Minimapa.new()
 	mini.hud = self
@@ -344,6 +355,8 @@ func _process(dt: float) -> void:
 	_tambor.queue_redraw()
 	_esquiva.queue_redraw()
 	_arma.queue_redraw()
+	_auto.visible = bool(Opciones.v.get("boton_auto", true)) or editor != null
+	_auto.text = "AUTO ✓" if bool(Opciones.v.get("auto_mejoras", false)) else "AUTO"
 	_dibujar_apuntar()
 
 func aviso(t: String) -> void:
@@ -403,7 +416,7 @@ func _zona_apuntar(p: Vector2) -> bool:
 	return p.x > get_viewport().get_visible_rect().size.x * 0.5
 
 func _en_zona(p: Vector2) -> bool:
-	for k in ["pausa", "tambor", "pociones", "esquiva", "arma"]:
+	for k in ["pausa", "tambor", "pociones", "esquiva", "arma", "auto"]:
 		var b: Control = bloques[k]
 		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):
 			return false
@@ -458,7 +471,9 @@ func _dibujar_apuntar() -> void:
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if (ev.is_action_pressed("ui_cancel") or ev.is_action_pressed("pausa")) and partida and not partida.terminada and editor == null:
-		if _pausa_menu:
+		if _panel_auto:
+			cerrar_auto()
+		elif _pausa_menu:
 			cerrar_pausa()
 		elif not partida.en_pausa:
 			abrir_pausa()
@@ -467,6 +482,80 @@ func _notification(what: int) -> void:
 	# al salir de la app (Android) se pausa sola
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and partida and not partida.terminada and not partida.en_pausa:
 		abrir_pausa()
+
+# ---------------------------------------------------------------- 0.12: panel AUTO
+func abrir_auto() -> void:
+	if _panel_auto or partida.en_pausa or partida.terminada or editor:
+		return
+	partida.en_pausa = true
+	_soltar_joy()
+	_soltar_apu()
+	_esquiva.soltar()
+	_panel_auto = Control.new()
+	_panel_auto.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_panel_auto.mouse_filter = Control.MOUSE_FILTER_STOP
+	raiz.add_child(_panel_auto)
+	var f := ColorRect.new()
+	f.color = Color(0.02, 0.01, 0.04, 0.72)
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_panel_auto.add_child(f)
+	var vp := get_viewport().get_visible_rect().size
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Estilo.ventana())
+	panel.custom_minimum_size = Vector2(minf(vp.x - 30, 640.0), 0)
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_panel_auto.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	v.add_child(Estilo.titulo("Automático", 36))
+	var chk := CheckButton.new()
+	chk.text = "Elegir las mejoras solo"
+	chk.add_theme_font_size_override("font_size", 22)
+	chk.button_pressed = bool(Opciones.v.get("auto_mejoras", false))
+	chk.toggled.connect(func(x): Opciones.poner("auto_mejoras", x))
+	v.add_child(chk)
+	var Auto = load("res://scripts/juego/auto.gd")
+	for par in [["Estilo", "auto_estilo", Auto.ESTILOS, Auto.ESTILOS.map(func(e): return str(Auto.NOMBRE_ESTILO[e]).split(" (")[0])],
+			["Pociones", "auto_pociones", ["inteligente", "emergencias", "no"], ["Inteligente", "Solo emergencias", "No"]],
+			["Curarse bajo", "auto_umbral", ["0.25", "0.4", "0.55", "0.7"], ["25 %", "40 %", "55 %", "70 %"]]]:
+		var fila := HBoxContainer.new()
+		var lb := Label.new()
+		lb.text = par[0]
+		lb.custom_minimum_size = Vector2(170, 0)
+		lb.add_theme_font_size_override("font_size", 22)
+		fila.add_child(lb)
+		var o := OptionButton.new()
+		o.add_theme_font_size_override("font_size", 20)
+		o.custom_minimum_size = Vector2(0, 52)
+		o.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for e in par[3]:
+			o.add_item(e)
+		var clave: String = par[1]
+		var vals: Array = par[2]
+		o.selected = maxi(0, vals.find(str(Opciones.v.get(clave, vals[0]))))
+		o.item_selected.connect(func(i): Opciones.poner(clave, vals[i]))
+		fila.add_child(o)
+		v.add_child(fila)
+	var nota := Label.new()
+	nota.text = "La mejora automática se marca un momento antes de aplicarse: si tocas otra, manda la tuya. Puedes beber tú cuando quieras."
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.add_theme_font_size_override("font_size", 17)
+	v.add_child(nota)
+	var cerrar := Button.new()
+	cerrar.text = "Seguir"
+	cerrar.custom_minimum_size = Vector2(0, 60)
+	cerrar.pressed.connect(cerrar_auto)
+	v.add_child(cerrar)
+	preload("res://scripts/core/mando.gd").enfocar(_panel_auto)
+
+func cerrar_auto() -> void:
+	if _panel_auto:
+		_panel_auto.queue_free()
+		_panel_auto = null
+		partida.en_pausa = false
 
 # ---------------------------------------------------------------- pausa
 func abrir_pausa() -> void:

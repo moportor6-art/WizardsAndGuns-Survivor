@@ -255,5 +255,9 @@
   "mult_oro": 0.6,
   "mult_oro_jefe": 10,
   "prob_corazon": 0.008
+ },
+ "auto": {
+  "_nota": "0.12: automatización. espera_mejora: segundos que se ve marcada la mejora automática antes de aplicarse.",
+  "espera_mejora": 0.9
  }
 }

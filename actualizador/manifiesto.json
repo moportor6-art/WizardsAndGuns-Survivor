@@ -1,9 +1,9 @@
 {
- "version": "0.10.3",
+ "version": "0.11",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Jefes que aguantan, más reto, progresión por orden (región y dificultad) con modo libre en Mod Plus, y el logo del juego en el menú.",
+ "notas": "Esquiva con cargas y carrera, segundo joystick para apuntar (Mod Plus), cambio rápido de arma, bala teletransportadora, vibración y mando Bluetooth.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "b82abee9d95972b75d2afd4860ae867b10440d39",
+ "commit": "5f694f375744c94db1ed2e4e9c3bf201ca51678a",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -239,6 +239,37 @@
     "res://scripts/juego/enemigo.gd",
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/fin.gd",
+    "res://scripts/ui/menu.gd",
+    "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "0.11",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.11.pck",
+   "tam": 227024,
+   "sha256": "daf684eab2ad4fa2bb54633dc7d7aeda9354ccefcef8d44666a9d7f8793541e2",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/audio/esquiva_1.ogg",
+    "res://assets/audio/esquiva_2.ogg",
+    "res://assets/audio/esquiva_3.ogg",
+    "res://assets/audio/esquiva_4.ogg",
+    "res://assets/audio/teletransporte.ogg",
+    "res://assets/ui/dodge-bar.png",
+    "res://assets/ui/dodge-container.png",
+    "res://assets/ui/loadingbench-button-swap.png",
+    "res://assets/ui/ui-circle-hollow.png",
+    "res://data/balance.json",
+    "res://data/objetos.json",
+    "res://data/version.json",
+    "res://scripts/core/mando.gd",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/arma.gd",
+    "res://scripts/juego/balistica.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/menu.gd",
     "res://scripts/ui/opciones_ui.gd"
    ]

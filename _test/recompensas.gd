@@ -58,11 +58,14 @@ func _initialize() -> void:
 	# pruebas de caza
 	R.al_cobrar_recompensa(p, j.position)
 	_ok(p.pruebas_partida.has("dorada"), "con 2 o más desafíos la prueba es dorada (%s)" % [p.pruebas_partida])
-	var jd: Dictionary = D.jefes[D.jefes.size() - 1]
+	var jd: Dictionary = {}
+	for x in D.jefes:
+		if bool(x.get("final", false)): jd = x   # 0.18: el final ya no es el último de la lista
 	var jf = p.aparecer(str(jd.base), j.position + Vector2(0, 300), jd)
 	jf.set_meta("minuto_jefe", float(jd.minuto))
 	p.al_morir(jf)
-	_ok(int(p.pruebas_partida.get("jefe", 0)) == 1 and float(jd.minuto) in p.jefes_minutos, "el jefe final suelta prueba de jefe")
+	var pj: String = str(jd.get("jefe_id", "jefe"))   # 0.18: Isa, Orión y Kolanna dan su propia prueba
+	_ok(int(p.pruebas_partida.get(pj, 0)) == 1 and float(jd.minuto) in p.jefes_minutos, "el jefe final suelta prueba de jefe")
 	# fin: contrato cumplido, multiplicador y misiones
 	p.bajas = 20
 	p.ev_mapa.recompensas = 5

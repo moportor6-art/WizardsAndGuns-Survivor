@@ -72,7 +72,9 @@ func _initialize() -> void:
 	var tot := 0
 	for k in p.recursos_partida: tot += int(p.recursos_partida[k])
 	_ok(tot >= 2, "la élite suelta recursos (%s)" % [p.recursos_partida])
-	var jd: Dictionary = D.jefes[0]
+	var jd: Dictionary = {}
+	for x in D.jefes:
+		if not bool(x.get("minijefe", false)): jd = x; break   # 0.18: los minijefes son élites
 	var jf = p.aparecer(str(jd.base), j.position + Vector2(-400, 0), jd)
 	p.al_morir(jf)
 	_ok(int(p.recursos_partida.get("caos", 0)) >= 2, "el jefe suelta caos")

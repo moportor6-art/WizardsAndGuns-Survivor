@@ -46,7 +46,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | 0.15 | **La Torre II**: construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos, tienda permanente | ✅ |
 | **0.16** | **Recompensas y desafíos**: el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ✅ |
 | **0.17** | **El Caos**: el reloj del Caos y sus **niveles de dificultad por fragmento** (el mundo se acaba al llegar a cero y hay que volver a la Torre), las fallas de desafío y de emboscada, la baba del Caos y su resistencia, pociones para reducir el Caos; el Acólito, el Heraldo y las grietas | ✅ |
-| **0.18** | **Jefes originales I**: Mechantress (Isa), Orion (el Mago Desquiciado) y Kolanna (la Heredera que Abdicó), cada una con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros y Gunslingers jefe) | ⬜ |
+| **0.18** | **Jefes originales I**: Mechantress (Isa), Orion (el Mago Desquiciado) y Kolanna (la Heredera que Abdicó), cada una con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros y Gunslingers jefe) | ✅ |
 | 0.19 | **Jefes originales II**: la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**; los jefes de evento del Caos | ⬜ |
 | **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ⬜ |
 | 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ⬜ |
@@ -216,6 +216,22 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.18 en detalle: jefes originales I (hecha)
+- Render: `/tmp/j18/render_jefe.sh` llama a `render.mjs` animación por animación (para no quedarse sin memoria) y junta los metas. Skins: Isa por defecto, Orión «base».
+- `tools/jefes_18.py` → `assets/sprites/{mechantress,orion,kolanna}` y `data/jefes.json`:
+  - vida, fases con su lista de ataques y parámetros;
+  - arma de recompensa, minijefes por región (minutos 5 y 17, vida ×8), sala y pruebas de caza.
+- `scripts/juego/jefes.gd`:
+  - `preparar()` cambia el jefe final de la región y añade los minijefes;
+  - la IA `jefe_original` hace fases e invulnerabilidad, y los ataques escopeta, disparo, ametralla, embestida, salto, granadas, mortero, hielo, giro, invocar y torretas;
+  - también lleva la sala (`abrir_sala`, `paso_sala`, `dibujar_sala`).
+- Enganches:
+  - `enemigo.gd`: `invulnerable_t` y la IA;
+  - `partida.gd`: preparar, sala y prueba del minijefe;
+  - `recompensas.gd`: pruebas isa/orion/kolanna y su canje con arma;
+  - `torre_ui.gd`: la Mecana.
+- Pendiente para la 0.19: Snarl, Bill, Jynx, el resto de constructos y las animaciones que faltan en los Spine (tentáculos de Orión, salto de Kolanna).
 
 ## 0.17 en detalle: el Caos (hecha)
 - `tools/caos_17.py` → `data/caos.json` (tiempos, textos del original, grieta de emboscada y Heraldo), los sprites (`ambush-rift` y `chaos-has-awoken` renderizados con `render.mjs`; reloj de arena del cliente) y los sifones activados en `objetos.json`.

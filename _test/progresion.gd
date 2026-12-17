@@ -74,7 +74,9 @@ func _initialize() -> void:
 	root.add_child(pt)
 	await process_frame
 	pt.en_pausa = true
-	var jd: Dictionary = D.jefes[0]
+	var jd: Dictionary = {}
+	for x in D.jefes:
+		if not bool(x.get("minijefe", false)): jd = x; break   # 0.18: los minijefes son élites, no jefes
 	var e = pt.aparecer(str(jd.base), pt.jugador.position + Vector2(300, 0), jd)
 	_ok(e != null and e.jefe, "aparece el jefe")
 	if e:

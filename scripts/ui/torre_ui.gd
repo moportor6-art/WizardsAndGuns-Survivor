@@ -572,7 +572,7 @@ func _ver_mecana(lista: VBoxContainer) -> void:
 	for l in R.D().get("ayuda", []):
 		_texto(lista, str(l), 16)
 	var hay := false
-	for k in ["imperium", "fell", "wastes", "barrenSea", "dorada", "jefe"]:
+	for k in ["imperium", "fell", "wastes", "barrenSea", "dorada", "jefe", "isa", "orion", "kolanna"]:
 		var n := int(R.pruebas().get(k, 0))
 		if n <= 0:
 			continue
@@ -581,6 +581,7 @@ func _ver_mecana(lista: VBoxContainer) -> void:
 		match k:
 			"dorada": prem = "Arcana, Caos, vitae y un encantamiento nuevo para coser."
 			"jefe": prem = "Un arma especial nueva para la Mesa de carga, arcana y Caos."
+			"isa", "orion", "kolanna": prem = "Su arma para la Mesa de carga, el doble de arcana y Caos."
 			_: prem = "Recursos de la región, arcana y, a veces, una receta de poción."
 		lista.add_child(_fila(R.icono_prueba(k), "%s x%d" % [R.nombre_prueba(k), n], prem, "Canjear", func():
 			var r: Array = R.canjear(k)

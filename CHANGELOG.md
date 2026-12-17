@@ -1,5 +1,29 @@
 # Cambios
 
+## 0.18 — Jefes originales I
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Tres jefes finales del original**, cada uno con su esqueleto Spine renderizado, 3 fases y su sala:
+  - **Isa Gladwell, la mecantadora** (Imperium): escopetazos, embestidas, torretas y autómatas; en la fase 3 también gira.
+  - **Orión, el Mago Desquiciado** (Fell): granadas, ráfagas de ametralladora, giros y embestidas.
+  - **Kolanna, la Heredera que Abdicó** (Wastes): disparos, mortero, saltos con onda de choque y zonas de hielo.
+- **Fases**: al bajar del 66 % y del 33 % cambia de fase. Durante el cambio es invulnerable un momento y sus ataques ganan proyectiles y ritmo.
+- **La sala del jefe**: al aparecer el jefe final se cierra un círculo (radio 640) del que no se puede salir. Se abre al derrotarlo.
+- El jefe final que había antes en esas regiones pasa al minuto 27 como élite, para que no se pierda.
+- **Minijefes del original** en los minutos 5 y 17 de cada región:
+  - Imperium: Cazamagos y Constructo oscuro;
+  - Fell: Rrrana y Phibb el grande;
+  - Wastes: Colmillolargo y Gunslinger del Cobalto;
+  - Barren Sea: Gallows, crustáceo del patíbulo, y Gunslinger del Acero.
+  - Cada uno suelta una prueba de caza de su región.
+- **Pruebas de caza propias** de Isa, Orión y Kolanna (iconos del cliente). En la Mecana dan su arma para la Mesa de carga (Wallace, minigun y Corona roja), el doble de arcana y recursos.
+- Lo que falta del original:
+  - el Spine de Orión no trae la animación de tentáculos; su invocación usa la de giro;
+  - el de Kolanna no trae la de salto; usa la de golpe;
+  - el de Isa no trae la de aviso.
+  - Snarl, Bill, Jynx y los constructos de las otras regiones quedan para la 0.19.
+- Nueva prueba `_test/jefes.gd`.
+
 ## 0.17 — El Caos
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

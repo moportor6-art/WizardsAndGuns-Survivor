@@ -53,6 +53,9 @@ var _rafaga := 0
 var _fase := 1
 var _invoca := 0.0
 var _alt := 0
+var _ataque := ""             # 0.18: ataque en curso de un jefe original
+var invulnerable_t := 0.0     # 0.18: cambio de fase de un jefe
+const Jefes := preload("res://scripts/juego/jefes.gd")
 # 0.8
 var mods: Array = []           # modificadores de élite del original (fuerte, ígneo, mortero de fuego...)
 var _mod_t := {}
@@ -76,6 +79,7 @@ func _reiniciar() -> void:
 	aceite = 0.0; mojado = 0.0; empuje = Vector2.ZERO; golpe_flash = 0.0
 	dano_hielo = 0.0; frio_t = 0.0; marcas = {}; encanto_dano = 1.0; _propaga_t = 0.0
 	_toque = 0.0; _estado = ""; _estado_t = 0.0; _dir_carga = Vector2.ZERO; _rafaga = 0; _fase = 1; _alt = 0
+	_ataque = ""; invulnerable_t = 0.0
 	mods = []; _mod_t = {}; inmunidades = []; resiste = ""; elemento = ""; oculto = false; robado = 0; _huir_t = 0.0
 	quitado = false
 	modulate = Color.WHITE
@@ -195,6 +199,7 @@ func paso(dt: float) -> void:
 		return
 	if _aguante_ritmo > 0.0:
 		_aguante = minf(_aguante_max, _aguante + _aguante_ritmo * dt)
+	invulnerable_t = maxf(0.0, invulnerable_t - dt)
 	_estados(dt)
 	if not vivo:
 		return
@@ -238,6 +243,7 @@ func paso(dt: float) -> void:
 		"explota": _ia_explota(dt, dir, dist, lento)
 		"rayo": _ia_rayo(dt, dir, dist, lento)
 		"invocador": _ia_invocador(dt, dir, dist, lento)
+		"jefe_original": Jefes.paso(self, dt, dir, dist, lento)   # 0.18
 	position += empuje * dt
 	empuje = empuje.move_toward(Vector2.ZERO, 900 * dt)
 	if _estado == "" and absf(dir.x) > 0.15:
@@ -701,6 +707,8 @@ func _estados(dt: float) -> void:
 func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = true, critico: bool = false) -> void:
 	if not vivo or cant <= 0 and empujon == Vector2.ZERO:
 		return
+	if invulnerable_t > 0.0:   # 0.18: un jefe cambiando de fase no recibe daño
+		cant = 0.0
 	if cant > 0 and (resiste != "" or oculto):
 		cant *= _factor_dano(fuente)
 	if cant > 0 and _aguante_ritmo > 0.0:

@@ -88,7 +88,9 @@ var lineas_recompensas: Array = []
 var _recomp_t := 0.0
 const Caos := preload("res://scripts/juego/caos.gd")   # 0.17: el Caos
 var caos
-var fin_caos := false   # la partida acabó porque el Caos devoró el mundo
+var fin_caos := false
+const Jefes := preload("res://scripts/juego/jefes.gd")   # 0.18: jefes originales
+var sala: Dictionary = {}   # sala del jefe final (círculo sin salida)   # la partida acabó porque el Caos devoró el mundo
 var _auto_t := 0.0
 var _esq_pulsado := false
 var _esq_t_pulsado := 0.0
@@ -104,6 +106,7 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	_rng.randomize()
 	Datos.usar_region(Datos.region)   # 0.8: oleadas y jefes de la región elegida
+	Jefes.preparar()   # 0.18: Isa, Orión y Kolanna como jefes finales, y los minijefes
 	mapa = Mapa.new()
 	add_child(mapa)
 	mapa.iniciar(self, Datos.region)
@@ -184,6 +187,7 @@ func _process(dt: float) -> void:
 			jugador.usar_pocion(ip)
 	jugador.paso(dt, entrada)
 	jugador.position = mapa.resolver(jugador.position, jugador.radio * 0.8)   # 0.9: rocas, árboles, muros
+	Jefes.paso_sala(self)   # 0.18
 	camara.position = jugador.position
 	mapa.paso(dt)
 	_aparecer(dt)
@@ -236,6 +240,8 @@ func _aparecer(dt: float) -> void:
 			var e := aparecer(str(j.base), _punto_borde(), j)
 			if e:
 				e.set_meta("minuto_jefe", mj)   # 0.13: si guardas con él vivo, vuelve a salir al continuar
+				if bool(j.get("final", false)) and e.d.has("jefe_id"):
+					Jefes.abrir_sala(self, e)   # 0.18: la sala del jefe original
 			if bool(j.get("elite", false)):
 				e.hacer_elite(_mod_al_azar())   # 0.8: las élites de los minutos 15 y 25 llevan un modificador del original
 			if not bool(j.get("elite", false)):
@@ -356,6 +362,8 @@ func al_morir(e: Node2D) -> void:
 	Torre.botin_enemigo(self, e)   # 0.14: recursos para la Torre
 	if e.jefe:
 		Recompensas.al_morir_jefe(self, e)   # 0.16: prueba de caza de jefe
+	elif e.elite and bool(e.d.get("minijefe", false)):
+		Recompensas.dar_prueba_partida(self, Datos.region, e.position)   # 0.18: minijefe
 	caos.al_morir(e)   # 0.17: grietas y jefes hacen retroceder el Caos
 	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
 	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:
@@ -883,6 +891,7 @@ func _efimeros(dt: float) -> void:
 func _dibujar() -> void:
 	var c := capa
 	var vis := Rect2(camara.position - Vector2(900, 600), Vector2(1800, 1200))
+	Jefes.dibujar_sala(self, c)   # 0.18
 	# 0.14: el escáner del original (ojo sobre lo que escaneas y el progreso)
 	var de: Array = Torre.dibujo_escaneo(self)
 	if not de.is_empty():

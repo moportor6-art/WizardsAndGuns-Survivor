@@ -12,8 +12,15 @@ const T := preload("res://scripts/core/torre.gd")
 static func D() -> Dictionary:
 	if not Engine.has_meta("recompensas_datos"):
 		var f := FileAccess.open("res://data/recompensas.json", FileAccess.READ)
-		Engine.set_meta("recompensas_datos", JSON.parse_string(f.get_as_text()) if f else {})
+		var d: Dictionary = JSON.parse_string(f.get_as_text()) if f else {}
+		# 0.18: las pruebas de caza de Isa, Orión y Kolanna
+		var J = load("res://scripts/juego/jefes.gd")
+		for k in J.D().get("pruebas", {}):
+			d.pruebas[k] = J.D().pruebas[k]
+		Engine.set_meta("recompensas_datos", d)
 	return Engine.get_meta("recompensas_datos")
+
+const DE_JEFE := ["isa", "orion", "kolanna"]
 
 static func t() -> Dictionary:
 	var x: Dictionary = T.t()
@@ -56,7 +63,8 @@ static func al_morir_jefe(p: Node2D, e) -> void:
 	if e.has_meta("minuto_jefe"):
 		p.jefes_minutos.append(float(e.get_meta("minuto_jefe")))
 		if float(e.get_meta("minuto_jefe")) >= float(Datos.b("mundo", "duracion_min", 30)):
-			dar_prueba_partida(p, "jefe", e.position)
+			var propia: String = load("res://scripts/juego/jefes.gd").prueba_de(e)
+			dar_prueba_partida(p, propia if propia != "" else "jefe", e.position)
 
 ## Canjear una prueba: devuelve el texto del premio y una frase de la mecana
 static func canjear(k: String) -> Array:
@@ -85,6 +93,17 @@ static func canjear(k: String) -> Array:
 		if en != "":
 			T.conocer("encantamientos", en)
 			lineas.append("encantamiento para coser: " + str(Datos.objetos.encantamientos[en].get("nombre", en)))
+	elif k in DE_JEFE:   # 0.18: la prueba de Isa, Orión o Kolanna da su arma
+		var J = load("res://scripts/juego/jefes.gd")
+		var jd: Dictionary = J.D().jefes.get(k, {})
+		region = str(jd.get("region", "imperium"))
+		var arma_j := str(jd.get("arma", ""))
+		if arma_j != "" and Datos.familias_armas.has(arma_j) and not arma_j in T.conocidas("armas"):
+			T.conocer("armas", arma_j)
+			lineas.append("su arma para la Mesa de carga: " + str(Datos.familias_armas[arma_j].nombre))
+		T.sumar(c.jefe.recursos)
+		T.sumar({"arcana": int(c.jefe.arcana) * 2})
+		lineas.append("%d arcana y %s" % [int(c.jefe.arcana) * 2, T.texto_coste(c.jefe.recursos)])
 	elif k == "jefe":
 		region = "imperium"
 		var esp: Array = Datos.familias_armas.keys().filter(func(f): return bool(Datos.familias_armas[f].get("especial", false)) or f in ["minigun", "tommygun"])

@@ -69,6 +69,13 @@ const Mando := preload("res://scripts/core/mando.gd")
 const Auto := preload("res://scripts/juego/auto.gd")   # 0.12: mejoras y pociones automáticas
 const Guardado := preload("res://scripts/core/guardado.gd")   # 0.13: partida a medias
 var _guardar_t := 60.0
+const Torre := preload("res://scripts/core/torre.gd")   # 0.14/0.15: la Torre
+var recursos_partida: Dictionary = {}   # recursos conseguidos en esta partida (se suman al acabar)
+var escaneos_partida: Array = []
+var escaneo: Dictionary = {}            # objetivo del escáner
+var resurrecciones := 0
+var _escaneo_t := 0.0
+var logros_nuevos: Array = []
 var _auto_t := 0.0
 var _esq_pulsado := false
 var _esq_t_pulsado := 0.0
@@ -123,6 +130,11 @@ func _ready() -> void:
 	add_child(hud)
 	Sonido.musica_region(Datos.region)   # 0.10: los temas de la región del original
 	Sonido.ambiente_region(Datos.region)
+	if not has_meta("continuar"):
+		Torre.aplicar_inicio(self)   # 0.14: lo preparado en la Torre
+	else:
+		jugador.torre_bono = Torre.bonos_partida()
+		jugador.recalcular_bonos()
 	if has_meta("continuar"):
 		Guardado.aplicar(self, get_meta("continuar"))
 		hud.aviso("Partida continuada (%02d:%02d)" % [int(tiempo) / 60, int(tiempo) % 60])
@@ -176,6 +188,10 @@ func _process(dt: float) -> void:
 			if e.vivo:
 				e.position = mapa.resolver(e.position, e.radio * 0.7)
 	ev_mapa.paso(dt)
+	_escaneo_t += dt
+	if _escaneo_t >= 0.1:   # 0.14: escáner
+		Torre.paso_escaneo(self, _escaneo_t)
+		_escaneo_t = 0.0
 	efx.paso(dt)
 	bal.mover(dt)
 	_mover_balas_enemigas(dt)
@@ -314,6 +330,7 @@ func al_morir(e: Node2D) -> void:
 			_soltar(e.position + Vector2(40, 0).rotated(TAU * i / 8.0), 3, 0)
 		_soltar(e.position, 1, 2)
 	_soltar(e.position, valor, 0)
+	Torre.botin_enemigo(self, e)   # 0.14: recursos para la Torre
 	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
 	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:
 		_oro_resto += float(e.d.get("oro", 1)) * (float(Datos.b("economia", "mult_oro_jefe", 10)) if e.jefe else float(Datos.b("economia", "mult_oro", 1.0)))
@@ -630,10 +647,10 @@ func _gemas(dt: float) -> void:
 			quitar.append(g)
 			match int(g[2]):
 				0:
-					experiencia += float(g[1])
+					experiencia += float(g[1]) * (1.0 + float(jugador.torre_bono.get("experiencia", 0.0)))
 					Sonido.efecto("recoger", -14, 0.05)
 				1:
-					oro += int(g[1])
+					oro += int(round(float(g[1]) * (1.0 + float(jugador.torre_bono.get("oro", 0.0)))))
 					Sonido.efecto("objeto", -12, 0.08)
 				2:
 					jugador.curar(jugador.vida_max * 0.2)
@@ -840,6 +857,15 @@ func _efimeros(dt: float) -> void:
 func _dibujar() -> void:
 	var c := capa
 	var vis := Rect2(camara.position - Vector2(900, 600), Vector2(1800, 1200))
+	# 0.14: el escáner del original (ojo sobre lo que escaneas y el progreso)
+	var de: Array = Torre.dibujo_escaneo(self)
+	if not de.is_empty():
+		var pe: Vector2 = de[0] + Vector2(0, -70)
+		var ojo: Texture2D = Datos.textura(str(Torre.D().get("icono_escaner", "")))
+		c.draw_circle(pe, 22, Color(0.05, 0.03, 0.08, 0.6))
+		c.draw_arc(pe, 22, -PI / 2, -PI / 2 + TAU * float(de[1]), 32, Color(0.55, 1.0, 0.85), 4.0, true)
+		if ojo:
+			c.draw_texture_rect(ojo, Rect2(pe - Vector2(15, 10), Vector2(30, 20)), false, Color(0.75, 1.0, 0.9))
 	for a in avisos:
 		var k: float = a.t / a.dur
 		if a.linea:
@@ -1031,12 +1057,16 @@ func _terminar(gano: bool) -> void:
 	if not gano:
 		Sonido.efecto("caida", -2)
 	Guardado.borrar_partida()   # 0.13: la partida acabó, ya no hay nada que continuar
+	escaneo.clear()
 	if gano and not Datos.sin_guardar:   # 0.10.3: la victoria abre la región siguiente o la dificultad siguiente
 		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
 	if not Datos.sin_guardar:
 		Datos.ganar_arcana(arcana)
+	Torre.fin_partida(self)   # 0.14: recursos, lo conocido y estadísticas
+	if not Datos.sin_guardar:
+		logros_nuevos = Torre.revisar_logros()   # 0.15
 	Guardado.respaldar("fin de partida")
 	var f := Fin.new()
 	f.partida = self

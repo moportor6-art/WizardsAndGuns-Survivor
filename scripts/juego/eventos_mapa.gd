@@ -12,6 +12,7 @@ var mapa
 var fragmentos := 0
 var recompensas := 0
 var fallas := 0
+const Torre := preload("res://scripts/core/torre.gd")   # 0.14
 var arcana := 0
 var _rng := RandomNumberGenerator.new()
 
@@ -60,6 +61,7 @@ func _recoger(ev: Dictionary) -> void:
 	p.oro += oro
 	p.numero(ev.pos + Vector2(0, -30), oro, "oro")
 	p._soltar(ev.pos + Vector2(10, 4), 2 + int(m * 0.3), 0)
+	Torre.botin_objeto(p, str(ev.get("nombre", "")), ev.pos)   # 0.14: recursos para la Torre
 	Sonido.efecto("curar", -10)
 
 ## Recompensas, campamentos y emboscadas: aparecen enemigos; al vencerlos todos, premio
@@ -174,6 +176,7 @@ func _premio(ev: Dictionary) -> void:
 		"fragmento":
 			fragmentos += 1
 			arcana += int(cfg("arcana_fragmento", 10))
+			Torre.botin_evento(p, ev.pos)
 			p.obj.poner_cofre(pos, "hierro")
 			_oro(pos, int(cfg("oro_fragmento", 30)))
 			p.hud.aviso("¡Fragmento de mundo! (%d)" % fragmentos)
@@ -217,6 +220,7 @@ func _falla(ev: Dictionary, d: float, dt: float) -> void:
 			mapa.marcar_hecho(ev)
 			fallas += 1
 			arcana += int(cfg("arcana_falla", 8))
+			Torre.botin_evento(p, ev.pos)
 			_oro(ev.pos, 25)
 			for i in 6:
 				p._soltar(ev.pos + Vector2(36, 0).rotated(TAU * i / 6.0), 4 + int(p.minuto()), 0)

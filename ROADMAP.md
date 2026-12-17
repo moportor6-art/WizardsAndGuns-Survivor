@@ -42,8 +42,8 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | 0.11.2 | El Gunmancer con la pose del original de cada arma (6 armas, capas del sistema de apuntado del Spine), teletransporte y emote de victoria | ✅ |
 | 0.12 | **Automatización** (MagicCraft 2.1.7 y 2.1.12): pociones automáticas según la situación, mejoras automáticas según tu estilo y **botón flotante AUTO** editable en el HUD y desactivable desde Mod Plus | ✅ |
 | **0.13** | **Guardado**: 3 ranuras, respaldo automático, exportar/importar y guardar a mitad de partida (antes de la Torre, para no perder progreso) | ✅ |
-| **0.14** | **La Torre I**: la base del original como pantalla de campamento con sus estaciones de fabricación (mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, y baúl pequeño para lo que sobra al terminar, o venta barata (MagicCraft 2.1.7) | ⬜ |
-| 0.15 | **La Torre II**: construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos, tienda permanente | ⬜ |
+| **0.14** | **La Torre I**: la base del original como pantalla de campamento con sus estaciones de fabricación (mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, y baúl pequeño para lo que sobra al terminar, o venta barata (MagicCraft 2.1.7) | ✅ |
+| 0.15 | **La Torre II**: construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos, tienda permanente | ✅ |
 | **0.16** | **Recompensas y desafíos**: el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ⬜ |
 | **0.17** | **El Caos**: el reloj del Caos y sus **niveles de dificultad por fragmento** (el mundo se acaba al llegar a cero y hay que volver a la Torre), las fallas de desafío y de emboscada, la baba del Caos y su resistencia, pociones para reducir el Caos; el Acólito, el Heraldo y las grietas | ⬜ |
 | **0.18** | **Jefes originales I**: Mechantress (Isa), Orion (el Mago Desquiciado) y Kolanna (la Heredera que Abdicó), cada una con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros y Gunslingers jefe) | ⬜ |
@@ -216,6 +216,13 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.14 y 0.15 en detalle: la Torre (hechas)
+- `/home/claude/wagtools/torre_ext.py` saca del cliente los sprites de estaciones, muebles, recursos, escáner y suelo; `tools/torre_14.py` escribe `data/torre.json` y `assets/torre/`.
+- `scripts/core/torre.gd`: recursos, lo conocido, estaciones, inicio de partida (`aplicar_inicio`), botín, escáner, baúl y venta, estadísticas, salas, decoración, tienda y logros. Todo en `progreso.torre`.
+- `scripts/ui/torre_ui.gd`: la pantalla de la Torre con sus ventanas.
+- Ganchos en `partida.gd` (botín, escáner, bonos, fin), `jugador.gd` (`torre_bono`, `_resucitar`), `mapa.gd` (objetos escaneables), `eventos_mapa.gd`, `fin.gd`, `menu.gd` e `investigacion.gd` (Laboratorio).
+- `_test/torre.gd` en `todas.sh`.
 
 ## 0.13 en detalle: guardado (hecha)
 - `scripts/core/guardado.gd`: ranuras (`user://ranura_N.json`, la activa en `progreso.json`), respaldos (`user://respaldos/`), WAG2 y partida a medias (`user://partida_N.json`: `foto`, `preparar_continuar`, `aplicar_mapa`, `aplicar`).

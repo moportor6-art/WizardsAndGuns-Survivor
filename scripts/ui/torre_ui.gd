@@ -1,0 +1,534 @@
+extends Control
+## 0.14 / 0.15: la Torre. Campamento entre partidas con las estaciones del original (sprites del cliente):
+## Mesa de carga, Mortero, Máquina de coser, Caldero, Investigación, Baúl y Escáner (0.14),
+## y Planos (construir salas), Tienda de la Torre, Logros y 8 huecos de decoración (0.15).
+
+signal cerrado
+signal jugar
+const Estilo := preload("res://scripts/ui/estilo.gd")
+const T := preload("res://scripts/core/torre.gd")
+const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion", "baul", "bestiario"]
+const ESTACIONES_II := ["construir", "tienda", "logros"]
+
+var _cuerpo: VBoxContainer
+var _recursos: HFlowContainer
+var _arcana: Label
+var _ventana: Control = null
+var _vertical := false
+
+func _ready() -> void:
+	theme = Estilo.tema()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	T.t()
+	var vp := get_viewport().get_visible_rect().size
+	_vertical = vp.y > vp.x
+	# suelo de tablones de la Torre (ground-texture-floorboards del original)
+	var suelo := TextureRect.new()
+	suelo.texture = Datos.textura(str(T.D().get("suelo", "")))
+	suelo.stretch_mode = TextureRect.STRETCH_TILE
+	suelo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	suelo.modulate = Color(0.55, 0.45, 0.42)
+	add_child(suelo)
+	var sombra := ColorRect.new()
+	sombra.color = Color(0.03, 0.02, 0.05, 0.45)
+	sombra.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(sombra)
+	var raiz := VBoxContainer.new()
+	raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	raiz.offset_left = 14; raiz.offset_right = -14; raiz.offset_top = 10; raiz.offset_bottom = -10
+	raiz.add_theme_constant_override("separation", 6)
+	add_child(raiz)
+	var cab := HBoxContainer.new()
+	cab.add_theme_constant_override("separation", 14)
+	raiz.add_child(cab)
+	var ic := TextureRect.new()
+	ic.texture = Datos.textura(str(T.D().get("icono_torre", "")))
+	ic.custom_minimum_size = Vector2(48, 48)
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cab.add_child(ic)
+	cab.add_child(Estilo.titulo("La Torre", 36))
+	_arcana = Label.new()
+	_arcana.add_theme_font_size_override("font_size", 24)
+	_arcana.add_theme_color_override("font_color", Color(0.78, 0.62, 1.0))
+	_arcana.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cab.add_child(_arcana)
+	var x := Button.new()
+	x.text = "Volver"
+	x.custom_minimum_size = Vector2(120, 54)
+	x.pressed.connect(_cerrar)
+	cab.add_child(x)
+	_recursos = HFlowContainer.new()
+	_recursos.add_theme_constant_override("h_separation", 10)
+	raiz.add_child(_recursos)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
+	raiz.add_child(sc)
+	_cuerpo = VBoxContainer.new()
+	_cuerpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cuerpo.add_theme_constant_override("separation", 10)
+	sc.add_child(_cuerpo)
+	var abajo := HBoxContainer.new()
+	abajo.add_theme_constant_override("separation", 10)
+	raiz.add_child(abajo)
+	var j := Button.new()
+	j.text = "¡A jugar!"
+	j.custom_minimum_size = Vector2(0, 62)
+	j.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	j.add_theme_font_size_override("font_size", 28)
+	Estilo.boton_principal(j)
+	j.pressed.connect(func():
+		Sonido.efecto("clic", -4)
+		jugar.emit()
+		_cerrar())
+	abajo.add_child(j)
+	_pintar()
+	var nuevos: Array = T.revisar_logros()
+	if not nuevos.is_empty():
+		_aviso("¡Logros! " + ", ".join(nuevos))
+	preload("res://scripts/core/mando.gd").enfocar(self)
+
+func _cerrar() -> void:
+	T.guardar()
+	cerrado.emit()
+	queue_free()
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev.is_action_pressed("ui_cancel"):
+		if _ventana:
+			_cerrar_ventana()
+		else:
+			_cerrar()
+		get_viewport().set_input_as_handled()
+
+# ---------------------------------------------------------------- vista principal
+func _pintar() -> void:
+	_arcana.text = "Arcana %d" % T.cantidad("arcana")
+	for h in _recursos.get_children():
+		h.queue_free()
+	for rid in T.D().recursos:
+		var n := T.cantidad(rid)
+		var f := HBoxContainer.new()
+		f.add_theme_constant_override("separation", 3)
+		var ir := TextureRect.new()
+		ir.texture = T.icono_recurso(rid)
+		ir.custom_minimum_size = Vector2(30, 30)
+		ir.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ir.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ir.modulate = Color.WHITE if n > 0 else Color(1, 1, 1, 0.35)
+		f.add_child(ir)
+		var l := Label.new()
+		l.text = str(n)
+		l.add_theme_font_size_override("font_size", 20)
+		l.tooltip_text = T.nombre_recurso(rid)
+		f.add_child(l)
+		_recursos.add_child(f)
+	for h in _cuerpo.get_children():
+		h.queue_free()
+	_cuerpo.add_child(_seccion("Estaciones"))
+	_cuerpo.add_child(_rejilla(ESTACIONES_I.map(func(k): return _tarjeta_estacion(k))))
+	_cuerpo.add_child(_seccion("La Torre"))
+	_cuerpo.add_child(_rejilla(ESTACIONES_II.map(func(k): return _tarjeta_estacion(k))))
+	# salas construidas
+	var hechas: Array = []
+	for id in T.D().edificios:
+		if T.nivel_edificio(id) > 0:
+			var e: Dictionary = T.D().edificios[id]
+			hechas.append(_tarjeta(str(e.sprite), str(e.nombre), "Nivel %d/%d" % [T.nivel_edificio(id), int(e.max)], func(): abrir("construir")))
+	if not hechas.is_empty():
+		_cuerpo.add_child(_seccion("Salas construidas"))
+		_cuerpo.add_child(_rejilla(hechas))
+	# decoración
+	_cuerpo.add_child(_seccion("Decoración (%d/%d) · +%.1f %% de experiencia y oro" % [T.deco_puestas(), T.t().deco.huecos.size(), T.deco_puestas() * float(T.D().get("deco_bono", 0.005)) * 100.0]))
+	var huecos: Array = []
+	for i in T.t().deco.huecos.size():
+		var did := str(T.t().deco.huecos[i])
+		var info := T.deco_info(did)
+		huecos.append(_tarjeta(str(info.get("sprite", "")), str(info.get("nombre", "Hueco libre")), "Tocar para cambiar", func(): _elegir_deco(i), 0.8))
+	_cuerpo.add_child(_rejilla(huecos))
+
+func _seccion(t: String) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_override("font", Estilo.fuente(true))
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", Estilo.ORO)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 6)
+	return l
+
+func _rejilla(cosas: Array) -> GridContainer:
+	var g := GridContainer.new()
+	var ancho := get_viewport().get_visible_rect().size.x - 40
+	g.columns = clampi(int(ancho / 200.0), 2, 7)
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	for c in cosas:
+		g.add_child(c)
+	return g
+
+func _tarjeta_estacion(k: String) -> Control:
+	var e: Dictionary = T.D().estaciones.get(k, {})
+	return _tarjeta(str(e.get("sprite", "")), str(e.get("nombre", k)), _sub_estacion(k), func(): abrir(k))
+
+func _sub_estacion(k: String) -> String:
+	match k:
+		"carga": return "Lista para la próxima"
+		"mortero": return "%d pólvoras molidas" % T._cuenta(T.t().almacen.polvoras)
+		"costura": return "%d cosidos" % T.t().cosidos.size()
+		"caldero": return "%d pociones listas" % T._cuenta(T.t().almacen.pociones)
+		"baul": return "%d pociones guardadas" % T.t().baul.size()
+		"bestiario": return "%d escaneados" % T.t().escaneado.size()
+		"logros": return "%d/%d" % [T.t().logros.size(), T.D().get("logros", []).size()]
+		"construir": return "%d salas" % T.t().edificios.size()
+		"investigacion": return "Arcana %d" % T.cantidad("arcana")
+	return ""
+
+func _tarjeta(sprite: String, nombre: String, sub: String, al_tocar: Callable, alto := 1.0) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(186, 196 * alto)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_stylebox_override("normal", Estilo.plano(Color(0.1, 0.06, 0.05, 0.82), Color(0.45, 0.3, 0.2), 2, 10, 6.0))
+	b.add_theme_stylebox_override("hover", Estilo.plano(Color(0.18, 0.1, 0.06, 0.9), Estilo.NARANJA, 2, 10, 6.0))
+	b.add_theme_stylebox_override("focus", Estilo.plano(Color(0.18, 0.1, 0.06, 0.9), Estilo.NARANJA, 3, 10, 6.0))
+	b.add_theme_stylebox_override("pressed", Estilo.plano(Color(0.24, 0.12, 0.06, 0.9), Estilo.ORO, 2, 10, 6.0))
+	b.pressed.connect(func():
+		Sonido.efecto("clic", -6)
+		al_tocar.call())
+	var v := VBoxContainer.new()
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 6; v.offset_right = -6; v.offset_top = 6; v.offset_bottom = -6
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	var im := TextureRect.new()
+	im.texture = Datos.textura(sprite) if sprite != "" else null
+	im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	im.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	im.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(im)
+	for par in [[nombre, 19, Estilo.TEXTO], [sub, 15, Color(0.8, 0.75, 0.68)]]:
+		if str(par[0]) == "":
+			continue
+		var l := Label.new()
+		l.text = par[0]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", par[1])
+		l.add_theme_color_override("font_color", par[2])
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(l)
+	return b
+
+func _aviso(t: String) -> void:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", Estilo.ORO)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 6)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	l.offset_left = -320; l.offset_right = 320; l.offset_top = -150; l.offset_bottom = -90
+	add_child(l)
+	var tw := l.create_tween()
+	tw.tween_interval(2.6)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(l.queue_free)
+
+# ---------------------------------------------------------------- ventanas de las estaciones
+func _cerrar_ventana() -> void:
+	if _ventana:
+		_ventana.queue_free()
+		_ventana = null
+	_pintar()
+
+## Ventana con título, descripción y una lista; devuelve la lista
+func _abrir_ventana(titulo: String, desc: String) -> VBoxContainer:
+	if _ventana:
+		_ventana.queue_free()
+	_ventana = Control.new()
+	_ventana.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ventana.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_ventana)
+	var f := ColorRect.new()
+	f.color = Color(0.02, 0.01, 0.04, 0.75)
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ventana.add_child(f)
+	var vp := get_viewport().get_visible_rect().size
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Estilo.ventana())
+	var tam := Vector2(minf(vp.x - 24, 820.0), minf(vp.y - 40, 680.0 if vp.x > vp.y else 1100.0))
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left = -tam.x / 2; panel.offset_right = tam.x / 2
+	panel.offset_top = -tam.y / 2; panel.offset_bottom = tam.y / 2
+	_ventana.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	v.add_child(Estilo.titulo(titulo, 32))
+	if desc != "":
+		var d := Label.new()
+		d.text = desc
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		d.add_theme_font_size_override("font_size", 18)
+		v.add_child(d)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
+	v.add_child(sc)
+	var lista := VBoxContainer.new()
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lista.add_theme_constant_override("separation", 6)
+	sc.add_child(lista)
+	var c := Button.new()
+	c.text = "Cerrar"
+	c.custom_minimum_size = Vector2(0, 56)
+	c.pressed.connect(_cerrar_ventana)
+	v.add_child(c)
+	preload("res://scripts/core/mando.gd").enfocar(_ventana)
+	return lista
+
+## Fila: icono, nombre y detalle, y un botón (vacío: sin botón)
+func _fila(icono: Texture2D, nombre: String, detalle: String, boton: String, al_tocar: Callable, activo := true) -> HBoxContainer:
+	var f := HBoxContainer.new()
+	f.add_theme_constant_override("separation", 10)
+	var ir := TextureRect.new()
+	ir.texture = icono
+	ir.custom_minimum_size = Vector2(52, 52)
+	ir.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ir.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	f.add_child(ir)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 0)
+	f.add_child(v)
+	var l := Label.new()
+	l.text = nombre
+	l.add_theme_font_size_override("font_size", 20)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(l)
+	if detalle != "":
+		var d := Label.new()
+		d.text = detalle
+		d.add_theme_font_size_override("font_size", 16)
+		d.add_theme_color_override("font_color", Color(0.82, 0.76, 0.68))
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(d)
+	if boton != "":
+		var b := Button.new()
+		b.text = boton
+		b.custom_minimum_size = Vector2(150, 50)
+		b.disabled = not activo
+		b.pressed.connect(func():
+			Sonido.efecto("clic", -6)
+			al_tocar.call())
+		f.add_child(b)
+	return f
+
+func _texto(lista: VBoxContainer, t: String, tam := 18, color := Color(0.85, 0.8, 0.72)) -> void:
+	var l := Label.new()
+	l.text = t
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_color_override("font_color", color)
+	lista.add_child(l)
+
+func _titulo_lista(lista: VBoxContainer, t: String) -> void:
+	var s := _seccion(t)
+	s.add_theme_font_size_override("font_size", 22)
+	lista.add_child(s)
+
+func abrir(k: String) -> void:
+	var e: Dictionary = T.D().estaciones.get(k, {})
+	match k:
+		"investigacion":
+			var i = load("res://scripts/ui/investigacion.gd").new()
+			i.cerrado.connect(_pintar)
+			add_child(i)
+			return
+	var lista := _abrir_ventana(str(e.get("nombre", k)), str(e.get("desc", "")))
+	call("_ver_" + k, lista)
+
+func _rehacer(k: String) -> void:
+	var lista := _abrir_ventana(str(T.D().estaciones[k].nombre), str(T.D().estaciones[k].desc))
+	call("_ver_" + k, lista)
+	_arcana.text = "Arcana %d" % T.cantidad("arcana")
+
+func _ver_carga(lista: VBoxContainer) -> void:
+	var c := T.carga()
+	_titulo_lista(lista, "Arma inicial")
+	for fam in ["pistol"] + T.conocidas("armas").filter(func(f): return f != "pistol" and Datos.familias_armas.has(f)):
+		var elegida: bool = str(c.arma) == fam
+		lista.add_child(_fila(Datos.textura("res://assets/iconos/armas/%s.png" % str(Datos.familias_armas[fam].niveles[0])), str(Datos.familias_armas[fam].nombre), "Elegida" if elegida else "",
+			"" if elegida else "Elegir", func():
+				c.arma = fam
+				_rehacer("carga")))
+	if T.conocidas("armas").size() <= 1:
+		_texto(lista, "Las armas que consigas en tus partidas aparecerán aquí.")
+	_titulo_lista(lista, "Bala inicial")
+	var balas: Array = [""] + T.conocidas("balas").filter(func(f): return Datos.balas.has(Datos.id_bala(f, 1)))
+	for fam in balas:
+		var bid: String = Datos.id_bala(fam, 1) if fam != "" else str(Datos.b("jugador", "bala_inicio", "damage-1"))
+		var elegida: bool = str(c.bala) == fam
+		lista.add_child(_fila(Datos.icono_bala(bid), str(Datos.balas.get(bid, {}).get("nombre", bid)) + ("" if fam != "" else " (la de siempre)"), "Elegida" if elegida else "",
+			"" if elegida else "Elegir", func():
+				c.bala = fam
+				_rehacer("carga")))
+	_titulo_lista(lista, "Encantamientos cosidos (%d de %d)" % [c.encantamientos.size(), T.max_encantamientos_inicio()])
+	if T.t().cosidos.is_empty():
+		_texto(lista, "Cose encantamientos en la Máquina de coser para empezar con ellos.")
+	for eid in T.t().cosidos:
+		var en: Dictionary = Datos.objetos.encantamientos.get(eid, {})
+		var puesto: bool = eid in c.encantamientos
+		lista.add_child(_fila(Datos.icono_objeto("encantamiento", eid), str(en.get("nombre", eid)), str(en.get("desc", "")),
+			"Quitar" if puesto else "Llevar", func():
+				if puesto:
+					c.encantamientos.erase(eid)
+				elif c.encantamientos.size() < T.max_encantamientos_inicio():
+					c.encantamientos.append(eid)
+				_rehacer("carga"), puesto or c.encantamientos.size() < T.max_encantamientos_inicio()))
+	_titulo_lista(lista, "Lo que se carga al empezar")
+	var pol: Array = []
+	for pid in T.t().almacen.polvoras:
+		pol.append("%s ×%d" % [str(Datos.polvoras.get(pid, {}).get("nombre", pid)), int(T.t().almacen.polvoras[pid])])
+	_texto(lista, "Pólvoras del almacén (hasta %d por partida): %s" % [T.max_polvoras_inicio(), ", ".join(pol) if not pol.is_empty() else "ninguna"])
+	var poc: Array = []
+	for it in T.t().baul:
+		poc.append("%s ×%d (baúl)" % [str(Datos.objetos.pociones.get(str(it.id), {}).get("nombre", it.id)), int(it.n)])
+	for pid in T.t().almacen.pociones:
+		poc.append("%s ×%d" % [str(Datos.objetos.pociones.get(pid, {}).get("nombre", pid)), int(T.t().almacen.pociones[pid])])
+	_texto(lista, "Pociones: todas las del baúl y hasta %d preparadas: %s" % [T.max_pociones_inicio(), ", ".join(poc) if not poc.is_empty() else "ninguna"])
+	if T.bono_edificio("recamaras") > 0:
+		_texto(lista, "Armería: +%d recámaras en el arma inicial." % int(T.bono_edificio("recamaras")))
+
+func _ver_mortero(lista: VBoxContainer) -> void:
+	_texto(lista, "Almacén: %d/%d. Cada pólvora molida va a una recámara del arma inicial en la próxima partida." % [T._cuenta(T.t().almacen.polvoras), T.capacidad_almacen()])
+	var fams: Array = T.conocidas("polvoras").filter(func(f): return Datos.id_polvora(f, 1) != "")
+	if fams.is_empty():
+		_texto(lista, "Aún no conoces ninguna pólvora: las que lleves al acabar una partida aparecerán aquí.")
+	for f in fams:
+		var pid := Datos.id_polvora(f, 1)
+		var coste := T.coste_polvora(f)
+		lista.add_child(_fila(Datos.icono_polvora(pid), "%s (tienes %d)" % [str(Datos.polvoras.get(pid, {}).get("nombre", pid)), int(T.t().almacen.polvoras.get(pid, 0))],
+			"Coste: " + T.texto_coste(coste), "Moler", func():
+				T.moler_polvora(f)
+				_rehacer("mortero"), T.puede_pagar(coste) and T._cuenta(T.t().almacen.polvoras) < T.capacidad_almacen()))
+
+func _ver_costura(lista: VBoxContainer) -> void:
+	_texto(lista, "Lo cosido se queda para siempre; en la Mesa de carga eliges cuáles llevas (%d por partida)." % T.max_encantamientos_inicio())
+	var lst: Array = T.conocidas("encantamientos").filter(func(e): return Datos.objetos.encantamientos.has(e) and not Datos.objetos.encantamientos[e].has("llega"))
+	if lst.is_empty():
+		_texto(lista, "Aún no conoces encantamientos: los que lleves al acabar una partida (cofres y Armero) aparecerán aquí.")
+	for eid in lst:
+		var en: Dictionary = Datos.objetos.encantamientos[eid]
+		var cosido: bool = eid in T.t().cosidos
+		var coste := T.coste_coser(eid)
+		lista.add_child(_fila(Datos.icono_objeto("encantamiento", eid), str(en.get("nombre", eid)), str(en.get("desc", "")) + ("" if cosido else "\nCoste: " + T.texto_coste(coste)),
+			"Cosido" if cosido else "Coser", func():
+				T.coser(eid)
+				_rehacer("costura"), not cosido and T.puede_pagar(coste)))
+
+func _ver_caldero(lista: VBoxContainer) -> void:
+	_texto(lista, "Almacén: %d/%d. Las pociones preparadas van al cinturón al empezar (hasta %d por partida)." % [T._cuenta(T.t().almacen.pociones), T.capacidad_almacen(), T.max_pociones_inicio()])
+	for pid in T.D().pociones:
+		var conocida: bool = pid == "healing-01" or pid in T.conocidas("pociones")
+		var po: Dictionary = Datos.objetos.pociones.get(pid, {})
+		var coste := T.coste_pocion(pid)
+		if not conocida:
+			lista.add_child(_fila(null, "???", "Encuéntrala en una partida para aprender la receta.", "", func(): pass))
+			continue
+		lista.add_child(_fila(Datos.icono_objeto("pocion", pid), "%s (tienes %d)" % [str(po.get("nombre", pid)), int(T.t().almacen.pociones.get(pid, 0))],
+			str(po.get("desc", "")) + "\nCoste: " + T.texto_coste(coste), "Preparar", func():
+				T.preparar_pocion(pid)
+				_rehacer("caldero"), T.puede_pagar(coste) and T._cuenta(T.t().almacen.pociones) < T.capacidad_almacen()))
+
+func _ver_baul(lista: VBoxContainer) -> void:
+	_titulo_lista(lista, "Pociones guardadas al acabar (%d/%d)" % [T.t().baul.size(), T.capacidad_baul()])
+	if T.t().baul.is_empty():
+		_texto(lista, "Vacío. Al terminar una partida puedes guardar aquí tus pociones o venderlas.")
+	for it in T.t().baul:
+		lista.add_child(_fila(Datos.icono_objeto("pocion", str(it.id)), "%s ×%d" % [str(Datos.objetos.pociones.get(str(it.id), {}).get("nombre", it.id)), int(it.n)], "Se lleva en la próxima partida.", "", func(): pass))
+	_titulo_lista(lista, "Recursos")
+	for rid in T.D().recursos:
+		var r: Dictionary = T.D().recursos[rid]
+		lista.add_child(_fila(T.icono_recurso(rid), "%s ×%d" % [str(r.nombre), T.cantidad(rid)], str(r.desc), "", func(): pass))
+
+func _ver_bestiario(lista: VBoxContainer) -> void:
+	var esc: Dictionary = T.t().escaneado
+	_texto(lista, "Acércate a un enemigo, jefe u objeto que no conozcas y quédate cerca un momento: el escáner lo apunta solo y da arcana al acabar. Llevas %d." % esc.size())
+	for tipo in [["jefe", "Jefes"], ["enemigo", "Enemigos"], ["objeto", "Objetos y edificios"]]:
+		var nombres: Array = []
+		for k in esc:
+			if str(esc[k].get("tipo", "")) == tipo[0]:
+				nombres.append(str(esc[k].get("nombre", k)))
+		nombres.sort()
+		_titulo_lista(lista, "%s (%d)" % [tipo[1], nombres.size()])
+		_texto(lista, ", ".join(nombres) if not nombres.is_empty() else "Nada aún.")
+
+# ---------------------------------------------------------------- 0.15
+func _ver_construir(lista: VBoxContainer) -> void:
+	for id in T.D().edificios:
+		var e: Dictionary = T.D().edificios[id]
+		var n := T.nivel_edificio(id)
+		var maximo: bool = n >= int(e.max)
+		var coste := T.coste_edificio(id)
+		lista.add_child(_fila(Datos.textura(str(e.sprite)), "%s · nivel %d/%d" % [str(e.nombre), n, int(e.max)], str(e.desc) + ("" if maximo else "\nCoste: " + T.texto_coste(coste)),
+			"Al máximo" if maximo else ("Construir" if n == 0 else "Mejorar"), func():
+				if T.construir(id):
+					var nuevos: Array = T.revisar_logros()
+					if not nuevos.is_empty(): _aviso("¡Logros! " + ", ".join(nuevos))
+				_rehacer("construir"), not maximo and T.puede_pagar(coste)))
+
+func _ver_tienda(lista: VBoxContainer) -> void:
+	_titulo_lista(lista, "Mejoras y recursos")
+	for it in T.D().get("tienda", []):
+		var n := int(T.t().tienda.get(str(it.id), 0))
+		var maximo: bool = it.has("max") and n >= int(it.max)
+		var det := str(it.get("desc", "")) if it.has("desc") else "Recibes: " + T.texto_coste(it.get("recursos", {}))
+		lista.add_child(_fila(T.icono_recurso(str(it.recursos.keys()[0])) if it.has("recursos") else Estilo.tex("arcana"),
+			"%s%s" % [str(it.nombre), (" (%d/%d)" % [n, int(it.max)]) if it.has("max") else ""], det + "\nPrecio: %d arcana" % int(it.precio),
+			"Comprado" if maximo else "Comprar", func():
+				T.comprar(it)
+				_rehacer("tienda"), not maximo and T.cantidad("arcana") >= int(it.precio)))
+	_titulo_lista(lista, "Decoración")
+	for d in T.D().get("deco", []):
+		if int(d.precio) <= 0 and not T.tiene_deco(str(d.id)):
+			continue
+		var tengo := T.tiene_deco(str(d.id))
+		lista.add_child(_fila(Datos.textura(str(d.sprite)), str(d.nombre), "Precio: %d arcana" % int(d.precio) if int(d.precio) > 0 else "Premio de un logro",
+			"La tienes" if tengo else "Comprar", func():
+				T.comprar(d)
+				_rehacer("tienda"), not tengo and T.cantidad("arcana") >= int(d.precio)))
+
+func _ver_logros(lista: VBoxContainer) -> void:
+	var hechos := 0
+	for l in T.D().get("logros", []):
+		if T.logro_hecho(str(l.id)): hechos += 1
+	_texto(lista, "%d de %d conseguidos." % [hechos, T.D().get("logros", []).size()])
+	for l in T.D().get("logros", []):
+		var hecho := T.logro_hecho(str(l.id))
+		var prog := "" if hecho else " (%d/%d)" % [mini(T.stat(str(l.stat)), int(l.cantidad)), int(l.cantidad)]
+		var f := _fila(Estilo.tex("checkmark") if hecho else Estilo.tex("lock"), ("✓ " if hecho else "") + str(l.nombre) + prog, str(l.desc) + "\nPremio: " + T.texto_premio(l.premio), "", func(): pass)
+		f.modulate = Color.WHITE if hecho else Color(0.8, 0.8, 0.8, 0.85)
+		lista.add_child(f)
+
+func _elegir_deco(hueco: int) -> void:
+	var lista := _abrir_ventana("Hueco %d" % (hueco + 1), "Elige qué poner. Cada hueco con decoración da +%.1f %% de experiencia y oro en las partidas." % (float(T.D().get("deco_bono", 0.005)) * 100.0))
+	lista.add_child(_fila(null, "Dejarlo vacío", "", "Quitar", func():
+		T.poner_deco(hueco, "")
+		_cerrar_ventana()))
+	if T.t().deco.tengo.is_empty():
+		_texto(lista, "No tienes decoración: cómprala en la Tienda de la Torre o gánala con logros.")
+	for did in T.t().deco.tengo:
+		var d := T.deco_info(str(did))
+		lista.add_child(_fila(Datos.textura(str(d.get("sprite", ""))), str(d.get("nombre", did)), "", "Poner", func():
+			T.poner_deco(hueco, str(did))
+			var nuevos: Array = T.revisar_logros()
+			_cerrar_ventana()
+			if not nuevos.is_empty(): _aviso("¡Logros! " + ", ".join(nuevos))))

@@ -82,15 +82,28 @@ func _ready() -> void:
 			Sonido.efecto("clic", -4)
 			_continuar(cont))
 		v.add_child(bc)
-	for b in [["Jugar", _jugar], ["Investigación", _investigacion], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
+	# 0.14: en horizontal, los botones secundarios van de dos en dos (con la Torre ya no cabían)
+	var apaisado := vp.x > vp.y
+	var fila_b: HBoxContainer = null
+	var nb := 0
+	for b in [["Jugar", _jugar], ["La Torre", _torre], ["Investigación", _investigacion], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
 		var bt := Button.new()
 		bt.text = b[0]
-		bt.custom_minimum_size = Vector2(0, 76)
-		bt.add_theme_font_size_override("font_size", 32)
+		bt.custom_minimum_size = Vector2(0, 64 if apaisado else 76)
+		bt.add_theme_font_size_override("font_size", 28 if apaisado else 32)
+		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bt.pressed.connect(func():
 			Sonido.efecto("clic", -4)
 			b[1].call())
-		v.add_child(bt)
+		if apaisado and nb > 0:
+			if fila_b == null or fila_b.get_child_count() >= 2:
+				fila_b = HBoxContainer.new()
+				fila_b.add_theme_constant_override("separation", 10)
+				v.add_child(fila_b)
+			fila_b.add_child(bt)
+		else:
+			v.add_child(bt)
+		nb += 1
 	var rec := Label.new()
 	_rec = rec
 	_refrescar_records()
@@ -115,6 +128,9 @@ func _ready() -> void:
 	ver.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	add_child(ver)
 	Sonido.musica_titulo()   # 0.10: Inheritor, la música de la pantalla de título del original
+	if Engine.has_meta("abrir_torre"):   # 0.14: «La Torre» desde la pantalla final
+		Engine.remove_meta("abrir_torre")
+		_torre.call_deferred()
 	Actualizador.confirmar_arranque()
 	Datos.capas.confirmar_arranque()   # 0.10.1: la capa nueva arrancó bien
 	if Actualizador.aviso_arranque != "":
@@ -279,6 +295,13 @@ func _continuar(d: Dictionary) -> void:
 	arbol.root.add_child(p)
 	arbol.current_scene = p
 	viejo.queue_free()
+
+## 0.14: la Torre (estaciones, baúl, escáner; 0.15: construir, tienda, logros y decoración)
+func _torre() -> void:
+	var t = load("res://scripts/ui/torre_ui.gd").new()
+	t.cerrado.connect(_refrescar_records)
+	t.jugar.connect(func(): _jugar.call_deferred())
+	add_child(t)
 
 func _investigacion() -> void:
 	var i := InvestigacionUI.new()

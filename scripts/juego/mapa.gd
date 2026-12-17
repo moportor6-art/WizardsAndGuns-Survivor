@@ -395,7 +395,7 @@ func cargar_todo_cerca() -> void:
 
 # ---------------------------------------------------------------- objetos de un trozo
 func _cargar(c: Vector2i) -> void:
-	var reg := {"nodos": [], "obst": [], "eventos": []}
+	var reg := {"nodos": [], "obst": [], "eventos": [], "escan": []}   # 0.14: escan = [pos, nombre] para el escáner
 	_cargados[c] = reg
 	var r := RandomNumberGenerator.new()
 	r.seed = _h(c.x, c.y, 91)
@@ -475,6 +475,8 @@ func _poner(nombre: String, pos: Vector2, r: RandomNumberGenerator, reg: Diction
 	s.position = pos
 	partida.entidades.add_child(s)
 	reg.nodos.append(s)
+	if reg.has("escan"):
+		reg.escan.append([pos, nombre])
 	var ancho := float(sp.tam[0]) * esc
 	if ancho > 18:
 		var sh := Sprite2D.new()

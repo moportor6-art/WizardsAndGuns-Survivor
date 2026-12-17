@@ -1,5 +1,50 @@
 # Cambios
 
+## 0.15 — La Torre II
+**Llega como capa junto con la 0.14** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Planos: construir y mejorar 9 salas** con recursos y arcana, cada una con su sprite del original:
+  - Biblioteca: +5 % de experiencia por nivel;
+  - Armería: +1 recámara en el arma inicial por nivel;
+  - Jardín: +4 % de vida máxima por nivel;
+  - Horno: +6 % de oro por nivel;
+  - Altar de resurrección: vuelves a la vida una vez por partida, con la mitad de la vida;
+  - Almacén: +2 huecos en el baúl y en el almacén por nivel;
+  - Sastrería: +1 encantamiento cosido al empezar por nivel;
+  - Laboratorio: te devuelve el 8 % de la arcana de cada investigación por nivel;
+  - Observatorio: +50 % de arcana al escanear por nivel.
+- **Decoración** (versión ligera): 8 huecos para colocar 26 piezas del original (estatuas, librerías, maceteros, matraces, cuadro, lámpara de almas…). Cada hueco ocupado da +0,5 % de experiencia y oro.
+- **Tienda de la Torre** (arcana):
+  - decoración;
+  - paquetes de recursos;
+  - **Cinturón ampliado**: +1 poción preparada al empezar, 2 niveles;
+  - **Polvorín**: empiezas con 2 pólvoras del almacén.
+- **31 logros** (partidas, victorias, cada región, ★★★★★, bajas, jefes, nivel, escaneos, recursos, construir, decorar, pociones, pólvoras, arcana). Dan arcana, recursos o decoración que no se vende en la tienda; se avisan en la pantalla final y en la Torre.
+- Las salas construidas se ven en la Torre.
+
+## 0.14 — La Torre I
+
+- **La Torre**: nuevo botón en el menú y en la pantalla final.
+  - Es el campamento entre partidas, con las estaciones del original y sus sprites del cliente sobre el suelo de tablones de la Torre.
+  - **Mesa de carga**: arma inicial y bala inicial (de las que ya encontraste), encantamientos cosidos que llevas y lo que se carga al empezar.
+  - **Mortero**: muele pólvoras que ya conoces; van a la recámara del arma inicial en la próxima partida.
+  - **Máquina de coser**: cose para siempre los encantamientos que ya encontraste; en la Mesa de carga eliges cuáles llevas.
+  - **Caldero**: prepara pociones (la curativa débil desde el principio; las demás, al encontrarlas).
+  - **Investigación**: los árboles de siempre.
+  - **Baúl**: lo guardado y tus recursos.
+  - **Escáner**: lo que escaneaste.
+- **12 recursos del original** con sus iconos: hierro, plomo, acero, cobalto, mecana, helecho, pelaje, ojos, sal, madera, vitae y corazón del Caos.
+  - Los enemigos sueltan el suyo (los pistoleros de hierro, hierro; los vulfs, pelaje; las mecanas, tripas de mecana…).
+  - Las élites y los jefes sueltan más (los jefes, corazones del Caos); los depósitos del mapa dan su material; las fallas y los fragmentos dan Caos.
+  - Al terminar, todo pasa a la Torre (también si caes).
+- **Escanear**: al quedarte cerca de un enemigo, jefe u objeto del mapa que no conoces, el escáner del original lo apunta solo en 1,5 s y da arcana. Sale un ojo con el progreso encima.
+- **Lo que sobra al acabar**: guardar las pociones en el baúl (3; el resto se vende) o venderlo todo barato (pociones y oro a arcana). Lo del baúl se lleva en la próxima partida.
+- Lo que llevas al acabar (armas, balas, pólvoras, encantamientos y pociones) queda **conocido** para las estaciones.
+- El menú principal pone los botones de dos en dos en horizontal (con la Torre ya no cabían).
+- La partida guardada a medias también guarda los recursos y los escaneos.
+- Nueva prueba `_test/torre.gd`.
+- Simplificación honesta: la Torre es una pantalla de campamento, no un mapa por el que caminar como en el original.
+
 ## 0.13 — Guardado
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

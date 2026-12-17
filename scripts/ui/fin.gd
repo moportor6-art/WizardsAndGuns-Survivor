@@ -40,12 +40,51 @@ func _ready() -> void:
 	for ab in partida.abierto:   # 0.10.3
 		est.text += "\n» " + str(ab)
 	est.text += "\nArcana +%d (tienes %d) · Investigación en el menú" % [int(partida.arcana), int(Datos.progreso.get("arcana", 0))]
+	# 0.14: recursos para la Torre y escaneos; 0.15: logros
+	var rec: Array = []
+	for rid in partida.recursos_partida:
+		rec.append("%d %s" % [int(partida.recursos_partida[rid]), partida.Torre.nombre_recurso(rid)])
+	if not rec.is_empty():
+		est.text += "\nRecursos: " + ", ".join(rec)
+	if not partida.escaneos_partida.is_empty():
+		est.text += "\nEscaneados: %d nuevos" % partida.escaneos_partida.size()
+	if not partida.logros_nuevos.is_empty():
+		est.text += "\n¡Logros! " + ", ".join(partida.logros_nuevos)
 	est.add_theme_font_size_override("font_size", 22)
 	est.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	est.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(est)
 	v.add_child(Estilo.separador())
-	for b in [["Otra partida", func(): get_tree().reload_current_scene()], ["Menú principal", func(): partida.salir_al_menu()]]:
+	# 0.14: lo que sobra: al baúl (hasta su capacidad; el resto se vende) o venderlo todo (barato)
+	var T = load("res://scripts/core/torre.gd")
+	var npoc := 0
+	for pc in partida.jugador.pociones:
+		npoc += int(pc.n)
+	if npoc > 0 and not Datos.sin_guardar:
+		var fila := HBoxContainer.new()
+		fila.add_theme_constant_override("separation", 8)
+		var res := Label.new()
+		res.add_theme_font_size_override("font_size", 18)
+		res.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		for par in [["Guardar pociones en el baúl", true], ["Vender lo que sobra", false]]:
+			var bb := Button.new()
+			bb.text = par[0]
+			bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			bb.custom_minimum_size = Vector2(0, 58)
+			bb.add_theme_font_size_override("font_size", 20)
+			bb.pressed.connect(func():
+				if par[1]:
+					var r: Array = T.guardar_en_baul(partida)
+					res.text = "%d al baúl%s." % [int(r[0]), (" · el resto vendido: +%d arcana" % int(r[1])) if int(r[1]) > 0 else ""]
+				else:
+					res.text = "Vendido: +%d arcana." % T.vender_todo(partida)
+				for h in fila.get_children(): h.queue_free())
+			fila.add_child(bb)
+		v.add_child(fila)
+		v.add_child(res)
+	for b in [["Otra partida", func(): get_tree().reload_current_scene()], ["La Torre", func():
+			Engine.set_meta("abrir_torre", true)
+			partida.salir_al_menu()], ["Menú principal", func(): partida.salir_al_menu()]]:
 		var bt := Button.new()
 		bt.text = b[0]
 		if b[0] == "Otra partida":

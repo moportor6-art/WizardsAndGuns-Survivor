@@ -329,7 +329,14 @@ func _detalle() -> void:
 		_det_boton.disabled = not Datos.puede_investigar(a, n)
 
 func _investigar() -> void:
+	var rid: String = Datos.siguiente_receta(nodo_sel)
+	var coste: int = Datos.coste_receta(rid) if rid != "" else 0
 	if Datos.investigar(arbol(), nodo_sel):
+		# 0.15: el Laboratorio de la Torre devuelve parte de la arcana
+		var dev := int(floor(coste * load("res://scripts/core/torre.gd").bono_edificio("investigacion")))
+		if dev > 0:
+			Datos.progreso["arcana"] = int(Datos.progreso.get("arcana", 0)) + dev
+			Datos.guardar_progreso()
 		Sonido.efecto("nivel", -4)
 		_refrescar()
 

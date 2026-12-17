@@ -76,6 +76,18 @@ var _esq_dir := Vector2.RIGHT
 var _fantasmas: Array = []       # [Sprite2D, t] estela del salto
 var corriendo := false
 var apuntado := Vector2.ZERO      # segundo joystick o stick derecho del mando (cero: las armas apuntan solas)
+var torre_bono: Dictionary = {}   # 0.14/0.15: bonos de las salas de la Torre y la decoración (vida_pct, experiencia, oro)
+
+## 0.15: el Altar de resurrección de la Torre te devuelve a la vida una vez por partida
+func _resucitar() -> void:
+	if int(partida.get("resurrecciones") if partida.get("resurrecciones") != null else 0) <= 0:
+		return
+	partida.resurrecciones -= 1
+	vida = vida_max * 0.5
+	invulnerable = 2.5
+	_especial("tele_in", 0.5, false)
+	partida.hud.aviso("¡El Altar de resurrección te devuelve a la vida!")
+	vibrar(300, 1.0)
 
 func esq_max() -> int:
 	return int(Datos.b("jugador", "esquiva_cargas", 2))
@@ -349,7 +361,7 @@ func recalcular_bonos() -> void:
 ## Salud máxima: la del original, más el encantamiento de salud (por nivel) y la salud plana del equipo
 func recalcular_vida() -> void:
 	var antes := vida_max
-	vida_max = Datos.vida_jugador * (1.0 + nivel_pasiva("vida") * float(Datos.mejoras.get("pasivas", {}).get("vida", {}).get("por_nivel", 0.0))) + float(_bono.get("vida_plana", 0.0))
+	vida_max = Datos.vida_jugador * (1.0 + nivel_pasiva("vida") * float(Datos.mejoras.get("pasivas", {}).get("vida", {}).get("por_nivel", 0.0)) + float(torre_bono.get("vida_pct", 0.0))) + float(_bono.get("vida_plana", 0.0))
 	if vida_max > antes:
 		vida += vida_max - antes
 	vida = minf(vida, vida_max)
@@ -463,6 +475,8 @@ func _elementales(dt: float) -> void:
 	frio_t = maxf(0.0, frio_t - dt)
 	congelado_t = maxf(0.0, congelado_t - dt)
 	if vida <= 0 and vivo:
+		_resucitar()
+	if vida <= 0 and vivo:
 		vida = 0
 		vivo = false   # muere por la quemadura o el veneno
 		spr.poner("gunmancer", "morir")
@@ -574,6 +588,8 @@ func herir(cant: float) -> bool:
 	vibrar(40 if cant < vida_max * 0.08 else 90, 0.4 if cant < vida_max * 0.08 else 0.8)   # 0.11
 	if cant >= vida_max * 0.04:
 		_especial("dano", 0.35, false)
+	if vida <= 0:
+		_resucitar()
 	if vida <= 0:
 		vida = 0
 		vivo = false

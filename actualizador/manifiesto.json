@@ -1,9 +1,9 @@
 {
- "version": "1.0",
+ "version": "1.0.1",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0 estable: la campaña completa en orden con su música del final, armas flotantes que apuntan al jefe y balance revisado con el bot (0.25: comparación con el original, rape veloz, dificultad que entra poco a poco, árboles translúcidos).",
+ "notas": "1.0.1: las balas vuelven a verse en el estilo Original",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "63a64dc380e5f90e18ac9b283e6992fbda3bcc38",
+ "commit": "3fffa3bb822006a818782ecaf621caf0ddb15ac9",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1356,6 +1356,17 @@
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/opciones_ui.gd",
     "res://scripts/ui/torre_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.1",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.1.pck",
+   "tam": 39312,
+   "sha256": "375493cf632e13b331c36111665c46d84d444f80a049519d9f4cf71d01fba5a4",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/juego/partida.gd"
    ]
   }
  ],

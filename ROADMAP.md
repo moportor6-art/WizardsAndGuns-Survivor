@@ -41,7 +41,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | 0.11.1 | Animaciones del Gunmancer del original que faltaban: voltereta de la esquiva, beber poción y cambio de arma | ✅ |
 | 0.11.2 | El Gunmancer con la pose del original de cada arma (6 armas, capas del sistema de apuntado del Spine), teletransporte y emote de victoria | ✅ |
 | 0.12 | **Automatización** (MagicCraft 2.1.7 y 2.1.12): pociones automáticas según la situación, mejoras automáticas según tu estilo y **botón flotante AUTO** editable en el HUD y desactivable desde Mod Plus | ✅ |
-| **0.13** | **Guardado**: 3 ranuras, respaldo automático, exportar/importar y guardar a mitad de partida (antes de la Torre, para no perder progreso) | ⬜ |
+| **0.13** | **Guardado**: 3 ranuras, respaldo automático, exportar/importar y guardar a mitad de partida (antes de la Torre, para no perder progreso) | ✅ |
 | **0.14** | **La Torre I**: la base del original como pantalla de campamento con sus estaciones de fabricación (mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, y baúl pequeño para lo que sobra al terminar, o venta barata (MagicCraft 2.1.7) | ⬜ |
 | 0.15 | **La Torre II**: construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos, tienda permanente | ⬜ |
 | **0.16** | **Recompensas y desafíos**: el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ⬜ |
@@ -216,6 +216,12 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.13 en detalle: guardado (hecha)
+- `scripts/core/guardado.gd`: ranuras (`user://ranura_N.json`, la activa en `progreso.json`), respaldos (`user://respaldos/`), WAG2 y partida a medias (`user://partida_N.json`: `foto`, `preparar_continuar`, `aplicar_mapa`, `aplicar`).
+- `partida.gd`: guardado cada `balance.guardado.cada_seg`, al pausar o cerrar la app y con «Guardar y salir»; se borra al terminar.
+- `menu.gd`: «Continuar». `opciones_ui.gd`: pestaña Guardado nueva.
+- `_test/guardado.gd` en `todas.sh`.
 
 ## 0.12 en detalle: automatización (hecha)
 - `scripts/juego/auto.gd`: puntuación de mejoras por tipo y estilo, y elección de poción según la situación.

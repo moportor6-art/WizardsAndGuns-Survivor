@@ -190,33 +190,74 @@ func _pestana_partida() -> Control:
 	return c.get_parent()   # 0.10: devolvía la caja interior (ya tenía padre) y la pestaña no salía
 
 func _pestana_guardado() -> Control:
+	# 0.13: ranuras, respaldos y exportar/importar todo
+	var G = load("res://scripts/core/guardado.gd")
 	var c := _caja("Guardado")
-	var p: Dictionary = Datos.progreso
-	var mt := int(p.mejor_tiempo)
-	c.add_child(_texto("Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d · Oro total %d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas), int(p.oro_total)]))
 	var info := _texto("")
 	info.add_theme_color_override("font_color", Color(1, 0.85, 0.5))
-	c.add_child(_boton("Copiar el progreso al portapapeles", func():
+	c.add_child(_texto("Ranuras"))
+	var botones: Array = []
+	var refrescar := func():
+		for n in 3:
+			botones[n].text = ("» " if n + 1 == G.activa() else "") + G.resumen(n + 1)
+	for n in range(1, 4):
+		var b := _boton("", func():
+			if n != G.activa():
+				G.cambiar_ranura(n)
+				info.text = "Ahora juegas en la ranura %d." % n
+			refrescar.call())
+		b.clip_text = true
+		botones.append(b)
+		c.add_child(b)
+	refrescar.call()
+	c.add_child(_check("Guardar la partida a medias cada minuto (y al salir de la app)", "autoguardado"))
+	c.add_child(_texto("En la pausa: «Guardar y salir». En el menú sale «Continuar» con la partida guardada de la ranura.", 18))
+	c.add_child(_texto("Respaldos automáticos"))
+	c.add_child(_texto("Se copia el progreso al abrir el juego y al terminar cada partida (los 8 últimos).", 18))
+	var lista := VBoxContainer.new()
+	c.add_child(lista)
+	var pintar_respaldos := [null]
+	pintar_respaldos[0] = func():
+		for h in lista.get_children():
+			h.queue_free()
+		var rs: Array = G.respaldos()
+		if rs.is_empty():
+			lista.add_child(_texto("Aún no hay respaldos.", 18))
+		for r in rs:
+			var b := _boton("Restaurar %s · ranura %d · %d partidas · %d victorias" % [str(r.fecha).replace("T", " "), int(r.ranura), int(r.partidas), int(r.victorias)], func():
+				if G.restaurar(str(r.archivo)):
+					info.text = "Respaldo restaurado en la ranura %d (lo que había quedó en otro respaldo)." % G.activa()
+					refrescar.call()
+					pintar_respaldos[0].call())
+			b.clip_text = true
+			lista.add_child(b)
+	pintar_respaldos[0].call()
+	c.add_child(_texto("Pasar a otro teléfono"))
+	c.add_child(_boton("Copiar TODO al portapapeles (3 ranuras, opciones y HUD)", func():
+		DisplayServer.clipboard_set(G.exportar_todo())
+		info.text = "Copiado (WAG2). Pégalo en otro teléfono con «Importar»."))
+	c.add_child(_boton("Copiar solo esta ranura", func():
 		DisplayServer.clipboard_set(Datos.exportar_progreso())
-		info.text = "Copiado. Pégalo en otro teléfono con «Importar»."))
-	c.add_child(_boton("Importar el progreso del portapapeles", func():
-		if Datos.importar_progreso(DisplayServer.clipboard_get()):
-			info.text = "Progreso importado."
-		else:
-			info.text = "El portapapeles no tiene un progreso válido (empieza por WAG1:)."))
-	var borrar := _boton("Borrar el progreso", func(): pass)
+		info.text = "Copiado (WAG1)."))
+	c.add_child(_boton("Importar del portapapeles", func():
+		var e: String = G.importar(DisplayServer.clipboard_get())
+		info.text = "Importado. (Lo que tenías quedó en un respaldo.)" if e == "" else e
+		refrescar.call()))
+	var borrar := _boton("Borrar esta ranura", func(): pass)
 	var confirmar := [false]
 	for cx in borrar.pressed.get_connections():
 		borrar.pressed.disconnect(cx.callable)
 	borrar.pressed.connect(func():
 		if not confirmar[0]:
 			confirmar[0] = true
-			borrar.text = "¿Seguro? Toca otra vez para borrar"
+			borrar.text = "¿Seguro? Toca otra vez para borrar la ranura %d" % G.activa()
 		else:
-			Datos.borrar_progreso()
-			borrar.text = "Borrar el progreso"
+			G.respaldar("antes de borrar")
+			G.borrar_ranura(G.activa())
+			borrar.text = "Borrar esta ranura"
 			confirmar[0] = false
-			info.text = "Progreso borrado.")
+			info.text = "Ranura borrada (queda un respaldo por si acaso)."
+			refrescar.call())
 	c.add_child(borrar)
 	c.add_child(info)
 	return c.get_parent()

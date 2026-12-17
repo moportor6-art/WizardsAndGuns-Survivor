@@ -66,6 +66,22 @@ func _ready() -> void:
 	sub.add_theme_color_override("font_outline_color", Color.BLACK)
 	sub.add_theme_constant_override("outline_size", 5)
 	v.add_child(sub)
+	# 0.13: continuar la partida guardada y respaldo al abrir el juego
+	var G = load("res://scripts/core/guardado.gd")
+	if not Engine.has_meta("respaldo_hecho"):
+		Engine.set_meta("respaldo_hecho", true)
+		G.respaldar("al abrir")
+	var cont: Dictionary = G.datos_partida()
+	if not cont.is_empty():
+		var bc := Button.new()
+		bc.text = "Continuar · %s %s · %02d:%02d" % [str(Datos.regiones.get(str(cont.region), {}).get("nombre", cont.region)), "★".repeat(int(cont.dificultad)), int(cont.tiempo) / 60, int(cont.tiempo) % 60]
+		bc.custom_minimum_size = Vector2(0, 76)
+		bc.add_theme_font_size_override("font_size", 28)
+		load("res://scripts/ui/estilo.gd").boton_principal(bc)
+		bc.pressed.connect(func():
+			Sonido.efecto("clic", -4)
+			_continuar(cont))
+		v.add_child(bc)
 	for b in [["Jugar", _jugar], ["Investigación", _investigacion], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
 		var bt := Button.new()
 		bt.text = b[0]
@@ -253,6 +269,16 @@ func _refrescar_records() -> void:
 	var mt := int(p.mejor_tiempo)
 	_rec.text = "Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d\nArcana %d · Investigación %d/%d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas),
 		int(p.get("arcana", 0)), Datos.recetas_hechas(), Datos.recetas_total()]
+
+## 0.13: continuar la partida guardada
+func _continuar(d: Dictionary) -> void:
+	var p: Node = load("res://escenas/partida.tscn").instantiate()
+	load("res://scripts/core/guardado.gd").preparar_continuar(p, d)
+	var arbol := get_tree()
+	var viejo := arbol.current_scene
+	arbol.root.add_child(p)
+	arbol.current_scene = p
+	viejo.queue_free()
 
 func _investigacion() -> void:
 	var i := InvestigacionUI.new()

@@ -259,5 +259,9 @@
  "auto": {
   "_nota": "0.12: automatización. espera_mejora: segundos que se ve marcada la mejora automática antes de aplicarse.",
   "espera_mejora": 0.9
+ },
+ "guardado": {
+  "_nota": "0.13: cada cuánto se guarda la partida a medias (s)",
+  "cada_seg": 60.0
  }
 }

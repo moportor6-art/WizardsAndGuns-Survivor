@@ -631,9 +631,20 @@ func abrir_pausa() -> void:
 	v.add_child(info)
 	v.add_child(Estilo.separador())
 	var primero := true
-	for b in [["Continuar", cerrar_pausa], ["Tambor y mochila", abrir_editor_tambor], ["Opciones", _opciones], ["Editar HUD", abrir_editor], ["Salir al menú", func(): partida.salir_al_menu()]]:
+	for b in [["Continuar", cerrar_pausa], ["Tambor y mochila", abrir_editor_tambor], ["Opciones", _opciones], ["Editar HUD", abrir_editor], ["Guardar y salir", func(): partida.guardar_y_salir()], ["Abandonar la partida", null]]:
 		var bt := Button.new()
 		bt.text = b[0]
+		if b[1] == null:   # 0.13: abandonar pide confirmación y borra la partida guardada
+			bt.pressed.connect(func():
+				if bt.text != "¿Seguro? Se pierde esta partida":
+					bt.text = "¿Seguro? Se pierde esta partida"
+				else:
+					preload("res://scripts/core/guardado.gd").borrar_partida()
+					partida.salir_al_menu())
+			bt.custom_minimum_size = Vector2(0, 66)
+			bt.add_theme_font_size_override("font_size", 28)
+			v.add_child(bt)
+			continue
 		bt.custom_minimum_size = Vector2(0, 66)
 		bt.add_theme_font_size_override("font_size", 28)
 		bt.pressed.connect(b[1])

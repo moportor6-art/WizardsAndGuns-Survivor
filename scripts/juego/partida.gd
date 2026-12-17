@@ -67,6 +67,8 @@ var entrada_tactil := Vector2.ZERO
 var apuntado_tactil := Vector2.ZERO   # 0.11: segundo joystick táctil
 const Mando := preload("res://scripts/core/mando.gd")
 const Auto := preload("res://scripts/juego/auto.gd")   # 0.12: mejoras y pociones automáticas
+const Guardado := preload("res://scripts/core/guardado.gd")   # 0.13: partida a medias
+var _guardar_t := 60.0
 var _auto_t := 0.0
 var _esq_pulsado := false
 var _esq_t_pulsado := 0.0
@@ -103,6 +105,8 @@ func _ready() -> void:
 	jugador = Jugador.new()
 	jugador.iniciar(self)
 	entidades.add_child(jugador)
+	if has_meta("continuar"):   # 0.13: continuar una partida guardada
+		Guardado.aplicar_mapa(self, get_meta("continuar"))
 	mapa.cargar_todo_cerca()
 	ev_mapa = EventosMapa.new(self)
 	camara = Camera2D.new()
@@ -119,6 +123,9 @@ func _ready() -> void:
 	add_child(hud)
 	Sonido.musica_region(Datos.region)   # 0.10: los temas de la región del original
 	Sonido.ambiente_region(Datos.region)
+	if has_meta("continuar"):
+		Guardado.aplicar(self, get_meta("continuar"))
+		hud.aviso("Partida continuada (%02d:%02d)" % [int(tiempo) / 60, int(tiempo) % 60])
 
 func minuto() -> float:
 	return tiempo / 60.0
@@ -137,6 +144,11 @@ func _process(dt: float) -> void:
 	if entrada == Vector2.ZERO:   # 0.11: WASD y stick izquierdo
 		entrada = Input.get_vector("mover_izq", "mover_der", "mover_arr", "mover_aba")
 	_controles(dt, entrada)
+	_guardar_t -= dt
+	if _guardar_t <= 0.0:   # 0.13: guardado automático de la partida a medias
+		_guardar_t = float(Datos.b("guardado", "cada_seg", 60.0))
+		if bool(Opciones.v.get("autoguardado", true)):
+			Guardado.guardar_partida(self)
 	_auto_t -= dt
 	if _auto_t <= 0.0:   # 0.12: pociones automáticas
 		_auto_t = 0.25
@@ -186,6 +198,8 @@ func _aparecer(dt: float) -> void:
 		if m >= mj and not _jefes_hechos.has(mj):
 			_jefes_hechos.append(mj)
 			var e := aparecer(str(j.base), _punto_borde(), j)
+			if e:
+				e.set_meta("minuto_jefe", mj)   # 0.13: si guardas con él vivo, vuelve a salir al continuar
 			if bool(j.get("elite", false)):
 				e.hacer_elite(_mod_al_azar())   # 0.8: las élites de los minutos 15 y 25 llevan un modificador del original
 			if not bool(j.get("elite", false)):
@@ -967,6 +981,16 @@ func teletransportar(pos: Vector2) -> void:
 	efx.lanzar("teleport", "Muzzle", 1, jugador.position, 0.0, 1.0)
 	Sonido.efecto("teletransporte", -4, 0.2)
 
+## 0.13: guardar al salir de la app o al mandarla al fondo
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT]:
+		if is_inside_tree() and jugador and not terminada and tiempo > 5.0:
+			Guardado.guardar_partida(self)
+
+func guardar_y_salir() -> void:
+	Guardado.guardar_partida(self)
+	get_tree().change_scene_to_file("res://escenas/menu.tscn")
+
 func boton_esquiva(pulsado: bool) -> void:
 	if pulsado and not _esq_pulsado:
 		jugador.esquivar(entrada_tactil if entrada_tactil != Vector2.ZERO else Input.get_vector("mover_izq", "mover_der", "mover_arr", "mover_aba"))
@@ -1006,12 +1030,14 @@ func _terminar(gano: bool) -> void:
 	Sonido.ambiente("")
 	if not gano:
 		Sonido.efecto("caida", -2)
+	Guardado.borrar_partida()   # 0.13: la partida acabó, ya no hay nada que continuar
 	if gano and not Datos.sin_guardar:   # 0.10.3: la victoria abre la región siguiente o la dificultad siguiente
 		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
 	if not Datos.sin_guardar:
 		Datos.ganar_arcana(arcana)
+	Guardado.respaldar("fin de partida")
 	var f := Fin.new()
 	f.partida = self
 	hud.add_child(f)

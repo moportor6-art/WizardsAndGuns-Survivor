@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.13 — Guardado
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **3 ranuras de guardado** en Opciones → Guardado. Cada una con su progreso, su investigación y su partida a medias; se cambia con un toque. Tu progreso de siempre es la ranura 1.
+- **Respaldo automático**:
+  - se copia el progreso al abrir el juego y al terminar cada partida (se guardan los 8 últimos);
+  - se restaura desde Opciones → Guardado;
+  - restaurar, importar o borrar guarda antes un respaldo de lo que había.
+- **Exportar / importar**: «Copiar TODO» (WAG2: las 3 ranuras, las opciones y el HUD) o «Copiar solo esta ranura» (WAG1, como antes). Importar acepta los dos.
+- **Guardar a mitad de partida**:
+  - en la pausa: **Guardar y salir**;
+  - además se guarda sola cada minuto y al mandar la app al fondo o cerrarla;
+  - en el menú sale **Continuar** con la región, la dificultad y el tiempo;
+  - se guarda el jugador entero (armas, tambor, pólvoras, pasivas, encantamientos, pociones y efectos), el tiempo, el nivel, el oro, el mapa (la misma semilla y lo ya recogido) y los jefes vencidos;
+  - los enemigos vuelven a salir al continuar; si guardaste con un jefe vivo, vuelve a aparecer.
+- **Abandonar la partida** (en la pausa) pide confirmación y borra la partida guardada.
+- Nueva prueba `_test/guardado.gd`: deja tus archivos como estaban.
+
 ## 0.12 — Automatización
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 

@@ -173,7 +173,14 @@ class Senales extends Control:
 		var cam: Camera2D = p.camara
 		var centro := vp / 2.0
 		var H = load("res://scripts/ui/hud_piezas.gd")
-		for s in p.obj.senales():
+		var lista: Array = p.obj.senales()
+		if p.get("jefe_actual") != null and is_instance_valid(p.jefe_actual):
+			lista.append([p.jefe_actual.position, "map-icon-chaos-boss"])   # 0.9: flecha al jefe
+		if p.get("mapa") != null:
+			for ev in p.mapa.eventos:
+				if ev.estado == "activo" and str(ev.tipo) in ["falla", "recompensa", "fragmento"]:
+					lista.append([ev.pos, {"falla": "map-icon-chaos-rift", "recompensa": "map-icon-bounty", "fragmento": "map-icon-world-fragment"}[str(ev.tipo)]])
+		for s in lista:
 			var rel: Vector2 = (s[0] - cam.position) * cam.zoom
 			var en_pantalla := Rect2(-centro + Vector2(30, 30), vp - Vector2(60, 60)).has_point(rel)
 			if en_pantalla:
@@ -187,3 +194,85 @@ class Senales extends Control:
 			draw_colored_polygon(PackedVector2Array([pos + dir * 44, pos + dir.orthogonal() * 12 + dir * 30, pos - dir.orthogonal() * 12 + dir * 30]), Estilo.NARANJA)
 			if ic:
 				draw_texture_rect(ic, Rect2(pos - Vector2(22, 22), Vector2(44, 44)), false)
+
+## 0.9: minimapa con el suelo de la región (colores de minimapa del original), eventos, cofres, enemigos y el jefe.
+## Los eventos fuera del cuadro y el jefe se quedan pegados al borde. Tras un altar de mapa salen los de alrededor.
+class Minimapa extends Control:
+	var hud: Node
+	const LADO := 190.0
+	const TILES := 70.0          # tiles de ancho que abarca
+	const ICONOS := {"recompensa": "map-icon-bounty", "fragmento": "map-icon-world-fragment", "falla": "map-icon-chaos-rift",
+		"altar": "map-icon-star", "emboscada": "map-icon-enemy-hard", "objeto_altar": "map-icon-star", "objeto_cofre": "map-icon-chest",
+		"objeto_recurso": "map-icon-metal"}
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		custom_minimum_size = Vector2(LADO, LADO)
+		size = custom_minimum_size
+	func _process(_dt: float) -> void:
+		queue_redraw()
+	func _draw() -> void:
+		if hud == null or hud.partida == null or hud.partida.mapa == null or not bool(Opciones.v.get("minimapa", true)):
+			return
+		var p = hud.partida
+		var m = p.mapa
+		if m.mini_tex == null:
+			return
+		var jp: Vector2 = p.jugador.position
+		var esc: float = LADO / (TILES * float(m.TW))            # px de minimapa por px de mundo
+		var c := Vector2(LADO, LADO) / 2.0
+		draw_rect(Rect2(Vector2(-6, -6), Vector2(LADO + 12, LADO + 12)), Color(0.06, 0.04, 0.03, 0.85))
+		# suelo: un píxel de la textura = un tile (los tiles no son cuadrados en pantalla)
+		var tj: Vector2 = Vector2(jp.x / float(m.TW), jp.y / float(m.TH)) - Vector2(m.origen)
+		var alto_tiles: float = TILES * float(m.TW) / float(m.TH)
+		var src := Rect2(tj - Vector2(TILES, alto_tiles) / 2.0, Vector2(TILES, alto_tiles))
+		draw_texture_rect_region(m.mini_tex, Rect2(Vector2.ZERO, Vector2(LADO, LADO)), src, Color(1, 1, 1, 0.92))
+		# enemigos
+		var n := 0
+		for e in p.enemigos:
+			if not e.vivo or e.jefe:
+				continue
+			var q: Vector2 = c + (e.position - jp) * esc
+			if Rect2(Vector2.ZERO, Vector2(LADO, LADO)).has_point(q):
+				draw_rect(Rect2(q - Vector2(1.5, 1.5), Vector2(3, 3)), Color(0.95, 0.25, 0.2, 0.9) if not e.elite else Color(1, 0.8, 0.2))
+				n += 1
+				if n > 120:
+					break
+		# eventos y objetos
+		var hechos := {}
+		for ev in m.eventos:
+			hechos[ev.clave] = true
+			if ev.estado == "hecho" or (str(ev.tipo) == "objeto_recurso" and ev.pos.distance_to(jp) > 1400):
+				continue
+			_icono(c, (ev.pos - jp) * esc, str(ev.tipo), 22.0 if not str(ev.tipo).begins_with("objeto_") else 15.0, ev.estado == "activo")
+		for k in m.vistos:
+			var ev: Dictionary = m.vistos[k]
+			if hechos.has(k) or ev.estado == "hecho" or (not m.revelado and ev.pos.distance_to(jp) > 2200):
+				continue
+			_icono(c, (ev.pos - jp) * esc, str(ev.tipo), 20.0, false)
+		for cf in p.obj.cofres:
+			_icono(c, (cf.pos - jp) * esc, "objeto_cofre", 15.0, false)
+		# jefe
+		if p.jefe_actual != null and is_instance_valid(p.jefe_actual):
+			_icono(c, (p.jefe_actual.position - jp) * esc, "jefe", 26.0, true)
+		# jugador
+		var tp: Texture2D = Estilo.tex("map-icon-player1")
+		if tp:
+			draw_texture_rect(tp, Rect2(c - Vector2(11, 11), Vector2(22, 22)), false)
+		else:
+			draw_circle(c, 4, Color.WHITE)
+		draw_rect(Rect2(Vector2(-6, -6), Vector2(LADO + 12, LADO + 12)), Estilo.NARANJA, false, 3.0)
+	func _icono(c: Vector2, rel: Vector2, tipo: String, t: float, activo: bool) -> void:
+		var q := c + rel
+		var dentro := Rect2(Vector2(6, 6), Vector2(LADO - 12, LADO - 12))
+		if not dentro.has_point(q):
+			if tipo.begins_with("objeto_"):
+				return
+			q = Vector2(clampf(q.x, 6, LADO - 6), clampf(q.y, 6, LADO - 6))
+			t *= 0.8
+		var tex: Texture2D = Estilo.tex("map-icon-chaos-boss" if tipo == "jefe" else str(ICONOS.get(tipo, "map-icon-star")))
+		if activo:
+			draw_circle(q, t * 0.62, Color(1, 0.3, 0.2, 0.35 + 0.25 * sin(Time.get_ticks_msec() / 150.0)))
+		if tex:
+			draw_texture_rect(tex, Rect2(q - Vector2(t, t) / 2.0, Vector2(t, t)), false)
+		else:
+			draw_circle(q, t * 0.3, Estilo.NARANJA)

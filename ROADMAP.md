@@ -31,7 +31,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ✅ |
 | **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ✅ |
 | **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ✅ |
-| **0.9** | **Mapas originales**: las 4 regiones (Frozen Wastes, Barren Sea, The Fell e Imperium) con sus tiles, decorados y biomas de `worldgen`; **eventos** del original: carteles de recompensas, fallas del Caos, fragmentos de mundo, altares de mapa, depósitos de recursos; minimapa con flecha al jefe y dificultad ★ → ★★★★★ | ⬜ |
+| **0.9** | **Mapas originales**: las 4 regiones (Frozen Wastes, Barren Sea, The Fell e Imperium) con sus tiles, decorados y biomas de `worldgen`; **eventos** del original: carteles de recompensas, fallas del Caos, fragmentos de mundo, altares de mapa, depósitos de recursos; minimapa con flecha al jefe y dificultad ★ → ★★★★★ | ✅ |
 | **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz) y los efectos de partículas originales de balas e impactos (versión ligera para móvil) | ⬜ |
 | **0.11** | **La Torre y la progresión**: la base del original como pantalla de campamento (estaciones de fabricación: mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos | ⬜ |
 | **0.12** | **Guardado, recompensas y desafíos**: 3 ranuras, respaldo, exportar/importar, guardar a mitad de partida; el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ⬜ |
@@ -175,6 +175,22 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.9 en detalle: mapas originales (hecha)
+- **Mapa generado como el worldgen del cliente**: los biomas de cada región por anillos de tier y celdas de Voronoi.
+  - El suelo de cada bioma sale de Perlin, con sus umbrales y sus tiles.
+  - Las estructuras están hechas a mano: ruinas, cementerios, granjas, arrecifes, barcos...
+- **Bordes entintados entre terrenos** con las formas `ground-shape-*` del original; texturas de suelo del cliente.
+- **207 objetos del mundo** (rocas, árboles, ruinas, cofres, depósitos...). Son mallas 3D del cliente pre-renderizadas con su cámara (40°).
+  - Los sólidos bloquean al jugador y a los enemigos.
+  - El agua profunda va a ×0,4 de velocidad y los caminos a ×1,2.
+- **Eventos**: cartel de recompensa, campamento del culto con fragmento de mundo, falla del Caos, altar de mapa, emboscada, depósitos de recursos y cofres del mapa.
+- **Minimapa** con colores del original, iconos de mapa del cliente y la flecha al jefe; **dificultad ★ a ★★★★★**.
+- **Pendiente**:
+  - abismos y puentes (`region-chasm`);
+  - libros de saber;
+  - objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias);
+  - la música de cada región (0.10).
 
 ## 0.8 en detalle: enemigos de todas las regiones (hecha)
 - **Región a elegir** al jugar: Imperium ★, El Páramo ★★, Los Yermos gélidos ★★★ y El mar Árido ★★★★, cada una con su suelo original.

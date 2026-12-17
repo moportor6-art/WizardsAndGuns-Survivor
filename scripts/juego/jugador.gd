@@ -396,7 +396,8 @@ func paso(dt: float, entrada: Vector2) -> void:
 	_estados(dt)
 	var mv := entrada.limit_length(1.0)
 	_ultimo_mv = mv
-	position += mv * velocidad * (1.0 + pasiva("movimiento")) * lentitud() * dt + _empuje * dt
+	var terreno: float = partida.mapa.velocidad_en(position) if partida.get("mapa") else 1.0   # 0.9: agua profunda lenta, caminos rápidos
+	position += mv * velocidad * (1.0 + pasiva("movimiento")) * lentitud() * terreno * dt + _empuje * dt
 	_empuje = _empuje.move_toward(Vector2.ZERO, 1800.0 * dt)
 	var regen := pasiva("regen")
 	if regen > 0:

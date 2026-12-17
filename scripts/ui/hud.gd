@@ -34,10 +34,10 @@ var _joy_origen := Vector2.ZERO
 
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
-const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones"}
+const NOMBRES := {"estado": "Vida y nivel", "tiempo": "Tiempo", "datos": "Bajas y oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa"}
 const POR_DEFECTO := {
-	"horizontal": {"estado": [0.16, 0.11, 1.0], "tiempo": [0.5, 0.07, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "joystick": "libre"},
-	"vertical": {"estado": [0.3, 0.06, 1.0], "tiempo": [0.5, 0.17, 1.0], "datos": [0.74, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "joystick": "libre"},
+	"horizontal": {"estado": [0.16, 0.11, 1.0], "tiempo": [0.5, 0.07, 1.0], "datos": [0.8, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "joystick": "libre"},
+	"vertical": {"estado": [0.3, 0.06, 1.0], "tiempo": [0.5, 0.17, 1.0], "datos": [0.74, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -170,6 +170,11 @@ func _ready() -> void:
 	_tambor.size = Vector2(230, 300)
 	_tambor.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bloque("tambor").add_child(_tambor)
+	# 0.9: minimapa
+	var mini := Piezas.Minimapa.new()
+	mini.hud = self
+	mini.position = Vector2(6, 6)
+	_bloque("minimapa").add_child(mini)
 	# jefe: barra con calavera del original
 	_jefe_box = Piezas.Jefe.new()
 	_jefe_box.hud = self

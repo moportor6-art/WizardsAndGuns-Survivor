@@ -14,6 +14,7 @@ var radio := 18.0
 var velocidad := 80.0
 var dano := 50.0
 var jefe := false
+var evento = null           # 0.9: evento del mapa al que pertenece (recompensa, campamento, falla, emboscada)
 var elite := false
 var vivo := true
 var muriendo := 0.0
@@ -99,10 +100,13 @@ func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
 	mult *= 1.0 + float(Datos.b("survivor", "vida_por_minuto", 0.045)) * minuto * (0.4 if jefe else 1.0)
 	var reg: Dictionary = Datos.region_datos()
 	vida_max = float(d.get("vida", 100)) * mult * float(d.get("mult_vida", 1.0)) * float(reg.get("mult_vida", 1.0))
+	var dif: Dictionary = Datos.dificultad_datos()   # 0.9: dificultad ★ a ★★★★★
+	vida_max *= float(dif.get("vida", 1.0))
+	evento = null
 	vida = vida_max
 	radio = float(d.get("radio", 18))
 	velocidad = float(d.get("velocidad", 80))
-	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55)) * float(reg.get("mult_dano", 1.0))
+	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55)) * float(reg.get("mult_dano", 1.0)) * float(dif.get("dano", 1.0))
 	elemento = str(d.get("elemento", ""))
 	oculto = ia == "oculto"
 	spr.scale = Vector2.ONE * float(d.get("escala", 1.0))
@@ -247,7 +251,7 @@ func paso(dt: float) -> void:
 			_toque = 0.8
 
 func _mover(dir: Vector2, vel: float, dt: float) -> void:
-	position += dir * vel * dt
+	position += dir * vel * dt * (partida.mapa.velocidad_en(position) if partida.mapa else 1.0)   # 0.9: agua profunda, caminos
 	if spr.anim != "mover" and spr.tiene("mover") and _estado == "":
 		spr.poner(spr.sprite_id, "mover")
 

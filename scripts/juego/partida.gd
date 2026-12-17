@@ -9,6 +9,8 @@ const Mejora := preload("res://scripts/ui/mejora.gd")
 const Fin := preload("res://scripts/ui/fin.gd")
 const Balistica := preload("res://scripts/juego/balistica.gd")
 const Objetos := preload("res://scripts/juego/objetos.gd")
+const Mapa := preload("res://scripts/juego/mapa.gd")                 # 0.9: mapas originales
+const EventosMapa := preload("res://scripts/juego/eventos_mapa.gd")  # 0.9: eventos del mapa
 
 class BalaEnemiga:
 	var pos: Vector2
@@ -30,8 +32,9 @@ var camara: Camera2D
 var hud: Hud
 var capa: Node2D          # dibujo por lotes: balas, gemas, zonas, números
 var entidades: Node2D     # orden por Y
-var suelo: TextureRect
-var decor: Node2D
+var decor: Node2D          # sombras de los objetos del mapa (bajo las entidades)
+var mapa                   # 0.9: suelo, objetos, obstáculos y eventos de la región
+var ev_mapa                # 0.9: recompensas, campamentos, fallas, altares, emboscadas, recursos
 
 var enemigos: Array = []
 var balas: Array = []          # las balas del jugador (las mueve Balistica)
@@ -61,8 +64,6 @@ var mejoras_pendientes := 0
 var jefe_actual: Node2D = null
 var _jefes_hechos: Array = []
 var _oleada_t: Array = []
-var _decor_hechas: Dictionary = {}
-var _tex_suelo: Texture2D
 var _encantados := 0
 var jefes_vencidos := 0     # 0.5: para la arcana de la partida
 var arcana := 0             # 0.5: arcana ganada al terminar
@@ -71,19 +72,11 @@ var _rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	_rng.randomize()
 	Datos.usar_region(Datos.region)   # 0.8: oleadas y jefes de la región elegida
-	var reg: Dictionary = Datos.region_datos()
-	suelo = TextureRect.new()
-	_tex_suelo = Datos.textura("res://assets/suelo/%s.png" % str(reg.get("suelo", "cobblestone-01")))
-	suelo.texture = _tex_suelo
-	suelo.stretch_mode = TextureRect.STRETCH_TILE
-	suelo.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	var br: Array = reg.get("brillo", [2.1, 1.95, 1.85])
-	suelo.modulate = Color(float(br[0]), float(br[1]), float(br[2]))
-	suelo.size = Vector2(4096, 4096)
-	suelo.z_index = -10
-	add_child(suelo)
+	mapa = Mapa.new()
+	add_child(mapa)
+	mapa.iniciar(self, Datos.region)
 	decor = Node2D.new()
-	decor.y_sort_enabled = true
+	decor.z_index = -4
 	add_child(decor)
 	entidades = Node2D.new()
 	entidades.y_sort_enabled = true
@@ -98,6 +91,8 @@ func _ready() -> void:
 	jugador = Jugador.new()
 	jugador.iniciar(self)
 	entidades.add_child(jugador)
+	mapa.cargar_todo_cerca()
+	ev_mapa = EventosMapa.new(self)
 	camara = Camera2D.new()
 	camara.zoom = Vector2.ONE * 0.85
 	camara.position_smoothing_enabled = true
@@ -125,8 +120,9 @@ func _process(dt: float) -> void:
 	if entrada == Vector2.ZERO:
 		entrada = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	jugador.paso(dt, entrada)
+	jugador.position = mapa.resolver(jugador.position, jugador.radio * 0.8)   # 0.9: rocas, árboles, muros
 	camara.position = jugador.position
-	_mover_suelo()
+	mapa.paso(dt)
 	_aparecer(dt)
 	_reubicar(dt)
 	_rehacer_grid()
@@ -139,6 +135,11 @@ func _process(dt: float) -> void:
 	if _hay_quitados:
 		_hay_quitados = false
 		enemigos = enemigos.filter(func(x): return not x.quitado)
+	if not mapa.obst.is_empty():
+		for e in enemigos:
+			if e.vivo:
+				e.position = mapa.resolver(e.position, e.radio * 0.7)
+	ev_mapa.paso(dt)
 	bal.mover(dt)
 	_mover_balas_enemigas(dt)
 	_mover_zonas(dt)
@@ -151,47 +152,7 @@ func _process(dt: float) -> void:
 	elif mejoras_pendientes > 0 and not en_pausa:
 		_abrir_mejora()
 
-# ---------------------------------------------------------------- mundo
-func _mover_suelo() -> void:
-	var t := 512.0
-	suelo.position = Vector2(floor((jugador.position.x - 2048) / t) * t, floor((jugador.position.y - 2048) / t) * t)
-	# decorado del Imperium por trozos alrededor del jugador (estatuas, pilares y escombros originales)
-	var cx := int(floor(jugador.position.x / 900.0))
-	var cy := int(floor(jugador.position.y / 900.0))
-	for x in range(cx - 1, cx + 2):
-		for y in range(cy - 1, cy + 2):
-			var k := Vector2i(x, y)
-			if not _decor_hechas.has(k):
-				_decor_hechas[k] = true
-				_poner_decor(k)
-
-const DECOR := ["statue-broken", "godsmarble-pillar-01", "statue-magus", "statue-solus", "statue-alchemi", "foliage-rubble-1", "foliage-rubble-2", "foliage-rubble-3", "foliage-rubble-4", "foliage-rubble-5"]
-func _poner_decor(k: Vector2i) -> void:
-	if not bool(Opciones.v.get("decorado", true)) or Datos.region != "imperium":
-		return   # 0.8: el decorado es del Imperium; el de las demás regiones llega con sus mapas (0.9)
-	var r := RandomNumberGenerator.new()
-	r.seed = hash(k)
-	var n := r.randi_range(1, 4)
-	for i in n:
-		var nombre: String = DECOR[r.randi_range(0, DECOR.size() - 1)]
-		var s := Sprite2D.new()
-		s.texture = Datos.textura("res://assets/decor/%s.png" % nombre)
-		s.position = Vector2(k) * 900.0 + Vector2(r.randf_range(60, 840), r.randf_range(60, 840))
-		if s.position.distance_to(Vector2.ZERO) < 260:
-			s.free()
-			continue
-		s.centered = true
-		s.offset = Vector2(0, -s.texture.get_height() * 0.45)
-		var esc := 0.45 if nombre.begins_with("foliage") else r.randf_range(0.55, 0.75)
-		s.scale = Vector2.ONE * esc
-		s.flip_h = r.randf() < 0.5
-		if nombre.begins_with("foliage"):
-			s.modulate = Color(0.75, 0.62, 0.72)
-			s.z_index = -5
-			decor.add_child(s)
-		else:
-			entidades.add_child(s)
-
+# ---------------------------------------------------------------- mundo (0.9: el mapa lo lleva mapa.gd)
 func _aparecer(dt: float) -> void:
 	var m := minuto()
 	# jefes
@@ -267,7 +228,7 @@ func _reubicar(dt: float) -> void:
 			e.position = jugador.position + Vector2(float(Datos.b("mundo", "radio_aparicion", 760)), 0).rotated(ang)
 
 func _punto_borde() -> Vector2:
-	return jugador.position + Vector2(float(Datos.b("mundo", "radio_aparicion", 760)), 0).rotated(_rng.randf() * TAU)
+	return mapa.resolver(jugador.position + Vector2(float(Datos.b("mundo", "radio_aparicion", 760)), 0).rotated(_rng.randf() * TAU), 24.0)
 
 func aparecer(tipo: String, pos: Vector2, extra: Dictionary = {}) -> Node2D:
 	var datos: Dictionary = Datos.enemigos.get(tipo, {}).duplicate()
@@ -954,7 +915,7 @@ func _terminar(gano: bool) -> void:
 	if not gano:
 		Sonido.efecto("caida", -2)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
-	arcana = Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano)
+	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
 	if not Datos.sin_guardar:
 		Datos.ganar_arcana(arcana)
 	var f := Fin.new()

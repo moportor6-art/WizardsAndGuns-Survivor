@@ -127,6 +127,39 @@ func _jugar() -> void:
 	panel.add_child(v)
 	v.add_child(Estilo.titulo("Elige la región", 42))
 	v.add_child(Estilo.separador())
+	# 0.9: dificultad de la partida (★ a ★★★★★): más vida y daño enemigos, más premio
+	Datos.dificultad = clampi(int(Datos.progreso.get("dificultad", 1)), 1, 5)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	var lb := Label.new()
+	lb.text = "Dificultad"
+	lb.add_theme_font_size_override("font_size", 24)
+	fila.add_child(lb)
+	var info := Label.new()
+	info.add_theme_font_size_override("font_size", 18)
+	var grupo := ButtonGroup.new()
+	var poner_info := func():
+		var d: Dictionary = Datos.dificultad_datos()
+		info.text = "vida x%.1f · daño x%.2f · premio x%.2f" % [float(d.vida), float(d.dano), float(d.premio)]
+	for n in range(1, 6):
+		var bd := Button.new()
+		bd.text = "★".repeat(n)
+		bd.toggle_mode = true
+		bd.button_group = grupo
+		bd.button_pressed = n == Datos.dificultad
+		bd.custom_minimum_size = Vector2(0, 52)
+		bd.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bd.add_theme_font_size_override("font_size", 18)
+		bd.pressed.connect(func():
+			Sonido.efecto("clic", -6)
+			Datos.dificultad = n
+			Datos.progreso["dificultad"] = n
+			poner_info.call())
+		fila.add_child(bd)
+	v.add_child(fila)
+	poner_info.call()
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(info)
 	var ultima := str(Datos.progreso.get("region", "imperium"))
 	for id in Datos.orden_regiones:
 		var r: Dictionary = Datos.regiones.get(id, {})
@@ -136,7 +169,7 @@ func _jugar() -> void:
 			if bool(j.get("final", false)):
 				jefe_final = str(j.get("nombre", ""))
 		b.text = "%s   %s\nJefe final: %s" % [str(r.get("nombre", id)), "★".repeat(int(r.get("estrellas", 1))), jefe_final]
-		b.custom_minimum_size = Vector2(0, 92)
+		b.custom_minimum_size = Vector2(0, 80)
 		b.add_theme_font_size_override("font_size", 26)
 		if id == ultima:
 			Estilo.boton_principal(b)

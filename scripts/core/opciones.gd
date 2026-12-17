@@ -15,7 +15,9 @@ var v := {
 	"tope_proyectiles": 900,   # tope de seguridad de balas del jugador en pantalla
 	"calidad": "alta",         # alta: brillo y estela en las balas / baja: solo el núcleo
 	"muertes": true,           # animación de muerte original de cada enemigo
-	"decorado": true,          # estatuas, pilares y escombros del Imperium
+	"decorado": true,          # 0.9: árboles, rocas y ruinas del mapa original (los cofres, recursos y eventos salen siempre)
+	"minimapa": true,
+	"suelo_detallado": true,   # 0.9: bordes entintados entre terrenos (desactivar en móviles modestos)          # 0.9: minimapa con eventos y flecha al jefe
 	# 0.5
 	"bloqueos_investigacion": false,   # true: solo salen las balas y pólvoras investigadas (como en el original)
 }

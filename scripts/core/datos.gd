@@ -17,6 +17,8 @@ var objetos: Dictionary = {}           # 0.6: las 18 pociones y los 43 encantami
 var regiones: Dictionary = {}          # 0.8: las 4 regiones (oleadas, jefes, suelo, dificultad)
 var orden_regiones: Array = []
 var region := "imperium"
+var mapas: Dictionary = {}             # 0.9: mapas originales (biomas, suelo, objetos, estructuras y eventos)
+var dificultad := 1                    # 0.9: dificultad de la partida, de 1 a 5 estrellas
 var _mods: Dictionary = {}
 
 const ARCHIVO := "user://progreso.json"
@@ -45,6 +47,7 @@ func _ready() -> void:
 	familias_armas = _json("res://data/familias_armas.json")
 	investigacion = _json("res://data/investigacion.json")
 	objetos = _json("res://data/objetos.json")
+	mapas = _json("res://data/mapas.json")
 	_cargar_progreso()
 
 func _json(ruta: String) -> Dictionary:
@@ -63,6 +66,16 @@ func usar_region(id: String) -> void:
 	if regiones.has(id):
 		oleadas = regiones[id].get("oleadas", oleadas)
 		jefes = regiones[id].get("jefes", jefes)
+
+## 0.9: multiplicadores de la dificultad elegida (balance.json "dificultad": vida y daño enemigos, premio)
+func dificultad_datos() -> Dictionary:
+	var l: Array = balance.get("dificultad", {}).get("niveles", [])
+	if l.is_empty():
+		return {"vida": 1.0, "dano": 1.0, "premio": 1.0}
+	return l[clampi(dificultad, 1, l.size()) - 1]
+
+func dificultad_premio() -> float:
+	return float(dificultad_datos().get("premio", 1.0))
 
 func region_datos() -> Dictionary:
 	return regiones.get(region, {})

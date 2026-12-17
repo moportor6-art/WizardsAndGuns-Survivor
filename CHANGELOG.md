@@ -1,5 +1,95 @@
 # Cambios
 
+## 0.9 — Mapas originales
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
+
+### Funcionalidades
+- **Mapa de cada región generado como el worldgen del cliente** (`worldgen_assets_all`):
+  - los biomas de la región (13 del Imperium, 9 del Páramo, 11 de los Yermos y 8 del mar Árido) se reparten en anillos: inicio, tier 1, 2 y 3 hacia fuera;
+  - el suelo de cada bioma sale de ruido Perlin con su escala y sus umbrales de tiles, los del cliente;
+  - se colocan las **estructuras hechas a mano** del original, con sus tiles y sus objetos: ruinas, cementerios, granjas, cabañas del Páramo, lagos, arrecifes, barcos hundidos, campamentos...
+  - el mapa cambia en cada partida.
+- **Suelo del original**:
+  - 20 texturas del cliente (hierba, tierra, adoquín, musgo, barro, lodo, arena, sal, nieve, roca fría, hielo, agua...);
+  - entre terrenos, los **bordes entintados** con las formas `ground-shape-*` del juego;
+  - el agua y el lodo se mueven;
+  - tiles con altura de cámara del original (32 × 20,6 px).
+- **207 objetos del mundo**: rocas, robles, helechos, kolbaras, magnolias, setas gigantes, corales, hoodoos, mástiles, barcos, muros, estatuas, lápidas, barriles, cajas, cofres, depósitos...
+  - Son las **mallas 3D del cliente pre-renderizadas** con la cámara del juego (40°, como Spine en la 0.8), con sus variantes.
+  - Llevan sombra suave.
+  - **Los sólidos bloquean** al jugador y a los enemigos, con la colisión del original.
+- **Terreno con efecto**: el agua profunda frena a ×0,4 (jugador y enemigos) y los caminos de adoquín aceleran a ×1,2, con los valores del cliente.
+- **Eventos del mapa**:
+  - **Cartel de recompensas**: al acercarte aparece el objetivo del cartel (el bicho del original de esa recompensa) como élite con 2 modificadores. Al vencerlo: cofre de hierro, oro y arcana.
+  - **Campamento del culto**: sus pistoleros lo defienden. Al vaciarlo te llevas un **fragmento de mundo** (cofre, oro y arcana).
+  - **Falla del Caos**: se abre al acercarte y salen enemigos del Caos durante 25 s. Si la aguantas: arcana, oro y experiencia.
+  - **Altar de mapa**: el minimapa enseña los eventos de alrededor.
+  - **Emboscada**: te rodean enemigos de la región; al vencerlos sale un cofre.
+  - **Depósitos de recursos** (sal, cobalto, hierro, pilas de mecana, helechos): quédate encima para recoger oro.
+  - **Cofres del mapa**.
+  - Cada tipo de evento empieza a activarse a partir de un minuto: recompensas desde el 3, emboscadas desde el 4, campamentos desde el 6 y fallas desde el 7.
+- **Minimapa** (bloque nuevo del editor de HUD) con:
+  - los colores de minimapa de cada tile del cliente;
+  - los **iconos de mapa del original** (recompensa, fragmento, falla, altar, cofres, recursos);
+  - enemigos y élites;
+  - el **jefe**, pegado al borde si está lejos.
+- **Flechas de borde** hacia el jefe y los eventos activos.
+- **Dificultad ★ a ★★★★★** en la ventana de región:
+  - la vida de los enemigos va de ×1 a ×3 y su daño de ×1 a ×2,1;
+  - el premio (oro de eventos y arcana de la partida) va de ×1 a ×2,7.
+  - Se recuerda la última elegida.
+- La arcana de la partida suma la de los eventos.
+- Opciones nuevas: **Minimapa** y **Bordes entintados del suelo** (desactivarlos aligera móviles modestos). *Decorado del mapa* ahora quita árboles, rocas y ruinas; los eventos, cofres y recursos siguen.
+
+### Herramientas nuevas
+- `tools/props/render_props.gd`: pre-render en Godot de objetos 3D del cliente a sprites.
+  - Usa cámara ortográfica a 40° y el material del shader `Unlit/TintedUnlitShader`: textura × tinte, sin luz.
+  - Guarda las anclas del suelo de cada sprite.
+- Exportador de mallas (en `/home/claude/wagtools`, fuera del repo, como el de Spine).
+  - Recorre cada prefab `WorldObject` y sus `variations` y exporta las mallas activas con su transformación.
+  - A las SkinnedMesh (árboles con rig) les aplica el *skinning* en reposo: huesos × bindposes × pesos.
+- `tools/datos_09.py` escribe `data/mapas.json`: materiales, biomas, objetos, 258 estructuras y eventos.
+  - Cada enemigo de las estructuras queda enlazado con el suyo del port.
+- `tools/assets_09.py`: 296 sprites de objetos cuantizados a 256 colores con alfa, texturas de suelo y formas de borde (12 MB).
+- `tools/auditoria/tiles09.py`: velocidad y color de minimapa de cada tile (`ECSSlowEntitiesOnTileBehaviour`, `ECSTileMapPresentationComponent`).
+
+### Pruebas
+- **`_test/mapas.gd` (nueva)**:
+  - datos: materiales, sprites, estructuras válidas, biomas por tier y eventos en las 4 regiones;
+  - generación determinista; la ventana que calcula el hilo coincide con el cálculo directo; variedad de suelos y biomas;
+  - trozos con objetos, obstáculos que empujan y recorrido del mapa cargando y descargando;
+  - **cada evento** (recompensa, campamento, falla, emboscada, recurso, cofre y altar) se activa y da su premio, en las 4 regiones;
+  - la dificultad multiplica vida y daño.
+- Todo `_test/todas.sh` pasa. El bot de 36 minutos gana en el Imperium. Prueba de estrés: 3,2 ms por cuadro con el mapa cargado.
+- **Simulador de balance** (`simulador.gd`, sin inmortalidad, 2 partidas por región, con el mapa nuevo): **8 victorias de 8, ninguna muerte**.
+  - Imperium, nivel medio 104: Madre de los aojatos 33 s, Bill 42 s, La Mecantadora 58 s.
+  - El Páramo, nivel medio 86: Mamá phibb 64 s, Molybdos 86 s, el Primo 60 s.
+  - Los Yermos gélidos, nivel medio 104: Zyra 86 s, General Magna 30 s, Colmillolargo 44 s.
+  - El mar Árido, nivel medio 108: Rey pirata 71 s, Reina rape 152 s. El Cazamagos de élite tardó 24 s en una partida y 12 min en otra: el bot se atasca a veces entre obstáculos mientras el francotirador se esconde. Queda vigilado.
+  - Ajuste: la primera tanda moría en el minuto 2–9 en tres regiones. Los campamentos y recompensas se activaban demasiado pronto con enemigos de tier alto. Ahora cada evento tiene un minuto de inicio, y bajan la vida de los guardias (×1,6 → ×1) y la de los objetivos de recompensa (×3,5 → ×2,5).
+
+### Simplificaciones (honestas)
+- **Mapa**: el original une islas por puentes en un mundo de 1024 × 1024; aquí cada región es un mapa abierto con los biomas en anillos.
+  - Los **abismos** (`region-chasm`) no entran, porque atraparían al jugador en un survivor.
+  - Tampoco entran los puentes.
+- **Bordes del suelo**: el original monta las formas por tile; aquí se dibujan en un shader con los bordes ondulados por ruido. El resultado se parece, pero no es idéntico.
+- **Objetos**:
+  - no se rompen a tiros (en el original sí), y las balas los atraviesan;
+  - las **magnolias** salen sin copa, que en el cliente va en Spine;
+  - las plantas recolectables (`dropItem-rooted-*`), los esqueletos y parte de los altares son Spine y no salen;
+  - los cofres del cliente se ven abiertos (es su pose de reposo);
+  - las sombras del original (mallas negras) se cambian por una sombra suave.
+- **Eventos**:
+  - el cartel del original se acepta en la Torre; aquí el objetivo aparece al acercarte;
+  - los fragmentos de mundo dan premio, no abren islas;
+  - las estructuras de recompensa o campamento sin enemigo propio usan uno de las oleadas o pistoleros del culto de la región;
+  - los libros de saber son decorado.
+- **Música**: sigue la del Imperium en todas las regiones (llega en la 0.10).
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+- Guardados y perfiles de HUD de versiones anteriores siguen valiendo; el minimapa toma su sitio por defecto.
+
 ## 0.8 — Enemigos de todas las regiones
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
 

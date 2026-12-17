@@ -1,9 +1,9 @@
 {
- "version": "0.11.2",
+ "version": "0.12",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "El Gunmancer sostiene cada arma con su pose del original; animaciones de teletransporte y victoria.",
+ "notas": "Pociones automáticas, mejoras automáticas según tu estilo y botón AUTO.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "98fbb4feebd14a2bb3a5b49ca8ae305cc84ce7c7",
+ "commit": "dcd008d2d53ec6064614bfec4017446c87f6d001",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -341,6 +341,23 @@
     "res://scripts/juego/animado.gd",
     "res://scripts/juego/jugador.gd",
     "res://scripts/juego/partida.gd"
+   ]
+  },
+  {
+   "version": "0.12",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.12.pck",
+   "tam": 96864,
+   "sha256": "2c4f69d3a631cec330a88ec03539696e22a403a42dd8e0c089874b5cf6f58498",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/balance.json",
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/auto.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/mejora.gd",
+    "res://scripts/ui/opciones_ui.gd"
    ]
   }
  ],

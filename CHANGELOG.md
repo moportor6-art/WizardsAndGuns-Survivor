@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.0.1 — Las balas se ven otra vez (capa 1.0.1)
+**Llega como capa 1.0.1** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Balas invisibles en el estilo Original (el de serie):** la bala solo se pintaba con la partícula del original, y varias son casi transparentes (la básica es un punto rojo de 6 px; la de frío casi no se nota). Ahora el cuerpo de la bala va siempre, con su color de elemento, y la partícula del original encima. En Remaster no cambia nada.
+- Prueba nueva `_test/bala_visible.gd`: dispara 5 familias en los dos estilos y comprueba en la imagen que se ven.
+
 ## 1.0 — Versión estable (capa 1.0, con la 0.25)
 **Llega como capa 1.0** desde **Opciones → Actualizador** (trae la 0.25 y la 1.0). Hay que reiniciar.
 

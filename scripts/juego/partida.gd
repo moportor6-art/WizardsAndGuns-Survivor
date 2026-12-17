@@ -1049,9 +1049,14 @@ func _dibujar() -> void:
 	var alta := str(Opciones.v.get("calidad", "alta")) == "alta"
 	efx.dibujar_proyectiles(c)   # 0.10.2: proyectiles del original (estilo Original)
 	for b in balas:
-		if efx.tiene_proyectil(b):
-			continue
 		var col: Color = b.color
+		if efx.tiene_proyectil(b):
+			# 1.0.1: varias partículas del original son casi invisibles (la bala básica es un punto de 6 px):
+			# el cuerpo de la bala va siempre, sin la estela del Remaster (la pone la partícula)
+			c.draw_circle(b.pos, b.radio * 1.5, Color(col, 0.3))
+			c.draw_circle(b.pos, b.radio * 0.85, col)
+			c.draw_circle(b.pos, b.radio * 0.4, Color(1, 1, 1, 0.9))
+			continue
 		if alta:
 			c.draw_line(b.pos - b.vel.normalized() * b.radio * 2.6, b.pos, Color(col, 0.35), b.radio * 1.1)
 			c.draw_circle(b.pos, b.radio * 1.6, Color(col, 0.25))

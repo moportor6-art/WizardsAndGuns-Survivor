@@ -184,6 +184,14 @@ static func describir(op: Dictionary) -> Dictionary:
 				_: r.desc = "+%d%%." % int(pn * 100)
 			r.icono = Datos.textura("res://assets/iconos/pasivas/%s.png" % op.id)
 			r.color = Color(0.6, 0.85, 1.0)
+		"rango":
+			var f := str(op.familia)
+			var ya := int(op.get("ya", 0))
+			r.tipo = "Árbol de la bala (solo esta partida)"
+			r.nombre = "%s: rango %d" % [str(Datos.balas.get(str(op.id), {}).get("nombre", f)), ya + 1]
+			r.desc = "+%d%% de daño a esta bala (tope ×%.1f con lo investigado)." % [int(Datos.MEJORA_POR_RANGO * 100), Datos.TOPE_ARBOL]
+			r.icono = Datos.icono_bala(str(op.id))
+			r.color = Color(0.75, 0.6, 1.0)
 		"curar":
 			r.tipo = "Todo al máximo"
 			r.nombre = "Poción de salud"

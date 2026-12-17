@@ -123,74 +123,377 @@
  },
  "pasivas": {
   "cadencia": {
+   "activo": true,
+   "desc": "Aumenta la cadencia de disparo de las armas.",
    "icono": "item-enchantment-gunCooldown",
    "max": 5,
    "nombre": "Reducción de tiempo de recuperación de armas I",
    "por_nivel": 0.1,
+   "recetas": [
+    "recipe-enchantment-gloves-gunCooldown"
+   ],
    "termino": "Name/Item/Enchantment/GunCooldown01"
   },
+  "caminante": {
+   "activo": false,
+   "desc": "Permite al portador caminar una pequeña distancia sobre baldosas de vacío.",
+   "efecto": "Caminar sobre agua, pantano y vacío",
+   "icono": "item-enchantment-swampwalking",
+   "llega": "0.9 (mapas originales)",
+   "max": 3,
+   "nombre": "Caminante del vacío",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-boots-swampwalking",
+    "recipe-enchantment-boots-temporaryground",
+    "recipe-enchantment-boots-waterwalking"
+   ]
+  },
   "electrico": {
+   "activo": true,
+   "desc": "Aumenta el daño eléctrico que infligen las balas.",
    "icono": "item-enchantment-damage-lightning",
    "max": 5,
    "nombre": "Aumento de daño eléctrico de balas",
    "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-damage-lightning-1"
+   ],
    "termino": "Name/Item/Enchantment/ElectricalDamage"
   },
+  "esquiva": {
+   "activo": true,
+   "desc": "Esquiva con más frecuencia.",
+   "efecto": "Esquivas solo un golpe cada {e} s (−2 s por nivel)",
+   "icono": "item-enchantment-dodgeCooldown",
+   "max": 3,
+   "nombre": "Reducción de tiempo de recuperación de esquivar",
+   "por_nivel": 2.0,
+   "recetas": [
+    "recipe-enchantment-boots-dodgeCooldown"
+   ]
+  },
+  "esquiva_larga": {
+   "activo": true,
+   "desc": "Aumenta la distancia que el portador se mueve al esquivar.",
+   "efecto": "Al esquivar sales despedido y corres más rápido 1,5 s",
+   "icono": "item-enchantment-dashForce",
+   "max": 1,
+   "nombre": "Aumento de distancia al esquivar",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-boots-dashForce"
+   ]
+  },
   "frio": {
+   "activo": true,
+   "desc": "Aumenta el daño de frío que infligen las balas.",
    "icono": "item-enchantment-damage-cold",
    "max": 5,
    "nombre": "Aumento de daño de frío de balas",
    "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-damage-cold-1"
+   ],
    "termino": "Name/Item/Enchantment/ColdDamage"
   },
   "fuego": {
+   "activo": true,
+   "desc": "Aumenta el daño de fuego que infligen las balas.",
    "icono": "item-enchantment-damage-fire",
    "max": 5,
    "nombre": "Aumento de daño de fuego de balas",
    "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-damage-fire-1"
+   ],
    "termino": "Name/Item/Enchantment/FireDamage"
   },
   "fuerza": {
+   "activo": true,
+   "desc": "Aumenta la cantidad de fuerza que transmiten las balas.",
    "icono": "item-enchantment-damage-force",
    "max": 5,
    "nombre": "Aumento de fuerza de balas",
    "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-damage-force-1"
+   ],
    "termino": "Name/Item/Enchantment/ForceDamage"
   },
+  "inmune_arcos": {
+   "activo": false,
+   "desc": "Hace que el portador sea inmune a los arcos eléctricos.",
+   "efecto": "Inmunidad a ese estado",
+   "icono": "item-enchantment-immuneArcs",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 1,
+   "nombre": "Inmunidad a arcos eléctricos",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-all-immune-arcs-1"
+   ]
+  },
+  "inmune_congelar": {
+   "activo": false,
+   "desc": "Hace que el portador sea inmune a quedar congelado en un bloque de hielo.",
+   "efecto": "Inmunidad a ese estado",
+   "icono": "item-enchantment-immuneFreeze",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 1,
+   "nombre": "Inmunidad a la congelación",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-all-immune-freeze-1"
+   ]
+  },
+  "inmune_enfriar": {
+   "activo": false,
+   "desc": "Hace que el portador sea inmune a que el frío lo ralentice.",
+   "efecto": "Inmunidad a ese estado",
+   "icono": "item-enchantment-immuneChill",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 1,
+   "nombre": "Inmunidad a enfriamiento",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-all-immune-chill-1"
+   ]
+  },
+  "inmune_quemadura": {
+   "activo": false,
+   "desc": "Hace que el portador sea inmune a prenderse fuego.",
+   "efecto": "Inmunidad a ese estado",
+   "icono": "item-enchantment-immuneBurning",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 1,
+   "nombre": "Inmunidad a quemaduras",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-all-immune-burning-1"
+   ]
+  },
+  "inmune_veneno": {
+   "activo": false,
+   "desc": "Hace que el portador sea inmune a las dosis de veneno.",
+   "efecto": "Inmunidad a ese estado",
+   "icono": "item-enchantment-immunePoison",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 1,
+   "nombre": "Inmunidad a dosis de veneno",
+   "por_nivel": 1.0,
+   "recetas": [
+    "recipe-enchantment-all-immune-poison-1"
+   ]
+  },
+  "mochila": {
+   "activo": true,
+   "desc": "Aumenta la capacidad de carga de la mochila.",
+   "efecto": "+3 huecos en la mochila (y +1 hueco de poción en los niveles 2 y 4)",
+   "icono": "item-enchantment-inventorySize-1",
+   "max": 4,
+   "nombre": "Mochila más grande I",
+   "por_nivel": 3,
+   "recetas": [
+    "recipe-enchantment-backpack-size-1",
+    "recipe-enchantment-backpack-size-2",
+    "recipe-enchantment-backpack-size-3",
+    "recipe-enchantment-backpack-size-4"
+   ]
+  },
+  "mochila_segura": {
+   "activo": true,
+   "desc": "Protege algunos objetos del inventario para que no los sueltes al morir.",
+   "efecto": "Si caes, conservas un {p}% más de la arcana (al nivel 2, toda)",
+   "icono": "item-enchantment-inventorySecure-2",
+   "max": 2,
+   "nombre": "Seguridad de mochila II",
+   "por_nivel": 0.125,
+   "recetas": [
+    "recipe-enchantment-backpack-secure-1",
+    "recipe-enchantment-backpack-secure-2"
+   ]
+  },
   "movimiento": {
+   "activo": true,
+   "desc": "Aumenta la velocidad de movimiento general del portador.",
    "icono": "item-enchantment-movementSpeed-1",
    "max": 5,
    "nombre": "Aumento de velocidad de movimiento",
    "por_nivel": 0.08,
+   "recetas": [
+    "recipe-enchantment-boots-moveSpeed-1"
+   ],
    "termino": "Name/Item/Enchantment/MovementSpeed"
   },
+  "orden": {
+   "activo": true,
+   "desc": "Aumenta la curación y el daño infligidos por las balas de orden.",
+   "efecto": "+{p}% de daño y curación de las balas de orden (reparación y resurrección)",
+   "icono": "item-enchantment-damage-order",
+   "max": 5,
+   "nombre": "Aumento de daño de balas de orden",
+   "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-damage-order-1"
+   ]
+  },
   "recarga": {
+   "activo": true,
+   "desc": "Objeto encantado que reduce tu tiempo de recarga.",
    "icono": "item-enchantment-gunRecoilReduction",
    "max": 5,
    "nombre": "Recargas más rápidas I",
    "por_nivel": 0.12,
+   "recetas": [
+    "recipe-enchantment-gloves-reloadTime"
+   ],
    "termino": "Name/Item/Enchantment/DecreaseReloadTime01"
   },
   "regen": {
+   "activo": true,
+   "desc": "Objeto encantado que regenera tu salud lentamente.",
    "icono": "item-enchantment-amulet-regen-1",
    "max": 4,
    "nombre": "Regeneración de salud I",
    "por_nivel": 3.0,
+   "recetas": [
+    "recipe-enchantment-amulet-regen-1",
+    "recipe-enchantment-amulet-regen-2",
+    "recipe-enchantment-amulet-regen-3",
+    "recipe-enchantment-amulet-regen-4"
+   ],
    "termino": "Name/Item/Enchantment/Regen01"
   },
+  "resist_caos": {
+   "activo": false,
+   "desc": "Reduce la cantidad de daño de caos que el portador recibe de todas las fuentes.",
+   "efecto": "−{p}% de daño de caos",
+   "icono": "item-enchantment-resistChaos",
+   "llega": "0.14 (el Caos)",
+   "max": 3,
+   "nombre": "Reducción de daño de caos",
+   "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-resist-chaos-1"
+   ]
+  },
+  "resist_electrico": {
+   "activo": false,
+   "desc": "Reduce la cantidad de daño eléctrico que el portador recibe de todas las fuentes.",
+   "efecto": "−{p}% de daño de ese elemento",
+   "icono": "item-enchantment-resistElectricity",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 3,
+   "nombre": "Reducción de daño eléctrico",
+   "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-resist-lightning-1"
+   ]
+  },
+  "resist_frio": {
+   "activo": false,
+   "desc": "Reduce el daño sufrido por frío.",
+   "efecto": "−{p}% de daño de ese elemento",
+   "icono": "item-enchantment-resistCold",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 3,
+   "nombre": "Reducción de daño de frío",
+   "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-resist-cold-1"
+   ]
+  },
+  "resist_fuego": {
+   "activo": false,
+   "desc": "Reduce el daño sufrido por fuego.",
+   "efecto": "−{p}% de daño de ese elemento",
+   "icono": "item-enchantment-resistFire",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 3,
+   "nombre": "Reducción de daño de fuego",
+   "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-resist-fire-1"
+   ]
+  },
+  "resist_fuerza": {
+   "activo": true,
+   "desc": "Reduce la cantidad de fuerza aplicada por todas las fuentes.",
+   "efecto": "−{p}% de daño de golpes y disparos (todo el daño del Imperium es físico)",
+   "icono": "item-enchantment-resistForce",
+   "max": 3,
+   "nombre": "Reducción de impacto de fuerza",
+   "por_nivel": 0.08,
+   "recetas": [
+    "recipe-enchantment-all-resist-force-1"
+   ]
+  },
+  "resist_veneno": {
+   "activo": false,
+   "desc": "Reduce el daño sufrido por veneno.",
+   "efecto": "−{p}% de daño de ese elemento",
+   "icono": "item-enchantment-resistPoison",
+   "llega": "0.8 (enemigos con ataques de elementos)",
+   "max": 3,
+   "nombre": "Reducción de daño de veneno",
+   "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-resist-poison-1"
+   ]
+  },
+  "retroceso": {
+   "activo": true,
+   "desc": "Reduce el retroceso que se produce al disparar una arma.",
+   "efecto": "+{p}% de velocidad y alcance de las balas",
+   "icono": "item-enchantment-gunRecoilReduction",
+   "max": 3,
+   "nombre": "Reducción de retroceso de arma",
+   "por_nivel": 0.08,
+   "recetas": [
+    "recipe-enchantment-gloves-gunRecoilReduction"
+   ]
+  },
   "veneno": {
+   "activo": true,
+   "desc": "Aumenta el daño de veneno que infligen las balas.",
    "icono": "item-enchantment-damage-poison",
    "max": 5,
    "nombre": "Aumento de daño de balas venenosas",
    "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-all-damage-poison-1"
+   ],
    "termino": "Name/Item/Enchantment/PoisonDamage"
   },
   "vida": {
+   "activo": true,
+   "desc": "Aumenta la salud máxima del portador.",
    "icono": "item-enchantment-robe-maxHealth-2",
-   "max": 5,
-   "nombre": "Aumento de salud máxima I",
+   "max": 6,
+   "nombre": "Aumento de salud máxima II",
    "por_nivel": 0.15,
+   "recetas": [
+    "recipe-enchantment-robe-maxHealth-1",
+    "recipe-enchantment-robe-maxHealth-2",
+    "recipe-enchantment-robe-maxHealth-3",
+    "recipe-enchantment-robe-maxHealth-4",
+    "recipe-enchantment-robe-maxHealth-5",
+    "recipe-enchantment-all-maxHealth-1"
+   ],
    "termino": "Name/Item/Enchantment/IncreaseMaxHealth01"
+  },
+  "vida_balas": {
+   "activo": true,
+   "desc": "Aumenta la curación que otorgan las balas de vida.",
+   "efecto": "+{p}% de curación de las balas de vida",
+   "icono": "item-enchantment-damage-life",
+   "max": 3,
+   "nombre": "Aumento de curación de balas de vida",
+   "por_nivel": 0.2,
+   "recetas": [
+    "recipe-enchantment-all-damage-life-1"
+   ]
   }
  },
  "polvoras": {

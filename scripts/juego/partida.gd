@@ -57,6 +57,12 @@ var entrada_tactil := Vector2.ZERO
 var mejoras_pendientes := 0
 var jefe_actual: Node2D = null
 var _jefes_hechos: Array = []
+# 0.5: árboles de habilidad
+var rangos_extra: Dictionary = {}     # familia de bala -> rangos subidos en esta partida
+var _mult_cache: Dictionary = {}
+var jefes_muertos := 0
+var arcana_ganada := 0
+const MAX_RANGOS_PARTIDA := 5
 var _oleada_t: Array = []
 var _decor_hechas: Dictionary = {}
 var _tex_suelo: Texture2D
@@ -274,6 +280,8 @@ func quitar_enemigo(e: Node2D) -> void:
 
 func al_morir(e: Node2D) -> void:
 	bajas += 1
+	if e.jefe:
+		jefes_muertos += 1
 	if e.encantado > 0:
 		_encantados = maxi(0, _encantados - 1)
 	var valor := int(round(float(e.d.get("exp", 1)) * (1.0 + minuto() * float(Datos.b("survivor", "exp_por_minuto", 0.08)))))
@@ -378,6 +386,23 @@ func enemigo_cercano(pos: Vector2, r: float, excluir = null, solo_hostiles: bool
 # ---------------------------------------------------------------- balas del jugador
 func mult_elemento(k: String) -> float:
 	return 1.0 + jugador.pasiva(k)
+
+## 0.5: daño extra de los árboles (investigado entre partidas + rangos subidos en esta)
+func mult_arbol(familia: String) -> float:
+	if not _mult_cache.has(familia):
+		_mult_cache[familia] = Datos.mult_arbol(familia, int(rangos_extra.get(familia, 0)))
+	return _mult_cache[familia]
+
+## 0.5: ¿se puede ofrecer esta bala o pólvora? Nivel 1 si está investigada; los niveles siguientes,
+## si está investigado ese nivel o el anterior (en la partida subes uno más de lo investigado).
+func _ofrecible(tipo: String, id: String, anterior: String = "") -> bool:
+	if Datos.desbloqueado(tipo, id):
+		return true
+	return anterior != "" and Datos.desbloqueado(tipo, anterior) and _investigado(tipo, anterior)
+
+func _investigado(tipo: String, id: String) -> bool:
+	# el anterior cuenta solo si de verdad sale en un árbol (si no, siempre estaba libre y no da "uno más")
+	return Datos.sale_en_arbol(tipo, id)
 
 func tope_balas() -> int:
 	return int(Opciones.v.get("tope_proyectiles", Datos.b("mundo", "tope_proyectiles", 900)))
@@ -620,13 +645,16 @@ func opciones_mejora() -> Array:
 		for f in fams:
 			if not tengo.has(f) and not f in BALAS_FUERA:
 				var id := Datos.id_bala(f, 1)
-				if Datos.balas.has(id):
+				if Datos.balas.has(id) and _ofrecible("bala", id):
 					todas.append({"tipo": "bala", "id": id, "peso": 3})
 	for f in tengo:
 		var id: String = tengo[f]
 		var n := int(Datos.balas.get(id, {}).get("nivel", 1))
-		if n < Datos.nivel_max(f):
+		if n < Datos.nivel_max(f) and _ofrecible("bala", Datos.id_bala(f, n + 1), id):
 			todas.append({"tipo": "subir", "id": id, "nuevo": Datos.id_bala(f, n + 1), "peso": 5})
+		# 0.5: rango del árbol de esa bala solo para esta partida
+		if int(rangos_extra.get(f, 0)) < MAX_RANGOS_PARTIDA and Datos.tiene_arbol(f):
+			todas.append({"tipo": "rango", "familia": f, "id": id, "ya": int(rangos_extra.get(f, 0)), "peso": 2})
 	# pólvoras
 	var pol := {}
 	for pid in j.polvoras_cargadas():
@@ -639,7 +667,7 @@ func opciones_mejora() -> Array:
 			if pol.has(f) or ofrecidas >= 2:
 				continue
 			var pid := Datos.id_polvora(f, 1)
-			if pid == "":
+			if pid == "" or not _ofrecible("polvora", pid):
 				continue
 			# más peso si le va bien a alguna bala que llevas
 			var afin := 0
@@ -650,11 +678,11 @@ func opciones_mejora() -> Array:
 	for f in pol:
 		var pid: String = pol[f]
 		var n := int(Datos.polvoras.get(pid, {}).get("nivel", 1))
-		if n < Datos.nivel_max_polvora(f):
+		if n < Datos.nivel_max_polvora(f) and _ofrecible("polvora", Datos.id_polvora(f, n + 1), pid):
 			todas.append({"tipo": "subir_polvora", "id": pid, "nuevo": Datos.id_polvora(f, n + 1), "peso": 3})
 	for k in Datos.mejoras.get("pasivas", {}):
 		var pp: Dictionary = Datos.mejoras.pasivas[k]
-		if j.nivel_pasiva(k) < int(pp.max):
+		if bool(pp.get("activo", true)) and j.nivel_pasiva(k) < int(pp.max):
 			todas.append({"tipo": "pasiva", "id": k, "actual": j.nivel_pasiva(k), "peso": 2})
 	var res: Array = []
 	while res.size() < 3 and not todas.is_empty():
@@ -701,6 +729,9 @@ func aplicar_mejora(op: Dictionary) -> void:
 				var antes: float = j.vida_max
 				j.vida_max = Datos.vida_jugador * (1.0 + j.pasiva("vida"))
 				j.vida += j.vida_max - antes
+		"rango":
+			rangos_extra[op.familia] = int(rangos_extra.get(op.familia, 0)) + 1
+			_mult_cache.erase(op.familia)
 		"curar":
 			j.curar(j.vida_max * 0.3)
 			oro += 25
@@ -857,7 +888,12 @@ func _terminar(gano: bool) -> void:
 	Sonido.musica("victoria" if gano else "menu")
 	if not gano:
 		Sonido.efecto("caida", -2)
-	Datos.registrar_partida(tiempo, bajas, oro, gano)
+	# 0.5: arcana para investigar; si caes conservas el 75 % (más con la Seguridad de mochila)
+	var arc := Datos.arcana_de(tiempo, bajas, jefes_muertos, gano)
+	if not gano:
+		arc = int(arc * minf(1.0, 0.75 + jugador.pasiva("mochila_segura")))
+	arcana_ganada = arc
+	Datos.registrar_partida(tiempo, bajas, oro, gano, arc)
 	var f := Fin.new()
 	f.partida = self
 	hud.add_child(f)

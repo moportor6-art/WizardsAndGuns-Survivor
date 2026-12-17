@@ -137,7 +137,7 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 	b.id = id
 	b.familia = str(d.get("familia", id))
 	b.nivel = int(d.get("nivel", 1))
-	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0))
+	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0)) * p.mult_arbol(b.familia)
 	b.radio = maxf(6.0, float(d.get("tamano", 0.5)) * 16.0 * float(arma.get("mult_tamano", 1.0)))
 	b.perfora = 9999 if b.mods.get("atraviesa", false) else int(d.get("perfora", 0))
 	var alcance := float(arma.get("alcance", 11.0)) * px * 1.35

@@ -48,7 +48,7 @@ func _ready() -> void:
 	sub.add_theme_color_override("font_outline_color", Color.BLACK)
 	sub.add_theme_constant_override("outline_size", 5)
 	v.add_child(sub)
-	for b in [["Jugar", _jugar], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
+	for b in [["Jugar", _jugar], ["Investigación", func(): add_child(load("res://scripts/ui/investigacion.gd").new())], ["Opciones", _opciones], ["Salir", func(): get_tree().quit()]]:
 		var bt := Button.new()
 		bt.text = b[0]
 		bt.custom_minimum_size = Vector2(0, 76)
@@ -60,7 +60,7 @@ func _ready() -> void:
 	var p: Dictionary = Datos.progreso
 	var rec := Label.new()
 	var mt := int(p.mejor_tiempo)
-	rec.text = "Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas)]
+	rec.text = "Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d · Arcana %d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas), int(p.get("arcana", 0))]
 	rec.add_theme_font_size_override("font_size", 18)
 	rec.add_theme_color_override("font_outline_color", Color.BLACK)
 	rec.add_theme_constant_override("outline_size", 5)

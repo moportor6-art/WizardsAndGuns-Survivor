@@ -22,7 +22,7 @@ func _initialize():
 			for c in p.hud.get_children() + p.hud.raiz.get_children():
 				if c.has_signal("elegido"):
 					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "curar"]
+					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "rango", "curar"]
 					for o in c.opciones:
 						if orden.find(o.tipo) < orden.find(mejor.tipo):
 							mejor = o

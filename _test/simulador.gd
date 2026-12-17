@@ -45,7 +45,7 @@ func _partida(minutos: float) -> Dictionary:
 			for c in p.hud.get_children():
 				if c.has_signal("elegido") and not c.is_queued_for_deletion():
 					var mejor = c.opciones[0]
-					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "curar"]
+					var orden := ["subir", "arma", "bala", "recamara", "arma_nueva", "subir_polvora", "polvora", "pasiva", "rango", "curar"]
 					for o in c.opciones:
 						if orden.find(o.tipo) < orden.find(mejor.tipo):
 							mejor = o

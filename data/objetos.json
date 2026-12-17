@@ -1,0 +1,293 @@
+{
+ "_nota": "Generado por tools/datos_06.py",
+ "pociones": {
+  "healing-1": {
+   "id": "healing-1",
+   "nombre": "Poción curativa débil",
+   "desc": "Recupera una pequeña cantidad de salud.",
+   "efecto": {
+    "curar": 0.15
+   },
+   "precio": 40,
+   "item": "item-potion-healing-01"
+  },
+  "healing-2": {
+   "id": "healing-2",
+   "nombre": "Poción curativa media",
+   "desc": "Recupera una cantidad moderada de salud.",
+   "efecto": {
+    "curar": 0.3
+   },
+   "precio": 80,
+   "item": "item-potion-healing-02"
+  },
+  "healing-3": {
+   "id": "healing-3",
+   "nombre": "Poción curativa fuerte",
+   "desc": "Recupera un montón de salud.",
+   "efecto": {
+    "curar": 0.55
+   },
+   "precio": 140,
+   "item": "item-potion-healing-03"
+  },
+  "healing-4": {
+   "id": "healing-4",
+   "nombre": "Gran poción curativa",
+   "desc": "Recupera una cantidad enorme de salud.",
+   "efecto": {
+    "curar": 1.0
+   },
+   "precio": 220,
+   "item": "item-potion-healing-04"
+  },
+  "regen": {
+   "id": "regen",
+   "nombre": "Té agrio",
+   "desc": "Regenera salud de manera lenta y progresiva.",
+   "efecto": {
+    "regenerar": 0.4,
+    "seg": 20
+   },
+   "precio": 70,
+   "item": "item-potion-regen-weak"
+  },
+  "coffee-1": {
+   "id": "coffee-1",
+   "nombre": "Taza de té",
+   "desc": "Una sencilla infusión para darles vidilla a tus rodillas.",
+   "efecto": {
+    "velocidad": 0.2,
+    "seg": 20
+   },
+   "precio": 40,
+   "item": "item-potion-coffee-1"
+  },
+  "coffee-2": {
+   "id": "coffee-2",
+   "nombre": "Taza de té",
+   "desc": "Una infusión moderadamente fuerte que te ayuda a ponerte en marcha.",
+   "efecto": {
+    "velocidad": 0.3,
+    "seg": 40
+   },
+   "precio": 70,
+   "item": "item-potion-coffee-2"
+  },
+  "coffee-3": {
+   "id": "coffee-3",
+   "nombre": "Termo de té",
+   "desc": "Una infusión duradera tan potente que hará que te tiemble la coronilla. Después de beberte esto, podrías correr una maratón.",
+   "efecto": {
+    "velocidad": 0.4,
+    "seg": 90
+   },
+   "precio": 120,
+   "item": "item-potion-coffee-3"
+  },
+  "speedUp-1": {
+   "id": "speedUp-1",
+   "nombre": "Zumo relámpago",
+   "desc": "Te mueves muy rápido por un breve período de tiempo.",
+   "efecto": {
+    "velocidad": 0.7,
+    "seg": 8
+   },
+   "precio": 60,
+   "item": "item-potion-speedUp-1"
+  },
+  "resistPoison": {
+   "id": "resistPoison",
+   "nombre": "Poción de resistencia al veneno débil",
+   "desc": "Reduce y resiste los efectos del veneno. En el survivor: recibes un 35 % menos de daño durante 30 s.",
+   "efecto": {
+    "resistir": 0.35,
+    "seg": 30
+   },
+   "precio": 70,
+   "item": "item-potion-resistPoison-weak"
+  },
+  "cooling": {
+   "id": "cooling",
+   "nombre": "Poción refrigeradora",
+   "desc": "Reduce la temperatura de quien la bebe. En el survivor: una onda helada enfría a los enemigos de alrededor.",
+   "efecto": {
+    "onda_frio": 260
+   },
+   "precio": 60,
+   "item": "item-potion-cooling-weak"
+  },
+  "warming": {
+   "id": "warming",
+   "nombre": "Poción calentadora",
+   "desc": "Aumenta la temperatura de quien la bebe. En el survivor: una onda de calor prende a los enemigos de alrededor.",
+   "efecto": {
+    "onda_fuego": 260
+   },
+   "precio": 60,
+   "item": "item-potion-warming-weak"
+  },
+  "water-burst-1": {
+   "id": "water-burst-1",
+   "nombre": "Estallido de agua",
+   "desc": "Crea un estallido de agua a tu alrededor. Moja y empuja a los enemigos de alrededor (los mojados reciben más daño eléctrico).",
+   "efecto": {
+    "onda_agua": 300
+   },
+   "precio": 50,
+   "item": "item-potion-water-burst-1"
+  },
+  "reduce-chaos-weak": {
+   "id": "reduce-chaos-weak",
+   "nombre": "Sifón de caos pequeño",
+   "desc": "Una intrincada pieza de un puzle que extrae una pequeña cantidad de caos del mundo para hacerte ganar algo de tiempo. En el survivor: borra a los enemigos cercanos y calma las oleadas 15 s.",
+   "efecto": {
+    "limpiar": 380,
+    "calma_oleadas": 15
+   },
+   "precio": 90,
+   "item": "item-potion-reduce-chaos-weak"
+  },
+  "reduce-chaos-med": {
+   "id": "reduce-chaos-med",
+   "nombre": "Sifón de caos grande",
+   "desc": "Una intrincada pieza de un puzle que extrae una gran cantidad de caos del mundo para hacerte ganar algo de tiempo. En el survivor: borra a los enemigos de alrededor y calma las oleadas 30 s.",
+   "efecto": {
+    "limpiar": 600,
+    "calma_oleadas": 30
+   },
+   "precio": 160,
+   "item": "item-potion-reduce-chaos-med"
+  },
+  "reduce-chaos-strong": {
+   "id": "reduce-chaos-strong",
+   "nombre": "Sifón de caos enorme",
+   "desc": "Una intrincada pieza de un puzle que extrae muchísimo caos del mundo para hacerte ganar tiempo. En el survivor: borra a los enemigos de la pantalla y calma las oleadas 45 s.",
+   "efecto": {
+    "limpiar": 1000,
+    "calma_oleadas": 45
+   },
+   "precio": 240,
+   "item": "item-potion-reduce-chaos-med"
+  },
+  "teleport-to-tower": {
+   "id": "teleport-to-tower",
+   "nombre": "Puerta temporal",
+   "desc": "Regresa rápidamente al Vínculo de alma de tu Torre con todas tus pertenencias. En el survivor: te lleva lejos del peligro y te protege 3 s.",
+   "efecto": {
+    "teletransporte": 1100,
+    "invulnerable": 3.0
+   },
+   "precio": 110,
+   "item": "item-potion-teleport-to-tower"
+  },
+  "end-the-world": {
+   "id": "end-the-world",
+   "nombre": "Bomba del caos",
+   "desc": "Libera una cantidad descomunal de caos y acaba con el mundo pronto. En el survivor: acaba con todos los enemigos normales, pero las oleadas se duplican 60 s.",
+   "efecto": {
+    "limpiar": 99999,
+    "oleadas_x2": 60
+   },
+   "precio": 150,
+   "item": "item-potion-end-the-world"
+  }
+ },
+ "cofres": {
+  "madera": {
+   "nombre": "Cofre de madera",
+   "sprite": "res://assets/objetos/cofre_madera.png",
+   "premios": [
+    1,
+    2
+   ],
+   "oro": [
+    20,
+    45
+   ],
+   "pesos": {
+    "pocion": 5,
+    "oro": 4,
+    "pasiva": 3,
+    "polvora": 2,
+    "imantar": 1
+   }
+  },
+  "hierro": {
+   "nombre": "Cofre de hierro",
+   "sprite": "res://assets/objetos/cofre_hierro.png",
+   "premios": [
+    2,
+    3
+   ],
+   "oro": [
+    60,
+    120
+   ],
+   "pesos": {
+    "pocion": 4,
+    "pasiva": 5,
+    "polvora": 3,
+    "subir": 3,
+    "oro": 2
+   }
+  },
+  "cada_seg": 150,
+  "prob_elite": 0.35,
+  "prob_enemigo": 0.0015
+ },
+ "un_uso": {
+  "imantar": {
+   "nombre": "Piedra imán",
+   "desc": "Atrae al instante toda la experiencia y el oro del mapa.",
+   "icono": ""
+  },
+  "bolsa_oro": {
+   "nombre": "Bolsa de oro",
+   "desc": "Un puñado de monedas para el Armero.",
+   "icono": ""
+  }
+ },
+ "armero": {
+  "nombre": "Joven Joshua",
+  "minutos": [
+   4,
+   11,
+   17,
+   24
+  ],
+  "dura": 75,
+  "saludos": [
+   "Te doy la bienvenida, cañomante.",
+   "Te doy la bienvenida a la forja. O a lo que queda de ella.",
+   "¿Qué puedo hacer por ti, cañomante?",
+   "¿Qué puedo hacer por ti, cañomante?"
+  ],
+  "despedidas": [
+   "Ve en paz.",
+   "No te mojes.",
+   "No te estreses.",
+   "Que te vaya bien.",
+   "Cuídate."
+  ],
+  "frases": [
+   "¿Necesitas una arma? Soy tu hombre.",
+   "Perdí todos mis planos de armas en la Rotura.",
+   "Si encuentras algo de ese saber ahí fuera, puedo fabricarte armas de calidad.",
+   "Es posible que esos rufianes de los cultos tengan alguno.",
+   "¿Cómo arrebatarles ese conocimiento? Tal vez puedas usar ese libro tan especial tuyo.",
+   "Parece que has encontrado algunos planos de armas de calidad.",
+   "He estado reconstruyendo todo lo bien que puedo en estos días ignaros...",
+   "Has hecho que vuelva a sentirme orgulloso de ser armero."
+  ],
+  "precios": {
+   "bala": 90,
+   "polvora": 70,
+   "pasiva": 120,
+   "subir": 110,
+   "arma": 260,
+   "venta": 0.5
+  },
+  "ofertas": 6
+ }
+}

@@ -1,0 +1,5307 @@
+{
+ "_nota": "Árboles de habilidad del original (skilltreedata-*). Generado por tools/datos_05.py",
+ "arboles": [
+  {
+   "id": "general",
+   "nombre": "Investigación básica",
+   "imagen": "researchstation-1",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 1,
+     "inicial": true,
+     "bala": "damage-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-damage-01",
+       "nombre": "Bala de destrucción I",
+       "desc": "Bala de destrucción",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-destruction-1",
+        "tipo": "bala",
+        "id": "damage-1"
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 5,
+     "depende": 4,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-poison",
+       "nombre": "Estación de investigación de veneno",
+       "desc": "Aprende los secretos de los brujos, quienes matan lentamente con veneno. • <indent=0.8em>Inflige daño continuado con veneno</indent> • <indent=0.8em>Crea charcos de veneno</indent>",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-warlock-poison",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-warlock-poison"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 6,
+     "depende": 13,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-life",
+       "nombre": "Estación de investigación de vida",
+       "desc": "Aquí puedes estudiar la magia de los magi, cuya escuela de magia vive en armonía con la naturaleza. • <indent=0.8em>Cautiva a criaturas</indent> • <indent=0.8em>Cura a criaturas y a otros magos</indent> • <indent=0.8em>Invoca plantas</indent> • <indent=0.8em>Fabrica pólvoras buscadoras</indent>",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-magus-life",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-magus-life"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 7,
+     "depende": 1,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-fire",
+       "nombre": "Estación de investigación de fuego",
+       "desc": "Aquí aprenderás los secretos de los hechiceros, quienes estudian la llama indómita. • <indent=0.8em>Quema a los enemigos</indent> • <indent=0.8em>Prende charcos y rastros de aceite</indent> • <indent=0.8em>Genera morteros de aceite y fuego</indent>",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-sorcerer-fire",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-sorcerer-fire"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 8,
+     "depende": 3,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-frost",
+       "nombre": "Estación de investigación de escarcha",
+       "desc": "Aquí puedes estudiar la escuela de la alquimia. Los alquimistas congelan a sus enemigos para someterlos. • <indent=0.8em>Frena a los enemigos con el frío</indent> • <indent=0.8em>Fragmenta a los enemigos congelados, infligiendo un daño descomunal</indent>",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-alchemist-frost",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-alchemist-frost"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 9,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-lightning",
+       "nombre": "Estación de investigación de electricidad",
+       "desc": "Canaliza el poder de la electricidad, pero ten cuidado con los daños colaterales. • <indent=0.8em>Los arcos saltan de un enemigo a otro</indent> • <indent=0.8em>Hace que caigan relámpagos</indent> • <indent=0.8em>Aturde a los enemigos</indent> • <indent=0.8em>Añade daño crítico</indent>",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-sorceror-lightning",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-sorceror-lightning"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 10,
+     "depende": 14,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-force",
+       "nombre": "Estación de investigación de física",
+       "desc": "A veces, a los magos les entran ganas de jugar a los bolos. • <indent=0.8em>Haz que los enemigos choquen entre sí</indent> • <indent=0.8em>Inmoviliza a los enemigos con estasis</indent> • <indent=0.8em>Teletranspórtate</indent> • <indent=0.8em>Recoge objetos a distancia</indent> • <indent=0.8em>Ajusta la velocidad de tus balas</indent>",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-alchemist-force",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-alchemist-force"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 11,
+     "depende": 15,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-fear",
+       "nombre": "Estación de investigación de enfermedades",
+       "desc": "Los brujos más crueles infligen enfermedades y trastornos antes de la muerte. • <indent=0.8em>Controla a los enemigos mediante el miedo</indent> • <indent=0.8em>Crea nubes de gas tóxico</indent> • <indent=0.8em>Aturde a los enemigos con delirio</indent> • <indent=0.8em>Acaba con los enemigos con infecciones</indent>",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-warlock-disease",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-warlock-disease"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 12,
+     "depende": 16,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-order",
+       "nombre": "Estación de investigación de orden",
+       "desc": "El orden es lo contrario al caos, una manifestación arcana de la justicia. • <indent=0.8em>Inflige grandes daños al caos</indent> • <indent=0.8em>Elimina el caos de las baldosas de suelo</indent> • <indent=0.8em>Repara estructuras</indent> • <indent=0.8em>Crea baldosas de suelo temporales</indent> • <indent=0.8em>Invoca pedruscos rodantes</indent>",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-build-skillBuilding-magus-order",
+        "tipo": "torre",
+        "id": "recipe-build-skillBuilding-magus-order"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "fire-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-firebullet-01-0",
+       "nombre": "Bala ardiente I",
+       "desc": "Una bala que prende fuego a lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-fire-1",
+        "tipo": "bala",
+        "id": "fire-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 7,
+     "orden": 0,
+     "inicial": false,
+     "bala": "spark-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-sparkbullet-01-0",
+       "nombre": "Bala electrificante I",
+       "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-spark-1",
+        "tipo": "bala",
+        "id": "spark-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 3,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "cold-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-coldbullet-01-0",
+       "nombre": "Bala de frío I",
+       "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-cold-1",
+        "tipo": "bala",
+        "id": "cold-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 4,
+     "depende": 0,
+     "orden": 1,
+     "inicial": false,
+     "bala": "poison-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poisonbullet-01-0",
+       "nombre": "Bala venenosa I",
+       "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-poison-1",
+        "tipo": "bala",
+        "id": "poison-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 13,
+     "depende": 0,
+     "orden": 2,
+     "inicial": false,
+     "bala": "charm-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-charmbullet-01-0",
+       "nombre": "Bala cautivadora I",
+       "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-charm-1",
+        "tipo": "bala",
+        "id": "charm-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 14,
+     "depende": 8,
+     "orden": 0,
+     "inicial": false,
+     "bala": "force-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-pushbullet-01-0",
+       "nombre": "Bala de fuerza I",
+       "desc": "Una bala que empuja a lo que impacta.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-force-1",
+        "tipo": "bala",
+        "id": "force-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 15,
+     "depende": 5,
+     "orden": 0,
+     "inicial": false,
+     "bala": "fear-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fearbullet-01-0",
+       "nombre": "Bala aterradora",
+       "desc": "Provoca que los enemigos sientan miedo y huyan.",
+       "coste": 25,
+       "objeto": {
+        "receta": "recipe-bullet-fear-1",
+        "tipo": "bala",
+        "id": "fear-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 16,
+     "depende": 6,
+     "orden": 0,
+     "inicial": false,
+     "bala": "repair-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-orderbullet-01-0",
+       "nombre": "Bala de orden I",
+       "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-repair-1",
+        "tipo": "bala",
+        "id": "repair-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 17,
+     "depende": 0,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "first-edition-recipe-skilltree-unlock-enemy",
+       "nombre": "Mejora la Primera edición",
+       "desc": "Permite a la Primera edición escanear criaturas.",
+       "coste": 20,
+       "objeto": {
+        "receta": "first-edition-recipe-unlock-enemy",
+        "tipo": "torre",
+        "id": "first-edition-recipe-unlock-enemy"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 18,
+     "depende": 17,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "first-edition-recipe-skilltree-unlock-decoration",
+       "nombre": "Mejora la Primera edición",
+       "desc": "Permite a la Primera edición escanear construcciones decorativas.",
+       "coste": 40,
+       "objeto": {
+        "receta": "first-edition-recipe-unlock-decoration",
+        "tipo": "torre",
+        "id": "first-edition-recipe-unlock-decoration"
+       }
+      }
+     ],
+     "prof": 2
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "nombre": "Investigación de fuego de hechicero",
+   "imagen": "research-sorcerer-fire",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "fire-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-firebullet-01-0",
+       "nombre": "Bala ardiente I",
+       "desc": "Una bala que prende fuego a lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-fire-1",
+        "tipo": "bala",
+        "id": "fire-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-01-1",
+       "nombre": "Bala ardiente I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-01-2",
+       "nombre": "Bala ardiente I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 35,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-01-3",
+       "nombre": "Bala ardiente I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 45,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-01-4",
+       "nombre": "Bala ardiente I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "fire-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-firebullet-02-0",
+       "nombre": "Bala ardiente II",
+       "desc": "Una bala que prende fuego a lo que impacta.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-fire-2",
+        "tipo": "bala",
+        "id": "fire-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-02-1",
+       "nombre": "Bala ardiente II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-02-2",
+       "nombre": "Bala ardiente II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-02-3",
+       "nombre": "Bala ardiente II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-02-4",
+       "nombre": "Bala ardiente II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "fire-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-firebullet-03-0",
+       "nombre": "Bala ardiente III",
+       "desc": "Una bala que prende fuego a lo que impacta.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-fire-3",
+        "tipo": "bala",
+        "id": "fire-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-03-1",
+       "nombre": "Bala ardiente III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-03-2",
+       "nombre": "Bala ardiente III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-03-3",
+       "nombre": "Bala ardiente III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-03-4",
+       "nombre": "Bala ardiente III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "fire-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-firebullet-04-0",
+       "nombre": "Bala ardiente IV",
+       "desc": "Una bala que prende fuego a lo que impacta.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-fire-4",
+        "tipo": "bala",
+        "id": "fire-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-04-1",
+       "nombre": "Bala ardiente IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-04-2",
+       "nombre": "Bala ardiente IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-04-3",
+       "nombre": "Bala ardiente IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-firebullet-04-4",
+       "nombre": "Bala ardiente IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 9,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "oil-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oilbullet-01-0",
+       "nombre": "Bala aceitosa",
+       "desc": "Una bala que cubre de aceite inflamable a lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-oil-1",
+        "tipo": "bala",
+        "id": "oil-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-oilbullet-01-1",
+       "nombre": "Bala aceitosa",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-oilbullet-01-2",
+       "nombre": "Bala aceitosa",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 100,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-oilbullet-01-3",
+       "nombre": "Bala aceitosa",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 160,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 4,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fire-trail",
+       "nombre": "Rastro de fuego",
+       "desc": "El hechizo deja un rastro de fuego a su paso.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-trail-fire-1",
+        "tipo": "polvora",
+        "id": "trail-fire-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 5,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-burning-homing",
+       "nombre": "Búsqueda de ardientes",
+       "desc": "La bala busca objetos que estén ardiendo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-homing-burning",
+        "tipo": "polvora",
+        "id": "homing-burning"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 10,
+     "depende": 9,
+     "orden": -3,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oil-trail",
+       "nombre": "Rastro de aceite I",
+       "desc": "Añade un rastro de aceite.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-powder-trail-oil-1",
+        "tipo": "polvora",
+        "id": "trail-oil-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 11,
+     "depende": 13,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oil-grounding",
+       "nombre": "Pólvora de aceite conductor",
+       "desc": "Siempre que un objeto esté impregnado de aceite, se otorga una probabilidad de crítico de daño eléctrico. La electricidad no salta de los objetos impregnados de aceite.",
+       "coste": 60,
+       "objeto": {
+        "receta": "recipe-powder-oil-grounding-1",
+        "tipo": "polvora",
+        "id": "oil-grounding-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 12,
+     "depende": 15,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oil-consumption",
+       "nombre": "Pólvora de aceite denso",
+       "desc": "El aceite se quema mucho más despacio.",
+       "coste": 60,
+       "objeto": {
+        "receta": "recipe-powder-oil-slowburn-1",
+        "tipo": "polvora",
+        "id": "oil-slowburn-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 13,
+     "depende": 9,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oil-slow",
+       "nombre": "Pólvora de brea",
+       "desc": "Los enemigos impregnados de aceite se mueven más despacio.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-oil-reducespeed-1",
+        "tipo": "polvora",
+        "id": "oil-reducespeed-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 14,
+     "depende": 11,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oil-mortar",
+       "nombre": "Pólvora de aceite goteante",
+       "desc": "El objeto impregnado de aceite derrama gotas de aceite sobre los objetos cercanos.",
+       "coste": 100,
+       "objeto": {
+        "receta": "recipe-powder-oil-mortarspew-1",
+        "tipo": "polvora",
+        "id": "oil-mortarspew-1"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 15,
+     "depende": 9,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-oil-fire-damage",
+       "nombre": "Pólvora de napalm",
+       "desc": "Los enemigos impregnados de aceite sufren más daño de fuego.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-oil-firedamage-1",
+        "tipo": "polvora",
+        "id": "oil-amplifyfire-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 16,
+     "depende": 3,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fire-mortar",
+       "nombre": "Pólvora de propagación de fuego",
+       "desc": "Un objeto ardiente propaga fuego a su alrededor.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-powder-fire-mortar-1",
+        "tipo": "polvora",
+        "id": "fire-mortarspew-1"
+       }
+      }
+     ],
+     "prof": 4
+    }
+   ]
+  },
+  {
+   "id": "lightning",
+   "nombre": "Investigación de electricidad de hechicero",
+   "imagen": "research-sorcerer-lightning",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "spark-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-sparkbullet-01-0",
+       "nombre": "Bala electrificante I",
+       "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-spark-1",
+        "tipo": "bala",
+        "id": "spark-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-01-1",
+       "nombre": "Bala electrificante I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-01-2",
+       "nombre": "Bala electrificante I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 30,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-01-3",
+       "nombre": "Bala electrificante I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-01-4",
+       "nombre": "Bala electrificante I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "spark-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-sparkbullet-02-0",
+       "nombre": "Bala electrificante II",
+       "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-spark-2",
+        "tipo": "bala",
+        "id": "spark-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-02-1",
+       "nombre": "Bala electrificante II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-02-2",
+       "nombre": "Bala electrificante II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-02-3",
+       "nombre": "Bala electrificante II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-02-4",
+       "nombre": "Bala electrificante II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 3,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "spark-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-sparkbullet-03-0",
+       "nombre": "Bala electrificante III",
+       "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-spark-3",
+        "tipo": "bala",
+        "id": "spark-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-03-1",
+       "nombre": "Bala electrificante III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-03-2",
+       "nombre": "Bala electrificante III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-03-3",
+       "nombre": "Bala electrificante III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-03-4",
+       "nombre": "Bala electrificante III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 6,
+     "depende": 3,
+     "orden": 0,
+     "inicial": false,
+     "bala": "spark-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-sparkbullet-04-0",
+       "nombre": "Bala electrificante IV",
+       "desc": "Una bala eléctrica que hace que salte electricidad a los objetos cercanos.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-spark-4",
+        "tipo": "bala",
+        "id": "spark-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-04-1",
+       "nombre": "Bala electrificante IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-04-2",
+       "nombre": "Bala electrificante IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-04-3",
+       "nombre": "Bala electrificante IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-sparkbullet-04-4",
+       "nombre": "Bala electrificante IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 8,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "stunning-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-stunningbullet-01-0",
+       "nombre": "Bala aturdidora",
+       "desc": "Una bala que incapacita temporalmente a los enemigos a los que impacta.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-bullet-stunning-1",
+        "tipo": "bala",
+        "id": "stunning-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-stunningbullet-01-1",
+       "nombre": "Bala aturdidora",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-stunningbullet-01-2",
+       "nombre": "Bala aturdidora",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 100,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-stunningbullet-01-3",
+       "nombre": "Bala aturdidora",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 160,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 9,
+     "depende": 1,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-arcCount-01-1",
+       "nombre": "Arco relámpago I",
+       "desc": "Aumenta el número de veces que la electricidad salta al impactar.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-arccount-1",
+        "tipo": "polvora",
+        "id": "electricity-arcs-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-powder-arcCount-01-2",
+       "nombre": "Arco relámpago II",
+       "desc": "Aumenta el número de veces que la electricidad salta al impactar.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-powder-arccount-2",
+        "tipo": "polvora",
+        "id": "electricity-arcs-2"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 10,
+     "depende": 9,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-arcLength-01-1",
+       "nombre": "Distancia de arco eléctrico I",
+       "desc": "Los hechizos de electricidad pueden saltar más lejos del objetivo.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-powder-arclength-1",
+        "tipo": "polvora",
+        "id": "electricity-arcLength-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-powder-arcLength-01-2",
+       "nombre": "Distancia de arco eléctrico II",
+       "desc": "Los hechizos de electricidad pueden saltar más lejos del objetivo.",
+       "coste": 160,
+       "objeto": {
+        "receta": "recipe-powder-arclength-2",
+        "tipo": "polvora",
+        "id": "electricity-arcLength-2"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 2,
+     "depende": 8,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-critChanceOnStun",
+       "nombre": "Pólvora de error fatal",
+       "desc": "Aumenta la probabilidad de crítico contra enemigos aturdidos.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-critchanceonstunned-1",
+        "tipo": "polvora",
+        "id": "critchancestunned-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 4,
+     "depende": 0,
+     "orden": 2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-critChance-01",
+       "nombre": "Probabilidad de crítico I",
+       "desc": "Aumenta la probabilidad de crítico del hechizo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-critchance-1",
+        "tipo": "polvora",
+        "id": "critchance-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 5,
+     "depende": 12,
+     "orden": 2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-critDamage-01",
+       "nombre": "Daño crítico I",
+       "desc": "Aumenta el daño crítico que inflige el hechizo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-critdamage-1",
+        "tipo": "polvora",
+        "id": "critdamage-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 7,
+     "depende": 13,
+     "orden": 2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-critChance-02",
+       "nombre": "Probabilidad de crítico II",
+       "desc": "Aumenta la probabilidad de crítico del hechizo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-critchance-2",
+        "tipo": "polvora",
+        "id": "critchance-2"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 11,
+     "depende": 14,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-critDamage-02",
+       "nombre": "Daño crítico II",
+       "desc": "Aumenta el daño crítico que inflige el hechizo.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-powder-critdamage-2",
+        "tipo": "polvora",
+        "id": "critdamage-2"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 12,
+     "depende": 0,
+     "orden": 1,
+     "inicial": false,
+     "bala": "lightning-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-lightningbullet-01-0",
+       "nombre": "Bala de relámpago I",
+       "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-lightning-1",
+        "tipo": "bala",
+        "id": "lightning-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 13,
+     "depende": 12,
+     "orden": -1,
+     "inicial": false,
+     "bala": "lightning-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-lightningbullet-02-0",
+       "nombre": "Bala de relámpago II",
+       "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-lightning-2",
+        "tipo": "bala",
+        "id": "lightning-2"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 14,
+     "depende": 13,
+     "orden": 0,
+     "inicial": false,
+     "bala": "lightning-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-lightningbullet-03-0",
+       "nombre": "Bala de relámpago III",
+       "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-lightning-3",
+        "tipo": "bala",
+        "id": "lightning-3"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 16,
+     "depende": 14,
+     "orden": 0,
+     "inicial": false,
+     "bala": "lightning-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-lightningbullet-04-0",
+       "nombre": "Bala de relámpago IV",
+       "desc": "Provoca que caiga un relámpago en el lugar de impacto de la bala, infligiendo un daño descomunal.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-lightning-4",
+        "tipo": "bala",
+        "id": "lightning-4"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 15,
+     "depende": 0,
+     "orden": -3,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-lightningfurnace",
+       "nombre": "Horno eléctrico",
+       "desc": "Barras metálicas y chatarra cargados eléctricamente para elaborar metales cargados.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-furniture-lightningCoil",
+        "tipo": "torre",
+        "id": "recipe-build-furniture-lightningCoil"
+       }
+      }
+     ],
+     "prof": 1
+    }
+   ]
+  },
+  {
+   "id": "frost",
+   "nombre": "Investigación de escarcha de alquimista",
+   "imagen": "research-alchemist-frost",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 1,
+     "inicial": false,
+     "bala": "cold-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-coldbullet-01-0",
+       "nombre": "Bala de frío I",
+       "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-cold-1",
+        "tipo": "bala",
+        "id": "cold-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-01-1",
+       "nombre": "Bala de frío I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-01-2",
+       "nombre": "Bala de frío I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 35,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-01-3",
+       "nombre": "Bala de frío I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 45,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-01-4",
+       "nombre": "Bala de frío I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "cold-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-coldbullet-02-0",
+       "nombre": "Bala de frío II",
+       "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-cold-2",
+        "tipo": "bala",
+        "id": "cold-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-02-1",
+       "nombre": "Bala de frío II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-02-2",
+       "nombre": "Bala de frío II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-02-3",
+       "nombre": "Bala de frío II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-02-4",
+       "nombre": "Bala de frío II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "cold-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-coldbullet-03-0",
+       "nombre": "Bala de frío III",
+       "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-cold-3",
+        "tipo": "bala",
+        "id": "cold-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-03-1",
+       "nombre": "Bala de frío III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-03-2",
+       "nombre": "Bala de frío III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-03-3",
+       "nombre": "Bala de frío III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-03-4",
+       "nombre": "Bala de frío III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "cold-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-coldbullet-04-0",
+       "nombre": "Bala de frío IV",
+       "desc": "Una bala que enfría y ralentiza a todo lo que impacta.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-cold-4",
+        "tipo": "bala",
+        "id": "cold-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-04-1",
+       "nombre": "Bala de frío IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-04-2",
+       "nombre": "Bala de frío IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-04-3",
+       "nombre": "Bala de frío IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-coldbullet-04-4",
+       "nombre": "Bala de frío IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 5,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "freeze",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-freezingbullet-01-0",
+       "nombre": "Bala congeladora",
+       "desc": "Una bala que congela lo que impacta y lo convierte en un bloque de hielo. ¡Rompe el bloque de hielo para infligir un daño descomunal y soltar hielo! Los objetos fríos y mojados permanecen congelados por más tiempo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-freeze-1",
+        "tipo": "bala",
+        "id": "freeze"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-freezingbullet-01-1",
+       "nombre": "Bala congeladora",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-freezingbullet-01-2",
+       "nombre": "Bala congeladora",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-freezingbullet-01-3",
+       "nombre": "Bala congeladora",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 20,
+     "depende": 0,
+     "orden": 2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-evaporator",
+       "nombre": "Evaporador",
+       "desc": "Purifica líquidos evaporándolos en frascos diferentes.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-evaporator",
+        "tipo": "torre",
+        "id": "recipe-build-evaporator"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 7,
+     "depende": 20,
+     "orden": 0,
+     "inicial": false,
+     "bala": "water-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-waterbullet-01",
+       "nombre": "Bala de agua",
+       "desc": "Una bala que salpica de agua todo lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-water-1",
+        "tipo": "bala",
+        "id": "water-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 9,
+     "depende": 7,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-water-trail",
+       "nombre": "Rastro de agua I",
+       "desc": "El hechizo deja un rastro de agua a su paso.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-trail-water-1",
+        "tipo": "polvora",
+        "id": "trail-water-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 10,
+     "depende": 5,
+     "orden": 1,
+     "inicial": false,
+     "bala": "summon-icewall-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-summon-icewall-01",
+       "nombre": "Bala de muro de hielo",
+       "desc": "Una bala que invoca un muro de hielo donde cae.",
+       "coste": 105,
+       "objeto": {
+        "receta": "recipe-bullet-summon-icewall-1",
+        "tipo": "bala",
+        "id": "summon-icewall-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 11,
+     "depende": 5,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-freeze-duration-01",
+       "nombre": "Pólvora de congelación prolongada",
+       "desc": "Aumenta la duración de los efectos de congelación.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-freeze-duration-1",
+        "tipo": "polvora",
+        "id": "freeze-duration-01"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 12,
+     "depende": 5,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-increase-shatter-damage-1",
+       "nombre": "Taladro de hielo I",
+       "desc": "Romper un objeto congelado inflige más daño.",
+       "coste": 35,
+       "objeto": {
+        "receta": "recipe-powder-increase-shatter-damage-1",
+        "tipo": "polvora",
+        "id": "increase-shatter-damage-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 13,
+     "depende": 12,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-increase-shatter-damage-2",
+       "nombre": "Taladro de hielo II",
+       "desc": "Romper un objeto congelado inflige aún más daño.",
+       "coste": 65,
+       "objeto": {
+        "receta": "recipe-powder-increase-shatter-damage-2",
+        "tipo": "polvora",
+        "id": "increase-shatter-damage-2"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 14,
+     "depende": 2,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-cold-speed-01",
+       "nombre": "Pólvora de ralentización de frío",
+       "desc": "Aumenta el grado en que un objeto se ralentiza a causa del frío.",
+       "coste": 60,
+       "objeto": {
+        "receta": "recipe-powder-cold-speed-01",
+        "tipo": "polvora",
+        "id": "cold-speed-01"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 16,
+     "depende": 0,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-cold-trail-01",
+       "nombre": "Rastro de frío I",
+       "desc": "Añade un rastro de frío.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-trail-cold-1",
+        "tipo": "polvora",
+        "id": "trail-cold-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 4,
+     "depende": 9,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-water-homing",
+       "nombre": "Búsqueda de objetos mojados",
+       "desc": "La bala busca objetos que estén mojados.",
+       "coste": 65,
+       "objeto": {
+        "receta": "recipe-powder-homing-wet",
+        "tipo": "polvora",
+        "id": "homing-wet"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 6,
+     "depende": 10,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-homing-frozen",
+       "nombre": "Búsqueda de objetivos congelados",
+       "desc": "La bala busca objetivos congelados.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-powder-homing-frozen",
+        "tipo": "polvora",
+        "id": "homing-frozen"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 8,
+     "depende": 12,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-increase-shatter-damage-force-1",
+       "nombre": "Fuerza fragmentadora I",
+       "desc": "Romper un objeto congelado con fuerza inflige más daño. Solo funciona con fuerza. Este efecto se combina con Taladro de hielo.",
+       "coste": 85,
+       "objeto": {
+        "receta": "recipe-powder-increase-shatter-damage-force-1",
+        "tipo": "polvora",
+        "id": "increase-shatter-damage-force-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 15,
+     "depende": 8,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-increase-shatter-damage-force-2",
+       "nombre": "Fuerza fragmentadora II",
+       "desc": "Romper un objeto congelado con fuerza inflige aún más daño. Solo funciona con fuerza. Este efecto se combina con Taladro de hielo.",
+       "coste": 165,
+       "objeto": {
+        "receta": "recipe-powder-increase-shatter-damage-force-2",
+        "tipo": "polvora",
+        "id": "increase-shatter-damage-force-2"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 17,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-cold-duration-01",
+       "nombre": "Pólvora de duración de frío",
+       "desc": "Aumenta la duración del efecto de frío.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-powder-cold-duration-01",
+        "tipo": "polvora",
+        "id": "cold-duration-01"
+       }
+      }
+     ],
+     "prof": 2
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "nombre": "Investigación de física de alquimista",
+   "imagen": "research-alchemist-physics",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 1,
+     "inicial": false,
+     "bala": "force-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-pushbullet-01-0",
+       "nombre": "Bala de fuerza I",
+       "desc": "Una bala que empuja a lo que impacta.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-force-1",
+        "tipo": "bala",
+        "id": "force-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-01-1",
+       "nombre": "Bala de fuerza I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-01-2",
+       "nombre": "Bala de fuerza I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 30,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-01-3",
+       "nombre": "Bala de fuerza I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-01-4",
+       "nombre": "Bala de fuerza I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "force-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-pushbullet-02-0",
+       "nombre": "Bala de fuerza II",
+       "desc": "Una bala que empuja a lo que impacta.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-force-2",
+        "tipo": "bala",
+        "id": "force-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-02-1",
+       "nombre": "Bala de fuerza II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-02-2",
+       "nombre": "Bala de fuerza II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 75,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-02-3",
+       "nombre": "Bala de fuerza II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-02-4",
+       "nombre": "Bala de fuerza II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "force-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-pushbullet-03-0",
+       "nombre": "Bala de fuerza III",
+       "desc": "Una bala que empuja a lo que impacta.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-force-3",
+        "tipo": "bala",
+        "id": "force-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-03-1",
+       "nombre": "Bala de fuerza III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-03-2",
+       "nombre": "Bala de fuerza III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-03-3",
+       "nombre": "Bala de fuerza III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-03-4",
+       "nombre": "Bala de fuerza III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "force-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-pushbullet-04-0",
+       "nombre": "Bala de fuerza IV",
+       "desc": "Una bala que empuja a lo que impacta.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-force-4",
+        "tipo": "bala",
+        "id": "force-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-04-1",
+       "nombre": "Bala de fuerza IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-04-2",
+       "nombre": "Bala de fuerza IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-04-3",
+       "nombre": "Bala de fuerza IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-pushbullet-04-4",
+       "nombre": "Bala de fuerza IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 5,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "stasis-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-stasis-01-0",
+       "nombre": "Bala de estasis",
+       "desc": "Bloquea un objeto en el tiempo. El objeto no puede sufrir daño y sus otros estados no tienen efecto. Toda la fuerza que se añada al objeto se aplica cuando termine el efecto de estasis.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-stasis-1",
+        "tipo": "bala",
+        "id": "stasis-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-stasis-01-1",
+       "nombre": "Bala de estasis",
+       "desc": "Bloquea un objeto en el tiempo. El objeto no puede sufrir daño y sus otros estados no tienen efecto. Toda la fuerza que se añada al objeto se aplica cuando termine el efecto de estasis.",
+       "coste": 30,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-stasis-01-2",
+       "nombre": "Bala de estasis",
+       "desc": "Bloquea un objeto en el tiempo. El objeto no puede sufrir daño y sus otros estados no tienen efecto. Toda la fuerza que se añada al objeto se aplica cuando termine el efecto de estasis.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-stasis-01-3",
+       "nombre": "Bala de estasis",
+       "desc": "Bloquea un objeto en el tiempo. El objeto no puede sufrir daño y sus otros estados no tienen efecto. Toda la fuerza que se añada al objeto se aplica cuando termine el efecto de estasis.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 6,
+     "depende": 1,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-telekinesis",
+       "nombre": "Pólvora de telequinesis",
+       "desc": "Cualquier objeto impactado por este hechizo vuela hasta el inventario del lanzador.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-telekinesisArea",
+        "tipo": "polvora",
+        "id": "telekinesisArea"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 8,
+     "depende": 2,
+     "orden": 1,
+     "inicial": false,
+     "bala": "teleport",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-teleport-01",
+       "nombre": "Bala teletransportadora",
+       "desc": "Una bala que teletransporta a quien la usa a la ubicación donde cae.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-teleport",
+        "tipo": "bala",
+        "id": "teleport"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 9,
+     "depende": 0,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-reverse-force",
+       "nombre": "Pólvora de inversión de fuerza",
+       "desc": "Invierte la dirección de la fuerza aplicada por la bala.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-reverse-force-direction",
+        "tipo": "polvora",
+        "id": "reverseForceDirection"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 4,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-increase-force-01",
+       "nombre": "Impacto contundente",
+       "desc": "Añade una cantidad pequeña de fuerza a lo que impacte el hechizo.",
+       "coste": 45,
+       "objeto": {
+        "receta": "recipe-powder-increase-force-01",
+        "tipo": "polvora",
+        "id": "increase-force-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 7,
+     "depende": 16,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-stasis-on-summon",
+       "nombre": "Pólvora de invocación de estasis",
+       "desc": "Aplica estasis a un objeto invocado por este hechizo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-stasis-on-summoned",
+        "tipo": "polvora",
+        "id": "stasis-on-summoned"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 10,
+     "depende": 5,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-homing-on-stasis",
+       "nombre": "Búsqueda de objetivos en estasis",
+       "desc": "La bala busca objetivos que estén afectados por estasis.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-homing-stasis",
+        "tipo": "polvora",
+        "id": "homing-stasis"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 11,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-slow-01",
+       "nombre": "Velocidad de bala reducida I",
+       "desc": "El hechizo se mueve más despacio.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-speedSlow-1",
+        "tipo": "polvora",
+        "id": "speedSlow-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 12,
+     "depende": 11,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-fast-01",
+       "nombre": "Velocidad de bala aumentada",
+       "desc": "El hechizo se mueve más rápido.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-speedFast-1",
+        "tipo": "polvora",
+        "id": "speedFast-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 13,
+     "depende": 12,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-accelerate-01",
+       "nombre": "Aceleración",
+       "desc": "El hechizo se mueve más rápido progresivamente.",
+       "coste": 60,
+       "objeto": {
+        "receta": "recipe-powder-speedAccel-1",
+        "tipo": "polvora",
+        "id": "speedAccel-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 14,
+     "depende": 11,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-decelerate-01",
+       "nombre": "Desaceleración",
+       "desc": "El hechizo se mueve más despacio progresivamente.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-speedDecel-1",
+        "tipo": "polvora",
+        "id": "speedDecel-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 15,
+     "depende": 16,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-apply-initial-force-01",
+       "nombre": "Impacto contundente",
+       "desc": "Añade una cantidad pequeña de fuerza a lo que impacte el hechizo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-apply-initial-force-1",
+        "tipo": "polvora",
+        "id": "applyinitialforce-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-powder-apply-initial-force-02",
+       "nombre": "Impacto contundente",
+       "desc": "Añade una cantidad pequeña de fuerza a lo que impacte el hechizo.",
+       "coste": 85,
+       "objeto": {
+        "receta": "recipe-powder-apply-initial-force-2",
+        "tipo": "polvora",
+        "id": "applyinitialforce-2"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 16,
+     "depende": 5,
+     "orden": -1,
+     "inicial": false,
+     "bala": "summon-boulder",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-summon-boulder-01",
+       "nombre": "Bala de piedra rodante",
+       "desc": "Invoca un pedrusco donde impacta la bala. El pedrusco se deteriora progresivamente.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-summon-boulder",
+        "tipo": "bala",
+        "id": "summon-boulder"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-summon-metal-sphere-01",
+       "nombre": "Bala de bola de metal",
+       "desc": "Una bala que invoca una esfera metálica que se puede mover.",
+       "coste": 100,
+       "objeto": {
+        "receta": "recipe-bullet-summon-metal-sphere",
+        "tipo": "bala",
+        "id": "summon-metal-sphere"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 17,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-damagetoforce",
+       "nombre": "Desaceleración",
+       "desc": "El hechizo se mueve más despacio progresivamente.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-damagetoforce",
+        "tipo": "polvora",
+        "id": "damagetoforce"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 18,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-boomerang",
+       "nombre": "Pólvora bumerán",
+       "desc": "Tras alcanzar a su objetivo, el hechizo vuelve al sitio del que fue lanzado.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-move-boomerang-1",
+        "tipo": "polvora",
+        "id": "boomerang"
+       }
+      }
+     ],
+     "prof": 1
+    }
+   ]
+  },
+  {
+   "id": "poison",
+   "nombre": "Investigación de veneno de brujo",
+   "imagen": "research-warlock-poison",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 1,
+     "inicial": false,
+     "bala": "poison-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poisonbullet-01-0",
+       "nombre": "Bala venenosa I",
+       "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-poison-1",
+        "tipo": "bala",
+        "id": "poison-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-01-1",
+       "nombre": "Bala venenosa I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-01-2",
+       "nombre": "Bala venenosa I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 30,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-01-3",
+       "nombre": "Bala venenosa I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-01-4",
+       "nombre": "Bala venenosa I",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "poison-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poisonbullet-02-0",
+       "nombre": "Bala venenosa II",
+       "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-poison-2",
+        "tipo": "bala",
+        "id": "poison-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-02-1",
+       "nombre": "Bala venenosa II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-02-2",
+       "nombre": "Bala venenosa II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-02-3",
+       "nombre": "Bala venenosa II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-02-4",
+       "nombre": "Bala venenosa II",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "poison-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poisonbullet-03-0",
+       "nombre": "Bala venenosa III",
+       "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-poison-3",
+        "tipo": "bala",
+        "id": "poison-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-03-1",
+       "nombre": "Bala venenosa III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-03-2",
+       "nombre": "Bala venenosa III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-03-3",
+       "nombre": "Bala venenosa III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-03-4",
+       "nombre": "Bala venenosa III",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "poison-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poisonbullet-04-0",
+       "nombre": "Bala venenosa IV",
+       "desc": "Una bala que añade dosis de veneno a todo lo que impacta.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-poison-4",
+        "tipo": "bala",
+        "id": "poison-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-04-1",
+       "nombre": "Bala venenosa IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-04-2",
+       "nombre": "Bala venenosa IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-04-3",
+       "nombre": "Bala venenosa IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-poisonbullet-04-4",
+       "nombre": "Bala venenosa IV",
+       "desc": "Mejora el hechizo para que inflija más daño y afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 9,
+     "depende": 0,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-cauldron",
+       "nombre": "Caldero",
+       "desc": "Mezcla diversos ingredientes para elaborar poderosas y útiles pociones.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-cauldron",
+        "tipo": "torre",
+        "id": "recipe-build-cauldron"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 11,
+     "depende": 9,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-02",
+       "nombre": "Veneno moderado",
+       "desc": "Un veneno que afecta al hígado. Puede ser letal.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-poison-2-moderate",
+        "tipo": "veneno",
+        "id": "2-moderate"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 12,
+     "depende": 11,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-03",
+       "nombre": "Veneno potente",
+       "desc": "Un potente veneno que impide respirar.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-poison-3-strong",
+        "tipo": "veneno",
+        "id": "3-strong"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 13,
+     "depende": 12,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-04",
+       "nombre": "Veneno letal",
+       "desc": "Un potente veneno que para el corazón.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-poison-4-deadly",
+        "tipo": "veneno",
+        "id": "4-deadly"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 5,
+     "depende": 1,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-dosage-1",
+       "nombre": "Pólvora de dosis de veneno",
+       "desc": "Añade una dosis adicional de veneno al hechizo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-poison-addExtraStacks-1",
+        "tipo": "polvora",
+        "id": "poison-addExtraStacks-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 6,
+     "depende": 9,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-mindpoison-01",
+       "nombre": "Veneno mental débil",
+       "desc": "Un débil veneno que sirve para producir alucinaciones y visiones aterradoras.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-poison-mind-1-weak",
+        "tipo": "veneno",
+        "id": "mind-1-weak"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 4,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-trail-1",
+       "nombre": "Rastro de veneno",
+       "desc": "Añade un rastro de veneno.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-trail-poison-1",
+        "tipo": "polvora",
+        "id": "trail-poison-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 8,
+     "depende": 1,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-homing-1",
+       "nombre": "Búsqueda de objetivos envenenados",
+       "desc": "El hechizo busca objetos cercanos que estén envenenados.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-homing-poison",
+        "tipo": "polvora",
+        "id": "homing-poison"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 10,
+     "depende": 2,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-dense-1",
+       "nombre": "Pólvora de dosis de veneno",
+       "desc": "Añade una dosis adicional de veneno al hechizo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-poison-dense-1",
+        "tipo": "polvora",
+        "id": "poison-dense-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 14,
+     "depende": 3,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-fast",
+       "nombre": "Pólvora de dosis de veneno",
+       "desc": "Añade una dosis adicional de veneno al hechizo.",
+       "coste": 160,
+       "objeto": {
+        "receta": "recipe-powder-poison-fast-poison",
+        "tipo": "polvora",
+        "id": "poison-fast-poison"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 15,
+     "depende": 3,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-poison-slow",
+       "nombre": "Pólvora de dosis de veneno",
+       "desc": "Añade una dosis adicional de veneno al hechizo.",
+       "coste": 160,
+       "objeto": {
+        "receta": "recipe-powder-poison-slow-poison",
+        "tipo": "polvora",
+        "id": "poison-slow-poison"
+       }
+      }
+     ],
+     "prof": 4
+    }
+   ]
+  },
+  {
+   "id": "disease",
+   "nombre": "Investigación de enfermedad de brujo",
+   "imagen": "research-warlock-insanity",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "poison-finisher-toxicbreath-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-toxicbreath-1",
+       "nombre": "Bala de aliento tóxico",
+       "desc": "Una bala que consume dosis de veneno de un objetivo y emite gas venenoso desde el objetivo en base a las dosis consumidas.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-poison-finisher-toxicbreath-1",
+        "tipo": "bala",
+        "id": "poison-finisher-toxicbreath-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 1,
+     "depende": -1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "fear-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fearbullet-01-0",
+       "nombre": "Bala aterradora",
+       "desc": "Provoca que los enemigos sientan miedo y huyan.",
+       "coste": 25,
+       "objeto": {
+        "receta": "recipe-bullet-fear-1",
+        "tipo": "bala",
+        "id": "fear-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-fearbullet-01-1",
+       "nombre": "Bala aterradora",
+       "desc": "Provoca que los enemigos sientan miedo y huyan.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-fearbullet-01-2",
+       "nombre": "Bala aterradora",
+       "desc": "Provoca que los enemigos sientan miedo y huyan.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-fearbullet-01-3",
+       "nombre": "Bala aterradora",
+       "desc": "Provoca que los enemigos sientan miedo y huyan.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 2,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "poison-finisher-delirium-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-delirium-1",
+       "nombre": "Bala del delirio",
+       "desc": "Los enemigos envenenados sufren aturdimiento durante un tiempo en base al número de dosis de veneno consumidas.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-poison-finisher-delirium-1",
+        "tipo": "bala",
+        "id": "poison-finisher-delirium-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "poison-finisher-sepsis-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-sepsis-1",
+       "nombre": "Bala infecciosa",
+       "desc": "Una bala que consume todas las dosis de veneno de un objetivo y le inflige daño en base a las dosis consumidas.",
+       "coste": 290,
+       "objeto": {
+        "receta": "recipe-bullet-poison-finisher-sepsis-1",
+        "tipo": "bala",
+        "id": "poison-finisher-sepsis-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 4,
+     "depende": 1,
+     "orden": -3,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-duration-1",
+       "nombre": "Pólvora de duración de miedo I",
+       "desc": "Aumenta la duración del efecto de miedo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-fear-duration-1",
+        "tipo": "polvora",
+        "id": "fear-duration-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 9,
+     "depende": 10,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-extend-if-poisoned",
+       "nombre": "Pólvora de toxicofobia",
+       "desc": "El efecto de miedo dura más tiempo si el objetivo está envenenado.",
+       "coste": 25,
+       "objeto": {
+        "receta": "recipe-powder-fear-extendifpoisoned-1",
+        "tipo": "polvora",
+        "id": "fear-extendifpoisoned-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 10,
+     "depende": 1,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-prolong-poison",
+       "nombre": "Pólvora de pensamientos tóxicos",
+       "desc": "Las dosis de veneno no disminuyen con el miedo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-fear-pausepoisonexpiry-1",
+        "tipo": "polvora",
+        "id": "fear-pausepoisonexpiry-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 11,
+     "depende": 5,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-amplifyAllDamage-1",
+       "nombre": "Pólvora de algofobia",
+       "desc": "Los enemigos reciben un 25 % más de daño de todas las fuentes mientras padecen miedo provocado por este hechizo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-fear-amplifyAllDamage-1",
+        "tipo": "polvora",
+        "id": "fear-amplifyAllDamage-1"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 12,
+     "depende": 1,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-reduce-speed-1",
+       "nombre": "Pólvora de tacofobia",
+       "desc": "Los enemigos se mueven más despacio cuando tienen miedo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-powder-fear-reducespeed-1",
+        "tipo": "polvora",
+        "id": "fear-reducespeed-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 13,
+     "depende": 4,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-duration-2",
+       "nombre": "Pólvora de duración de miedo II",
+       "desc": "Aumenta la duración del efecto de miedo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-fear-duration-2",
+        "tipo": "polvora",
+        "id": "fear-duration-2"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 5,
+     "depende": 12,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-fear-amplifyPoisonDamage-1",
+       "nombre": "Pólvora de iofobia",
+       "desc": "Los enemigos reciben un 25 % más de daño de veneno mientras padecen miedo provocado por este hechizo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-fear-amplifyPoisonDamage-1",
+        "tipo": "polvora",
+        "id": "fear-amplifyPoisonDamage-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 6,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-homing-enemies",
+       "nombre": "Búsqueda de enemigos",
+       "desc": "La bala busca a quienes quieran hacer daño al lanzador.",
+       "coste": 60,
+       "objeto": {
+        "receta": "recipe-powder-homing-enemy",
+        "tipo": "polvora",
+        "id": "homing-enemy"
+       }
+      }
+     ],
+     "prof": 2
+    }
+   ]
+  },
+  {
+   "id": "life",
+   "nombre": "Investigación de restauración de magus",
+   "imagen": "research-magus-life",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": 5,
+     "orden": -1,
+     "inicial": false,
+     "bala": "life",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-lifebullet-01-0",
+       "nombre": "Bala curativa",
+       "desc": "Una bala que cura a lo que impacta. Funciona con criaturas, mecanas y plantas.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-life-1",
+        "tipo": "bala",
+        "id": "life"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-lifebullet-01-1",
+       "nombre": "Bala curativa",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-lifebullet-01-2",
+       "nombre": "Bala curativa",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-lifebullet-01-3",
+       "nombre": "Bala curativa",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 100,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 4,
+     "depende": 5,
+     "orden": -2,
+     "inicial": false,
+     "bala": "calm-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-calmbullet-01-0",
+       "nombre": "Bala tranquilizadora",
+       "desc": "Una bala que reduce la agresividad de los enemigos para que no quieran luchar contigo.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-bullet-calm-1",
+        "tipo": "bala",
+        "id": "calm-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-calmbullet-01-1",
+       "nombre": "Bala tranquilizadora",
+       "desc": "Una bala que reduce la agresividad de los enemigos para que no quieran luchar contigo.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-calmbullet-01-2",
+       "nombre": "Bala tranquilizadora",
+       "desc": "Una bala que reduce la agresividad de los enemigos para que no quieran luchar contigo.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-calmbullet-01-3",
+       "nombre": "Bala tranquilizadora",
+       "desc": "Una bala que reduce la agresividad de los enemigos para que no quieran luchar contigo.",
+       "coste": 100,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 5,
+     "depende": -1,
+     "orden": 1,
+     "inicial": false,
+     "bala": "charm-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-charmbullet-01-0",
+       "nombre": "Bala cautivadora I",
+       "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-charm-1",
+        "tipo": "bala",
+        "id": "charm-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-01-1",
+       "nombre": "Bala cautivadora I",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-01-2",
+       "nombre": "Bala cautivadora I",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 30,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-01-3",
+       "nombre": "Bala cautivadora I",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-01-4",
+       "nombre": "Bala cautivadora I",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 6,
+     "depende": 7,
+     "orden": 1,
+     "inicial": false,
+     "bala": "summon-thornbush",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-thorns-01",
+       "nombre": "Bala de espinas",
+       "desc": "Una bala que invoca una planta enraizada y con espinas muy afiladas.",
+       "coste": 55,
+       "objeto": {
+        "receta": "recipe-bullet-thorns-1",
+        "tipo": "bala",
+        "id": "summon-thornbush"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 7,
+     "depende": 5,
+     "orden": 2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-building-composter",
+       "nombre": "Compostador",
+       "desc": "El compostador descompone plantas y frutas y las transforma en vitae, un elemento básico para la vida.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-furniture-composter",
+        "tipo": "torre",
+        "id": "recipe-build-furniture-composter"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 10,
+     "depende": 5,
+     "orden": 2,
+     "inicial": false,
+     "bala": "resurrection-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-resurrect-01",
+       "nombre": "Bala de reanimación I",
+       "desc": "Revive a un compañero caído con una pequeña cantidad de salud.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-resurrection-1",
+        "tipo": "bala",
+        "id": "resurrection-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 8,
+     "depende": 12,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-passthrough-enemy",
+       "nombre": "Pólvora traspasaenemigos",
+       "desc": "La bala se salta a los enemigos del lanzador.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-passthrough-enemy",
+        "tipo": "polvora",
+        "id": "passthrough-enemy"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 12,
+     "depende": 5,
+     "orden": 0,
+     "inicial": false,
+     "bala": "charm-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-charmbullet-02-0",
+       "nombre": "Bala cautivadora II",
+       "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-charm-2",
+        "tipo": "bala",
+        "id": "charm-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-02-1",
+       "nombre": "Bala cautivadora II",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-02-2",
+       "nombre": "Bala cautivadora II",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-02-3",
+       "nombre": "Bala cautivadora II",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-02-4",
+       "nombre": "Bala cautivadora II",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 13,
+     "depende": 12,
+     "orden": 0,
+     "inicial": false,
+     "bala": "charm-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-charmbullet-03-0",
+       "nombre": "Bala cautivadora III",
+       "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-charm-3",
+        "tipo": "bala",
+        "id": "charm-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-03-1",
+       "nombre": "Bala cautivadora III",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-03-2",
+       "nombre": "Bala cautivadora III",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-03-3",
+       "nombre": "Bala cautivadora III",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-03-4",
+       "nombre": "Bala cautivadora III",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 14,
+     "depende": 13,
+     "orden": 0,
+     "inicial": false,
+     "bala": "charm-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-charmbullet-04-0",
+       "nombre": "Bala cautivadora IV",
+       "desc": "Una bala que cautiva a los enemigos para que te sigan y luchen a tu lado. No tiene efecto en el caos.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-charm-4",
+        "tipo": "bala",
+        "id": "charm-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-04-1",
+       "nombre": "Bala cautivadora IV",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-04-2",
+       "nombre": "Bala cautivadora IV",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-04-3",
+       "nombre": "Bala cautivadora IV",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-charmbullet-04-4",
+       "nombre": "Bala cautivadora IV",
+       "desc": "Mejora el hechizo para que afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 16,
+     "depende": 12,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-homing-friendly",
+       "nombre": "Búsqueda de aliados",
+       "desc": "La bala busca a los aliados del lanzador.",
+       "coste": 25,
+       "objeto": {
+        "receta": "recipe-powder-homing-friendly",
+        "tipo": "polvora",
+        "id": "homing-friendly"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 1,
+     "depende": 12,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-constitution-01",
+       "nombre": "Pólvora de constitución I",
+       "desc": "Los objetos cautivados ganan una pequeña cantidad de salud.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-magus-constitution1",
+        "tipo": "polvora",
+        "id": "constitution1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-constitution-02",
+       "nombre": "Pólvora de constitución II",
+       "desc": "Los objetos cautivados ganan una cantidad moderada de salud.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-powder-magus-constitution2",
+        "tipo": "polvora",
+        "id": "constitution2"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-charmlevel",
+       "nombre": "Pólvora de potenciador cautivador",
+       "desc": "Los hechizos cautivadores aumentan el nivel del objeto cautivado al nivel de la bala.",
+       "coste": 55,
+       "objeto": {
+        "receta": "recipe-powder-magus-charmlevel",
+        "tipo": "polvora",
+        "id": "charmlevel"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 3,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-strength-01",
+       "nombre": "Pólvora de fuerza I",
+       "desc": "Los objetos cautivados infligen un poco más de daño.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-powder-magus-strength1",
+        "tipo": "polvora",
+        "id": "strength1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-strength-02",
+       "nombre": "Pólvora de fuerza II",
+       "desc": "Los objetos cautivados infligen mucho más daño.",
+       "coste": 160,
+       "objeto": {
+        "receta": "recipe-powder-magus-strength2",
+        "tipo": "polvora",
+        "id": "strength2"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 9,
+     "depende": 13,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-addhealovertime",
+       "nombre": "Pólvora de fuerza II",
+       "desc": "Los objetos cautivados infligen mucho más daño.",
+       "coste": 160,
+       "objeto": {
+        "receta": "recipe-powder-addHealOverTime",
+        "tipo": "polvora",
+        "id": "addhealovertime"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 15,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-max-charm",
+       "nombre": "Pólvora de potenciador cautivador",
+       "desc": "Los hechizos cautivadores aumentan el nivel del objeto cautivado al nivel de la bala.",
+       "coste": 125,
+       "objeto": {
+        "receta": "recipe-powder-magus-max-charm",
+        "tipo": "polvora",
+        "id": "max-charm"
+       }
+      }
+     ],
+     "prof": 4
+    }
+   ]
+  },
+  {
+   "id": "order",
+   "nombre": "Investigación de orden de magus",
+   "imagen": "research-magus-order",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 1,
+     "inicial": false,
+     "bala": "repair-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-orderbullet-01-0",
+       "nombre": "Bala de orden I",
+       "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-repair-1",
+        "tipo": "bala",
+        "id": "repair-1"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-01-1",
+       "nombre": "Bala de orden I",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 20,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-01-2",
+       "nombre": "Bala de orden I",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 30,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-01-3",
+       "nombre": "Bala de orden I",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 40,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-01-4",
+       "nombre": "Bala de orden I",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 50,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "repair-2",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-orderbullet-02-0",
+       "nombre": "Bala de orden II",
+       "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-bullet-repair-2",
+        "tipo": "bala",
+        "id": "repair-2"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-02-1",
+       "nombre": "Bala de orden II",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 60,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-02-2",
+       "nombre": "Bala de orden II",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 70,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-02-3",
+       "nombre": "Bala de orden II",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 80,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-02-4",
+       "nombre": "Bala de orden II",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 90,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "repair-3",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-orderbullet-03-0",
+       "nombre": "Bala de orden III",
+       "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+       "coste": 50,
+       "objeto": {
+        "receta": "recipe-bullet-repair-3",
+        "tipo": "bala",
+        "id": "repair-3"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-03-1",
+       "nombre": "Bala de orden III",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 110,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-03-2",
+       "nombre": "Bala de orden III",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 120,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-03-3",
+       "nombre": "Bala de orden III",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 130,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-03-4",
+       "nombre": "Bala de orden III",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 140,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "repair-4",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-orderbullet-04-0",
+       "nombre": "Bala de orden IV",
+       "desc": "Una bala que repara lo que impacta. Inflige grandes daños al caos. Elimina el caos del suelo.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-repair-4",
+        "tipo": "bala",
+        "id": "repair-4"
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-04-1",
+       "nombre": "Bala de orden IV",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 170,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-04-2",
+       "nombre": "Bala de orden IV",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 180,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-04-3",
+       "nombre": "Bala de orden IV",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 190,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      },
+      {
+       "receta": "recipe-skilltree-orderbullet-04-4",
+       "nombre": "Bala de orden IV",
+       "desc": "Mejora el hechizo para que cure más y afecte a objetivos de mayor nivel.",
+       "coste": 200,
+       "objeto": {
+        "receta": "",
+        "tipo": "mejora",
+        "id": ""
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 5,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-summoned-duration-01",
+       "nombre": "Pólvora de duración de invocación",
+       "desc": "Aumenta el tiempo que dura un objeto invocado.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-summonedEntityDuration-1",
+        "tipo": "polvora",
+        "id": "summonedEntityDuration-1"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 6,
+     "depende": 1,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-summoned-health-01",
+       "nombre": "Pólvora de salud de invocación",
+       "desc": "Aumenta la salud de un objeto invocado.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-powder-summonedEntityHealth-1",
+        "tipo": "polvora",
+        "id": "summonedEntityHealth-1"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 10,
+     "depende": 2,
+     "orden": 1,
+     "inicial": false,
+     "bala": "summon-ground",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-bullet-summonground",
+       "nombre": "Bala de invocación de suelo",
+       "desc": "Invoca un suelo mágico temporal donde cae la bala.",
+       "coste": 80,
+       "objeto": {
+        "receta": "recipe-bullet-summon-ground",
+        "tipo": "bala",
+        "id": "summon-ground"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 11,
+     "depende": 10,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-powder-summonground",
+       "nombre": "Invocar rastro de tierra",
+       "desc": "Añade un rastro de suelo invocado temporal.",
+       "coste": 85,
+       "objeto": {
+        "receta": "recipe-powder-trail-summon-ground-1",
+        "tipo": "polvora",
+        "id": "trail-summon-ground-1"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 12,
+     "depende": 1,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-homing-chaos",
+       "nombre": "Búsqueda de caos",
+       "desc": "La bala busca objetos que estén hechos de caos.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-powder-homing-chaos",
+        "tipo": "polvora",
+        "id": "homing-chaos"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 4,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-order-trail",
+       "nombre": "Rastro de veneno",
+       "desc": "Añade un rastro de veneno.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-powder-trail-order-1",
+        "tipo": "polvora",
+        "id": "trail-order-1"
+       }
+      }
+     ],
+     "prof": 1
+    }
+   ]
+  },
+  {
+   "id": "npc-potion",
+   "nombre": "Abuela Bogfen",
+   "imagen": "researchstation-2",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 0,
+     "inicial": true,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-healing-1",
+       "nombre": "Poción curativa débil",
+       "desc": "Recupera una pequeña cantidad de salud.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-healing-1",
+        "tipo": "pocion",
+        "id": "healing-1"
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-healing-2",
+       "nombre": "Poción curativa media",
+       "desc": "Recupera una cantidad moderada de salud.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-healing-2",
+        "tipo": "pocion",
+        "id": "healing-2"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-healing-3",
+       "nombre": "Poción curativa fuerte",
+       "desc": "Recupera un montón de salud.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-healing-3",
+        "tipo": "pocion",
+        "id": "healing-3"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 3,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-healing-4",
+       "nombre": "Gran poción curativa",
+       "desc": "Recupera una cantidad enorme de salud.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-healing-4",
+        "tipo": "pocion",
+        "id": "healing-4"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 4,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-coffee-2",
+       "nombre": "Taza de té",
+       "desc": "Una infusión moderadamente fuerte que te ayuda a ponerte en marcha.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-coffee-2",
+        "tipo": "pocion",
+        "id": "coffee-2"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 5,
+     "depende": 4,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-coffee-3",
+       "nombre": "Termo de té",
+       "desc": "Una infusión duradera tan potente que hará que te tiemble la coronilla. Después de beberte esto, podrías correr una maratón.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-coffee-3",
+        "tipo": "pocion",
+        "id": "coffee-3"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 6,
+     "depende": 0,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-chaos-reducer-1",
+       "nombre": "Sifón de caos pequeño",
+       "desc": "Una intrincada pieza de un puzle que extrae una pequeña cantidad de caos del mundo para hacerte ganar algo de tiempo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-reduce-chaos-weak",
+        "tipo": "pocion",
+        "id": "reduce-chaos-weak"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 7,
+     "depende": 6,
+     "orden": 1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-chaos-reducer-2",
+       "nombre": "Sifón de caos grande",
+       "desc": "Una intrincada pieza de un puzle que extrae una gran cantidad de caos del mundo para hacerte ganar algo de tiempo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-reduce-chaos-med",
+        "tipo": "pocion",
+        "id": "reduce-chaos-med"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 8,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-warming-1",
+       "nombre": "Poción calentadora",
+       "desc": "Aumenta la temperatura de quien la bebe.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-warming",
+        "tipo": "pocion",
+        "id": "warming"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 9,
+     "depende": 8,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-potion-cooling-1",
+       "nombre": "Poción refrigeradora",
+       "desc": "Reduce la temperatura de quien la bebe.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-potion-cooling",
+        "tipo": "pocion",
+        "id": "cooling"
+       }
+      }
+     ],
+     "prof": 2
+    }
+   ]
+  },
+  {
+   "id": "floors",
+   "nombre": "Banco de invest. de construcción terrestre",
+   "imagen": "researchstation-3",
+   "nodos": [
+    {
+     "id": 0,
+     "depende": -1,
+     "orden": 0,
+     "inicial": true,
+     "bala": "fire-1",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-tile-gun",
+       "nombre": "Creasuelos",
+       "desc": "Se usa para construir y destruir baldosas de suelo.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-bullet-fire-1",
+        "tipo": "bala",
+        "id": "fire-1"
+       }
+      }
+     ],
+     "prof": 0
+    },
+    {
+     "id": 1,
+     "depende": 0,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-wood",
+       "nombre": "Suelo de madera",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-wood",
+        "tipo": "torre",
+        "id": "recipe-build-tile-wood"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 2,
+     "depende": 0,
+     "orden": -1,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-cobblestone",
+       "nombre": "Adoquín",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-cobblestones",
+        "tipo": "torre",
+        "id": "recipe-build-tile-cobblestones"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 3,
+     "depende": 0,
+     "orden": 2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-iron",
+       "nombre": "Hierro",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-iron",
+        "tipo": "torre",
+        "id": "recipe-build-tile-iron"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 4,
+     "depende": 3,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-lead",
+       "nombre": "Plomo",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-lead",
+        "tipo": "torre",
+        "id": "recipe-build-tile-lead"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 6,
+     "depende": 4,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-cobalt",
+       "nombre": "Cobalto",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-cobalt",
+        "tipo": "torre",
+        "id": "recipe-build-tile-cobalt"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 7,
+     "depende": 0,
+     "orden": 3,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-water",
+       "nombre": "Agua",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-water-shallow",
+        "tipo": "torre",
+        "id": "recipe-build-tile-water-shallow"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 8,
+     "depende": 17,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-sludge",
+       "nombre": "Lodo",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-sludge-shallow",
+        "tipo": "torre",
+        "id": "recipe-build-tile-sludge-shallow"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 9,
+     "depende": 1,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-wood-charred",
+       "nombre": "Madera chamuscada",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-charredwood",
+        "tipo": "torre",
+        "id": "recipe-build-tile-charredwood"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 5,
+     "depende": 6,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-steel",
+       "nombre": "Chatarra de acero",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-steel",
+        "tipo": "torre",
+        "id": "recipe-build-tile-steel"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 10,
+     "depende": 2,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-stonetile",
+       "nombre": "Baldosa de piedra",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 40,
+       "objeto": {
+        "receta": "recipe-build-tile-stonetile",
+        "tipo": "torre",
+        "id": "recipe-build-tile-stonetile"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 11,
+     "depende": 10,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-basalt",
+       "nombre": "Basalto",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 60,
+       "objeto": {
+        "receta": "recipe-build-tile-basalt",
+        "tipo": "torre",
+        "id": "recipe-build-tile-basalt"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 12,
+     "depende": 9,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-wood-fell",
+       "nombre": "Madera podrida",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-rottenwood",
+        "tipo": "torre",
+        "id": "recipe-build-tile-rottenwood"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 13,
+     "depende": 0,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-grass",
+       "nombre": "Hierba",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-grass",
+        "tipo": "torre",
+        "id": "recipe-build-tile-grass"
+       }
+      }
+     ],
+     "prof": 1
+    },
+    {
+     "id": 14,
+     "depende": 13,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-mud",
+       "nombre": "Barro",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-fell-mud",
+        "tipo": "torre",
+        "id": "recipe-build-tile-fell-mud"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 15,
+     "depende": 14,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-moss",
+       "nombre": "Musgo",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 10,
+       "objeto": {
+        "receta": "recipe-build-tile-fell-moss",
+        "tipo": "torre",
+        "id": "recipe-build-tile-fell-moss"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 16,
+     "depende": 19,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-snow",
+       "nombre": "Nieve",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-build-tile-wastes-snow",
+        "tipo": "torre",
+        "id": "recipe-build-tile-wastes-snow"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 18,
+     "depende": 8,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-sludge-deep",
+       "nombre": "Lodo profundo",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-sludge-deep",
+        "tipo": "torre",
+        "id": "recipe-build-tile-sludge-deep"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 19,
+     "depende": 17,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-ice",
+       "nombre": "Hielo",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-ice",
+        "tipo": "torre",
+        "id": "recipe-build-tile-ice"
+       }
+      }
+     ],
+     "prof": 3
+    },
+    {
+     "id": 20,
+     "depende": 22,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-sandstone",
+       "nombre": "Arenisca",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-sandstone",
+        "tipo": "torre",
+        "id": "recipe-build-tile-sandstone"
+       }
+      }
+     ],
+     "prof": 5
+    },
+    {
+     "id": 21,
+     "depende": 11,
+     "orden": -2,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-glass",
+       "nombre": "Cristal",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-glass",
+        "tipo": "torre",
+        "id": "recipe-build-tile-glass"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 23,
+     "depende": 15,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-sand",
+       "nombre": "Arena",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-sand",
+        "tipo": "torre",
+        "id": "recipe-build-tile-sand"
+       }
+      }
+     ],
+     "prof": 4
+    },
+    {
+     "id": 24,
+     "depende": 23,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-salt",
+       "nombre": "Sal",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-saltFlats",
+        "tipo": "torre",
+        "id": "recipe-build-tile-saltFlats"
+       }
+      }
+     ],
+     "prof": 5
+    },
+    {
+     "id": 17,
+     "depende": 7,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-water-deep",
+       "nombre": "Aguas profundas",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 30,
+       "objeto": {
+        "receta": "recipe-build-tile-water-deep",
+        "tipo": "torre",
+        "id": "recipe-build-tile-water-deep"
+       }
+      }
+     ],
+     "prof": 2
+    },
+    {
+     "id": 22,
+     "depende": 11,
+     "orden": 0,
+     "inicial": false,
+     "bala": "",
+     "rangos": [
+      {
+       "receta": "recipe-skilltree-floor-coldstone",
+       "nombre": "Friedra",
+       "desc": "Una baldosa de suelo que se puede colocar en el vacío.",
+       "coste": 20,
+       "objeto": {
+        "receta": "recipe-build-tile-wastes-rock",
+        "tipo": "torre",
+        "id": "recipe-build-tile-wastes-rock"
+       }
+      }
+     ],
+     "prof": 4
+    }
+   ]
+  }
+ ]
+}

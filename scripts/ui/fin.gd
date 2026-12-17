@@ -24,7 +24,7 @@ func _ready() -> void:
 	v.add_child(t)
 	var s := int(partida.tiempo)
 	var est := Label.new()
-	est.text = "Tiempo %02d:%02d\nNivel %d · Bajas %d · Oro %d\nDaño total %d\nBalas: %s" % [s / 60, s % 60, partida.nivel, partida.bajas, partida.oro, int(partida.dano_total),
+	est.text = "Tiempo %02d:%02d\nNivel %d · Bajas %d · Oro %d\nDaño total %d · Arcana +%d (para Investigación)\nBalas: %s" % [s / 60, s % 60, partida.nivel, partida.bajas, partida.oro, int(partida.dano_total), partida.arcana_ganada,
 		", ".join(partida.jugador.tambor.map(func(id): return str(Datos.balas.get(id, {}).get("nombre", id))))]
 	est.add_theme_font_size_override("font_size", 22)
 	est.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

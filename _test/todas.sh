@@ -13,6 +13,8 @@ correr() { # nombre, patrón de éxito, args...
 }
 correr _compilar "COMPILADO"
 correr datos "DATOS OK"
+correr guardado "GUARDADO OK"
+correr arbol "ARBOL OK"
 correr actualizador "ACTUALIZADOR OK"
 correr polvoras "POLVORAS OK"
 correr estres "ESTRES tope=900 enemigos=2[0-9][0-9] .*cuadro_medio=[0-5]\.[0-9]+ms" 900

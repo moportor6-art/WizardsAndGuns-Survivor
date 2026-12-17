@@ -212,21 +212,25 @@ func _pestana_actualizador() -> Control:
 	_barra.visible = false
 	c.add_child(_barra)
 	c.add_child(_boton("Buscar actualización", _buscar))
-	_bt_descargar = _boton("Descargar e instalar", Actualizador.descargar)
+	var C = Datos.capas   # 0.10.1: actualizaciones por capas (solo lo que cambia)
+	_bt_descargar = _boton("Descargar e instalar", C.descargar)
 	_bt_completo = _boton("Descargar el juego completo (APK)", Actualizador.abrir_descarga_completa)
-	_bt_reiniciar = _boton("Reiniciar ahora", Actualizador.reiniciar)
+	_bt_reiniciar = _boton("Cerrar el juego para aplicar (vuelve a abrirlo)" if Actualizador.es_android() else "Reiniciar ahora (se vuelve a abrir solo)", C.reiniciar)
 	for b in [_bt_descargar, _bt_completo, _bt_reiniciar]:
 		b.visible = false
 		c.add_child(b)
 	c.add_child(_boton("Volver a la versión de la APK", func():
 		Actualizador.volver_a_apk()
 		_refrescar_version()))
-	Actualizador.estado.connect(_al_estado)
-	Actualizador.resultado.connect(_al_resultado)
-	Actualizador.progreso.connect(_al_progreso)
+	var nota := _texto("Las actualizaciones descargan solo lo que cambió. Si solo cambian datos, texturas o sonidos se aplican al momento; si cambia el código, hay que reiniciar el juego.", 15)
+	nota.modulate = Color(1, 1, 1, 0.7)
+	c.add_child(nota)
+	C.estado.connect(_al_estado)
+	C.resultado.connect(_al_resultado)
+	C.progreso.connect(_al_progreso)
 	_refrescar_version()
-	if not Actualizador.manifiesto.is_empty():
-		_al_resultado(Actualizador.evaluar(Actualizador.manifiesto))
+	if not C.manifiesto.is_empty():
+		_al_resultado(C.evaluar(C.manifiesto))
 	return c.get_parent()
 
 ## Si la búsqueda automática del arranque sigue en curso, se cancela antes de buscar otra vez
@@ -234,7 +238,7 @@ func _pestana_actualizador() -> Control:
 func _buscar() -> void:
 	if not Actualizador._descargando:
 		Actualizador._http.cancel_request()
-	Actualizador.buscar()
+	Datos.capas.buscar()
 
 func _refrescar_version() -> void:
 	var t := "Versión instalada: %s   ·   APK base: %s" % [Actualizador.version_actual, Actualizador.VERSION_APK]
@@ -248,9 +252,9 @@ func _al_estado(t: String) -> void:
 func _al_resultado(tipo: String) -> void:
 	_bt_descargar.visible = tipo == "disponible"
 	_bt_completo.visible = tipo == "apk"
-	_bt_reiniciar.visible = tipo == "listo"
+	_bt_reiniciar.visible = tipo == "listo_reinicio"
 	_barra.visible = false
-	if tipo == "listo":
+	if tipo.begins_with("listo"):
 		_refrescar_version()
 
 func _al_progreso(rec: int, total: int) -> void:
@@ -261,7 +265,7 @@ func _al_progreso(rec: int, total: int) -> void:
 		_lb_estado.text = "Descargando... %s de %s" % [Actualizador.tam_texto(rec), Actualizador.tam_texto(total)]
 
 func _cerrar() -> void:
-	for s in [[Actualizador.estado, _al_estado], [Actualizador.resultado, _al_resultado], [Actualizador.progreso, _al_progreso]]:
+	for s in [[Datos.capas.estado, _al_estado], [Datos.capas.resultado, _al_resultado], [Datos.capas.progreso, _al_progreso]]:
 		if s[0].is_connected(s[1]):
 			s[0].disconnect(s[1])
 	cerrada.emit()

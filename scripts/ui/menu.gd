@@ -85,21 +85,22 @@ func _ready() -> void:
 	add_child(ver)
 	Sonido.musica_titulo()   # 0.10: Inheritor, la música de la pantalla de título del original
 	Actualizador.confirmar_arranque()
+	Datos.capas.confirmar_arranque()   # 0.10.1: la capa nueva arrancó bien
 	if Actualizador.aviso_arranque != "":
 		_mostrar_aviso(Actualizador.aviso_arranque)
 	elif bool(Opciones.v.get("buscar_al_iniciar", true)) and DisplayServer.get_name() != "headless":
-		Actualizador.resultado.connect(_al_buscar)
-		Actualizador.buscar()
+		Datos.capas.resultado.connect(_al_buscar)
+		Datos.capas.buscar()
 
 func _process(dt: float) -> void:
 	_gm.avanzar(dt)
 
 func _al_buscar(tipo: String) -> void:
-	if Actualizador.resultado.is_connected(_al_buscar):
-		Actualizador.resultado.disconnect(_al_buscar)
+	if Datos.capas.resultado.is_connected(_al_buscar):
+		Datos.capas.resultado.disconnect(_al_buscar)
 	match tipo:
-		"disponible": _mostrar_aviso("¡Versión %s disponible! Toca para actualizar" % Actualizador.manifiesto.get("version", "?"))
-		"apk": _mostrar_aviso("Hay una APK nueva (%s). Toca para descargarla" % Actualizador.manifiesto.get("version", "?"))
+		"disponible": _mostrar_aviso("¡Versión %s disponible (%s)! Toca para actualizar" % [Datos.capas.manifiesto.get("version", "?"), Actualizador.tam_texto(Datos.capas.tam_plan)])
+		"apk": _mostrar_aviso("Hay una APK nueva (%s). Toca para descargarla" % Datos.capas.manifiesto.get("version", "?"))
 
 func _mostrar_aviso(t: String) -> void:
 	_aviso.text = t
@@ -206,5 +207,5 @@ func _opciones(actualizador: bool = false) -> void:
 	add_child(o)
 
 func _exit_tree() -> void:
-	if Actualizador.resultado.is_connected(_al_buscar):
-		Actualizador.resultado.disconnect(_al_buscar)
+	if Datos.capas.resultado.is_connected(_al_buscar):
+		Datos.capas.resultado.disconnect(_al_buscar)

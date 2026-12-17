@@ -29,7 +29,27 @@ var progreso := PROGRESO_NUEVO.duplicate(true)
 var _tex: Dictionary = {}
 var _hojas: Dictionary = {}
 
+var capas: Node = null   # 0.10.1: actualizaciones por capas (scripts/core/capas.gd)
+
+## 0.10.1: antes de cargar nada del juego, se cargan las capas de actualización instaladas
+var _capas_inicio: Dictionary = {}
+func _init() -> void:
+	_capas_inicio = load("res://scripts/core/capas.gd").cargar_al_arrancar()
+
+func _enter_tree() -> void:
+	load("res://scripts/core/capas.gd").informar(get_node_or_null("/root/Actualizador"), _capas_inicio)
+
+## Vuelve a leer todos los datos (lo usa la actualización en caliente)
+func recargar_datos() -> void:
+	_tex.clear()
+	_hojas.clear()
+	_ready()
+
 func _ready() -> void:
+	if capas == null:
+		capas = load("res://scripts/core/capas.gd").new()
+		capas.name = "Capas"
+		add_child(capas)
 	balas = _json("res://data/balas.json")
 	armas = _json("res://data/armas.json")
 	var e := _json("res://data/enemigos.json")

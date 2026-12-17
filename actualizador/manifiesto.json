@@ -1,9 +1,9 @@
 {
- "version": "0.23.2",
+ "version": "0.24",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "0.23: balas, pólvoras y armas raras y de jefe. 0.23.1: procesado en la Torre, abismos y puentes, esqueletos. 0.23.2: música por capas (noche, combate, Caos) y ciclo de día y noche.",
+ "notas": "0.24: Modo Sin Fin (oleadas del Caos con los grupos del original, jefe cada 5 oleadas, récord y ranking local).",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "bb284f2ed4c04703e376c48d17d05569bccda45b",
+ "commit": "63daebe945d205c41cec3495361f7a891d0fd9ff",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1307,6 +1307,25 @@
     "res://scripts/ui/investigacion.gd",
     "res://scripts/ui/opciones_ui.gd",
     "res://scripts/ui/torre_ui.gd"
+   ]
+  },
+  {
+   "version": "0.24",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.24.pck",
+   "tam": 142944,
+   "sha256": "a66c2aa0a18f6abc7f469b490460e88189a0130587c69774fdde232cf1dd267d",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/jefes.json",
+    "res://data/sinfin.json",
+    "res://data/version.json",
+    "res://scripts/core/guardado.gd",
+    "res://scripts/juego/caos.gd",
+    "res://scripts/juego/jefes.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/juego/sin_fin.gd",
+    "res://scripts/ui/hud_piezas.gd",
+    "res://scripts/ui/menu.gd"
    ]
   }
  ],

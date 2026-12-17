@@ -28,6 +28,7 @@ correr controles "CONTROLES OK"
 correr auto "AUTO OK"
 correr guardado "GUARDADO OK"
 correr torre "TORRE OK"
+correr recompensas "RECOMPENSAS OK"
 correr estres "ESTRES tope=900 enemigos=2[0-9][0-9] .*cuadro_medio=[0-5]\.[0-9]+ms" 900
 correr bot "FIN .*victoria=true" 36 inmortal
 correr bot "FIN tiempo=" 8

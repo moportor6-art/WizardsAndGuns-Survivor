@@ -7,7 +7,8 @@ signal cerrado
 signal jugar
 const Estilo := preload("res://scripts/ui/estilo.gd")
 const T := preload("res://scripts/core/torre.gd")
-const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion", "baul", "bestiario"]
+const ESTACIONES_I := ["carga", "mortero", "costura", "caldero", "investigacion", "baul", "bestiario", "tablon", "mecana"]
+const R := preload("res://scripts/core/recompensas.gd")   # 0.16
 const ESTACIONES_II := ["construir", "tienda", "logros"]
 
 var _cuerpo: VBoxContainer
@@ -171,7 +172,7 @@ func _rejilla(cosas: Array) -> GridContainer:
 	return g
 
 func _tarjeta_estacion(k: String) -> Control:
-	var e: Dictionary = T.D().estaciones.get(k, {})
+	var e: Dictionary = T.D().estaciones.get(k, R.D().get(k, {}))
 	return _tarjeta(str(e.get("sprite", "")), str(e.get("nombre", k)), _sub_estacion(k), func(): abrir(k))
 
 func _sub_estacion(k: String) -> String:
@@ -185,6 +186,8 @@ func _sub_estacion(k: String) -> String:
 		"logros": return "%d/%d" % [T.t().logros.size(), T.D().get("logros", []).size()]
 		"construir": return "%d salas" % T.t().edificios.size()
 		"investigacion": return "Arcana %d" % T.cantidad("arcana")
+		"tablon": return "Contrato activo" if not R.contrato().is_empty() else "%d contratos" % R.ofertas().size()
+		"mecana": return "%d pruebas de caza" % R.total_pruebas()
 	return ""
 
 func _tarjeta(sprite: String, nombre: String, sub: String, al_tocar: Callable, alto := 1.0) -> Button:
@@ -345,7 +348,11 @@ func _titulo_lista(lista: VBoxContainer, t: String) -> void:
 	lista.add_child(s)
 
 func abrir(k: String) -> void:
-	var e: Dictionary = T.D().estaciones.get(k, {})
+	var e: Dictionary = T.D().estaciones.get(k, R.D().get(k, {}))
+	if k == "tablon":
+		e = {"nombre": R.D().tablon.nombre, "desc": "Contratos de caza: una región, un objetivo y unos desafíos. Acepta uno y cúmplelo en esa región para cobrar el premio."}
+	elif k == "mecana":
+		e = {"nombre": R.D().mecana.nombre, "desc": str(R.D().mecana.desc)}
 	match k:
 		"investigacion":
 			var i = load("res://scripts/ui/investigacion.gd").new()
@@ -356,6 +363,10 @@ func abrir(k: String) -> void:
 	call("_ver_" + k, lista)
 
 func _rehacer(k: String) -> void:
+	if k in ["tablon", "mecana"]:
+		abrir(k)
+		_arcana.text = "Arcana %d" % T.cantidad("arcana")
+		return
 	var lista := _abrir_ventana(str(T.D().estaciones[k].nombre), str(T.D().estaciones[k].desc))
 	call("_ver_" + k, lista)
 	_arcana.text = "Arcana %d" % T.cantidad("arcana")
@@ -396,13 +407,13 @@ func _ver_carga(lista: VBoxContainer) -> void:
 	_titulo_lista(lista, "Lo que se carga al empezar")
 	var pol: Array = []
 	for pid in T.t().almacen.polvoras:
-		pol.append("%s ×%d" % [str(Datos.polvoras.get(pid, {}).get("nombre", pid)), int(T.t().almacen.polvoras[pid])])
+		pol.append("%s x%d" % [str(Datos.polvoras.get(pid, {}).get("nombre", pid)), int(T.t().almacen.polvoras[pid])])
 	_texto(lista, "Pólvoras del almacén (hasta %d por partida): %s" % [T.max_polvoras_inicio(), ", ".join(pol) if not pol.is_empty() else "ninguna"])
 	var poc: Array = []
 	for it in T.t().baul:
-		poc.append("%s ×%d (baúl)" % [str(Datos.objetos.pociones.get(str(it.id), {}).get("nombre", it.id)), int(it.n)])
+		poc.append("%s x%d (baúl)" % [str(Datos.objetos.pociones.get(str(it.id), {}).get("nombre", it.id)), int(it.n)])
 	for pid in T.t().almacen.pociones:
-		poc.append("%s ×%d" % [str(Datos.objetos.pociones.get(pid, {}).get("nombre", pid)), int(T.t().almacen.pociones[pid])])
+		poc.append("%s x%d" % [str(Datos.objetos.pociones.get(pid, {}).get("nombre", pid)), int(T.t().almacen.pociones[pid])])
 	_texto(lista, "Pociones: todas las del baúl y hasta %d preparadas: %s" % [T.max_pociones_inicio(), ", ".join(poc) if not poc.is_empty() else "ninguna"])
 	if T.bono_edificio("recamaras") > 0:
 		_texto(lista, "Armería: +%d recámaras en el arma inicial." % int(T.bono_edificio("recamaras")))
@@ -453,11 +464,11 @@ func _ver_baul(lista: VBoxContainer) -> void:
 	if T.t().baul.is_empty():
 		_texto(lista, "Vacío. Al terminar una partida puedes guardar aquí tus pociones o venderlas.")
 	for it in T.t().baul:
-		lista.add_child(_fila(Datos.icono_objeto("pocion", str(it.id)), "%s ×%d" % [str(Datos.objetos.pociones.get(str(it.id), {}).get("nombre", it.id)), int(it.n)], "Se lleva en la próxima partida.", "", func(): pass))
+		lista.add_child(_fila(Datos.icono_objeto("pocion", str(it.id)), "%s x%d" % [str(Datos.objetos.pociones.get(str(it.id), {}).get("nombre", it.id)), int(it.n)], "Se lleva en la próxima partida.", "", func(): pass))
 	_titulo_lista(lista, "Recursos")
 	for rid in T.D().recursos:
 		var r: Dictionary = T.D().recursos[rid]
-		lista.add_child(_fila(T.icono_recurso(rid), "%s ×%d" % [str(r.nombre), T.cantidad(rid)], str(r.desc), "", func(): pass))
+		lista.add_child(_fila(T.icono_recurso(rid), "%s x%d" % [str(r.nombre), T.cantidad(rid)], str(r.desc), "", func(): pass))
 
 func _ver_bestiario(lista: VBoxContainer) -> void:
 	var esc: Dictionary = T.t().escaneado
@@ -532,3 +543,48 @@ func _elegir_deco(hueco: int) -> void:
 			var nuevos: Array = T.revisar_logros()
 			_cerrar_ventana()
 			if not nuevos.is_empty(): _aviso("¡Logros! " + ", ".join(nuevos))))
+
+# ---------------------------------------------------------------- 0.16: Tablón de objetivos y Mecana de recompensas
+func _ver_tablon(lista: VBoxContainer) -> void:
+	var c: Dictionary = R.contrato()
+	_titulo_lista(lista, "Contrato activo")
+	if c.is_empty():
+		_texto(lista, "Ninguno. Acepta uno de abajo; sus desafíos se aplican solos al jugar en su región.")
+	else:
+		lista.add_child(_fila(Datos.textura(str(R.D().icono_contrato)), R.texto_contrato(c), "", "Abandonar", func():
+			R.abandonar()
+			_rehacer("tablon")))
+	_titulo_lista(lista, "Contratos")
+	var ofs: Array = R.ofertas()
+	for i in ofs.size():
+		lista.add_child(_fila(Datos.textura(str(R.D().icono_cartel)), R.texto_contrato(ofs[i]), "", "Aceptar", func():
+			R.aceptar(i)
+			_rehacer("tablon"), c.is_empty()))
+	lista.add_child(_fila(null, "Renovar los contratos", "Cuesta %d arcana." % int(R.D().get("renovar", 10)), "Renovar", func():
+		R.renovar()
+		_rehacer("tablon"), T.cantidad("arcana") >= int(R.D().get("renovar", 10))))
+	_titulo_lista(lista, "Misiones por región")
+	for r in Datos.orden_regiones:
+		var pend: Array = R.misiones(r).filter(func(m): return not bool(R.t().misiones.get(str(m.id), false))).map(func(m): return str(m.texto))
+		_texto(lista, "%s: %d/%d%s" % [str(Datos.regiones.get(r, {}).get("nombre", r)), R.hechas(r), R.misiones(r).size(), (" · falta: " + "; ".join(pend.slice(0, 3))) if not pend.is_empty() else " ✓"], 17)
+
+func _ver_mecana(lista: VBoxContainer) -> void:
+	for l in R.D().get("ayuda", []):
+		_texto(lista, str(l), 16)
+	var hay := false
+	for k in ["imperium", "fell", "wastes", "barrenSea", "dorada", "jefe"]:
+		var n := int(R.pruebas().get(k, 0))
+		if n <= 0:
+			continue
+		hay = true
+		var prem := ""
+		match k:
+			"dorada": prem = "Arcana, Caos, vitae y un encantamiento nuevo para coser."
+			"jefe": prem = "Un arma especial nueva para la Mesa de carga, arcana y Caos."
+			_: prem = "Recursos de la región, arcana y, a veces, una receta de poción."
+		lista.add_child(_fila(R.icono_prueba(k), "%s x%d" % [R.nombre_prueba(k), n], prem, "Canjear", func():
+			var r: Array = R.canjear(k)
+			_rehacer("mecana")
+			_aviso("«%s»\n%s" % [str(r[1]), str(r[0])])))
+	if not hay:
+		_texto(lista, "«%s»" % R._frase("nada"))

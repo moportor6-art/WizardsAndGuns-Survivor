@@ -409,6 +409,8 @@ func anadir_pocion(id: String, n: int = 1) -> bool:
 func usar_pocion(i: int) -> bool:
 	if i < 0 or i >= pociones.size() or espera_pocion > 0 or not vivo:
 		return false
+	if partida.get("desafio_ef") is Dictionary and partida.desafio_ef.has("sin_pociones"):   # 0.16: desafío
+		return false
 	var p: Dictionary = pociones[i]
 	var d: Dictionary = Datos.objetos.pociones.get(str(p.id), {})
 	for ef in d.get("efectos", []):
@@ -515,7 +517,7 @@ func paso(dt: float, entrada: Vector2) -> void:
 	position += mv * velocidad * (1.0 + pasiva("movimiento")) * lentitud() * terreno * carrera * dt + _empuje * dt
 	_empuje = _empuje.move_toward(Vector2.ZERO, 1800.0 * dt)
 	var regen := pasiva("regen")
-	if regen > 0:
+	if regen > 0 and not (partida.get("desafio_ef") is Dictionary and partida.desafio_ef.has("sin_curacion")):
 		vida = minf(vida_max, vida + regen * dt)
 	# animación: de frente o de espaldas según hacia dónde apunta; 0.2: golpe y retroceso del disparo del original
 	var atras := mirando.y < -0.35
@@ -598,4 +600,6 @@ func herir(cant: float) -> bool:
 	return true
 
 func curar(cant: float) -> void:
+	if partida.get("desafio_ef") is Dictionary and partida.desafio_ef.has("sin_curacion"):   # 0.16: desafío
+		return
 	vida = minf(vida_max, vida + cant)

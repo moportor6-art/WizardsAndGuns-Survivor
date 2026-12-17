@@ -113,6 +113,8 @@ func ofertas_encantamiento(n: int) -> Array:
 
 # ---------------------------------------------------------------- el Armero
 func llegar_armero() -> void:
+	if p.desafio_ef.has("sin_armero"):   # 0.16: desafío
+		return
 	var ang := _rng.randf() * TAU
 	armero = {"pos": p.jugador.position + Vector2(float(cfg("armero_dist", 380.0)), 0).rotated(ang), "t": float(cfg("armero_seg", 75.0)), "fuera": true}
 	armero.stock = generar_stock()

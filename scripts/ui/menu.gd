@@ -195,6 +195,7 @@ func _jugar() -> void:
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var grupo := ButtonGroup.new()
 	var estrellas: Array = []
+	var refrescar_extra_ref := [null]
 	var refrescar := func():
 		var tope: int = P.dificultad_max(sel[0])
 		Datos.dificultad = mini(Datos.dificultad, tope)
@@ -207,6 +208,8 @@ func _jugar() -> void:
 		info.text = "vida x%.1f · daño x%.2f · premio x%.2f" % [float(d.vida), float(d.dano), float(d.premio)]
 		if tope < 5:
 			info.text += "\nGana %s en %s para abrir %s" % ["★".repeat(tope), str(Datos.regiones.get(sel[0], {}).get("nombre", sel[0])), "★".repeat(tope + 1)]
+		if refrescar_extra_ref[0]:
+			refrescar_extra_ref[0].call()
 	for n in range(1, 6):
 		var bd := Button.new()
 		bd.text = "★".repeat(n)
@@ -225,6 +228,53 @@ func _jugar() -> void:
 	v.add_child(fila)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(info)
+	# 0.16: desafíos con multiplicador, misiones de la región y contrato del Tablón
+	var R = load("res://scripts/core/recompensas.gd")
+	var extra := HBoxContainer.new()
+	extra.name = "extra"
+	extra.add_theme_constant_override("separation", 8)
+	v.add_child(extra)
+	var b_des := Button.new()
+	var b_mis := Button.new()
+	for bb in [b_des, b_mis]:
+		bb.custom_minimum_size = Vector2(0, 52)
+		bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bb.add_theme_font_size_override("font_size", 20)
+		extra.add_child(bb)
+	var lb_contrato := Label.new()
+	lb_contrato.add_theme_font_size_override("font_size", 16)
+	lb_contrato.add_theme_color_override("font_color", Color(1, 0.85, 0.45))
+	lb_contrato.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lb_contrato.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(lb_contrato)
+	var refrescar_extra := func():
+		b_des.text = "Desafíos x%.2f" % R.multiplicador(R.elegidos())
+		b_mis.text = "Misiones %d/%d" % [R.hechas(sel[0]), R.misiones(sel[0]).size()]
+		var c: Dictionary = R.contrato()
+		lb_contrato.visible = not c.is_empty() and str(c.region) == sel[0]
+		if lb_contrato.visible:
+			lb_contrato.text = "Contrato: %s (desafíos x%.2f)" % [str(c.texto), R.multiplicador(c.desafios)]
+	b_des.pressed.connect(func():
+		var l := _ventana_simple(capa, "Desafíos", "Cada desafío multiplica la arcana y los recursos de la partida.", refrescar_extra)
+		for x in R.D().desafios:
+			var cb := CheckButton.new()
+			cb.text = "%s x%.2f · %s" % [str(x.nombre), float(x.mult), str(x.desc)]
+			cb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			cb.add_theme_font_size_override("font_size", 18)
+			cb.button_pressed = str(x.id) in R.elegidos()
+			cb.toggled.connect(func(_on): R.alternar(str(x.id)))
+			l.add_child(cb))
+	b_mis.pressed.connect(func():
+		var l := _ventana_simple(capa, "Misiones · " + str(Datos.regiones.get(sel[0], {}).get("nombre", sel[0])), "Cada misión se cumple una vez y da su premio.", refrescar_extra)
+		for m in R.misiones(sel[0]):
+			var hecha: bool = bool(R.t().misiones.get(str(m.id), false))
+			var lm := Label.new()
+			lm.text = ("✓ " if hecha else "· ") + str(m.texto) + ("" if hecha else " (%d/%d)" % [mini(R.mstat(sel[0], str(m.stat)), int(m.n)), int(m.n)]) + "\n   Premio: " + R.texto_premio(m.premio)
+			lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lm.add_theme_font_size_override("font_size", 18)
+			lm.modulate = Color(0.7, 1.0, 0.7) if hecha else Color.WHITE
+			l.add_child(lm))
+	refrescar_extra_ref[0] = refrescar_extra
 	var grupo_r := ButtonGroup.new()
 	var horizontal := vp.x > vp.y
 	for k in Datos.orden_regiones.size():
@@ -285,6 +335,51 @@ func _refrescar_records() -> void:
 	var mt := int(p.mejor_tiempo)
 	_rec.text = "Partidas %d · Victorias %d · Mejor tiempo %02d:%02d · Más bajas %d\nArcana %d · Investigación %d/%d" % [int(p.partidas), int(p.victorias), mt / 60, mt % 60, int(p.mas_bajas),
 		int(p.get("arcana", 0)), Datos.recetas_hechas(), Datos.recetas_total()]
+
+## 0.16: ventana sencilla encima de otra (lista con scroll y Cerrar); al cerrar llama a al_cerrar
+func _ventana_simple(padre: Control, titulo: String, desc: String, al_cerrar: Callable) -> VBoxContainer:
+	var Estilo = load("res://scripts/ui/estilo.gd")
+	var capa := Control.new()
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	padre.add_child(capa)
+	var f := ColorRect.new()
+	f.color = Color(0.02, 0.01, 0.04, 0.7)
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.add_child(f)
+	var vp := get_viewport().get_visible_rect().size
+	var tam := Vector2(minf(vp.x - 24, 760.0), minf(vp.y - 40, 640.0 if vp.x > vp.y else 1000.0))
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Estilo.ventana())
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.offset_left = -tam.x / 2; panel.offset_right = tam.x / 2; panel.offset_top = -tam.y / 2; panel.offset_bottom = tam.y / 2
+	capa.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	panel.add_child(v)
+	v.add_child(Estilo.titulo(titulo, 30))
+	var d := Label.new()
+	d.text = desc
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	d.add_theme_font_size_override("font_size", 18)
+	v.add_child(d)
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
+	v.add_child(sc)
+	var l := VBoxContainer.new()
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_theme_constant_override("separation", 6)
+	sc.add_child(l)
+	var c := Button.new()
+	c.text = "Cerrar"
+	c.custom_minimum_size = Vector2(0, 56)
+	c.pressed.connect(func():
+		capa.queue_free()
+		al_cerrar.call())
+	v.add_child(c)
+	return l
 
 ## 0.13: continuar la partida guardada
 func _continuar(d: Dictionary) -> void:

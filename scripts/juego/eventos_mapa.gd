@@ -13,6 +13,7 @@ var fragmentos := 0
 var recompensas := 0
 var fallas := 0
 const Torre := preload("res://scripts/core/torre.gd")   # 0.14
+const Recompensas := preload("res://scripts/core/recompensas.gd")   # 0.16
 var arcana := 0
 var _rng := RandomNumberGenerator.new()
 
@@ -173,6 +174,7 @@ func _premio(ev: Dictionary) -> void:
 			p.obj.poner_cofre(p.jugador.position + Vector2(40, 0), "hierro")
 			_oro(pos, int(cfg("oro_recompensa", 40)))
 			p.hud.aviso("Recompensa cobrada")
+			Recompensas.al_cobrar_recompensa(p, pos)   # 0.16: prueba de caza
 		"fragmento":
 			fragmentos += 1
 			arcana += int(cfg("arcana_fragmento", 10))

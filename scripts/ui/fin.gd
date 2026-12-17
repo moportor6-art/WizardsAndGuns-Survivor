@@ -28,7 +28,7 @@ func _ready() -> void:
 	for j in Datos.regiones.get(Datos.region, {}).get("jefes", []):
 		if bool(j.get("final", false)):
 			jf = str(j.get("nombre", jf))
-	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % jf if partida.victoria else "Has caído", 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
+	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % jf if partida.victoria else "Has caído", 34 if vp.x > vp.y else 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	v.add_child(Estilo.separador())
@@ -48,12 +48,23 @@ func _ready() -> void:
 		est.text += "\nRecursos: " + ", ".join(rec)
 	if not partida.escaneos_partida.is_empty():
 		est.text += "\nEscaneados: %d nuevos" % partida.escaneos_partida.size()
+	for ln in partida.lineas_recompensas:   # 0.16
+		est.text += "\n" + str(ln)
+	if partida.mult_premio > 1.0:
+		est.text += "\nDesafíos x%.2f a la arcana y los recursos" % partida.mult_premio
 	if not partida.logros_nuevos.is_empty():
 		est.text += "\n¡Logros! " + ", ".join(partida.logros_nuevos)
 	est.add_theme_font_size_override("font_size", 22)
 	est.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	est.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(est)
+	# 0.16: con pruebas, contrato, misiones y logros el texto crece: va en una caja con scroll
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(0, minf((est.text.count("\n") + 1) * 31.0 * (1.0 if vp.x > vp.y else 1.35) + 10.0, vp.y * (0.36 if vp.x > vp.y else 0.5)))
+	preload("res://scripts/ui/arrastre.gd").activar(sc)
+	est.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(est)
+	v.add_child(sc)
 	v.add_child(Estilo.separador())
 	# 0.14: lo que sobra: al baúl (hasta su capacidad; el resto se vende) o venderlo todo (barato)
 	var T = load("res://scripts/core/torre.gd")
@@ -82,6 +93,9 @@ func _ready() -> void:
 			fila.add_child(bb)
 		v.add_child(fila)
 		v.add_child(res)
+	var fila_b: BoxContainer = HBoxContainer.new() if vp.x > vp.y else VBoxContainer.new()   # 0.16: en horizontal, en fila
+	fila_b.add_theme_constant_override("separation", 10)
+	v.add_child(fila_b)
 	for b in [["Otra partida", func(): get_tree().reload_current_scene()], ["La Torre", func():
 			Engine.set_meta("abrir_torre", true)
 			partida.salir_al_menu()], ["Menú principal", func(): partida.salir_al_menu()]]:
@@ -89,7 +103,8 @@ func _ready() -> void:
 		bt.text = b[0]
 		if b[0] == "Otra partida":
 			Estilo.boton_principal(bt)
-		bt.custom_minimum_size = Vector2(0, 70)
-		bt.add_theme_font_size_override("font_size", 28)
+		bt.custom_minimum_size = Vector2(0, 62 if vp.x > vp.y else 70)
+		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bt.add_theme_font_size_override("font_size", 26)
 		bt.pressed.connect(b[1])
-		v.add_child(bt)
+		fila_b.add_child(bt)

@@ -76,6 +76,16 @@ var escaneo: Dictionary = {}            # objetivo del escáner
 var resurrecciones := 0
 var _escaneo_t := 0.0
 var logros_nuevos: Array = []
+const Recompensas := preload("res://scripts/core/recompensas.gd")   # 0.16
+var desafios: Array = []           # desafíos de esta partida (elegidos y del contrato)
+var mult_premio := 1.0             # multiplica la arcana y los recursos
+var desafio_ef: Dictionary = {}    # efectos sumados de los desafíos
+var contrato: Dictionary = {}      # contrato del Tablón para esta región
+var contrato_avisado := false
+var pruebas_partida: Dictionary = {}
+var jefes_minutos: Array = []      # minutos de los jefes derrotados
+var lineas_recompensas: Array = []
+var _recomp_t := 0.0
 var _auto_t := 0.0
 var _esq_pulsado := false
 var _esq_t_pulsado := 0.0
@@ -132,6 +142,7 @@ func _ready() -> void:
 	Sonido.ambiente_region(Datos.region)
 	if not has_meta("continuar"):
 		Torre.aplicar_inicio(self)   # 0.14: lo preparado en la Torre
+		Recompensas.aplicar_inicio(self)   # 0.16: desafíos y contrato
 	else:
 		jugador.torre_bono = Torre.bonos_partida()
 		jugador.recalcular_bonos()
@@ -188,6 +199,10 @@ func _process(dt: float) -> void:
 			if e.vivo:
 				e.position = mapa.resolver(e.position, e.radio * 0.7)
 	ev_mapa.paso(dt)
+	_recomp_t += dt
+	if _recomp_t >= 2.0:   # 0.16: aviso del contrato
+		_recomp_t = 0.0
+		Recompensas.paso(self)
 	_escaneo_t += dt
 	if _escaneo_t >= 0.1:   # 0.14: escáner
 		Torre.paso_escaneo(self, _escaneo_t)
@@ -253,7 +268,7 @@ func _aparecer(dt: float) -> void:
 				for k in int(nuevo.d.manada) - 1:
 					aparecer(elegido, base + Vector2(_rng.randf_range(-90, 90), _rng.randf_range(-90, 90)))
 			var el: Dictionary = Datos.balance.get("elites", {})
-			if nuevo and m >= float(el.get("desde_min", 5)) and _rng.randf() < float(el.get("prob", 0.012)) + m * float(el.get("prob_por_min", 0.0012)):
+			if nuevo and m >= float(el.get("desde_min", 5)) and _rng.randf() < (float(el.get("prob", 0.012)) + m * float(el.get("prob_por_min", 0.0012))) * float(desafio_ef.get("elites", 1.0)):
 				nuevo.vida_max *= float(el.get("vida", 3.0))
 				nuevo.vida = nuevo.vida_max
 				nuevo.spr.scale *= float(el.get("escala", 1.25))
@@ -299,6 +314,7 @@ func aparecer(tipo: String, pos: Vector2, extra: Dictionary = {}) -> Node2D:
 		entidades.add_child(e)
 	e.position = pos
 	e.iniciar(self, tipo, datos, minuto())
+	Recompensas.al_aparecer(self, e)   # 0.16: desafíos
 	enemigos.append(e)
 	if e.jefe or e.elite or bool(datos.get("elite", false)):
 		Sonido.voz(tipo, "alerta", -6, 0.6)
@@ -331,6 +347,8 @@ func al_morir(e: Node2D) -> void:
 		_soltar(e.position, 1, 2)
 	_soltar(e.position, valor, 0)
 	Torre.botin_enemigo(self, e)   # 0.14: recursos para la Torre
+	if e.jefe:
+		Recompensas.al_morir_jefe(self, e)   # 0.16: prueba de caza de jefe
 	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
 	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:
 		_oro_resto += float(e.d.get("oro", 1)) * (float(Datos.b("economia", "mult_oro_jefe", 10)) if e.jefe else float(Datos.b("economia", "mult_oro", 1.0)))
@@ -1062,9 +1080,13 @@ func _terminar(gano: bool) -> void:
 		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
+	arcana = int(round(arcana * mult_premio))   # 0.16: los desafíos multiplican la arcana y los recursos
+	for k in recursos_partida:
+		recursos_partida[k] = int(round(int(recursos_partida[k]) * mult_premio))
 	if not Datos.sin_guardar:
 		Datos.ganar_arcana(arcana)
 	Torre.fin_partida(self)   # 0.14: recursos, lo conocido y estadísticas
+	lineas_recompensas = Recompensas.fin_partida(self)   # 0.16: pruebas, contrato y misiones
 	if not Datos.sin_guardar:
 		logros_nuevos = Torre.revisar_logros()   # 0.15
 	Guardado.respaldar("fin de partida")

@@ -1,5 +1,28 @@
 # Cambios
 
+## 0.16 — Recompensas y desafíos
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Pruebas de caza del original** (nombres e iconos del juego):
+  - los objetivos de recompensa sueltan la **prueba de caza de su región** (un 20 % de las veces, o siempre con 2 desafíos o más, la **prueba de caza dorada**);
+  - el jefe final suelta una **prueba de caza de jefe**;
+  - se guardan aunque caigas.
+- **Mecana de recompensas** (nueva estación de la Torre, con su sprite y sus frases del original) para canjearlas:
+  - **De región**: recursos de la región, arcana y, a veces, una receta de poción nueva para el Caldero.
+  - **Dorada**: arcana, Caos y vitae, más un encantamiento nuevo para la Máquina de coser.
+  - **De jefe**: un arma especial nueva para la Mesa de carga (Corona Roja, Wallace, Esquirol, Revientacultos…), arcana y Caos.
+- **Tablón de objetivos** (estación de la Torre):
+  - 3 contratos con región, objetivo (cazar recompensas, matar al jefe de un minuto, sobrevivir, escanear, bajas o fallas), desafíos y premio;
+  - uno activo a la vez, que se aplica solo al jugar en su región, y avisa al cumplirlo;
+  - se renuevan por 10 de arcana.
+- **Desafíos con multiplicador**, en la ventana de región («Desafíos x1.00»):
+  - enemigos rápidos, duros o con golpes fuertes, élites a montones, sin pociones, sin Armero, sin curación y cañón de cristal;
+  - cada uno multiplica la arcana y los recursos de la partida, y se suman con los del contrato.
+- **Misiones por región**: 7 en cada una, de una sola vez (jefes, ganar, ★★★, cazar recompensas, cumplir un contrato, ganar con desafíos). Se ven en la ventana de región y en el Tablón.
+- La pantalla final lista pruebas, contrato, misiones y el multiplicador; el texto va con scroll, y en horizontal los botones van en fila.
+- El signo «×» no existe en la fuente del original y salía como un cuadro: ahora se escribe «x».
+- Nueva prueba `_test/recompensas.gd`.
+
 ## 0.15 — La Torre II
 **Llega como capa junto con la 0.14** desde **Opciones → Actualizador**. Hay que reiniciar.
 

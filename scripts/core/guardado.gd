@@ -184,6 +184,8 @@ static func foto(p: Node2D) -> Dictionary:
 		"jefes_vencidos": p.jefes_vencidos, "arcana_mapa": int(p.ev_mapa.arcana), "mejoras_pendientes": p.mejoras_pendientes,
 		"recursos": p.get("recursos_partida") if p.get("recursos_partida") is Dictionary else {}, "escaneos": p.get("escaneos_partida") if p.get("escaneos_partida") is Array else [],
 		"resurrecciones": int(p.get("resurrecciones")) if p.get("resurrecciones") != null else 0,
+		"desafios": p.get("desafios") if p.get("desafios") is Array else [], "contrato": p.get("contrato") if p.get("contrato") is Dictionary else {},
+		"pruebas": p.get("pruebas_partida") if p.get("pruebas_partida") is Dictionary else {}, "jefes_minutos": p.get("jefes_minutos") if p.get("jefes_minutos") is Array else [],
 		"jugador": {"pos": [j.position.x, j.position.y], "vida": j.vida, "armas": armas, "mochila": j.mochila.duplicate(true),
 			"pasivas": j.pasivas.duplicate(true), "mas": j.mas_partida.duplicate(true), "equipo": j.equipo.duplicate(true),
 			"pociones": j.pociones.duplicate(true), "estados": j.estados.duplicate(true)}}
@@ -232,6 +234,11 @@ static func aplicar(p: Node2D, d: Dictionary) -> void:
 		p.escaneos_partida = (d.get("escaneos", []) as Array).duplicate()
 	if p.get("resurrecciones") != null:
 		p.resurrecciones = int(d.get("resurrecciones", 0))
+	if p.get("desafios") is Array:   # 0.16
+		p.contrato = (d.get("contrato", {}) as Dictionary).duplicate(true)
+		p.pruebas_partida = (d.get("pruebas", {}) as Dictionary).duplicate()
+		p.jefes_minutos = (d.get("jefes_minutos", []) as Array).duplicate()
+		load("res://scripts/core/recompensas.gd")._poner(p, (d.get("desafios", []) as Array).duplicate())
 	var jd: Dictionary = d.jugador
 	var j = p.jugador
 	j.armas.clear()

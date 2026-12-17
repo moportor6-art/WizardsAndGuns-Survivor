@@ -1,0 +1,472 @@
+{
+ "_nota": "0.16: recompensas y desafíos (tools/recompensas_16.py)",
+ "pruebas": {
+  "imperium": {
+   "nombre": "Prueba de caza del Imperium",
+   "icono": "res://assets/recompensas/ui-bounty-imperium.png"
+  },
+  "fell": {
+   "nombre": "Prueba de caza del Páramo",
+   "icono": "res://assets/recompensas/ui-bounty-fell.png"
+  },
+  "wastes": {
+   "nombre": "Prueba de caza de los Yermos gélidos",
+   "icono": "res://assets/recompensas/ui-bounty-wastes.png"
+  },
+  "barrenSea": {
+   "nombre": "Prueba de caza del mar Árido",
+   "icono": "res://assets/recompensas/ui-bounty-barrensea.png"
+  },
+  "dorada": {
+   "nombre": "Prueba de caza dorada",
+   "icono": "res://assets/recompensas/ui-bounty-general.png"
+  },
+  "jefe": {
+   "nombre": "Prueba de caza de jefe",
+   "icono": "res://assets/recompensas/ui-bounty-isa.png"
+  }
+ },
+ "canje": {
+  "region": {
+   "recursos_region": 6,
+   "arcana": 15,
+   "receta": 0.25
+  },
+  "dorada": {
+   "arcana": 40,
+   "recursos": {
+    "caos": 2,
+    "vitae": 2
+   },
+   "encantamiento": 1
+  },
+  "jefe": {
+   "arma_especial": 1,
+   "arcana": 60,
+   "recursos": {
+    "caos": 3
+   }
+  }
+ },
+ "frases": {
+  "imperium": [
+   "¡Los Gladwell te dan las gracias! ¡Estás cumpliendo con tu parte para hacer que la Rotura sea UN LUGAR MÁS SEGURO!",
+   "¡Gracias de parte de los Gladwell! ¡Sigue así, agente del orden!",
+   "¡Aquí tienes una recompensa de los Gladwell! ¡Úsala para obtener MÁS PRUEBAS DE CAZA!",
+   "¡Gracias, agente del orden, por propagar la LEY Y EL ORDEN por la Rotura!",
+   "¡Ese objetivo parecía difícil! Aquí tienes una RECOMPENSA A LA ALTURA."
+  ],
+  "fell": [
+   "¡Por favor, quita el veneno a las pruebas de caza del Páramo antes de canjearlas! Los Gladwell te dan las gracias por tu dedicación.",
+   "¡Qué asco! Aquí tienes una recompensa por todo tu DURO TRABAJO y SUFRIMIENTO.",
+   "El Páramo es UN LUGAR MÁS LIMPIO gracias a ti, agente del orden. ¡Aquí tienes tu recompensa!",
+   "¡Espero que esta RECOMPENSA PRÍSTINA haga que haya merecido la pena atravesar el pantano!"
+  ],
+  "wastes": [
+   "Qué frío habrás pasado. ¡A lo mejor una BUENA RECOMPENSA te ayuda a entrar en calor!",
+   "La MANO DE LA JUSTICIA nunca se enfría, ¿verdad, agente del orden? ¡Gracias por tu dedicación!",
+   "¡Por favor, quita el hielo a las pruebas de caza de los Yermos gélidos antes de entregarlos! ¡Los Gladwell te dan las gracias!"
+  ],
+  "barrenSea": [
+   "¡Por favor, quita la arena a las pruebas de caza del mar Árido! ¡Gracias por tu colaboración!",
+   "Eres muy valiente por adentrarte en las arenas ardientes. ¡Gracias por tu dedicación, agente del orden!"
+  ],
+  "nada": [
+   "¿Has capturado a algún objetivo?"
+  ]
+ },
+ "mecana": {
+  "nombre": "Mecana de recompensas",
+  "desc": "Lleva pruebas de caza a la mecana de recompensas para obtener armas y otras recompensas.",
+  "sprite": "res://assets/mapa/props/towerObject-bountydispenser/0.png"
+ },
+ "tablon": {
+  "nombre": "Tablón de objetivos",
+  "sprite": "res://assets/mapa/props/randomizer-bounty-mechantress/0.png"
+ },
+ "icono_contrato": "res://assets/recompensas/map-icon-bounty.png",
+ "icono_cartel": "res://assets/recompensas/Wanted1.png",
+ "desafios": [
+  {
+   "id": "rapidos",
+   "nombre": "Enemigos rápidos",
+   "desc": "Los enemigos van un 25 % más rápido.",
+   "mult": 1.2,
+   "efecto": {
+    "velocidad": 1.25
+   }
+  },
+  {
+   "id": "duros",
+   "nombre": "Enemigos duros",
+   "desc": "Los enemigos tienen un 50 % más de vida.",
+   "mult": 1.3,
+   "efecto": {
+    "vida": 1.5
+   }
+  },
+  {
+   "id": "fuertes",
+   "nombre": "Golpes fuertes",
+   "desc": "Los enemigos hacen un 40 % más de daño.",
+   "mult": 1.3,
+   "efecto": {
+    "dano": 1.4
+   }
+  },
+  {
+   "id": "elites",
+   "nombre": "Élites a montones",
+   "desc": "Salen el triple de élites.",
+   "mult": 1.25,
+   "efecto": {
+    "elites": 3.0
+   }
+  },
+  {
+   "id": "sin_pociones",
+   "nombre": "Sin pociones",
+   "desc": "No puedes beber pociones.",
+   "mult": 1.2,
+   "efecto": {
+    "sin_pociones": true
+   }
+  },
+  {
+   "id": "sin_armero",
+   "nombre": "Sin Armero",
+   "desc": "El Armero no monta su forja.",
+   "mult": 1.15,
+   "efecto": {
+    "sin_armero": true
+   }
+  },
+  {
+   "id": "sin_curacion",
+   "nombre": "Sin curación",
+   "desc": "Los corazones y la regeneración no curan.",
+   "mult": 1.25,
+   "efecto": {
+    "sin_curacion": true
+   }
+  },
+  {
+   "id": "cristal",
+   "nombre": "Cañón de cristal",
+   "desc": "Empiezas con la mitad de la vida máxima.",
+   "mult": 1.5,
+   "efecto": {
+    "vida_jugador": 0.5
+   }
+  }
+ ],
+ "objetivos": [
+  {
+   "tipo": "recompensas",
+   "texto": "Caza {n} objetivos de recompensa",
+   "n": 2
+  },
+  {
+   "tipo": "jefe",
+   "texto": "Derrota al jefe del minuto {n}",
+   "n": 10
+  },
+  {
+   "tipo": "sobrevive",
+   "texto": "Sobrevive hasta el minuto {n}",
+   "n": 15
+  },
+  {
+   "tipo": "escaneos",
+   "texto": "Escanea {n} cosas nuevas",
+   "n": 4
+  },
+  {
+   "tipo": "bajas",
+   "texto": "Derrota {n} enemigos",
+   "n": 1500
+  },
+  {
+   "tipo": "fallas",
+   "texto": "Cierra {n} fallas del Caos",
+   "n": 1
+  }
+ ],
+ "contratos": 3,
+ "renovar": 10,
+ "prob_dorada": 0.2,
+ "misiones": {
+  "imperium": [
+   {
+    "id": "imperium_jefe10",
+    "texto": "Derrota al jefe del minuto 10",
+    "stat": "jefes",
+    "n": 1,
+    "premio": {
+     "arcana": 30
+    }
+   },
+   {
+    "id": "imperium_jefe20",
+    "texto": "Derrota a los jefes de los minutos 10 y 20 en una partida",
+    "stat": "jefes_partida",
+    "n": 2,
+    "premio": {
+     "arcana": 50
+    }
+   },
+   {
+    "id": "imperium_gana",
+    "texto": "Gana la región",
+    "stat": "victorias",
+    "n": 1,
+    "premio": {
+     "arcana": 80,
+     "prueba": "dorada"
+    }
+   },
+   {
+    "id": "imperium_estrellas3",
+    "texto": "Gana con ★★★ o más",
+    "stat": "dificultad",
+    "n": 3,
+    "premio": {
+     "arcana": 150
+    }
+   },
+   {
+    "id": "imperium_cazas",
+    "texto": "Caza 5 objetivos de recompensa (en total)",
+    "stat": "recompensas",
+    "n": 5,
+    "premio": {
+     "prueba": "dorada",
+     "arcana": 40
+    }
+   },
+   {
+    "id": "imperium_contrato",
+    "texto": "Cumple un contrato del Tablón aquí",
+    "stat": "contratos",
+    "n": 1,
+    "premio": {
+     "arcana": 60
+    }
+   },
+   {
+    "id": "imperium_desafio",
+    "texto": "Gana con desafíos de ×1,5 o más",
+    "stat": "victoria_desafio",
+    "n": 1,
+    "premio": {
+     "prueba": "jefe"
+    }
+   }
+  ],
+  "fell": [
+   {
+    "id": "fell_jefe10",
+    "texto": "Derrota al jefe del minuto 10",
+    "stat": "jefes",
+    "n": 1,
+    "premio": {
+     "arcana": 30
+    }
+   },
+   {
+    "id": "fell_jefe20",
+    "texto": "Derrota a los jefes de los minutos 10 y 20 en una partida",
+    "stat": "jefes_partida",
+    "n": 2,
+    "premio": {
+     "arcana": 50
+    }
+   },
+   {
+    "id": "fell_gana",
+    "texto": "Gana la región",
+    "stat": "victorias",
+    "n": 1,
+    "premio": {
+     "arcana": 80,
+     "prueba": "dorada"
+    }
+   },
+   {
+    "id": "fell_estrellas3",
+    "texto": "Gana con ★★★ o más",
+    "stat": "dificultad",
+    "n": 3,
+    "premio": {
+     "arcana": 150
+    }
+   },
+   {
+    "id": "fell_cazas",
+    "texto": "Caza 5 objetivos de recompensa (en total)",
+    "stat": "recompensas",
+    "n": 5,
+    "premio": {
+     "prueba": "dorada",
+     "arcana": 40
+    }
+   },
+   {
+    "id": "fell_contrato",
+    "texto": "Cumple un contrato del Tablón aquí",
+    "stat": "contratos",
+    "n": 1,
+    "premio": {
+     "arcana": 60
+    }
+   },
+   {
+    "id": "fell_desafio",
+    "texto": "Gana con desafíos de ×1,5 o más",
+    "stat": "victoria_desafio",
+    "n": 1,
+    "premio": {
+     "prueba": "jefe"
+    }
+   }
+  ],
+  "wastes": [
+   {
+    "id": "wastes_jefe10",
+    "texto": "Derrota al jefe del minuto 10",
+    "stat": "jefes",
+    "n": 1,
+    "premio": {
+     "arcana": 30
+    }
+   },
+   {
+    "id": "wastes_jefe20",
+    "texto": "Derrota a los jefes de los minutos 10 y 20 en una partida",
+    "stat": "jefes_partida",
+    "n": 2,
+    "premio": {
+     "arcana": 50
+    }
+   },
+   {
+    "id": "wastes_gana",
+    "texto": "Gana la región",
+    "stat": "victorias",
+    "n": 1,
+    "premio": {
+     "arcana": 80,
+     "prueba": "dorada"
+    }
+   },
+   {
+    "id": "wastes_estrellas3",
+    "texto": "Gana con ★★★ o más",
+    "stat": "dificultad",
+    "n": 3,
+    "premio": {
+     "arcana": 150
+    }
+   },
+   {
+    "id": "wastes_cazas",
+    "texto": "Caza 5 objetivos de recompensa (en total)",
+    "stat": "recompensas",
+    "n": 5,
+    "premio": {
+     "prueba": "dorada",
+     "arcana": 40
+    }
+   },
+   {
+    "id": "wastes_contrato",
+    "texto": "Cumple un contrato del Tablón aquí",
+    "stat": "contratos",
+    "n": 1,
+    "premio": {
+     "arcana": 60
+    }
+   },
+   {
+    "id": "wastes_desafio",
+    "texto": "Gana con desafíos de ×1,5 o más",
+    "stat": "victoria_desafio",
+    "n": 1,
+    "premio": {
+     "prueba": "jefe"
+    }
+   }
+  ],
+  "barrenSea": [
+   {
+    "id": "barrenSea_jefe10",
+    "texto": "Derrota al jefe del minuto 10",
+    "stat": "jefes",
+    "n": 1,
+    "premio": {
+     "arcana": 30
+    }
+   },
+   {
+    "id": "barrenSea_jefe20",
+    "texto": "Derrota a los jefes de los minutos 10 y 20 en una partida",
+    "stat": "jefes_partida",
+    "n": 2,
+    "premio": {
+     "arcana": 50
+    }
+   },
+   {
+    "id": "barrenSea_gana",
+    "texto": "Gana la región",
+    "stat": "victorias",
+    "n": 1,
+    "premio": {
+     "arcana": 80,
+     "prueba": "dorada"
+    }
+   },
+   {
+    "id": "barrenSea_estrellas3",
+    "texto": "Gana con ★★★ o más",
+    "stat": "dificultad",
+    "n": 3,
+    "premio": {
+     "arcana": 150
+    }
+   },
+   {
+    "id": "barrenSea_cazas",
+    "texto": "Caza 5 objetivos de recompensa (en total)",
+    "stat": "recompensas",
+    "n": 5,
+    "premio": {
+     "prueba": "dorada",
+     "arcana": 40
+    }
+   },
+   {
+    "id": "barrenSea_contrato",
+    "texto": "Cumple un contrato del Tablón aquí",
+    "stat": "contratos",
+    "n": 1,
+    "premio": {
+     "arcana": 60
+    }
+   },
+   {
+    "id": "barrenSea_desafio",
+    "texto": "Gana con desafíos de ×1,5 o más",
+    "stat": "victoria_desafio",
+    "n": 1,
+    "premio": {
+     "prueba": "jefe"
+    }
+   }
+  ]
+ },
+ "ayuda": [
+  "Cañomantes y habitantes de la Rotura ofrecen recompensas por criaturas especialmente fuertes e inusuales.",
+  "Derrotar a un objetivo de recompensa hará que suelte una prueba de caza, que puedes canjear a cambio de una recompensa en una mecana de recompensas."
+ ]
+}

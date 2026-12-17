@@ -87,6 +87,8 @@ var jefes_minutos: Array = []      # minutos de los jefes derrotados
 var lineas_recompensas: Array = []
 const Historia := preload("res://scripts/core/historia.gd")   # 0.20: NPC, historia, encanto y finales
 const NpcMapa := preload("res://scripts/juego/npc_mapa.gd")
+const Guia := preload("res://scripts/juego/guia.gd")   # 1.0.4: guía de misión y materiales
+var guia = null
 const Dialogo := preload("res://scripts/ui/dialogo.gd")
 var npc_mapa = null
 const LibrosMapa := preload("res://scripts/juego/libros_mapa.gd")   # 0.22
@@ -147,6 +149,7 @@ func _ready() -> void:
 	mapa.cargar_todo_cerca()
 	ev_mapa = EventosMapa.new(self)
 	npc_mapa = NpcMapa.new(self)   # 0.20
+	guia = Guia.new(self)   # 1.0.4
 	_preparar_estaciones()   # 0.23
 	libros_mapa = LibrosMapa.new(self)   # 0.22: atriles con libros
 	camara = Camera2D.new()
@@ -193,6 +196,8 @@ func _process(dt: float) -> void:
 		entrada = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if entrada == Vector2.ZERO:   # 0.11: WASD y stick izquierdo
 		entrada = Input.get_vector("mover_izq", "mover_der", "mover_arr", "mover_aba")
+	if entrada == Vector2.ZERO and guia != null:   # 1.0.4: «Ir solo» hacia el objetivo de la guía
+		entrada = guia.direccion_sola()
 	_controles(dt, entrada)
 	_guardar_t -= dt
 	if _guardar_t <= 0.0:   # 0.13: guardado automático de la partida a medias
@@ -246,6 +251,7 @@ func _process(dt: float) -> void:
 	_gemas(dt)
 	obj.paso(dt)
 	npc_mapa.paso(dt)   # 0.20
+	guia.paso(dt)   # 1.0.4
 	libros_mapa.paso(dt)   # 0.22
 	_efimeros(dt)
 	capa.queue_redraw()
@@ -1025,6 +1031,7 @@ func _dibujar() -> void:
 			c.draw_circle(z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
 	obj.dibujar(c)
 	npc_mapa.dibujar(c)   # 0.20
+	guia.dibujar(c)   # 1.0.4: halo y columna de luz
 	libros_mapa.dibujar(c)   # 0.22
 	# 0.8: aura de las élites con el color de su modificador
 	for e in enemigos:

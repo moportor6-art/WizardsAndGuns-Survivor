@@ -1,5 +1,20 @@
 # Cambios
 
+## 1.0.4 — Guía de misión y materiales (capa 1.0.4)
+**Llega como capa 1.0.4** desde **Opciones → Actualizador**. Hay que reiniciar. Se activa en **Opciones → Mod Plus → Guía de misión y materiales**.
+
+- **Diario guiado**: el panel de la guía muestra la primera misión sin cumplir (en el orden del original) y su paso, con **qué hacer exactamente**:
+  - a quién derrotar y en qué región sale («Mata al jefe final del Imperium, minuto 30»);
+  - qué llevar y a quién («Consigue Madera 0/8, Lingote de hierro 0/4 y llévalo a Darnaby»);
+  - con quién hablar en la Torre, qué construir, qué escanear o qué cartel completar.
+- **Materiales clave en orden**: primero lo que pide el encargo que aceptaste; luego lo que falta para el edificio más barato por subir en la Torre. Cada uno con su contador («Lingote de hierro 3/10»).
+- **El halo te lleva**: anillos de luz dorados en el suelo desde el Gunmancer hasta el objetivo (rojo si es el jefe), **columna de luz** sobre él, **flecha dorada en el borde** con los metros y **línea y marca en el minimapa**.
+  - Objetivo: el paso de la misión si está en este mapa (el jefe, el NPC, algo por escanear, el cartel); si no, el material. **Tocar el panel cambia de objetivo** (misión → material 1 → material 2…).
+  - Va al depósito del mapa más cercano que da ese material o al enemigo que lo suelta. Si en esta región no sale, dice dónde abunda.
+- **Ir solo** (opcional): sin tocar el joystick, el Gunmancer camina hacia el objetivo y se para a pelear si lo rodean 8 enemigos. Tocar el joystick devuelve el control.
+- El panel se mueve y escala en el editor de HUD.
+- Prueba nueva `_test/guia.gd`; `_test/captura.gd` acepta `guia`.
+
 ## 1.0.3 — HUD dinámico (capa 1.0.3)
 **Llega como capa 1.0.3** desde **Opciones → Actualizador**. Hay que reiniciar.
 

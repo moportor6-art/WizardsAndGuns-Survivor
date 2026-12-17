@@ -36,6 +36,7 @@ var _auto: Button          # 0.12
 var _adapt: Button         # 1.0.2: estilo adaptativo (prender y apagar en plena pelea)
 var _adapt_t := 0.0
 var _adapt_ult := ""
+var _guia: Control         # 1.0.4
 var _tambor_t := 0.0       # 1.0.3: HUD dinámico, segundos que el tambor sigue a la vista
 var _tambor_firma := ""
 var _panel_auto: Control
@@ -51,14 +52,14 @@ var _joy_origen := Vector2.ZERO
 const ARCHIVO_HUD := "user://hud.json"
 const NOMBRES := {"vida": "Vida (corazón)", "nivel": "Nivel y experiencia", "vida_texto": "Vida en texto", "reloj": "Reloj", "cronometro": "Cronómetro",
 	"bajas": "Bajas", "oro": "Oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa",
-	"esquiva": "Esquiva", "arma": "Cambio de arma", "auto": "Botón AUTO", "caos": "Reloj del Caos", "adapt": "Botón ADAPT"}
+	"esquiva": "Esquiva", "arma": "Cambio de arma", "auto": "Botón AUTO", "caos": "Reloj del Caos", "adapt": "Botón ADAPT", "guia": "Guía de misión"}
 ## Cada bloque: [x, y, escala] (centro en fracción de pantalla) o, 0.10, pegado a otro: {"padre", "off": [px, px], "esc"}.
 ## Los pegados siguen a su padre (encajan en cualquier pantalla); al arrastrarlos en el editor quedan sueltos.
 const PEGADOS := {"nivel": {"padre": "vida", "off": [240, 18]}, "vida_texto": {"padre": "vida", "off": [242, 92]},
 	"cronometro": {"padre": "reloj", "off": [110, 10]}, "oro": {"padre": "bajas", "off": [150, 0]}}
 const POR_DEFECTO := {
-	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "caos": [0.09, 0.26, 1.0], "adapt": [0.86, 0.165, 1.0], "joystick": "libre"},
-	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "auto": [0.75, 0.035, 1.0], "caos": [0.18, 0.15, 1.0], "adapt": [0.92, 0.155, 1.0], "joystick": "libre"},
+	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "caos": [0.09, 0.26, 1.0], "adapt": [0.86, 0.165, 1.0], "guia": [0.62, 0.2, 1.0], "joystick": "libre"},
+	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "auto": [0.75, 0.035, 1.0], "caos": [0.18, 0.15, 1.0], "adapt": [0.92, 0.155, 1.0], "guia": [0.3, 0.235, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -291,6 +292,9 @@ func _ready() -> void:
 	_adapt.focus_mode = Control.FOCUS_NONE
 	_adapt.pressed.connect(alternar_adaptativo)
 	_bloque("adapt").add_child(_adapt)
+	_guia = Piezas.GuiaPanel.new()   # 1.0.4: panel de la guía de misión y materiales
+	_guia.hud = self
+	_bloque("guia").add_child(_guia)
 	# 0.9: minimapa
 	var mini := Piezas.Minimapa.new()
 	mini.hud = self
@@ -374,6 +378,8 @@ func _process(dt: float) -> void:
 	_vineta.modulate.a = (0.55 + 0.25 * sin(partida.tiempo * 6.0)) if (j.vida < j.vida_max * 0.25 and j.vivo) else maxf(0.0, _vineta.modulate.a - dt * 2.0)
 	_tambor.queue_redraw()
 	_tambor_dinamico(dt)
+	_guia.visible = (partida.guia != null and partida.guia.activa()) or editor != null
+	_guia.queue_redraw()
 	_esquiva.queue_redraw()
 	_arma.queue_redraw()
 	_caos.queue_redraw()
@@ -450,8 +456,10 @@ func _zona_apuntar(p: Vector2) -> bool:
 	return p.x > get_viewport().get_visible_rect().size.x * 0.5
 
 func _en_zona(p: Vector2) -> bool:
-	for k in ["pausa", "tambor", "pociones", "esquiva", "arma", "auto", "adapt"]:
+	for k in ["pausa", "tambor", "pociones", "esquiva", "arma", "auto", "adapt", "guia"]:
 		var b: Control = bloques[k]
+		if k == "guia" and not _guia.visible:
+			continue
 		if bool(Opciones.v.get("hud_dinamico", false)) and editor == null and ((k == "tambor" and _tambor.modulate.a < 0.3) or (k == "arma")):
 			continue   # 1.0.3: lo oculto no tapa el joystick
 		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):

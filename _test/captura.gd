@@ -12,6 +12,10 @@ func _initialize() -> void:
 	await process_frame
 	root.get_node("Datos").sin_guardar = true
 	root.get_node("Opciones").v["buscar_al_iniciar"] = false
+	if args.has("guia"):   # 1.0.4: captura con la guía de misión y materiales
+		root.get_node("Opciones").v["guia"] = true
+		var Hi = load("res://scripts/core/historia.gd")
+		Hi.t().encargos["hilda_chatarra"] = {"aceptado": true}; load("res://scripts/core/torre.gd").t().recursos["hierro"] = 0
 	if args.has("investigacion"):
 		# 0.5: pantalla de investigación con parte del árbol de fuego investigado
 		var D = root.get_node("Datos")

@@ -207,6 +207,18 @@ class Senales extends Control:
 			for ev in p.mapa.eventos:
 				if ev.estado == "activo" and str(ev.tipo) in ["falla", "recompensa", "fragmento"]:
 					lista.append([ev.pos, {"falla": "map-icon-chaos-rift", "recompensa": "map-icon-bounty", "fragmento": "map-icon-world-fragment"}[str(ev.tipo)]])
+		var g = p.get("guia")
+		if g != null and g.activa() and g.objetivo != Vector2.INF:   # 1.0.4: flecha dorada de la guía, con la distancia
+			var relg: Vector2 = (g.objetivo - cam.position) * cam.zoom
+			if not Rect2(-centro + Vector2(30, 30), vp - Vector2(60, 60)).has_point(relg):
+				var dg := relg.normalized()
+				var kg := minf((centro.x - 60) / maxf(0.001, absf(dg.x)), (centro.y - 60) / maxf(0.001, absf(dg.y)))
+				var pg := centro + dg * kg
+				var oro := Color(1.0, 0.82, 0.35)
+				draw_circle(pg, 30, Color(0.08, 0.05, 0.04, 0.8))
+				draw_arc(pg, 30, 0, TAU, 24, oro, 3.0)
+				draw_colored_polygon(PackedVector2Array([pg + dg * 44, pg + dg.orthogonal() * 12 + dg * 30, pg - dg.orthogonal() * 12 + dg * 30]), oro)
+				H.texto(self, pg + Vector2(-30, 8), "%dm" % int(p.jugador.position.distance_to(g.objetivo) / 32.0), 18, oro, 60, HORIZONTAL_ALIGNMENT_CENTER, true)
 		for s in lista:
 			var rel: Vector2 = (s[0] - cam.position) * cam.zoom
 			var en_pantalla := Rect2(-centro + Vector2(30, 30), vp - Vector2(60, 60)).has_point(rel)
@@ -281,6 +293,15 @@ class Minimapa extends Control:
 		# jefe
 		if p.jefe_actual != null and is_instance_valid(p.jefe_actual):
 			_icono(c, (p.jefe_actual.position - jp) * esc, "jefe", 26.0, true)
+		# 1.0.4: objetivo de la guía (línea de ruta y marca dorada que late; pegada al borde si está lejos)
+		var g = p.get("guia")
+		if g != null and g.activa() and g.objetivo != Vector2.INF:
+			var qg: Vector2 = c + (g.objetivo - jp) * esc
+			qg = Vector2(clampf(qg.x, 8, LADO - 8), clampf(qg.y, 8, LADO - 8))
+			var oro := Color(1.0, 0.82, 0.35)
+			draw_dashed_line(c, qg, Color(oro, 0.8), 2.0, 6.0)
+			draw_circle(qg, 7.0 + 2.0 * sin(Time.get_ticks_msec() / 160.0), Color(oro, 0.45))
+			draw_arc(qg, 7.0, 0, TAU, 16, oro, 2.0)
 		# jugador
 		var tp: Texture2D = Estilo.tex("map-icon-player1")
 		if tp:
@@ -429,3 +450,36 @@ class RelojCaos extends Control:
 			H.texto(self, Vector2(size.x - 84, 34), "¡CAOS!", 20, Color(1, 0.4 + 0.4 * pulso, 0.6), 76, HORIZONTAL_ALIGNMENT_RIGHT, true)
 		elif c.nivel > 0:
 			H.texto(self, Vector2(size.x - 64, 34), "Caos %d" % c.nivel, 18, Color(1, 0.6, 0.8), 60, HORIZONTAL_ALIGNMENT_RIGHT, true)
+
+
+## 1.0.4: panel de la guía: paso de la misión, qué hacer y objetivo del halo. Tocarlo cambia de objetivo.
+class GuiaPanel extends Control:
+	var hud: Node
+	func _init() -> void:
+		custom_minimum_size = Vector2(340, 118)
+		size = custom_minimum_size
+		mouse_filter = Control.MOUSE_FILTER_STOP
+	func _gui_input(ev: InputEvent) -> void:
+		if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed and hud and hud.editor == null and hud.partida.guia != null:
+			hud.partida.guia.cambiar()
+			accept_event()
+	func _draw() -> void:
+		if hud == null or hud.partida == null or hud.partida.get("guia") == null:
+			return
+		var g = hud.partida.guia
+		if not g.activa() and hud.editor == null:
+			return
+		var H = load("res://scripts/ui/hud_piezas.gd")
+		var oro := Color(1.0, 0.82, 0.35)
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.04, 0.03, 0.72))
+		draw_rect(Rect2(Vector2.ZERO, size), oro, false, 2.0)
+		var m: String = g.mision_txt if g.mision_txt != "" else "Sin misiones pendientes"
+		H.texto(self, Vector2(8, 22), m, 17, oro, size.x - 16, HORIZONTAL_ALIGNMENT_LEFT, true)
+		var f := Estilo.fuente(false)
+		draw_multiline_string_outline(f, Vector2(8, 42), g.instruccion, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, 2, 4, Color(0.05, 0.02, 0.01))
+		draw_multiline_string(f, Vector2(8, 42), g.instruccion, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, 2, Color(0.92, 0.9, 0.85))
+		var o: String = ("→ " + g.objetivo_txt) if g.objetivo_txt != "" else "→ sin objetivo en este mapa"
+		draw_multiline_string_outline(f, Vector2(8, 84), o, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 15, 2, 4, Color(0.05, 0.02, 0.01))
+		draw_multiline_string(f, Vector2(8, 84), o, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 15, 2, Color(0.75, 1.0, 0.7))
+		if not g.materiales.is_empty():
+			H.texto(self, Vector2(8, size.y - 6), "toca: %d/%d" % [g.eleccion, g.materiales.size()], 13, Color(1, 1, 1, 0.7), size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT)

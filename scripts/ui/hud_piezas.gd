@@ -370,6 +370,8 @@ class CambioArma extends Control:
 		size = custom_minimum_size
 		mouse_filter = Control.MOUSE_FILTER_STOP
 	func _gui_input(ev: InputEvent) -> void:
+		if bool(Opciones.v.get("hud_dinamico", false)) and hud and hud.editor == null:
+			return
 		if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed and hud and hud.partida and not hud.partida.en_pausa:
 			hud.partida.jugador.cambiar_arma()
 			accept_event()
@@ -378,8 +380,8 @@ class CambioArma extends Control:
 			return
 		var j = hud.partida.jugador
 		var en_editor: bool = hud.editor != null
-		if j.armas.size() < 2 and not en_editor:
-			return
+		if (j.armas.size() < 2 or bool(Opciones.v.get("hud_dinamico", false))) and not en_editor:
+			return   # 1.0.3: con el HUD dinámico el arma cambia sola y el botón se oculta
 		var H = load("res://scripts/ui/hud_piezas.gd")
 		var t: Texture2D = H._t("loadingbench-button-swap")
 		if t:

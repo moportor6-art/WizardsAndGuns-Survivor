@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.0.3 — HUD dinámico (capa 1.0.3)
+**Llega como capa 1.0.3** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **HUD dinámico** (Mod Plus, apagado por defecto):
+  - **El arma cambia sola**: si la de la mano recarga o no tiene balas, pasa a la mano la que sí tiene. Con un jefe cerca, la más fuerte (daño por segundo de su ciclo de tambor y recarga). Sin cambios seguidos (espera 1,5 s).
+  - **El botón de cambio de arma se oculta.**
+  - **El tambor solo aparece** al recargar, al cambiar de arma o al cargar balas, y se desvanece a los 2 s. Oculto, no tapa el joystick ni los toques.
+  - El editor de tambor sigue en la pausa y en el editor de HUD se ve todo.
+- Prueba nueva `_test/hud_dinamico.gd`.
+- **Pendiente** (anotado en el roadmap): re-renderizar las partículas del original necesita los archivos del cliente; el límite de 60 s del actualizador está en `actualizador.gd`, que no viaja en capas: va con la APK de la 2.0.
+
 ## 1.0.2 — Estilo adaptativo (botón ADAPT) y tienda sola (capa 1.0.2)
 **Llega como capa 1.0.2** desde **Opciones → Actualizador**. Hay que reiniciar.
 

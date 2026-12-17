@@ -149,6 +149,41 @@ func cambiar_arma() -> void:
 	_especial("cambiar", 0.25, false)   # 0.11.1: cambio de arma del original
 	Sonido.recarga(str(armas[0].datos.get("id", "pistol")))
 
+## 1.0.3: HUD dinámico (Mod Plus): a la mano va el arma que conviene. Con un jefe cerca, la más fuerte con balas;
+## si no, si la de la mano recarga o se quedó sin balas, la siguiente que tenga balas. Sin cambios seguidos (1,5 s).
+var _cambio_t := 0.0
+func _cambio_auto(dt: float) -> void:
+	_cambio_t -= dt
+	if armas.size() < 2 or _cambio_t > 0.0 or not bool(Opciones.v.get("hud_dinamico", false)):
+		return
+	var lista := armas.filter(func(a): return a.recargando <= 0 and a.cargadas() > 0)
+	if lista.is_empty():
+		return
+	var mejor = null
+	var jefe = partida.get("jefe_actual") if partida else null
+	if jefe != null and is_instance_valid(jefe) and jefe.position.distance_to(position) < 700.0:
+		var md := -1.0
+		for a in lista:
+			if fuerza_arma(a) > md:
+				md = fuerza_arma(a)
+				mejor = a
+	elif armas[0].recargando > 0 or armas[0].cargadas() == 0:
+		mejor = lista[0]
+	if mejor == null or mejor == armas[0]:
+		return
+	armas.erase(mejor)
+	armas.push_front(mejor)
+	_cambio_t = 1.5
+	_especial("cambiar", 0.25, false)
+	Sonido.recarga(str(armas[0].datos.get("id", "pistol")))
+
+## Daño aproximado por segundo del arma (para elegir la más fuerte con el jefe)
+static func fuerza_arma(a) -> float:
+	var d: Dictionary = a.datos
+	var t := float(a.tam_tambor())
+	var ciclo := t * float(d.get("entre_tiros", 0.5)) + float(d.get("recarga", 1.2))
+	return t * float(d.get("balas_por_tiro", 1)) * float(d.get("mult_efecto", 1.0)) / maxf(ciclo, 0.1)
+
 ## Vibración del teléfono y del mando (Opciones > Mod Plus > Vibración)
 func vibrar(ms: int, fuerza: float = 0.5) -> void:
 	if not bool(Opciones.v.get("vibracion", true)):
@@ -558,6 +593,7 @@ func paso(dt: float, entrada: Vector2) -> void:
 			a.solo_recargar(dt)
 		mirando = mv.normalized()
 		return
+	_cambio_auto(dt)
 	_disparar(dt, mv)
 
 ## Cada arma dispara sola (ver arma.gd). La primera es la pistola que el Gunmancer lleva en la mano;

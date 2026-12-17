@@ -178,6 +178,8 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_texto("Defensa con poca vida, potencia con el jefe cerca y elementos si te rodean; si no, tu estilo. Prefiere combos de elementos (aceite y fuego, agua y rayo, agua y frío).", 18))
 	c.add_child(_check("Tienda sola (Armero)", "auto_tienda"))
 	c.add_child(_texto("Al tocar la forja del Armero compra lo que te conviene sin abrir la tienda ni parar la partida.", 18))
+	c.add_child(_check("HUD dinámico", "hud_dinamico"))
+	c.add_child(_texto("El arma cambia sola (a la mano la que tiene balas, o la más fuerte con el jefe), el botón de cambio de arma se oculta y el tambor solo aparece al recargar, cambiar o cargar balas. El editor de tambor sigue en la pausa.", 18))
 	c.add_child(_texto("Pociones automáticas", 18))
 	c.add_child(_opcion("auto_pociones", ["inteligente", "emergencias", "no"], ["Inteligente: curación, velocidad, agua y antídoto cuando conviene", "Solo emergencias (curarse con muy poca vida)", "No: solo las bebo yo"]))
 	c.add_child(_texto("Curarse por debajo de", 18))

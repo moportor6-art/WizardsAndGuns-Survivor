@@ -36,6 +36,8 @@ var _auto: Button          # 0.12
 var _adapt: Button         # 1.0.2: estilo adaptativo (prender y apagar en plena pelea)
 var _adapt_t := 0.0
 var _adapt_ult := ""
+var _tambor_t := 0.0       # 1.0.3: HUD dinámico, segundos que el tambor sigue a la vista
+var _tambor_firma := ""
 var _panel_auto: Control
 var _caos: Control         # 0.17
 
@@ -371,6 +373,7 @@ func _process(dt: float) -> void:
 	_rojo.color.a = maxf(0.0, _rojo.color.a - dt * 1.5)
 	_vineta.modulate.a = (0.55 + 0.25 * sin(partida.tiempo * 6.0)) if (j.vida < j.vida_max * 0.25 and j.vivo) else maxf(0.0, _vineta.modulate.a - dt * 2.0)
 	_tambor.queue_redraw()
+	_tambor_dinamico(dt)
 	_esquiva.queue_redraw()
 	_arma.queue_redraw()
 	_caos.queue_redraw()
@@ -449,6 +452,8 @@ func _zona_apuntar(p: Vector2) -> bool:
 func _en_zona(p: Vector2) -> bool:
 	for k in ["pausa", "tambor", "pociones", "esquiva", "arma", "auto", "adapt"]:
 		var b: Control = bloques[k]
+		if bool(Opciones.v.get("hud_dinamico", false)) and editor == null and ((k == "tambor" and _tambor.modulate.a < 0.3) or (k == "arma")):
+			continue   # 1.0.3: lo oculto no tapa el joystick
 		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):
 			return false
 	var vp := get_viewport().get_visible_rect().size
@@ -533,6 +538,23 @@ func caos_despierta() -> void:
 	tw.tween_callback(s.queue_free)
 
 # ---------------------------------------------------------------- 0.12: panel AUTO
+## 1.0.3: con el HUD dinámico el tambor solo se ve al recargar, al cambiar de arma o al cargar balas, y luego se desvanece
+func _tambor_dinamico(dt: float) -> void:
+	var j = partida.jugador
+	if not bool(Opciones.v.get("hud_dinamico", false)) or editor != null or j == null or j.armas.is_empty():
+		_tambor.modulate.a = 1.0
+		_tambor.mouse_filter = Control.MOUSE_FILTER_STOP
+		return
+	var a = j.armas[0]
+	var firma := "%d|%d|%d" % [a.get_instance_id(), a.cargadas(), j.armas.size()]
+	if firma != _tambor_firma or a.recargando > 0:
+		_tambor_t = 2.0
+	_tambor_firma = firma
+	_tambor_t -= dt
+	var meta := 1.0 if _tambor_t > 0.0 else 0.0
+	_tambor.modulate.a = move_toward(_tambor.modulate.a, meta, dt * 2.5)
+	_tambor.mouse_filter = Control.MOUSE_FILTER_STOP if _tambor.modulate.a > 0.3 else Control.MOUSE_FILTER_IGNORE
+
 ## 1.0.2: ADAPT prende o apaga el estilo adaptativo (al prenderlo, también las mejoras automáticas)
 func alternar_adaptativo() -> void:
 	if editor or partida.terminada:

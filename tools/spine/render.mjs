@@ -88,7 +88,7 @@ for (const par of anims) {
   const safe = alias;
   fs.writeFileSync(path.join(out, safe + ".png"), sheet.toBuffer("image/png"));
   // pivote: el origen del esqueleto (pies) dentro del cuadro
-  meta.anims[safe] = { fps: +fpsReal.toFixed(3), frames, cols, w: W, h: H, pivot: [pad-minX, pad+maxY], loop: !/morir|atacar/.test(alias) };
+  meta.anims[safe] = { fps: +fpsReal.toFixed(3), frames, cols, w: W, h: H, pivot: [pad-minX, pad+maxY], loop: !/morir|atacar|esquivar|beber|cambiar/.test(alias) };
   console.log(an, frames, W, H);
 }
 fs.writeFileSync(path.join(out, "meta.json"), JSON.stringify(meta, null, 1));

@@ -74,6 +74,7 @@ func esquivar(dir: Vector2 = Vector2.ZERO) -> bool:
 	_esq_t = float(Datos.b("jugador", "esquiva_dur", 0.22))
 	_esq_dir = dir.normalized() if dir.length() > 0.1 else (_ultimo_mv.normalized() if _ultimo_mv.length() > 0.1 else mirando)
 	invulnerable = maxf(invulnerable, _esq_t + 0.08)
+	spr.poner("gunmancer", "esquivar_atras" if _esq_dir.y < -0.35 else "esquivar", true)
 	Sonido.efecto("esquiva_%d" % randi_range(1, 4), -4, 0.1)
 	vibrar(15, 0.25)
 	return true
@@ -116,6 +117,7 @@ func cambiar_arma() -> void:
 	if armas.size() < 2:
 		return
 	armas.push_back(armas.pop_front())
+	_especial("cambiar", 0.25, false)   # 0.11.1: cambio de arma del original
 	Sonido.recarga(str(armas[0].datos.get("id", "pistol")))
 
 ## Vibración del teléfono y del mando (Opciones > Mod Plus > Vibración)
@@ -397,6 +399,7 @@ func usar_pocion(i: int) -> bool:
 		pociones.remove_at(i)
 	recalcular_bonos()
 	Sonido.efecto("curar", -4)
+	_especial("beber", 0.42, false)   # 0.11.1: trago del original (actions/potion)
 	return true
 
 ## 0.8: el ataque de un enemigo deja su estado (si el equipo no da inmunidad)
@@ -492,9 +495,14 @@ func paso(dt: float, entrada: Vector2) -> void:
 		nombre = _anim_especial
 	elif _anim_especial != "":
 		_anim_especial = ""
+	if _esq_t > 0.0:   # 0.11.1: la voltereta del original (actions/dash), al ritmo del salto
+		nombre = "esquivar_atras" if _esq_dir.y < -0.35 else "esquivar"
 	spr.poner("gunmancer", nombre)
-	spr.velocidad = 1.0 + mv.length() * 0.3
-	if absf(mirando.x) > 0.1:
+	spr.velocidad = 1.0 + mv.length() * (0.6 if corriendo else 0.3)
+	if _esq_t > 0.0 and not spr.hoja.is_empty():
+		spr.velocidad = float(spr.hoja.frames) / float(spr.hoja.fps) / float(Datos.b("jugador", "esquiva_dur", 0.22))
+		spr.mirar(_esq_dir.x > 0)
+	elif absf(mirando.x) > 0.1:
 		spr.mirar(mirando.x > 0)
 	spr.avanzar(dt)
 	modulate.a = 0.55 if invulnerable > 0 and int(invulnerable * 20) % 2 == 0 and _esq_t <= 0.0 else 1.0

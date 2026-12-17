@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.11.1 — Animaciones del Gunmancer que faltaban
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **La esquiva ya usa la voltereta del original** (`actions/dash/dash-base-forward` y `-backward` del Spine del Gunmancer), al ritmo del salto y con la estela. En la 0.11 dije que no existía: era un error mío, el esqueleto sí la tiene; solo no la habíamos exportado.
+- **Beber poción**: el trago del original (`actions/potion/drink-1-start`).
+- **Cambio de arma**: el gesto del original (`aim-system/weapon-swap`).
+- Al correr, la animación de andar va más rápida.
+- `tools/spine/lote.sh` ya pide estas animaciones, y `render.mjs` las marca como de una sola vez.
+- Quedan en el esqueleto para más adelante: teletransporte, emotes, sentarse, fantasma y las poses de cada arma (para el apuntado por arma).
+
 ## 0.11 — Controles avanzados
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar (trae código).
 

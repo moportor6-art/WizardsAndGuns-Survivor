@@ -47,7 +47,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.16** | **Recompensas y desafíos**: el **tablón de recompensas** del original (objetivos con modificadores y botín), desafíos con multiplicador y misiones por mapa | ✅ |
 | **0.17** | **El Caos**: el reloj del Caos y sus **niveles de dificultad por fragmento** (el mundo se acaba al llegar a cero y hay que volver a la Torre), las fallas de desafío y de emboscada, la baba del Caos y su resistencia, pociones para reducir el Caos; el Acólito, el Heraldo y las grietas | ✅ |
 | **0.18** | **Jefes originales I**: Mechantress (Isa), Orion (el Mago Desquiciado) y Kolanna (la Heredera que Abdicó), cada una con su esqueleto Spine, sus fases y ataques, su sala y su recompensa; minijefes del original (Cazamagos, Snarl, Bill, Jynx, Phrogg, Phibb, Gallows, constructos oscuros y Gunslingers jefe) | ✅ |
-| 0.19 | **Jefes originales II**: la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**; los jefes de evento del Caos | ⬜ |
+| **0.19** | **Jefes originales II**: la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**; los jefes de evento del Caos | ✅ |
 | **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ⬜ |
 | 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ⬜ |
 | **0.22** | **Libros y enciclopedia**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo) y la **wiki interna** (enemigos, jefes, aliados, edificios, Caos) como Grimorio con porcentaje descubierto y bonos | ⬜ |
@@ -216,6 +216,21 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.19 en detalle: jefes originales II (hecha)
+- Render: `/tmp/j19/todo.sh` (con `/tmp/j18/render_jefe.sh`, ya arreglado: perdía la primera animación al juntar los metas) y `/tmp/j19/faltan.sh <esqueleto> <carpeta> <skin> alias=anim` para añadir animaciones a una carpeta ya hecha.
+- `render.mjs`: cada cuadro va en su lienzo; si cairo lo deja en error, repite el último bueno.
+- `tools/jefes_19.py` amplía `data/jefes.json` (va después de `tools/jefes_18.py`; con un argumento que no existe no copia sprites):
+  - Talia, `manowar` (el Heraldo despierto: sprite y escala por nivel), `heraldo` (modo invocar), `dios` (modo Oculus, con manos);
+  - jefes de evento, `eventos`, `manos`, `jinetes`, `modos`, `alma` y la prueba de Talia;
+  - iconos: alma fracturada y portal del Oculus (`assets/caos/`).
+- `scripts/juego/jefes.gd`:
+  - ataques nuevos: tajo, francotiro, teleporte, rayo, elementos, manos, erupción y entrada (cada parámetro puede usar otro ataque como base con `como`);
+  - `modo_activo`, `modo_abierto`, `vencidos`, `aparecer_jefe`, `aparecer_heraldo`, `paso_mano`, `al_morir` y `lineas`.
+- `caos.gd`: Heraldo con `Jefes.aparecer_heraldo`, grietas de evento (`_eventos`, `eclosionar`) y nivel inicial del modo Oculus.
+- `menu.gd`: botón «El Caos» con los tres modos y los Jinetes vencidos; el jefe final de cada región sale de `Jefes.nombre_final`.
+- Progreso: `jefes_vencidos`, `alma` y `modo_caos`.
+- Pendientes que siguen: Snarl, Bill y Jynx como minijefes propios, y las cinemáticas y finales (0.20).
 
 ## 0.18 en detalle: jefes originales I (hecha)
 - Render: `/tmp/j18/render_jefe.sh` llama a `render.mjs` animación por animación (para no quedarse sin memoria) y junta los metas. Skins: Isa por defecto, Orión «base».

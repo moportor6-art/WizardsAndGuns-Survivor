@@ -244,6 +244,7 @@ func paso(dt: float) -> void:
 		"rayo": _ia_rayo(dt, dir, dist, lento)
 		"invocador": _ia_invocador(dt, dir, dist, lento)
 		"jefe_original": Jefes.paso(self, dt, dir, dist, lento)   # 0.18
+		"mano_caos": Jefes.paso_mano(self, dt)   # 0.19: manos del Dios exiliado
 	position += empuje * dt
 	empuje = empuje.move_toward(Vector2.ZERO, 900 * dt)
 	if _estado == "" and absf(dir.x) > 0.15:

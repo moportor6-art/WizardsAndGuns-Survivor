@@ -236,7 +236,9 @@ func _jugar() -> void:
 	v.add_child(extra)
 	var b_des := Button.new()
 	var b_mis := Button.new()
-	for bb in [b_des, b_mis]:
+	var b_modo := Button.new()   # 0.19: Heraldo del caos invocado y Hacia el Oculus
+	var J = load("res://scripts/juego/jefes.gd")
+	for bb in [b_des, b_mis, b_modo]:
 		bb.custom_minimum_size = Vector2(0, 52)
 		bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bb.add_theme_font_size_override("font_size", 20)
@@ -250,6 +252,9 @@ func _jugar() -> void:
 	var refrescar_extra := func():
 		b_des.text = "Desafíos x%.2f" % R.multiplicador(R.elegidos())
 		b_mis.text = "Misiones %d/%d" % [R.hechas(sel[0]), R.misiones(sel[0]).size()]
+		var mo: String = J.modo_activo()
+		b_modo.text = "El Caos" if mo == "normal" else ("Heraldo" if mo == "heraldo" else "Oculus")
+		b_modo.modulate = Color.WHITE if mo == "normal" else Color(1.0, 0.6, 0.9)
 		var c: Dictionary = R.contrato()
 		lb_contrato.visible = not c.is_empty() and str(c.region) == sel[0]
 		if lb_contrato.visible:
@@ -274,6 +279,41 @@ func _jugar() -> void:
 			lm.add_theme_font_size_override("font_size", 18)
 			lm.modulate = Color(0.7, 1.0, 0.7) if hecha else Color.WHITE
 			l.add_child(lm))
+	b_modo.pressed.connect(func():
+		var l := _ventana_simple(capa, "El Caos", "Cuando caen los cuatro Jinetes puedes invocar al Heraldo del caos; su alma fracturada abre el Oculus.", refrescar_extra)
+		var grupo_m := ButtonGroup.new()
+		for mk in ["normal", "heraldo", "oculus"]:
+			var md: Dictionary = J.D().get("modos", {}).get(mk, {})
+			var bm := Button.new()
+			var abierto: bool = J.modo_abierto(mk)
+			bm.text = str(md.get("nombre", mk)) + "\n" + (str(md.get("desc", "")) if abierto else "Cerrado: " + str(md.get("pide", "")))
+			bm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			bm.add_theme_font_size_override("font_size", 18)
+			bm.custom_minimum_size = Vector2(0, 72)
+			bm.toggle_mode = true
+			bm.button_group = grupo_m
+			bm.disabled = not abierto
+			if md.has("icono") and ResourceLoader.exists(str(md.icono)):
+				bm.icon = load(str(md.icono))
+				bm.expand_icon = false
+				bm.add_theme_constant_override("icon_max_width", 56)
+			if not abierto:
+				bm.modulate = Color(0.5, 0.5, 0.5)
+			bm.set_pressed_no_signal(J.modo_activo() == mk)
+			bm.pressed.connect(func():
+				Sonido.efecto("clic", -6)
+				Datos.progreso["modo_caos"] = mk
+				refrescar.call())
+			l.add_child(bm)
+		var lv := Label.new()
+		var ven: Dictionary = J.vencidos()
+		var txt: Array = []
+		for jk in J.D().get("jinetes", []):
+			txt.append(("✓ " if int(ven.get(jk, 0)) > 0 else "· ") + str(J.D().jefes[jk].nombre).split(",")[0])
+		lv.text = "Jinetes: " + "   ".join(txt)
+		lv.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lv.add_theme_font_size_override("font_size", 16)
+		l.add_child(lv))
 	refrescar_extra_ref[0] = refrescar_extra
 	var grupo_r := ButtonGroup.new()
 	var horizontal := vp.x > vp.y
@@ -285,6 +325,9 @@ func _jugar() -> void:
 		for j in r.get("jefes", []):
 			if bool(j.get("final", false)):
 				jefe_final = str(j.get("nombre", ""))
+		var jf_orig: String = J.nombre_final(id)   # 0.18/0.19: el jefe original (o el del modo del Caos)
+		if jf_orig != "":
+			jefe_final = jf_orig
 		var ganada := int(P.ganadas().get(id, 0))
 		b.text = "%s (%s)%s\nJefe final: %s" % [str(r.get("nombre", id)), "★".repeat(int(r.get("estrellas", 1))), ("   · ganaste " + "★".repeat(ganada)) if ganada > 0 else "", jefe_final]
 		b.custom_minimum_size = Vector2(0, 64 if horizontal else 80)

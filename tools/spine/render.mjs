@@ -29,23 +29,26 @@ const state = new spine.AnimationState(new spine.AnimationStateData(data));
 
 function drawTri(ctx, img, x0,y0,x1,y1,x2,y2, u0,v0,u1,v1,u2,v2) {
   // mapeo afín del triángulo de textura al de pantalla
+  if (![x0,y0,x1,y1,x2,y2].every(v => Number.isFinite(v) && Math.abs(v) < 1e5)) { globalThis.MALOS = (globalThis.MALOS||0)+1; return; }
   ctx.save(); ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.lineTo(x2,y2); ctx.closePath(); ctx.clip();
   const w=img.width,h=img.height; u0*=w;u1*=w;u2*=w;v0*=h;v1*=h;v2*=h;
   const det = (u1-u0)*(v2-v0)-(u2-u0)*(v1-v0); if (Math.abs(det)<1e-6) { ctx.restore(); return; }
   const a=((x1-x0)*(v2-v0)-(x2-x0)*(v1-v0))/det, b=((y1-y0)*(v2-v0)-(y2-y0)*(v1-v0))/det;
   const c=((x2-x0)*(u1-u0)-(x1-x0)*(u2-u0))/det, d=((y2-y0)*(u1-u0)-(y1-y0)*(u2-u0))/det;
   const e=x0-a*u0-c*v0, f=y0-b*u0-d*v0;
+  // 0.19: una matriz rota (NaN, infinita o degenerada) deja a cairo en error «out of memory»: ese triángulo no se dibuja
+  if (![a,b,c,d,e,f].every(Number.isFinite) || Math.abs(a*d-b*c) < 1e-9 || Math.abs(a*d-b*c) > 1e7) { ctx.restore(); return; }
   ctx.setTransform(a,b,c,d,e,f); ctx.drawImage(img,0,0); ctx.restore();
 }
 const QUAD=[0,1,2,2,3,0];
 function render(ctx, ox, oy) {
-  const verts = new Float32Array(4096*2);
+  let verts = new Float32Array(4096*2);
   for (const slot of sk.drawOrder) {
     if (!slot.bone.active) continue;
     const att = slot.getAttachment(); if (!att) continue;
     let tris, uvs, n;
     if (att instanceof spine.RegionAttachment) { att.computeWorldVertices(slot, verts, 0, 2); tris=QUAD; uvs=att.uvs; }
-    else if (att instanceof spine.MeshAttachment) { n=att.worldVerticesLength; att.computeWorldVertices(slot,0,n,verts,0,2); tris=att.triangles; uvs=att.uvs; }
+    else if (att instanceof spine.MeshAttachment) { n=att.worldVerticesLength; if (n > verts.length) verts = new Float32Array(n); att.computeWorldVertices(slot,0,n,verts,0,2); tris=att.triangles; uvs=att.uvs; }
     else continue;
     const img = att.region.texture.getImage();
     const col = slot.color, ac = att.color; const alpha = col.a*ac.a*sk.color.a; if (alpha<=0) continue;
@@ -87,12 +90,19 @@ for (const par of anims) {
   const cols=Math.max(1,Math.min(frames,8,Math.floor(8192/W))), rows=Math.ceil(frames/cols);
   const sheet = createCanvas(W*cols, H*rows); const sctx = sheet.getContext("2d");
   if (process.env.SIN_AA) sctx.antialias = "none";
+  // 0.19: cada cuadro se pinta en su propio lienzo; si cairo lo deja en error (pasa en algún cuadro de ciertos
+  // esqueletos, p. ej. chaos-manowar), se repite el último cuadro bueno en vez de romper toda la hoja
+  let bueno = null;
   for (let f=0; f<frames; f++) { poner(tf(f));
-    const fx=(f%cols)*W, fy=Math.floor(f/cols)*H; sctx.save(); sctx.beginPath(); sctx.rect(fx,fy,W,H); sctx.clip(); render(sctx, fx+pad-minX, fy+pad+maxY); sctx.restore(); }
+    const fx=(f%cols)*W, fy=Math.floor(f/cols)*H;
+    let cv = createCanvas(W, H); const cx = cv.getContext("2d"); if (process.env.SIN_AA) cx.antialias = "none";
+    render(cx, pad-minX, pad+maxY);
+    try { cv.toBuffer("image/png"); bueno = cv; } catch (e) { console.error("cuadro roto", f, "se repite el anterior"); cv = bueno; }
+    if (cv) sctx.drawImage(cv, fx, fy); }
   const safe = alias;
   fs.writeFileSync(path.join(out, safe + ".png"), sheet.toBuffer("image/png"));
   // pivote: el origen del esqueleto (pies) dentro del cuadro
   meta.anims[safe] = { fps: +fpsReal.toFixed(3), frames, cols, w: W, h: H, pivot: [pad-minX, pad+maxY], loop: !/morir|atacar|esquivar|beber|cambiar|tele_/.test(alias) };
-  console.log(an, frames, W, H);
+  console.log(an, frames, W, H, globalThis.MALOS ? "tri descartados " + globalThis.MALOS : "");
 }
 fs.writeFileSync(path.join(out, "meta.json"), JSON.stringify(meta, null, 1));

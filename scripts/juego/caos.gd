@@ -9,6 +9,9 @@ extends RefCounted
 ## - Grietas de emboscada (Spine ambush-rift): aparecen cerca cada poco y en los picos de Caos; sueltan ácaros.
 ## - La baba del Caos: el devorador del caos (la babosa del original) deja charcos que dañan con daño de Caos
 ##   (el encantamiento «Reducción de daño de caos» lo reduce).
+## 0.19: el Heraldo es el Man-o-War del original (crece con el nivel de Caos); grietas de evento que eclosionan
+## en jefes de evento del Caos (Lanudo, Consejo de liches, Reina rape, Mecaguardián); «Hacia el Oculus» empieza
+## con más Caos.
 ## Se desactiva en Opciones > Mod Plus > Reloj del Caos.
 
 var p: Node2D
@@ -24,6 +27,11 @@ var _grieta_t := 0.0
 var _inv_t := 0.0
 var _baba_t := 0.0
 var despertares := 0
+const Jefes := preload("res://scripts/juego/jefes.gd")
+const Recompensas := preload("res://scripts/core/recompensas.gd")
+var _evento_t := 0.0
+var grieta_evento = null
+var _eclosion_t := 0.0
 
 func _init(partida: Node2D) -> void:
 	p = partida
@@ -35,6 +43,12 @@ func _init(partida: Node2D) -> void:
 	activo = bool(Opciones.v.get("reloj_caos", true)) and not D.is_empty()
 	t = float(D.get("inicio", 720))
 	_grieta_t = float(D.get("grietas", {}).get("cada", 150))
+	_evento_t = float(Jefes.D().get("eventos", {}).get("desde_seg", 420))
+	# 0.19: Hacia el Oculus empieza con el Caos alto
+	var modo: Dictionary = Jefes.D().get("modos", {}).get(Jefes.modo_activo(), {})
+	if modo.has("caos_nivel"):
+		nivel = int(modo.caos_nivel)
+		t = float(modo.get("caos_inicio", t))
 
 func ritmo() -> float:
 	return 1.0 + float(D.get("acelera_por_nivel", 0.1)) * nivel
@@ -58,8 +72,51 @@ func paso(dt: float) -> void:
 		_grieta_t = float(g.get("cada", 150)) * (0.5 if pico else 1.0)
 		for i in (int(g.get("por_pico", 2)) if pico else 1):
 			abrir_grieta()
+	_eventos(dt)
 	if t <= 0.0:
 		liberar()
+
+## 0.19: grietas de evento del Caos: aparecen cerca y, al acercarte, romperlas o pasado un rato, eclosionan
+func _eventos(dt: float) -> void:
+	var ev: Dictionary = Jefes.D().get("eventos", {})
+	if ev.is_empty():
+		return
+	if grieta_evento != null:
+		if not is_instance_valid(grieta_evento) or not grieta_evento.vivo or grieta_evento.quitado:
+			grieta_evento = null
+			return
+		_eclosion_t -= dt
+		if _eclosion_t <= 0.0 or p.jugador.position.distance_to(grieta_evento.position) < float(ev.get("cerca", 220)):
+			grieta_evento.herir(grieta_evento.vida_max * 10.0, Vector2.ZERO, "", false)
+		return
+	_evento_t -= dt
+	if _evento_t <= 0.0 and p.sala.is_empty():
+		_evento_t = float(ev.get("cada", 300))
+		var pos: Vector2 = p.mapa.resolver(p.jugador.position + Vector2(float(ev.get("dist", 380)), 0).rotated(randf() * TAU), 50.0)
+		grieta_evento = p.aparecer("grieta_evento", pos)
+		if grieta_evento:
+			_eclosion_t = float(ev.get("eclosiona", 12.0))
+			p.hud.aviso(str(ev.get("aviso", "¡Una grieta de evento del Caos!")))
+			Sonido.efecto("caida", -8)
+
+func eclosionar(pos: Vector2) -> void:
+	var ev: Dictionary = Jefes.D().get("eventos", {})
+	var grupos: Array = ev.get("jefes", [])
+	if grupos.is_empty():
+		return
+	var g: Array = grupos[randi() % grupos.size()]
+	var tintes: Array = ev.get("tintes_liche", ["ffffff"])
+	for i in g.size():
+		var extra := {}
+		if g.size() > 1:
+			extra["tinte"] = str(tintes[i % tintes.size()])
+			extra["nombre"] = str(ev.get("nombres", {}).get(str(g[i]), "")) if i == 0 else str(Jefes.D().jefes[g[i]].nombre)
+			if str(extra.nombre) == "":
+				extra.erase("nombre")
+		Jefes.aparecer_jefe(p, str(g[i]), pos + Vector2(70 * i, 0).rotated(TAU * i / maxf(g.size(), 1)), extra)
+	var nombre: String = str(ev.get("nombres", {}).get(str(g[0]), Jefes.D().jefes[g[0]].nombre)) if g.size() > 1 else str(Jefes.D().jefes[g[0]].nombre)
+	p.hud.aviso("¡Jefe de evento del Caos: %s!" % nombre)
+	p.onda(pos, 200.0, 0.0, Color(1.0, 0.4, 0.8))
 
 ## Grieta de emboscada cerca del jugador
 func abrir_grieta() -> void:
@@ -102,7 +159,7 @@ func liberar() -> void:
 		p.hud.caos_despierta()
 	Sonido.efecto("caida", -2)
 	var pos: Vector2 = p._punto_borde()
-	heraldo = p.aparecer("heraldo_caos", pos, {"minuto": p.minuto()})
+	heraldo = Jefes.aparecer_heraldo(p, pos, nivel)   # 0.19: el Man-o-War del original
 	if heraldo:
 		heraldo.vida_max *= 1.0 + 0.5 * (despertares - 1)
 		heraldo.vida = heraldo.vida_max
@@ -152,6 +209,17 @@ func al_morir(e) -> void:
 	if not activo:
 		return
 	var g: Dictionary = D.get("gana", {})
+	if bool(e.d.get("grieta_evento", false)):   # 0.19
+		eclosionar(e.position)
+		return
+	if bool(e.d.get("evento_caos", false)):   # 0.19: jefe de evento: retrocede el Caos y prueba de la región
+		sumar(float(Jefes.D().get("eventos", {}).get("gana", 90)), e.position)
+		Recompensas.dar_prueba_partida(p, Datos.region, e.position)
+		if not is_instance_valid(p.jefe_actual) or p.jefe_actual == null:
+			p.hud.jefe(null)
+		else:
+			p.hud.jefe(p.jefe_actual)
+		return
 	if bool(e.d.get("grieta", false)):
 		sumar(float(g.get("grieta", 30)), e.position)
 	elif e.jefe and not bool(e.d.get("heraldo", false)):

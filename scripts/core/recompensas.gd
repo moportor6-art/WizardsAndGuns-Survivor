@@ -20,7 +20,7 @@ static func D() -> Dictionary:
 		Engine.set_meta("recompensas_datos", d)
 	return Engine.get_meta("recompensas_datos")
 
-const DE_JEFE := ["isa", "orion", "kolanna"]
+const DE_JEFE := ["isa", "orion", "kolanna", "talia"]
 
 static func t() -> Dictionary:
 	var x: Dictionary = T.t()

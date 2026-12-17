@@ -1,5 +1,31 @@
 # Cambios
 
+## 0.19 — Jefes originales II
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Talia la Visionaria, la Cazadora ciega**, jefa final del mar Árido, con su esqueleto Spine y 3 fases:
+  - golpe de bastón en área, disparo de francotiradora con línea de aviso, granadas, teletransporte junto a ti y salto;
+  - en la fase 3 llama a sus cazamagos;
+  - al entrar dice sus frases del original («Tú.», «¿Empezamos?»);
+  - su prueba de caza da el Revientacultos de Fidrow.
+- **El Heraldo del caos es ahora el Man-o-War del original** y crece con el nivel de Caos: cría, joven, adolescente y adulto. Ataca con zarpazos, rayo, vómito, huevos de ácaro y embestidas.
+- **Invocar al Heraldo del caos** (botón «El Caos» de la ventana de regiones):
+  - se abre al vencer a los cuatro Jinetes (Isa, Orión, Kolanna y Talia);
+  - el jefe final de la partida pasa a ser el Heraldo adulto en su sala;
+  - al caer suelta el **alma fracturada**.
+- **Hacia el Oculus: Caos, el Dios exiliado** (el Caos verdadero):
+  - se abre con el alma fracturada;
+  - la partida empieza con Caos nivel 3 y menos tiempo;
+  - el jefe final tiene 4 fases y sus dos manos, que alternan puñetazos en área y rayos de la palma y vuelven en cada fase;
+  - ataca con vómito de Caos en espiral, zonas de fuego, hielo, rayo y veneno, y un rayo espacial que barre la sala.
+- **Jefes de evento del Caos**:
+  - cada 5 minutos (desde el minuto 7) se abre una grieta de evento cerca de ti;
+  - al acercarte, romperla o pasados 12 s, eclosiona en un jefe de evento: Lanudo, el Consejo de liches (tres liches), la Reina rape o el Mecaguardián;
+  - al vencerlo, el Caos retrocede 1:30 y sueltan una prueba de caza de la región.
+- **Arreglo de las animaciones de la 0.18**: el script de render perdía una animación por esqueleto. Ahora Orión tiene sus tentáculos (ataque nuevo: brotan bajo tus pies tras el aviso) y su ráfaga propia, Kolanna su salto e Isa su aviso de embestida. Los cuatro Jinetes tienen animación de llegada.
+- El render de Spine ya no se rompe con los cuadros que dejaban a cairo en error: los repite.
+- Nuevas pruebas en `_test/jefes.gd`: Talia, modos, Heraldo, Dios, manos y jefes de evento.
+
 ## 0.18 — Jefes originales I
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar.
 
@@ -17,11 +43,7 @@
   - Barren Sea: Gallows, crustáceo del patíbulo, y Gunslinger del Acero.
   - Cada uno suelta una prueba de caza de su región.
 - **Pruebas de caza propias** de Isa, Orión y Kolanna (iconos del cliente). En la Mecana dan su arma para la Mesa de carga (Wallace, minigun y Corona roja), el doble de arcana y recursos.
-- Lo que falta del original:
-  - el Spine de Orión no trae la animación de tentáculos; su invocación usa la de giro;
-  - el de Kolanna no trae la de salto; usa la de golpe;
-  - el de Isa no trae la de aviso.
-  - Snarl, Bill, Jynx y los constructos de las otras regiones quedan para la 0.19.
+- Lo que faltaba (tentáculos de Orión, salto de Kolanna, aviso de Isa) era un fallo del render, arreglado en la 0.19.
 - Nueva prueba `_test/jefes.gd`.
 
 ## 0.17 — El Caos

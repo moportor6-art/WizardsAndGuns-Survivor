@@ -362,6 +362,7 @@ func al_morir(e: Node2D) -> void:
 	Torre.botin_enemigo(self, e)   # 0.14: recursos para la Torre
 	if e.jefe:
 		Recompensas.al_morir_jefe(self, e)   # 0.16: prueba de caza de jefe
+		Jefes.al_morir(self, e)   # 0.19: jefes vencidos, alma fracturada, manos
 	elif e.elite and bool(e.d.get("minijefe", false)):
 		Recompensas.dar_prueba_partida(self, Datos.region, e.position)   # 0.18: minijefe
 	caos.al_morir(e)   # 0.17: grietas y jefes hacen retroceder el Caos
@@ -1112,6 +1113,7 @@ func _terminar(gano: bool) -> void:
 		Datos.ganar_arcana(arcana)
 	Torre.fin_partida(self)   # 0.14: recursos, lo conocido y estadísticas
 	lineas_recompensas = Recompensas.fin_partida(self)   # 0.16: pruebas, contrato y misiones
+	lineas_recompensas.append_array(Jefes.lineas(self))   # 0.19
 	if not Datos.sin_guardar:
 		logros_nuevos = Torre.revisar_logros()   # 0.15
 	Guardado.respaldar("fin de partida")

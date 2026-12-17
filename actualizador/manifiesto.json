@@ -1,9 +1,9 @@
 {
- "version": "0.16",
+ "version": "0.17",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Pruebas de caza y Mecana de recompensas, Tablón de objetivos con contratos, desafíos con multiplicador y misiones por región.",
+ "notas": "El Caos: reloj, niveles por fragmento, despertar con el Heraldo del caos, grietas de emboscada, baba del devorador y sifones.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "35e2d2f849e8a4bac6b20fa143098f108081f493",
+ "commit": "550efd389a43f86be1d99d95f2df59b0137e9935",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -481,6 +481,39 @@
     "res://scripts/ui/fin.gd",
     "res://scripts/ui/menu.gd",
     "res://scripts/ui/torre_ui.gd"
+   ]
+  },
+  {
+   "version": "0.17",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.17.pck",
+   "tam": 4079568,
+   "sha256": "95ad6fa16593dadf058d84bee7bebd6888d4c188f170afdb812293efba08bb7a",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/caos/despierta/idle.png",
+    "res://assets/caos/despierta/meta.json",
+    "res://assets/caos/hourglass.png",
+    "res://assets/caos/hud-chaosclock-countdown-frame.png",
+    "res://assets/caos/hud-chaosclock-normal-frame.png",
+    "res://assets/sprites/grieta_emboscada/atacar.png",
+    "res://assets/sprites/grieta_emboscada/idle.png",
+    "res://assets/sprites/grieta_emboscada/meta.json",
+    "res://assets/sprites/grieta_emboscada/morir.png",
+    "res://data/caos.json",
+    "res://data/objetos.json",
+    "res://data/torre.json",
+    "res://data/version.json",
+    "res://scripts/core/guardado.gd",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/auto.gd",
+    "res://scripts/juego/caos.gd",
+    "res://scripts/juego/eventos_mapa.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/fin.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/hud_piezas.gd",
+    "res://scripts/ui/opciones_ui.gd"
    ]
   }
  ],

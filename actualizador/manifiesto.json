@@ -1,13 +1,13 @@
 {
- "version": "0.8",
+ "version": "0.9",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "0.8: Enemigos de todas las regiones. Elige región al jugar (Imperium, Páramo, Yermos gélidos, mar Árido), 63 enemigos del original, cultos pistoleros, Caos, élites con 18 modificadores, ataques elementales; resistencias e inmunidades del equipo ya funcionan.",
+ "notas": "0.9: Mapas originales. Mapa de cada región como el worldgen del original (biomas, suelo con bordes entintados, estructuras, 207 objetos 3D), eventos (recompensas, campamentos con fragmento de mundo, fallas del Caos, altares, emboscadas, recursos), minimapa con flecha al jefe y dificultad de 1 a 5 estrellas.",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.8.pck",
-  "tam": 26460464,
-  "sha256": "19edda83798db9b70ec66e32cb33412f31febb12fcc89c33e3714675bf907033"
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.9.pck",
+  "tam": 33410608,
+  "sha256": "7d04be21b2821b140beeb806640b4da3ebe3bee1fdf4dd26dd7e6150a0112d9d"
  },
  "apk": {
   "version": "0.1",

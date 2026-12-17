@@ -51,6 +51,82 @@ func _especial(nombre: String, seg: float, quieto: bool) -> void:
 	spr.poner("gunmancer", nombre, true)
 var _ultimo_mv := Vector2.ZERO
 
+# ---------------------------------------------------------------- 0.11: esquiva, carrera, apuntado y cambio de arma
+## Esquiva del original: cargas ("pips") que se recargan una a una; durante el salto no recibe daño.
+## Mantener el botón de esquiva corre (más rápido, sin disparar). Parámetros: balance.json "jugador.esquiva_*".
+var esq_cargas := 2.0
+var _esq_t := 0.0
+var _esq_dir := Vector2.RIGHT
+var _fantasmas: Array = []       # [Sprite2D, t] estela del salto
+var corriendo := false
+var apuntado := Vector2.ZERO      # segundo joystick o stick derecho del mando (cero: las armas apuntan solas)
+
+func esq_max() -> int:
+	return int(Datos.b("jugador", "esquiva_cargas", 2))
+
+func esquivando() -> bool:
+	return _esq_t > 0.0
+
+func esquivar(dir: Vector2 = Vector2.ZERO) -> bool:
+	if not vivo or _esq_t > 0.0 or esq_cargas < 1.0 or partida.en_pausa:
+		return false
+	esq_cargas -= 1.0
+	_esq_t = float(Datos.b("jugador", "esquiva_dur", 0.22))
+	_esq_dir = dir.normalized() if dir.length() > 0.1 else (_ultimo_mv.normalized() if _ultimo_mv.length() > 0.1 else mirando)
+	invulnerable = maxf(invulnerable, _esq_t + 0.08)
+	Sonido.efecto("esquiva_%d" % randi_range(1, 4), -4, 0.1)
+	vibrar(15, 0.25)
+	return true
+
+func _paso_esquiva(dt: float) -> void:
+	var rec := float(Datos.b("jugador", "esquiva_recarga", 1.6)) * maxf(0.2, 1.0 - pasiva("esquiva_recarga"))
+	esq_cargas = minf(float(esq_max()), esq_cargas + dt / maxf(rec, 0.1))
+	if _esq_t > 0.0:
+		var dur := float(Datos.b("jugador", "esquiva_dur", 0.22))
+		var dist := float(Datos.b("jugador", "esquiva_dist", 170.0)) * (1.0 + pasiva("esquiva_distancia"))
+		position += _esq_dir * dist / dur * minf(dt, _esq_t)
+		_esq_t -= dt
+		if int(_esq_t / 0.05) != int((_esq_t + dt) / 0.05):
+			_fantasma()
+	for f in _fantasmas.duplicate():
+		f[1] -= dt
+		f[0].modulate.a = clampf(f[1] / 0.25, 0.0, 1.0) * 0.5
+		if f[1] <= 0:
+			f[0].queue_free()
+			_fantasmas.erase(f)
+
+func _fantasma() -> void:
+	if spr.texture == null or not partida.get("entidades"):
+		return
+	var g := Sprite2D.new()
+	g.texture = spr.texture
+	g.region_enabled = true
+	g.region_rect = spr.region_rect
+	g.offset = spr.offset
+	g.flip_h = spr.flip_h
+	g.scale = spr.scale
+	g.position = position + spr.position
+	g.modulate = Color(1.0, 0.75, 0.45, 0.5)
+	g.z_index = -1
+	partida.entidades.add_child(g)
+	_fantasmas.append([g, 0.25])
+
+## Cambio rápido: el arma de la mano pasa al final y la siguiente va a la mano (el tambor del HUD es el de la mano)
+func cambiar_arma() -> void:
+	if armas.size() < 2:
+		return
+	armas.push_back(armas.pop_front())
+	Sonido.recarga(str(armas[0].datos.get("id", "pistol")))
+
+## Vibración del teléfono y del mando (Opciones > Mod Plus > Vibración)
+func vibrar(ms: int, fuerza: float = 0.5) -> void:
+	if not bool(Opciones.v.get("vibracion", true)):
+		return
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(ms, clampf(fuerza, 0.05, 1.0))
+	for d in Input.get_connected_joypads():
+		Input.start_joy_vibration(d, fuerza * 0.6, fuerza, ms / 1000.0)
+
 func iniciar(p: Node2D) -> void:
 	partida = p
 	vida_max = Datos.vida_jugador
@@ -238,6 +314,8 @@ static func bono_de(ef: Dictionary) -> Array:
 		"retroceso": return ["retroceso", float(ef.cantidad)]
 		"resistencia": return ["res_" + str(ef.elemento), float(ef.cantidad)]   # 0.8
 		"inmunidad": return ["inm_" + str(ef.estado), 1.0]
+		"esquiva_distancia": return ["esquiva_distancia", float(ef.cantidad)]   # 0.11
+		"esquiva_recarga": return ["esquiva_recarga", float(ef.cantidad)]
 	return []
 
 func recalcular_bonos() -> void:
@@ -394,10 +472,14 @@ func paso(dt: float, entrada: Vector2) -> void:
 		return
 	invulnerable = maxf(0.0, invulnerable - dt)
 	_estados(dt)
+	_paso_esquiva(dt)
 	var mv := entrada.limit_length(1.0)
 	_ultimo_mv = mv
 	var terreno: float = partida.mapa.velocidad_en(position) if partida.get("mapa") else 1.0   # 0.9: agua profunda lenta, caminos rápidos
-	position += mv * velocidad * (1.0 + pasiva("movimiento")) * lentitud() * terreno * dt + _empuje * dt
+	var carrera := float(Datos.b("jugador", "carrera", 1.35)) if corriendo and mv.length() > 0.1 else 1.0
+	if _esq_t > 0.0:
+		carrera = 0.0   # durante el salto manda la esquiva
+	position += mv * velocidad * (1.0 + pasiva("movimiento")) * lentitud() * terreno * carrera * dt + _empuje * dt
 	_empuje = _empuje.move_toward(Vector2.ZERO, 1800.0 * dt)
 	var regen := pasiva("regen")
 	if regen > 0:
@@ -415,7 +497,12 @@ func paso(dt: float, entrada: Vector2) -> void:
 	if absf(mirando.x) > 0.1:
 		spr.mirar(mirando.x > 0)
 	spr.avanzar(dt)
-	modulate.a = 0.55 if invulnerable > 0 and int(invulnerable * 20) % 2 == 0 else 1.0
+	modulate.a = 0.55 if invulnerable > 0 and int(invulnerable * 20) % 2 == 0 and _esq_t <= 0.0 else 1.0
+	if corriendo and mv.length() > 0.1:   # corriendo no dispara, pero las armas siguen recargando
+		for a in armas:
+			a.solo_recargar(dt)
+		mirando = mv.normalized()
+		return
 	_disparar(dt, mv)
 
 ## Cada arma dispara sola (ver arma.gd). La primera es la pistola que el Gunmancer lleva en la mano;
@@ -429,7 +516,9 @@ func _disparar(dt: float, mv: Vector2) -> void:
 			algo = true
 	if not armas.is_empty():
 		var a0 = armas[0]
-		if partida.enemigo_cercano(position, a0.alcance(), null, true):
+		if apuntado.length() > 0.25:
+			mirando = apuntado.normalized()
+		elif partida.enemigo_cercano(position, a0.alcance(), null, true):
 			mirando = a0.mira
 		elif mv.length() > 0.1:
 			mirando = mv.normalized()
@@ -458,11 +547,13 @@ func herir(cant: float) -> bool:
 		return false
 	vida -= cant
 	invulnerable = float(Datos.b("jugador", "invulnerable", 0.45))
+	vibrar(40 if cant < vida_max * 0.08 else 90, 0.4 if cant < vida_max * 0.08 else 0.8)   # 0.11
 	if cant >= vida_max * 0.04:
 		_especial("dano", 0.35, false)
 	if vida <= 0:
 		vida = 0
 		vivo = false
+		vibrar(400, 1.0)
 		spr.poner("gunmancer", "morir")
 	return true
 

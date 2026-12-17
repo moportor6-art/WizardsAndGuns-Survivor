@@ -1,5 +1,28 @@
 # Cambios
 
+## 0.11 — Controles avanzados
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar (trae código).
+
+- **Esquiva del original**:
+  - botón nuevo en el HUD con las **cargas** del juego (dos, que se recargan una a una en 1,6 s);
+  - durante el salto no recibes daño; deja una estela y suena el *Dash Roll* del original;
+  - los encantamientos de botas **Aumento de distancia al esquivar**, **Reducción de recuperación de esquivar** y **Caminante del vacío** ya funcionan (antes salían como «llega en la 0.13»).
+- **Carrera**: mantener el botón de esquiva corre un 35 % más rápido. Mientras corres no disparas, pero las armas siguen recargando.
+- **Apuntado manual (opcional)**, en Opciones → Mod Plus → Controles → *Segundo joystick*:
+  - la mitad izquierda mueve y la derecha apunta y dispara, haya o no enemigos;
+  - al soltarlo, las armas vuelven a apuntar solas.
+- **Bala teletransportadora**: llega con el apuntado manual. Te lleva a donde cae (como mucho una vez por segundo). Solo sale en las mejoras si usas el segundo joystick o un mando.
+- **Cambio rápido de arma**: botón del banco de carga del original, visible con 2 armas o más. La de la mano pasa al final y el tambor del HUD enseña la nueva.
+- **Vibración** (el interruptor ya existía, pero no hacía nada): al recibir daño, al morir, al esquivar y cuando aparece un jefe. También en el mando.
+- **Mando Bluetooth y teclado**:
+  - stick izquierdo mueve, stick derecho apunta, A o RT esquiva (mantener: correr), Y cambia de arma, LB/RB/X/B beben las pociones 1 a 4, Start pausa;
+  - en los menús, cruceta y A; el foco se pone solo en el primer botón (menú, región, mejora, pausa y final);
+  - teclado: WASD, Espacio, Q, 1-4 y Esc.
+- Los botones nuevos (*Esquiva* y *Cambio de arma*) se mueven y escalan en el editor de HUD.
+- Los botones de pociones ya estaban (tocar un hueco del cinturón); ahora también van con el mando y el teclado.
+- Simplificación honesta: el Gunmancer no tiene animación de rodar en las hojas exportadas; la esquiva usa la de andar con estela.
+- Nueva prueba `_test/controles.gd`.
+
 ## 0.10.3 — Reto, progresión por orden e icono
 **Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar (trae código).
 

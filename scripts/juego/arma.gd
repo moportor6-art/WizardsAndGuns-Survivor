@@ -69,6 +69,14 @@ func progreso_recarga(j) -> float:
 	var total: float = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga"))
 	return 1.0 - recargando / maxf(total, 0.01) if recargando > 0 else 1.0
 
+## 0.11: corriendo no dispara, pero la recarga sigue
+func solo_recargar(dt: float) -> void:
+	if recargando > 0:
+		recargando -= dt
+		if recargando <= 0:
+			tiros = tam_tambor()
+			siguiente = 0
+
 ## Pulso de disparo (lo llama el jugador cada cuadro)
 func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	if recargando > 0:
@@ -79,10 +87,15 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 		return false
 	espera -= dt
 	var objetivo = partida.enemigo_cercano(origen, alcance(), null, true)
-	if objetivo:
+	# 0.11: apuntado manual (segundo joystick o stick derecho): dispara hacia donde apuntas, haya o no enemigo
+	var manual: bool = j.apuntado.length() > 0.25
+	if manual:
+		mira = j.apuntado.normalized()
+	elif objetivo:
 		mira = (objetivo.position + Vector2(0, -20) - origen).normalized()
-	if espera > 0 or objetivo == null or cargadas() == 0:
+	if espera > 0 or (objetivo == null and not manual) or cargadas() == 0:
 		return false
+	var destino: Vector2 = objetivo.position if objetivo and not manual else origen + mira * alcance() * 0.7
 	var pulso: float = float(datos.get("entre_tiros", 0.5)) * float(Datos.b("survivor", "entre_tiros", 0.6)) / (1.0 + j.pasiva("cadencia"))
 	espera = pulso
 	while esperas.size() < recamaras.size():
@@ -109,7 +122,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 			if por_tiro > 1:
 				ang += (t - (por_tiro - 1) / 2.0) * abanico / (por_tiro - 1)
 			ang += randf_range(-azar, azar)
-			partida.disparar_bala(origen, mira.rotated(ang), str(c.bala), datos, c.polvoras, objetivo.position if es_mortero() else Vector2.ZERO)
+			partida.disparar_bala(origen, mira.rotated(ang), str(c.bala), datos, c.polvoras, destino if es_mortero() else Vector2.ZERO)
 		var cad := float(Datos.balas.get(c.bala, {}).get("cadencia", 1.0))
 		for pid in c.polvoras:
 			cad += float(Datos.polvoras.get(pid, {}).get("cadencia", 0.0))

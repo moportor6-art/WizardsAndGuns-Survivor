@@ -303,3 +303,86 @@ class Minimapa extends Control:
 			draw_texture_rect(tex, Rect2(q - Vector2(t, t) / 2.0, Vector2(t, t)), false)
 		else:
 			draw_circle(q, t * 0.3, Estilo.NARANJA)
+
+
+## 0.11: botón de esquiva con las cargas del original (dodge-container / dodge-bar). Tocar = esquiva;
+## mantener = correr (más rápido, sin disparar).
+class Esquiva extends Control:
+	var hud: Node
+	var _dedo := -2
+	const R := 58.0
+	func _init() -> void:
+		custom_minimum_size = Vector2(R * 2 + 8, R * 2 + 44)
+		size = custom_minimum_size
+		mouse_filter = Control.MOUSE_FILTER_STOP
+	func _gui_input(ev: InputEvent) -> void:
+		if hud == null or hud.partida == null or hud.partida.en_pausa:
+			return
+		if ev is InputEventScreenTouch:
+			if ev.pressed and _dedo == -2:
+				_dedo = ev.index
+				hud.partida.boton_esquiva(true)
+			elif not ev.pressed and ev.index == _dedo:
+				_dedo = -2
+				hud.partida.boton_esquiva(false)
+			accept_event()
+		elif ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+			hud.partida.boton_esquiva(ev.pressed)
+			accept_event()
+	func soltar() -> void:
+		if _dedo != -2 and hud and hud.partida:
+			hud.partida.boton_esquiva(false)
+		_dedo = -2
+	func _draw() -> void:
+		if hud == null or hud.partida == null:
+			return
+		var H = load("res://scripts/ui/hud_piezas.gd")
+		var j = hud.partida.jugador
+		var c := Vector2(R + 4, R + 4)
+		var lista: bool = j.esq_cargas >= 1.0
+		draw_circle(c, R, Color(0.1, 0.06, 0.05, 0.55 if lista else 0.35))
+		draw_arc(c, R, 0, TAU, 48, Estilo.NARANJA if lista else Color(0.5, 0.4, 0.35), 4.0, true)
+		if j.corriendo:
+			draw_arc(c, R - 7, 0, TAU, 48, Color(1, 0.85, 0.4, 0.8), 3.0, true)
+		H.texto(self, c + Vector2(-R, 12), "»", 54, Estilo.ORO if lista else Color(0.6, 0.55, 0.5), R * 2, HORIZONTAL_ALIGNMENT_CENTER, true)
+		# cargas del original, debajo
+		var caja: Texture2D = H._t("dodge-container")
+		var barra: Texture2D = H._t("dodge-bar")
+		var n: int = j.esq_max()
+		var w := 46.0
+		var h := w * 54.0 / 95.0
+		var x0 := c.x - (n * w + (n - 1) * 4) / 2.0
+		for i in n:
+			var r := Rect2(Vector2(x0 + i * (w + 4), R * 2 + 12), Vector2(w, h))
+			if caja:
+				draw_texture_rect(caja, r, false)
+			var f := clampf(j.esq_cargas - i, 0.0, 1.0)
+			if barra and f > 0.0:
+				var rb := Rect2(r.position + Vector2(w * 0.07, h * 0.0), Vector2(w * 0.82 * f, h * 0.9))
+				draw_texture_rect_region(barra, rb, Rect2(0, 0, barra.get_width() * f, barra.get_height()), Color(1, 1, 1, 1.0 if f >= 1.0 else 0.5))
+
+
+## 0.11: cambio rápido de arma (botón del banco de carga del original). Solo se ve con 2 armas o más.
+class CambioArma extends Control:
+	var hud: Node
+	func _init() -> void:
+		custom_minimum_size = Vector2(96, 60)
+		size = custom_minimum_size
+		mouse_filter = Control.MOUSE_FILTER_STOP
+	func _gui_input(ev: InputEvent) -> void:
+		if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed and hud and hud.partida and not hud.partida.en_pausa:
+			hud.partida.jugador.cambiar_arma()
+			accept_event()
+	func _draw() -> void:
+		if hud == null or hud.partida == null:
+			return
+		var j = hud.partida.jugador
+		var en_editor: bool = hud.editor != null
+		if j.armas.size() < 2 and not en_editor:
+			return
+		var H = load("res://scripts/ui/hud_piezas.gd")
+		var t: Texture2D = H._t("loadingbench-button-swap")
+		if t:
+			draw_texture_rect(t, Rect2(Vector2.ZERO, size), false, Color(1, 1, 1, 0.9))
+		if j.armas.size() >= 2:
+			H.texto(self, Vector2(size.x - 22, size.y - 2), "%d" % j.armas.size(), 20, Color.WHITE, -1, HORIZONTAL_ALIGNMENT_LEFT, true)

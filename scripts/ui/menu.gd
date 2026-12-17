@@ -11,6 +11,9 @@ var _gm: Animado
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var Mando = load("res://scripts/core/mando.gd")
+	Mando.registrar()   # 0.11: mando y teclado
+	(func(): Mando.enfocar(self)).call_deferred()
 	var fondo := TextureRect.new()
 	fondo.texture = Datos.textura("res://assets/suelo/cobblestone-01.png")
 	fondo.stretch_mode = TextureRect.STRETCH_TILE
@@ -221,6 +224,7 @@ func _jugar() -> void:
 	var abajo := HBoxContainer.new()
 	abajo.add_theme_constant_override("separation", 10)
 	v.add_child(abajo)
+	(func(): load("res://scripts/core/mando.gd").enfocar(capa)).call_deferred()
 	var jugar := Button.new()
 	jugar.text = "¡A jugar!"
 	jugar.size_flags_horizontal = Control.SIZE_EXPAND_FILL

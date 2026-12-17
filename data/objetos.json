@@ -352,7 +352,6 @@
     "tipo": "esquiva_distancia"
    },
    "id": "dashForce",
-   "llega": "0.13",
    "nombre": "Aumento de distancia al esquivar",
    "ranuras": [
     "botas"
@@ -365,7 +364,6 @@
     "tipo": "esquiva_recarga"
    },
    "id": "dodgeCooldown",
-   "llega": "0.13",
    "nombre": "Reducción de tiempo de recuperación de esquivar",
    "ranuras": [
     "botas"
@@ -704,7 +702,6 @@
     "tipo": "esquiva_distancia"
    },
    "id": "swampwalking",
-   "llega": "0.13",
    "nombre": "Caminante del vacío",
    "ranuras": [
     "botas"
@@ -717,7 +714,6 @@
     "tipo": "esquiva_distancia"
    },
    "id": "temporaryGround",
-   "llega": "0.13",
    "nombre": "Caminante del vacío",
    "ranuras": [
     "botas"
@@ -730,7 +726,6 @@
     "tipo": "esquiva_distancia"
    },
    "id": "waterwalking",
-   "llega": "0.13",
    "nombre": "Caminante del vacío",
    "ranuras": [
     "botas"

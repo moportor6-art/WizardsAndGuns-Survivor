@@ -29,6 +29,8 @@ var _aviso_t := 0.0
 var _rojo: ColorRect
 var _pausa_menu: Control
 var _lb_fps: Label
+var _esquiva: Control       # 0.11
+var _arma: Control
 
 const RADIO_JOY := 90.0
 var _joy_base: Control
@@ -39,14 +41,15 @@ var _joy_origen := Vector2.ZERO
 # ---------------------------------------------------------------- bloques editables (editor de HUD)
 const ARCHIVO_HUD := "user://hud.json"
 const NOMBRES := {"vida": "Vida (corazón)", "nivel": "Nivel y experiencia", "vida_texto": "Vida en texto", "reloj": "Reloj", "cronometro": "Cronómetro",
-	"bajas": "Bajas", "oro": "Oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa"}
+	"bajas": "Bajas", "oro": "Oro", "pausa": "Pausa", "tambor": "Tambor", "jefe": "Barra de jefe", "pociones": "Pociones", "minimapa": "Minimapa",
+	"esquiva": "Esquiva", "arma": "Cambio de arma"}
 ## Cada bloque: [x, y, escala] (centro en fracción de pantalla) o, 0.10, pegado a otro: {"padre", "off": [px, px], "esc"}.
 ## Los pegados siguen a su padre (encajan en cualquier pantalla); al arrastrarlos en el editor quedan sueltos.
 const PEGADOS := {"nivel": {"padre": "vida", "off": [240, 18]}, "vida_texto": {"padre": "vida", "off": [242, 92]},
 	"cronometro": {"padre": "reloj", "off": [110, 10]}, "oro": {"padre": "bajas", "off": [150, 0]}}
 const POR_DEFECTO := {
-	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "joystick": "libre"},
-	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "joystick": "libre"},
+	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "joystick": "libre"},
+	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
 var perfiles: Dictionary = {}
@@ -250,6 +253,13 @@ func _ready() -> void:
 	_tambor.size = Vector2(230, 300)
 	_tambor.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bloque("tambor").add_child(_tambor)
+	# 0.11: esquiva (tocar) y carrera (mantener), y cambio rápido de arma
+	_esquiva = Piezas.Esquiva.new()
+	_esquiva.hud = self
+	_bloque("esquiva").add_child(_esquiva)
+	_arma = Piezas.CambioArma.new()
+	_arma.hud = self
+	_bloque("arma").add_child(_arma)
 	# 0.9: minimapa
 	var mini := Piezas.Minimapa.new()
 	mini.hud = self
@@ -332,6 +342,9 @@ func _process(dt: float) -> void:
 	_rojo.color.a = maxf(0.0, _rojo.color.a - dt * 1.5)
 	_vineta.modulate.a = (0.55 + 0.25 * sin(partida.tiempo * 6.0)) if (j.vida < j.vida_max * 0.25 and j.vivo) else maxf(0.0, _vineta.modulate.a - dt * 2.0)
 	_tambor.queue_redraw()
+	_esquiva.queue_redraw()
+	_arma.queue_redraw()
+	_dibujar_apuntar()
 
 func aviso(t: String) -> void:
 	_aviso.text = t
@@ -346,30 +359,57 @@ func jefe(e: Node2D) -> void:
 	_jefe_box.visible = e != null
 
 # ---------------------------------------------------------------- joystick (toda la pantalla, o solo una mitad según el perfil)
+## 0.11: con el segundo joystick (Opciones > Mod Plus) la mitad izquierda mueve y la derecha apunta y dispara;
+## al soltarlo, las armas vuelven a apuntar solas.
+var _apu_dedo := -1
+var _apu_origen := Vector2.ZERO
+var _apu_base: Control
+var _apu_punta: Control
+
+func dos_sticks() -> bool:
+	return bool(Opciones.v.get("joystick_apuntar", false))
+
 func _input(ev: InputEvent) -> void:
 	if partida == null or partida.en_pausa or partida.terminada or editor != null:
 		if _joy_dedo != -1:
 			_soltar_joy()
+		if _apu_dedo != -1:
+			_soltar_apu()
+		if _esquiva:
+			_esquiva.soltar()
 		return
 	if ev is InputEventScreenTouch:
-		if ev.pressed and _joy_dedo == -1 and _en_zona(ev.position):
+		if ev.pressed and _joy_dedo == -1 and _en_zona(ev.position) and not (dos_sticks() and _zona_apuntar(ev.position)):
 			_joy_dedo = ev.index
 			_joy_origen = ev.position
 			_joy_base.visible = true
 			_joy_punta.visible = true
 			_joy_base.position = _joy_origen - _joy_base.size / 2
 			_mover_joy(ev.position)
+		elif ev.pressed and _apu_dedo == -1 and dos_sticks() and _en_zona(ev.position) and _zona_apuntar(ev.position):
+			_apu_dedo = ev.index
+			_apu_origen = ev.position
+			_mover_apu(ev.position)
 		elif not ev.pressed and ev.index == _joy_dedo:
 			_soltar_joy()
+		elif not ev.pressed and ev.index == _apu_dedo:
+			_soltar_apu()
 	elif ev is InputEventScreenDrag and ev.index == _joy_dedo:
 		_mover_joy(ev.position)
+	elif ev is InputEventScreenDrag and ev.index == _apu_dedo:
+		_mover_apu(ev.position)
+
+func _zona_apuntar(p: Vector2) -> bool:
+	return p.x > get_viewport().get_visible_rect().size.x * 0.5
 
 func _en_zona(p: Vector2) -> bool:
-	for k in ["pausa", "tambor", "pociones"]:
+	for k in ["pausa", "tambor", "pociones", "esquiva", "arma"]:
 		var b: Control = bloques[k]
 		if Rect2(b.position, tam_bloque(k) * b.scale).grow(10).has_point(p):
 			return false
 	var vp := get_viewport().get_visible_rect().size
+	if dos_sticks():
+		return true
 	match str(perfil().get("joystick", "libre")):
 		"izquierda": return p.x < vp.x * 0.55
 		"derecha": return p.x > vp.x * 0.45
@@ -391,8 +431,33 @@ func _soltar_joy() -> void:
 	if partida:
 		partida.entrada_tactil = Vector2.ZERO
 
+func _mover_apu(p: Vector2) -> void:
+	var d := p - _apu_origen
+	if d.length() > RADIO_JOY:
+		_apu_origen += d - d.normalized() * RADIO_JOY
+		d = p - _apu_origen
+	partida.apuntado_tactil = d / RADIO_JOY
+
+func _soltar_apu() -> void:
+	_apu_dedo = -1
+	if partida:
+		partida.apuntado_tactil = Vector2.ZERO
+
+func _dibujar_apuntar() -> void:
+	if _apu_base == null:
+		_apu_base = _circulo(RADIO_JOY * 2, Color(1, 0.4, 0.2, 0.12))
+		_apu_punta = _circulo(64, Color(1, 0.45, 0.25, 0.55))
+		raiz.add_child(_apu_base)
+		raiz.add_child(_apu_punta)
+	var activo := _apu_dedo != -1
+	_apu_base.visible = activo
+	_apu_punta.visible = activo
+	if activo:
+		_apu_base.position = _apu_origen - _apu_base.size / 2
+		_apu_punta.position = _apu_origen + partida.apuntado_tactil * RADIO_JOY - _apu_punta.size / 2
+
 func _unhandled_input(ev: InputEvent) -> void:
-	if ev.is_action_pressed("ui_cancel") and partida and not partida.terminada and editor == null:
+	if (ev.is_action_pressed("ui_cancel") or ev.is_action_pressed("pausa")) and partida and not partida.terminada and editor == null:
 		if _pausa_menu:
 			cerrar_pausa()
 		elif not partida.en_pausa:
@@ -409,8 +474,11 @@ func abrir_pausa() -> void:
 		return
 	partida.en_pausa = true
 	_soltar_joy()
+	_soltar_apu()
+	_esquiva.soltar()
 	Sonido.efecto("menu_abrir", -6)
 	_pausa_menu = Control.new()
+	(func(): preload("res://scripts/core/mando.gd").enfocar(_pausa_menu)).call_deferred()
 	_pausa_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(_pausa_menu)
 	var f := ColorRect.new()
@@ -492,6 +560,8 @@ func abrir_tienda() -> void:
 		return
 	partida.en_pausa = true
 	_soltar_joy()
+	_soltar_apu()
+	_esquiva.soltar()
 	_tienda = Tienda.new()
 	_tienda.partida = partida
 	_tienda.cerrada.connect(func():

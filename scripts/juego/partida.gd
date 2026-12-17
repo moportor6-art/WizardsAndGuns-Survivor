@@ -64,6 +64,10 @@ var en_pausa := false
 var terminada := false
 var victoria := false
 var entrada_tactil := Vector2.ZERO
+var apuntado_tactil := Vector2.ZERO   # 0.11: segundo joystick táctil
+const Mando := preload("res://scripts/core/mando.gd")
+var _esq_pulsado := false
+var _esq_t_pulsado := 0.0
 var mejoras_pendientes := 0
 var jefe_actual: Node2D = null
 var _jefes_hechos: Array = []
@@ -89,6 +93,7 @@ func _ready() -> void:
 	capa.z_index = 5
 	capa.draw.connect(_dibujar)
 	add_child(capa)
+	Mando.registrar()   # 0.11: mando y teclado
 	bal = Balistica.new(self)
 	balas = bal.balas
 	efx = Efectos.new(self)
@@ -125,6 +130,9 @@ func _process(dt: float) -> void:
 	var entrada := entrada_tactil
 	if entrada == Vector2.ZERO:
 		entrada = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if entrada == Vector2.ZERO:   # 0.11: WASD y stick izquierdo
+		entrada = Input.get_vector("mover_izq", "mover_der", "mover_arr", "mover_aba")
+	_controles(dt, entrada)
 	jugador.paso(dt, entrada)
 	jugador.position = mapa.resolver(jugador.position, jugador.radio * 0.8)   # 0.9: rocas, árboles, muros
 	camara.position = jugador.position
@@ -256,6 +264,7 @@ func aparecer(tipo: String, pos: Vector2, extra: Dictionary = {}) -> Node2D:
 		Sonido.voz(tipo, "alerta", -6, 0.6)
 	if e.jefe:
 		hud.jefe(e)
+		jugador.vibrar(160, 0.6)   # 0.11
 	return e
 
 ## 0.2: el enemigo no se borra: se esconde y vuelve al pool; la lista se compacta una vez por cuadro
@@ -625,6 +634,7 @@ func _abrir_mejora() -> void:
 	m.opciones = ops
 	m.elegido.connect(_al_elegir.bind(m))
 	hud.add_child(m)
+	Mando.enfocar(m)
 
 func _al_elegir(op: Dictionary, m: Node) -> void:
 	aplicar_mejora(op)
@@ -645,8 +655,11 @@ func abrir_eleccion(ops: Array, titulo: String) -> void:
 		m.queue_free()
 		en_pausa = false)
 	hud.add_child(m)
+	Mando.enfocar(m)
 
-const BALAS_FUERA := ["teleport"]   # la teletransportadora llega con el apuntado manual (0.13)
+## La teletransportadora solo sale si se puede apuntar a mano (0.11: segundo joystick o mando)
+var BALAS_FUERA: Array:
+	get: return [] if (bool(Opciones.v.get("joystick_apuntar", false)) or Mando.hay_mando()) else ["teleport"]
 
 ## Opciones de subida de nivel: armas, balas, recámaras, pólvoras o encantamientos (0.3/0.4)
 func opciones_mejora() -> Array:
@@ -925,6 +938,47 @@ func _dibujar() -> void:
 		c.draw_string_outline(fuente, n[0], n[1], HORIZONTAL_ALIGNMENT_CENTER, -1, 22, 5, Color(0, 0, 0, a))
 		c.draw_string(fuente, n[0], n[1], HORIZONTAL_ALIGNMENT_CENTER, -1, 22, Color(n[3], a))
 
+# ---------------------------------------------------------------- 0.11: controles avanzados
+## Botón de esquiva (táctil o mando): al pulsar, esquiva; si se mantiene, corre.
+## Bala teletransportadora: el jugador aparece donde cae (como mucho una vez por segundo)
+var _tele_t := -10.0
+func teletransportar(pos: Vector2) -> void:
+	if tiempo - _tele_t < float(Datos.b("jugador", "teleport_cada", 1.0)) or not jugador.vivo:
+		return
+	_tele_t = tiempo
+	efx.lanzar("teleport", "Muzzle", 1, jugador.position, 0.0, 1.0)
+	jugador.position = mapa.resolver(pos, jugador.radio * 0.8)
+	jugador.invulnerable = maxf(jugador.invulnerable, 0.3)
+	efx.lanzar("teleport", "Muzzle", 1, jugador.position, 0.0, 1.0)
+	Sonido.efecto("teletransporte", -4, 0.2)
+
+func boton_esquiva(pulsado: bool) -> void:
+	if pulsado and not _esq_pulsado:
+		jugador.esquivar(entrada_tactil if entrada_tactil != Vector2.ZERO else Input.get_vector("mover_izq", "mover_der", "mover_arr", "mover_aba"))
+		_esq_t_pulsado = 0.0
+	_esq_pulsado = pulsado
+	if not pulsado:
+		jugador.corriendo = false
+
+func _controles(dt: float, _entrada: Vector2) -> void:
+	# apuntado: segundo joystick táctil o stick derecho; cero = apuntan solas
+	var ap := apuntado_tactil
+	if ap == Vector2.ZERO:
+		ap = Input.get_vector("apuntar_izq", "apuntar_der", "apuntar_arr", "apuntar_aba")
+	jugador.apuntado = ap
+	if Input.is_action_just_pressed("esquivar"):
+		boton_esquiva(true)
+	elif Input.is_action_just_released("esquivar"):
+		boton_esquiva(false)
+	if _esq_pulsado:
+		_esq_t_pulsado += dt
+		jugador.corriendo = _esq_t_pulsado > float(Datos.b("jugador", "carrera_tras", 0.25))
+	if Input.is_action_just_pressed("cambiar_arma"):
+		jugador.cambiar_arma()
+	for i in 4:
+		if Input.is_action_just_pressed("pocion_%d" % (i + 1)):
+			jugador.usar_pocion(i)
+
 # ---------------------------------------------------------------- fin
 func _terminar(gano: bool) -> void:
 	if terminada:
@@ -944,6 +998,7 @@ func _terminar(gano: bool) -> void:
 	var f := Fin.new()
 	f.partida = self
 	hud.add_child(f)
+	Mando.enfocar(f)
 
 func salir_al_menu() -> void:
 	get_tree().change_scene_to_file("res://escenas/menu.tscn")

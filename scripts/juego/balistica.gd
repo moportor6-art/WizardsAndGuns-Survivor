@@ -30,6 +30,7 @@ class Bala:
 	var vuelta := false
 	var fase := 0.0
 	var rafaga_vel := 1.0
+	var manual := false   # 0.11: disparada con apuntado manual (la teletransportadora solo lleva así)
 
 var p: Node2D
 var balas: Array = []
@@ -137,6 +138,7 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 	b.vel = dir * vel
 	b.id = id
 	b.familia = str(d.get("familia", id))
+	b.manual = p.jugador.apuntado.length() > 0.25
 	b.nivel = int(d.get("nivel", 1))
 	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0))
 	b.radio = maxf(6.0, float(d.get("tamano", 0.5)) * 16.0 * float(arma.get("mult_tamano", 1.0)))
@@ -233,6 +235,8 @@ func mover(dt: float) -> void:
 			balas[w] = b
 			w += 1
 		else:
+			if b.manual and b.familia == "teleport":   # 0.11: te lleva a donde cae
+				p.teletransportar(b.pos)
 			b.datos = {}
 			_pool.append(b)
 	balas.resize(w)

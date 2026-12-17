@@ -96,6 +96,8 @@ func _initialize():
 			"dano_elemento": cambia = j.pasiva(str(ef.elemento)) > float(antes.get(str(ef.elemento), 0.0))
 			"resistencia": cambia = j.pasiva("res_" + str(ef.elemento)) > 0.0   # 0.8
 			"inmunidad": cambia = j.inmune(str(ef.estado))
+			"esquiva_distancia": cambia = j.pasiva("esquiva_distancia") > 0.0   # 0.11
+			"esquiva_recarga": cambia = j.pasiva("esquiva_recarga") > 0.0
 		_ok(cambia, "%s cambia su número (%s)" % [k, ef.tipo])
 		for rr in j.equipo.keys():
 			j.quitar_equipo(rr)

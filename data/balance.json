@@ -16,7 +16,13 @@
   "recamaras_inicio": 1,
   "recamaras_max": 6,
   "bala_inicio": "damage-1",
-  "arma_inicio": "pistol-1-crafted"
+  "arma_inicio": "pistol-1-crafted",
+  "_nota_esquiva": "0.11: esquiva del original con cargas que se recargan una a una (s por carga), distancia en px y duración del salto; carrera = multiplicador de velocidad al mantener el botón",
+  "esquiva_cargas": 2,
+  "esquiva_recarga": 1.6,
+  "esquiva_dist": 170.0,
+  "esquiva_dur": 0.22,
+  "carrera": 1.35
  },
  "survivor": {
   "vida_enemigos": 0.36,

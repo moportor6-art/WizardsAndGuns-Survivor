@@ -1,13 +1,13 @@
 {
- "version": "0.10",
+ "version": "0.10.1",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-16",
- "notas": "0.10: Audio original (música de cada región y de jefes, ambientes, disparos por arma y elemento, voces de enemigos), cronómetro dentro del reloj, editor de HUD por piezas sueltas, menús que caben en vertical y pestaña Mod Plus.",
+ "notas": "0.10.1: Actualizaciones pequeñas: desde ahora solo se descarga lo que cambia (esta es la última descarga grande). Roadmap reorganizado por urgencia.",
  "parche": {
-  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.pck",
-  "tam": 68003168,
-  "sha256": "87b4c7bcf61affe0c9817bd2115537fff501143808166f9b5ff47f0897ce71f3"
+  "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
+  "tam": 68013504,
+  "sha256": "9c1ac7c39e2a8aa4b1cb25a5a9ae3d25c4b9a27116a7fa00f99a662c4aa46902"
  },
  "apk": {
   "version": "0.1",
@@ -15,5 +15,9 @@
  },
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
- }
+ },
+ "commit": "9471264cd5fc3ce4e6a8d9265c062d442e18f69e",
+ "capas_base": "0.10.1",
+ "capas": [],
+ "tipo": "acumulado (primera versión con capas)"
 }

@@ -1,9 +1,9 @@
 {
- "version": "1.0.3",
+ "version": "1.0.4",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.3: HUD dinámico (el arma cambia sola y el tambor solo aparece cuando importa)",
+ "notas": "1.0.4: guía de misión y materiales con halo, minimapa e Ir solo",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "939a77a743a8e778261b25d32444a40600ca19d5",
+ "commit": "bb8f1df9d8ef356822e98ccfb2fae39e7cad4c35",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1394,6 +1394,22 @@
     "res://data/version.json",
     "res://scripts/core/opciones.gd",
     "res://scripts/juego/jugador.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/hud_piezas.gd",
+    "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.4",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.4.pck",
+   "tam": 112688,
+   "sha256": "d528a434f1e2cfac641edf810ae3af3a4cfa0a574cf5b56638b6264ae2a7df80",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/guia.gd",
+    "res://scripts/juego/partida.gd",
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/opciones_ui.gd"

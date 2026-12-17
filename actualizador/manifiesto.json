@@ -1,9 +1,9 @@
 {
- "version": "0.24",
+ "version": "1.0",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "0.24: Modo Sin Fin (oleadas del Caos con los grupos del original, jefe cada 5 oleadas, récord y ranking local).",
+ "notas": "1.0 estable: la campaña completa en orden con su música del final, armas flotantes que apuntan al jefe y balance revisado con el bot (0.25: comparación con el original, rape veloz, dificultad que entra poco a poco, árboles translúcidos).",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "63daebe945d205c41cec3495361f7a891d0fd9ff",
+ "commit": "63a64dc380e5f90e18ac9b283e6992fbda3bcc38",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1326,6 +1326,36 @@
     "res://scripts/juego/sin_fin.gd",
     "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/menu.gd"
+   ]
+  },
+  {
+   "version": "1.0",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.pck",
+   "tam": 7216640,
+   "sha256": "660d465e1003e3874af3cdef76fd0c8ddf72ce69be0e18225ecdcd340f9e4035",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/audio/m_dios.ogg",
+    "res://assets/audio/m_final_bueno.ogg",
+    "res://assets/audio/m_final_malo.ogg",
+    "res://assets/audio/m_heraldo_vencido.ogg",
+    "res://assets/audio/m_jefe_vencido.ogg",
+    "res://assets/audio/m_oculus.ogg",
+    "res://assets/audio/m_torre.ogg",
+    "res://data/balance.json",
+    "res://data/enemigos.json",
+    "res://data/jefes.json",
+    "res://data/sonidos.json",
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/core/sonido.gd",
+    "res://scripts/juego/arma.gd",
+    "res://scripts/juego/caos.gd",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/mapa.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/opciones_ui.gd",
+    "res://scripts/ui/torre_ui.gd"
    ]
   }
  ],

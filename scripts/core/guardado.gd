@@ -179,7 +179,7 @@ static func foto(p: Node2D) -> Dictionary:
 	for a in j.armas:
 		armas.append(_arma_a_dic(a))
 	return {"v": VERSION_PARTIDA, "fecha": Time.get_datetime_string_from_system(), "region": Datos.region, "dificultad": Datos.dificultad,
-		"semilla": p.mapa.semilla, "gastados": p.mapa._gastados.duplicate(), "tiempo": p.tiempo, "bajas": p.bajas, "oro": p.oro,
+		"semilla": p.mapa.semilla, "gastados": p.mapa._gastados.duplicate(), "tiempo": p.tiempo, "bajas": p.bajas, "oro": p.oro, "pasivas_armero": int(p.get_meta("pasivas_armero", 0)),
 		"nivel": p.nivel, "experiencia": p.experiencia, "exp_sig": p.exp_sig, "dano_total": p.dano_total, "jefes_hechos": hechos,
 		"jefes_vencidos": p.jefes_vencidos, "arcana_mapa": int(p.ev_mapa.arcana), "mejoras_pendientes": p.mejoras_pendientes,
 		"recursos": p.get("recursos_partida") if p.get("recursos_partida") is Dictionary else {}, "escaneos": p.get("escaneos_partida") if p.get("escaneos_partida") is Array else [],
@@ -220,6 +220,7 @@ static func aplicar(p: Node2D, d: Dictionary) -> void:
 	p.tiempo = float(d.tiempo)
 	p.bajas = int(d.bajas)
 	p.oro = int(d.oro)
+	p.set_meta("pasivas_armero", int(d.get("pasivas_armero", 0)))   # 1.0.5
 	p.nivel = int(d.nivel)
 	p.experiencia = float(d.experiencia)
 	p.exp_sig = float(d.exp_sig)

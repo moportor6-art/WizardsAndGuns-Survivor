@@ -15,7 +15,7 @@ const Gri := preload("res://scripts/core/grimorio.gd")   # 0.22.1
 const Lector := preload("res://scripts/ui/lector.gd")
 const Proc := preload("res://scripts/core/procesado.gd")   # 0.23.1
 const R := preload("res://scripts/core/recompensas.gd")   # 0.16
-const ESTACIONES_II := ["construir", "tienda", "logros"]
+const ESTACIONES_II := ["construir", "armeria", "tienda", "logros"]
 
 var _cuerpo: VBoxContainer
 var _recursos: HFlowContainer
@@ -364,6 +364,7 @@ func _sub_estacion(k: String) -> String:
 		"bestiario": return "%d escaneados" % T.t().escaneado.size()
 		"logros": return "%d/%d" % [T.t().logros.size(), T.D().get("logros", []).size()]
 		"construir": return "%d salas" % T.t().edificios.size()
+		"armeria": return "Entrenar armas"
 		"investigacion": return "Arcana %d" % T.cantidad("arcana")
 		"tablon": return "Contrato activo" if not R.contrato().is_empty() else "%d contratos" % R.ofertas().size()
 		"mecana": return "%d pruebas de caza" % R.total_pruebas()
@@ -676,6 +677,29 @@ func _ver_construir(lista: VBoxContainer) -> void:
 					var nuevos: Array = T.revisar_logros()
 					if not nuevos.is_empty(): _aviso("¡Logros! " + ", ".join(nuevos))
 				_rehacer("construir"), not maximo and T.puede_pagar(coste)))
+
+## 1.0.5: Armería: entrenamiento permanente por familia de arma (carencias más baratas y con más niveles)
+func _ver_armeria(lista: VBoxContainer) -> void:
+	var A = load("res://scripts/core/armeria.gd")
+	for fam in Datos.familias_armas:
+		var b: Dictionary = A.base(fam)
+		if b.is_empty():
+			continue
+		var car: Array = A.carencias(fam)
+		_titulo_lista(lista, str(Datos.familias_armas[fam].nombre) + (" · carencias: " + ", ".join(car.map(func(x): return str(A.STATS[x].nombre).to_lower())) if not car.is_empty() else " · equilibrada"))
+		for st in A.STATS:
+			var n: int = A.nivel(fam, st)
+			var tp: int = A.tope(fam, st)
+			var es_car: bool = st in car
+			var maximo: bool = n >= tp
+			var c: int = A.coste(fam, st)
+			lista.add_child(_fila(Datos.textura("res://assets/iconos/armas/%s.png" % str(Datos.familias_armas[fam].niveles[0])),
+				"%s%s · nivel %d/%d" % [str(A.STATS[st].nombre), " (CARENCIA)" if es_car else "", n, tp],
+				"Cada nivel: %s." % str(A.STATS[st].desc) + ("" if maximo else "\nPrecio: %d arcana" % c),
+				"Al máximo" if maximo else "Entrenar", func():
+					if A.entrenar(fam, st):
+						_aviso("%s: %s nivel %d" % [str(Datos.familias_armas[fam].nombre), str(A.STATS[st].nombre), A.nivel(fam, st)])
+					_rehacer("armeria"), not maximo and T.cantidad("arcana") >= c))
 
 func _ver_tienda(lista: VBoxContainer) -> void:
 	_titulo_lista(lista, "Mejoras y recursos")

@@ -1,4 +1,5 @@
 extends RefCounted
+const Armeria := preload("res://scripts/core/armeria.gd")   # 1.0.5
 ## 0.3: un arma del original (pistola, trabuco, carabina, varitralladora, varita cañón o especial) con su tambor.
 ## Cada recámara lleva una bala y hasta 2 pólvoras. Dispara sola al enemigo más cercano dentro de SU alcance:
 ## en cada pulso suelta las balas de todas las recámaras listas (las balas lentas del original se saltan pulsos).
@@ -47,13 +48,14 @@ func max_nivel() -> int:
 	return Datos.familias_armas.get(familia, {}).get("niveles", []).size()
 
 func tam_tambor() -> int:
-	return maxi(1, int(datos.get("tambor", 12)))
+	var t := maxi(1, int(datos.get("tambor", 12)))
+	return t + Armeria.tambor_extra(familia, t)   # 1.0.5: entrenamiento de la Armería
 
 func es_mortero() -> bool:
 	return bool(datos.get("mortero", false))
 
 func alcance() -> float:
-	return float(datos.get("alcance", 11.0)) * float(Datos.b("mundo", "px_por_unidad", 32)) * 1.35
+	return float(datos.get("alcance", 11.0)) * float(Datos.b("mundo", "px_por_unidad", 32)) * 1.35 * (1.0 + Armeria.bono(familia, "alcance"))
 
 func balas() -> Array:
 	var r: Array = []
@@ -66,7 +68,7 @@ func cargadas() -> int:
 	return balas().size()
 
 func progreso_recarga(j) -> float:
-	var total: float = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga"))
+	var total: float = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga")) * (1.0 - Armeria.bono(familia, "recarga"))
 	return 1.0 - recargando / maxf(total, 0.01) if recargando > 0 else 1.0
 
 ## 0.11: corriendo no dispara, pero la recarga sigue
@@ -101,7 +103,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	if espera > 0 or (objetivo == null and not manual) or cargadas() == 0:
 		return false
 	var destino: Vector2 = objetivo.position if objetivo and not manual else origen + mira * alcance() * 0.7
-	var pulso: float = float(datos.get("entre_tiros", 0.5)) * float(Datos.b("survivor", "entre_tiros", 0.6)) / (1.0 + j.pasiva("cadencia"))
+	var pulso: float = float(datos.get("entre_tiros", 0.5)) * float(Datos.b("survivor", "entre_tiros", 0.6)) / (1.0 + j.pasiva("cadencia")) * (1.0 - Armeria.bono(familia, "cadencia"))
 	espera = pulso
 	while esperas.size() < recamaras.size():
 		esperas.append(0.0)
@@ -116,7 +118,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 		return false
 	var n := listas.size()
 	var por_tiro := maxi(1, int(datos.get("balas_por_tiro", 1)))
-	var abanico := float(datos.get("dispersion", 0.0))
+	var abanico := float(datos.get("dispersion", 0.0)) * (1.0 - Armeria.bono(familia, "precision"))
 	var azar := (float(datos.get("azar", 0.0)) + (0.05 if familia in ["smg", "minigun", "tommygun"] else 0.0)) * maxf(0.0, 1.0 - j.pasiva("retroceso"))   # 0.6: reducción de retroceso
 	for k in n:
 		var i: int = listas[k]
@@ -136,7 +138,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	siguiente = listas[0] + 1
 	tiros -= 1
 	if tiros <= 0:
-		recargando = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga"))
+		recargando = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga")) * (1.0 - Armeria.bono(familia, "recarga"))
 		Sonido.recarga(str(datos.get("id", "pistol")))   # 0.10: recarga del original según el arma
 	return true
 

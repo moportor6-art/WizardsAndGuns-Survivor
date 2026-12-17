@@ -1,0 +1,72 @@
+extends SceneTree
+## 1.0.5: Armería (entrenamiento por familia de arma con carencias) y pasivas del Armero.
+var fallos := 0
+func _ok(c: bool, t: String) -> void:
+	if not c:
+		fallos += 1
+		print("FALLO ", t)
+
+func _initialize() -> void:
+	await process_frame
+	var D = root.get_node("Datos")
+	var O = root.get_node("Opciones")
+	D.sin_guardar = true
+	O.v["buscar_al_iniciar"] = false
+	var A = load("res://scripts/core/armeria.gd")
+	var T = load("res://scripts/core/torre.gd")
+	T.t()["entreno"] = {}
+	var tabla := {}
+	for f in D.familias_armas:
+		tabla[f] = A.carencias(f)
+	print("carencias: ", {"pistol": tabla.pistol, "shotgun": tabla.shotgun, "rifle": tabla.rifle, "smg": tabla.smg, "mortar": tabla.mortar, "minigun": tabla.minigun})
+	_ok(tabla.pistol.is_empty(), "pistola equilibrada")
+	_ok("alcance" in tabla.shotgun and "tambor" in tabla.shotgun, "trabuco: alcance y tambor")
+	_ok("recarga" in tabla.rifle and "cadencia" in tabla.rifle, "carabina: recarga y cadencia")
+	_ok("tambor" in tabla.mortar and "cadencia" in tabla.mortar, "varita cañón: tambor y cadencia")
+	_ok("recarga" in tabla.minigun, "Esquirol: recarga")
+	# coste y tope
+	_ok(A.tope("shotgun", "alcance") == 8 and A.tope("shotgun", "recarga") == 5, "topes 8 y 5")
+	_ok(A.coste("shotgun", "alcance") < A.coste("shotgun", "recarga"), "carencia más barata")
+	# entrenar con arcana
+	D.progreso["arcana"] = 100000
+	for k in 12:
+		A.entrenar("shotgun", "alcance")
+		A.entrenar("shotgun", "tambor")
+		A.entrenar("rifle", "recarga")
+	_ok(A.nivel("shotgun", "alcance") == 8, "entrena hasta el tope")
+	D.progreso["arcana"] = 0
+	_ok(not A.entrenar("pistol", "recarga"), "sin arcana no entrena")
+	# se aplica al arma en la partida
+	var p = load("res://escenas/partida.tscn").instantiate()
+	root.add_child(p)
+	for i in 3: await process_frame
+	var j = p.jugador
+	j.anadir_arma("shotgun")
+	var tr = null
+	for a in j.armas:
+		if a.familia == "shotgun":
+			tr = a
+	_ok(tr != null, "trabuco en mano")
+	if tr:
+		var base: Dictionary = tr.datos
+		print("trabuco: tambor %d -> %d · alcance %.0f" % [int(base.tambor), tr.tam_tambor(), tr.alcance()])
+		_ok(tr.tam_tambor() > int(base.tambor), "tambor entrenado")
+		_ok(tr.alcance() > float(base.alcance) * 32.0 * 1.35 * 1.4, "alcance entrenado (+48 %)")
+	# pasivas del Armero: primero las carencias (la carabina pide recarga y cadencia)
+	j.anadir_arma("rifle")
+	var pa: Array = p.obj.pasivas_armero(2)
+	print("pasivas del Armero: ", pa.map(func(x): return x.id))
+	_ok(pa.size() == 2 and pa[0].id in ["recarga", "cadencia"], "pasivas por carencia primero")
+	var op: Dictionary = pa[0]
+	var pr1: int = p.obj.precio(op)
+	p.oro = 100000
+	op.precio = pr1
+	_ok(p.obj.comprar(op), "comprar pasiva")
+	_ok(j.nivel_pasiva(str(op.id)) == 1, "pasiva aplicada")
+	var pr2: int = p.obj.precio({"tipo": "pasiva", "id": "vida"})
+	_ok(pr2 > pr1, "la siguiente pasiva sube de precio (%d -> %d)" % [pr1, pr2])
+	var st: Array = p.obj.generar_stock()
+	_ok(st.any(func(x): return str(x.tipo) == "pasiva"), "el Armero vende pasivas")
+	T.t()["entreno"] = {}
+	print("ARMERIA OK" if fallos == 0 else "ARMERIA FALLOS=%d" % fallos)
+	quit()

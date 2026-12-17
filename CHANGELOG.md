@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.0.5 — La Armería: entrenamiento por arma y pasivas del Armero (capa 1.0.5)
+**Llega como capa 1.0.5** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Armería en la Torre** (nueva estación, en «La Torre»): entrena cada **familia de arma para siempre** con arcana. Al encontrar esa arma en la partida ya llega mejorada.
+  - Cinco aspectos: **tambor** (+15 % de balas, al menos +1), **recarga** (−6 %), **cadencia** (+6 %), **alcance** (+6 %) y **precisión** (−12 % de dispersión) por nivel.
+  - **Carencias detectadas solas** comparando cada arma con la mediana de todas: salen marcadas, cuestan un 40 % menos y llegan a **nivel 8** (el resto, a 5).
+  - Ejemplos: el trabuco, tambor, alcance y precisión; la carabina, tambor, recarga y cadencia; la varita cañón, tambor y cadencia; el Esquirol, recarga. La pistola y la varitralladora salen equilibradas.
+  - Precio: 40 arcana + 40 por nivel (24 + 24 si es carencia).
+- **Pasivas del Armero en la partida**: el Joven Joshua vende 2 pasivas en cada visita. Primero las que cubren las carencias de tus armas (recarga y cadencia); si no, vida, regeneración, movimiento o fuerza. Cada pasiva comprada en la partida sube un 50 % el precio de las siguientes (se guarda con la partida).
+- Prueba nueva `_test/armeria.gd`.
+
 ## 1.0.4 — Guía de misión y materiales (capa 1.0.4)
 **Llega como capa 1.0.4** desde **Opciones → Actualizador**. Hay que reiniciar. Se activa en **Opciones → Mod Plus → Guía de misión y materiales**.
 

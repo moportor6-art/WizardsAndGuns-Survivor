@@ -152,6 +152,7 @@ func precio(op: Dictionary) -> int:
 	match str(op.tipo):
 		"pocion": base = float(pr.get("pocion", 20)) + float(Datos.objetos.pociones.get(op.id, {}).get("valor", 10)) * float(pr.get("pocion_por_valor", 1.5))
 		"encantamiento": base = float(pr.get("encantamiento", 90)) + Datos.valor_encantamiento(str(op.id))
+		"pasiva": base = float(pr.get("pasiva", 80)) * (1.0 + 0.5 * int(p.get_meta("pasivas_armero", 0)))   # 1.0.5: sube con cada compra
 		_: base = float(pr.get(str(op.tipo), 70))
 	var desc := float(load("res://scripts/core/historia.gd").bono("descuento_armero"))   # 0.20.1: los planos del Armero
 	return int(round(base * (1.0 + p.minuto() * float(cfg("inflacion_minuto", 0.03))) * (1.0 - desc)))
@@ -180,10 +181,35 @@ func generar_stock() -> Array:
 			vistas[k] = true
 			s.append(op)
 			otras += 1
+	s.append_array(pasivas_armero(2))
 	for op in s:
 		op.precio = precio(op)
 		op.vendido = false
 	return s
+
+## 1.0.5: pasivas del Armero. Primero las que cubren las carencias de tus armas (recarga y cadencia),
+## luego vida, regeneración, movimiento y fuerza. Suben de precio un 50 % por cada una que compras en la partida.
+const CARENCIA_PASIVA := {"recarga": "recarga", "cadencia": "cadencia"}
+func pasivas_armero(n: int) -> Array:
+	var j = p.jugador
+	var orden: Array = []
+	var A = load("res://scripts/core/armeria.gd")
+	for a in j.armas:
+		for c in A.carencias(str(a.familia)):
+			if CARENCIA_PASIVA.has(c) and not CARENCIA_PASIVA[c] in orden:
+				orden.append(CARENCIA_PASIVA[c])
+	for k in ["vida", "regen", "recarga", "cadencia", "movimiento", "fuerza"]:
+		if not k in orden:
+			orden.append(k)
+	var r: Array = []
+	for k in orden:
+		var pp: Dictionary = Datos.mejoras.get("pasivas", {}).get(k, {})
+		if pp.is_empty() or j.nivel_pasiva(k) >= int(pp.get("max", 5)):
+			continue
+		r.append({"tipo": "pasiva", "id": k, "actual": j.nivel_pasiva(k), "armero": true})
+		if r.size() >= n:
+			break
+	return r
 
 func comprar(op: Dictionary) -> bool:
 	var pr := int(op.get("precio", precio(op)))
@@ -191,6 +217,8 @@ func comprar(op: Dictionary) -> bool:
 		return false
 	if not dar(op):
 		return false
+	if str(op.tipo) == "pasiva":
+		p.set_meta("pasivas_armero", int(p.get_meta("pasivas_armero", 0)) + 1)
 	p.oro -= pr
 	op.vendido = true
 	Sonido.efecto("objeto", -4)

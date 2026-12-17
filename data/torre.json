@@ -562,6 +562,11 @@
    "nombre": "Logros",
    "sprite": "res://assets/torre/statue-magus.png",
    "desc": "Tus hazañas y lo que desbloquean."
+  },
+  "armeria": {
+   "nombre": "Armería",
+   "sprite": "res://assets/torre/workbench.png",
+   "desc": "Entrena cada familia de arma para siempre con arcana. Sus carencias salen marcadas: más baratas y con más niveles."
   }
  },
  "edificios": {

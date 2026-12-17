@@ -1,9 +1,9 @@
 {
- "version": "0.11",
+ "version": "0.11.1",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "Esquiva con cargas y carrera, segundo joystick para apuntar (Mod Plus), cambio rápido de arma, bala teletransportadora, vibración y mando Bluetooth.",
+ "notas": "La esquiva usa la voltereta del original; animaciones de beber poción y cambiar de arma.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "5f694f375744c94db1ed2e4e9c3bf201ca51678a",
+ "commit": "5c59e0c9decc292b72cfe6ec9653cd9007b9d591",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -272,6 +272,22 @@
     "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/menu.gd",
     "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "0.11.1",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.11.1.pck",
+   "tam": 262656,
+   "sha256": "c57b8a52997f4245ba4b8f8a29f74567a274c3510cbc4b13c3c440cc90aa7254",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/sprites/gunmancer/beber.png",
+    "res://assets/sprites/gunmancer/cambiar.png",
+    "res://assets/sprites/gunmancer/esquivar.png",
+    "res://assets/sprites/gunmancer/esquivar_atras.png",
+    "res://assets/sprites/gunmancer/meta.json",
+    "res://data/version.json",
+    "res://scripts/juego/jugador.gd"
    ]
   }
  ],

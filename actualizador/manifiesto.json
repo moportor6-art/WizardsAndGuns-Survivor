@@ -1,9 +1,9 @@
 {
- "version": "1.0.2",
+ "version": "1.0.3",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.2: estilo adaptativo con botón ADAPT y tienda sola del Armero",
+ "notas": "1.0.3: HUD dinámico (el arma cambia sola y el tambor solo aparece cuando importa)",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "2039554ad80448a2a88abcfea3905d504087484e",
+ "commit": "939a77a743a8e778261b25d32444a40600ca19d5",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1381,6 +1381,21 @@
     "res://scripts/juego/auto.gd",
     "res://scripts/juego/objetos.gd",
     "res://scripts/ui/hud.gd",
+    "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.3",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.3.pck",
+   "tam": 81680,
+   "sha256": "044b607f6f9be5df5cb623095ce02501236424262ab3bdb9c375904e1eb6af27",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/opciones_ui.gd"
    ]
   }

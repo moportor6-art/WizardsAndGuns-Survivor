@@ -1,9 +1,9 @@
 {
- "version": "0.10.2",
+ "version": "0.10.3",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-16",
- "notas": "Partículas originales en disparos, impactos y proyectiles (estilo Original/Remaster y calidad en Mod Plus). Auditoría de visibilidad: enemigos que parpadeaban arreglados y cartel en las recompensas.",
+ "fecha": "2026-12-17",
+ "notas": "Jefes que aguantan, más reto, progresión por orden (región y dificultad) con modo libre en Mod Plus, y el logo del juego en el menú.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "ccca308a4a7b28fc90db7dff7f34d69970c42457",
+ "commit": "b82abee9d95972b75d2afd4860ae867b10440d39",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -219,6 +219,27 @@
     "res://scripts/juego/efectos.gd",
     "res://scripts/juego/mapa.gd",
     "res://scripts/juego/partida.gd",
+    "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "0.10.3",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-0.10.3.pck",
+   "tam": 324240,
+   "sha256": "4389f7397d64e912bc822c8450879582bd5b56c069dfc138dcfc17f5dda60a71",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/ui/logo/icono_fondo.png",
+    "res://assets/ui/logo/icono_frente.png",
+    "res://assets/ui/logo/logo.png",
+    "res://data/balance.json",
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/core/progresion.gd",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/fin.gd",
+    "res://scripts/ui/menu.gd",
     "res://scripts/ui/opciones_ui.gd"
    ]
   }

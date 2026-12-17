@@ -402,7 +402,6 @@
     "tipo": "inmunidad"
    },
    "id": "immuneArcs",
-   "llega": "0.8",
    "nombre": "Inmunidad a arcos eléctricos",
    "ranuras": [
     "amuleto"
@@ -415,7 +414,6 @@
     "tipo": "inmunidad"
    },
    "id": "immuneBurning",
-   "llega": "0.8",
    "nombre": "Inmunidad a quemaduras",
    "ranuras": [
     "amuleto"
@@ -428,7 +426,6 @@
     "tipo": "inmunidad"
    },
    "id": "immuneChill",
-   "llega": "0.8",
    "nombre": "Inmunidad a enfriamiento",
    "ranuras": [
     "amuleto"
@@ -441,7 +438,6 @@
     "tipo": "inmunidad"
    },
    "id": "immuneFreeze",
-   "llega": "0.8",
    "nombre": "Inmunidad a la congelación",
    "ranuras": [
     "amuleto"
@@ -454,7 +450,6 @@
     "tipo": "inmunidad"
    },
    "id": "immunePoison",
-   "llega": "0.8",
    "nombre": "Inmunidad a dosis de veneno",
    "ranuras": [
     "amuleto"
@@ -566,7 +561,6 @@
     "tipo": "resistencia"
    },
    "id": "resistChaos",
-   "llega": "0.8",
    "nombre": "Reducción de daño de caos",
    "ranuras": [
     "sombrero",
@@ -581,7 +575,6 @@
     "tipo": "resistencia"
    },
    "id": "resistCold",
-   "llega": "0.8",
    "nombre": "Reducción de daño de frío",
    "ranuras": [
     "sombrero",
@@ -596,7 +589,6 @@
     "tipo": "resistencia"
    },
    "id": "resistElectricity",
-   "llega": "0.8",
    "nombre": "Reducción de daño eléctrico",
    "ranuras": [
     "sombrero",
@@ -611,7 +603,6 @@
     "tipo": "resistencia"
    },
    "id": "resistFire",
-   "llega": "0.8",
    "nombre": "Reducción de daño de fuego",
    "ranuras": [
     "sombrero",
@@ -626,7 +617,6 @@
     "tipo": "resistencia"
    },
    "id": "resistForce",
-   "llega": "0.8",
    "nombre": "Reducción de impacto de fuerza",
    "ranuras": [
     "sombrero",
@@ -641,7 +631,6 @@
     "tipo": "resistencia"
    },
    "id": "resistPoison",
-   "llega": "0.8",
    "nombre": "Reducción de daño de veneno",
    "ranuras": [
     "sombrero",
@@ -1005,7 +994,6 @@
     }
    ],
    "id": "resistPoison-weak",
-   "llega": "0.8",
    "nombre": "Poción de resistencia al veneno débil",
    "pila": 5,
    "rareza": 0,

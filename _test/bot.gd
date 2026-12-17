@@ -6,6 +6,9 @@ func _initialize():
 	await process_frame
 	root.get_node("Datos").sin_guardar = true
 	var args := OS.get_cmdline_user_args()
+	for a in args:   # 0.8: region=fell | wastes | barrenSea (por defecto, el Imperium)
+		if str(a).begins_with("region="):
+			root.get_node("Datos").region = str(a).substr(7)
 	var minutos := float(args[0]) if args.size() > 0 else 31.0
 	var inmortal := args.has("inmortal")
 	var p: Node2D = load("res://escenas/partida.tscn").instantiate()

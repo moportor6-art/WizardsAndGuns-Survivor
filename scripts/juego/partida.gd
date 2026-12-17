@@ -23,6 +23,7 @@ class BalaEnemiga:
 	var t := 0.0
 	var dur := 1.0
 	var area := 60.0
+	var elemento := ""      # 0.8: fuego, frio, congelar, veneno, electrico, fuerza o caos
 
 var jugador: Jugador
 var camara: Camera2D
@@ -69,12 +70,15 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	_rng.randomize()
+	Datos.usar_region(Datos.region)   # 0.8: oleadas y jefes de la región elegida
+	var reg: Dictionary = Datos.region_datos()
 	suelo = TextureRect.new()
-	_tex_suelo = Datos.textura("res://assets/suelo/cobblestone-01.png")
+	_tex_suelo = Datos.textura("res://assets/suelo/%s.png" % str(reg.get("suelo", "cobblestone-01")))
 	suelo.texture = _tex_suelo
 	suelo.stretch_mode = TextureRect.STRETCH_TILE
 	suelo.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	suelo.modulate = Color(2.1, 1.95, 1.85)
+	var br: Array = reg.get("brillo", [2.1, 1.95, 1.85])
+	suelo.modulate = Color(float(br[0]), float(br[1]), float(br[2]))
 	suelo.size = Vector2(4096, 4096)
 	suelo.z_index = -10
 	add_child(suelo)
@@ -163,8 +167,8 @@ func _mover_suelo() -> void:
 
 const DECOR := ["statue-broken", "godsmarble-pillar-01", "statue-magus", "statue-solus", "statue-alchemi", "foliage-rubble-1", "foliage-rubble-2", "foliage-rubble-3", "foliage-rubble-4", "foliage-rubble-5"]
 func _poner_decor(k: Vector2i) -> void:
-	if not bool(Opciones.v.get("decorado", true)):
-		return
+	if not bool(Opciones.v.get("decorado", true)) or Datos.region != "imperium":
+		return   # 0.8: el decorado es del Imperium; el de las demás regiones llega con sus mapas (0.9)
 	var r := RandomNumberGenerator.new()
 	r.seed = hash(k)
 	var n := r.randi_range(1, 4)
@@ -196,6 +200,8 @@ func _aparecer(dt: float) -> void:
 		if m >= mj and not _jefes_hechos.has(mj):
 			_jefes_hechos.append(mj)
 			var e := aparecer(str(j.base), _punto_borde(), j)
+			if bool(j.get("elite", false)):
+				e.hacer_elite(_mod_al_azar())   # 0.8: las élites de los minutos 15 y 25 llevan un modificador del original
 			if not bool(j.get("elite", false)):
 				jefe_actual = e
 				Sonido.musica("jefe")
@@ -225,7 +231,22 @@ func _aparecer(dt: float) -> void:
 				if r <= 0:
 					elegido = k
 					break
-			aparecer(elegido, base + Vector2(_rng.randf_range(-70, 70), _rng.randf_range(-70, 70)))
+			var nuevo := aparecer(elegido, base + Vector2(_rng.randf_range(-70, 70), _rng.randf_range(-70, 70)))
+			# 0.8: manadas (vulfs) y élites al azar con un modificador del original
+			if nuevo and int(nuevo.d.get("manada", 0)) > 1 and g == 0:
+				for k in int(nuevo.d.manada) - 1:
+					aparecer(elegido, base + Vector2(_rng.randf_range(-90, 90), _rng.randf_range(-90, 90)))
+			var el: Dictionary = Datos.balance.get("elites", {})
+			if nuevo and m >= float(el.get("desde_min", 5)) and _rng.randf() < float(el.get("prob", 0.012)) + m * float(el.get("prob_por_min", 0.0012)):
+				nuevo.vida_max *= float(el.get("vida", 3.0))
+				nuevo.vida = nuevo.vida_max
+				nuevo.spr.scale *= float(el.get("escala", 1.25))
+				nuevo.radio *= 1.2
+				nuevo.hacer_elite(_mod_al_azar())
+
+func _mod_al_azar() -> String:
+	var k: Array = Datos.enemigos_mods().keys()
+	return str(k[_rng.randi() % k.size()]) if not k.is_empty() else ""
 
 ## Los enemigos que se quedan muy atrás vuelven a aparecer por delante (como en los survivor), así no se acumulan lejos
 var _reubicar_t := 0.0
@@ -302,6 +323,8 @@ func al_morir(e: Node2D) -> void:
 		"mecaguardian", "mecaguardian_endeble", "constructora": s = "muerte_robot"
 	Sonido.efecto(s, -8)
 	obj.al_morir(e)
+	if e.robado > 0:   # 0.8: el phibb suelta el oro que te robó, y algo más
+		_soltar(e.position + Vector2(-14, 4), int(e.robado * 1.5), 1)
 	if e.jefe:
 		jefes_vencidos += 1
 	if e == jefe_actual:
@@ -401,20 +424,26 @@ func atraer_gemas(pos: Vector2, r: float) -> void:
 			g.append(true)
 
 # ---------------------------------------------------------------- ataques enemigos
-func disparo_enemigo(pos: Vector2, dir: Vector2, vel: float, dano: float, color: Color) -> void:
+func disparo_enemigo(pos: Vector2, dir: Vector2, vel: float, dano: float, color: Color, elemento: String = "", vida: float = 3.5) -> void:
 	if balas_enemigas.size() >= int(Datos.b("mundo", "tope_balas_enemigas", 260)):
 		return
 	var b := BalaEnemiga.new()
+	b.elemento = elemento
 	b.pos = pos
 	b.vel = dir * vel
 	b.dano = dano * float(Datos.b("survivor", "dano_balas", 0.6))
-	b.vida = 3.5
+	b.vida = vida
 	b.radio = 9.0
-	b.color = color
+	b.color = color if elemento == "" else COLOR_ELEMENTO.get(elemento, color)
 	balas_enemigas.append(b)
 
-func bomba_enemiga(desde: Vector2, hacia: Vector2, dano: float, area: float) -> void:
+## 0.8: color de los ataques de cada elemento
+const COLOR_ELEMENTO := {"fuego": Color(1.0, 0.45, 0.1), "frio": Color(0.55, 0.85, 1.0), "congelar": Color(0.75, 0.95, 1.0), "veneno": Color(0.5, 0.95, 0.2),
+	"electrico": Color(0.75, 0.6, 1.0), "fuerza": Color(0.9, 0.85, 0.7), "caos": Color(0.85, 0.2, 0.55)}
+
+func bomba_enemiga(desde: Vector2, hacia: Vector2, dano: float, area: float, elemento: String = "") -> void:
 	var b := BalaEnemiga.new()
+	b.elemento = elemento
 	b.bomba = true
 	b.origen = desde
 	b.destino = hacia
@@ -424,7 +453,7 @@ func bomba_enemiga(desde: Vector2, hacia: Vector2, dano: float, area: float) -> 
 	b.vida = b.dur
 	b.radio = 12.0
 	b.area = area
-	b.color = Color(0.55, 0.45, 0.35)
+	b.color = COLOR_ELEMENTO.get(elemento, Color(0.55, 0.45, 0.35))
 	balas_enemigas.append(b)
 	aviso_area(hacia, area, b.dur)
 
@@ -440,14 +469,16 @@ func _mover_balas_enemigas(dt: float) -> void:
 			var k := clampf(b.t / b.dur, 0.0, 1.0)
 			b.pos = b.origen.lerp(b.destino, k) + Vector2(0, -sin(k * PI) * 140.0)
 			if k >= 1.0:
-				onda(b.destino, b.area, b.dano, Color(0.9, 0.6, 0.3))
+				onda(b.destino, b.area, b.dano, b.color, b.elemento)
+				if b.elemento in ["fuego", "veneno", "frio", "electrico", "caos"]:
+					peligro(b.destino, b.area * 0.8, 3.0, b.elemento, b.dano * 0.15)
 				viva = false
 		else:
 			b.pos += b.vel * dt
 			if b.vida <= 0:
 				viva = false
 			elif b.pos.distance_squared_to(centro) < (b.radio + jugador.radio) * (b.radio + jugador.radio):
-				herir_jugador(b.dano, b.pos, "bala")
+				herir_jugador(b.dano, b.pos, "bala", b.elemento)
 				viva = false
 		if viva:
 			balas_enemigas[w] = b
@@ -455,10 +486,12 @@ func _mover_balas_enemigas(dt: float) -> void:
 	balas_enemigas.resize(w)
 
 ## Golpe en área (al jugador)
-func onda(pos: Vector2, r: float, dano: float, color: Color) -> void:
+func onda(pos: Vector2, r: float, dano: float, color: Color, elemento: String = "") -> void:
 	zonas.append({"pos": pos, "r": r, "t": 0.0, "dur": 0.35, "tipo": "destello", "color": Color(color, 0.5)})
 	if jugador.position.distance_to(pos) < r + jugador.radio:
-		herir_jugador(dano, pos, "area")
+		herir_jugador(dano, pos, "area", elemento)
+		if elemento == "fuerza":
+			jugador.empujar((jugador.position - pos).normalized() * 600.0)
 	Sonido.efecto("golpe", -6, 0.1)
 
 func aviso_area(pos: Vector2, r: float, dur: float) -> void:
@@ -469,10 +502,29 @@ func aviso_linea(pos: Vector2, dir: Vector2, largo: float, dur: float) -> void:
 
 var registro_dano: Dictionary = {}   # para las pruebas: de dónde viene el daño
 
-func herir_jugador(cant: float, _desde: Vector2, fuente: String = "") -> void:
+## 0.8: zona del suelo que daña al jugador (rastros de élites, charcos de las bombas de elemento)
+func peligro(pos: Vector2, r: float, dur: float, elemento: String, dano: float) -> void:
+	if zonas.size() < 120:
+		zonas.append({"pos": pos, "r": r, "t": 0.0, "dur": dur, "tipo": "peligro", "elemento": elemento, "dano": dano, "cada": 0.5, "acum": 0.0,
+			"color": Color(COLOR_ELEMENTO.get(elemento, Color.RED), 0.3)})
+
+## Rayo enemigo: daña si el jugador está en la línea (ojo y testigo del Caos, autómatas, la Reina rape)
+func rayo_enemigo(desde: Vector2, dir: Vector2, largo: float, ancho: float, dano: float, elemento: String) -> void:
+	var fin := desde + dir * largo
+	rayos.append([desde, fin, 0.3, COLOR_ELEMENTO.get(elemento, Color(1, 0.3, 0.3))])
+	var cp := Geometry2D.get_closest_point_to_segment(jugador.position + Vector2(0, -30), desde, fin)
+	if cp.distance_to(jugador.position + Vector2(0, -30)) < ancho + jugador.radio:
+		herir_jugador(dano, desde, "rayo", elemento)
+
+func herir_jugador(cant: float, _desde: Vector2, fuente: String = "", elemento: String = "") -> void:
 	if terminada:
 		return
+	# 0.8: resistencias del equipo (encantamientos y pociones del original) y estados elementales
+	if elemento != "":
+		cant *= maxf(0.2, 1.0 - jugador.pasiva("res_" + {"congelar": "frio"}.get(elemento, elemento)))
 	if jugador.herir(cant):
+		if elemento != "":
+			jugador.estado_elemental(elemento, cant)
 		registro_dano[fuente] = float(registro_dano.get(fuente, 0.0)) + cant
 		Sonido.efecto("dano_jugador", -4, 0.15)
 		Opciones.vibrar(40)
@@ -530,6 +582,12 @@ func _mover_zonas(dt: float) -> void:
 					if e.vivo and e.encantado <= 0:
 						e.veneno = mini(70, e.veneno + int(z.pilas))
 						e.veneno_t = maxf(e.veneno_t, 1.0)
+		elif z.tipo == "peligro":
+			z.acum += dt
+			if z.acum >= z.cada:
+				z.acum = 0.0
+				if jugador.position.distance_to(z.pos) < z.r + jugador.radio:
+					herir_jugador(float(z.dano), z.pos, "suelo", str(z.elemento))
 		elif z.tipo == "espinas":
 			z.acum += dt
 			if z.acum >= z.cada:
@@ -809,6 +867,12 @@ func _dibujar() -> void:
 		else:
 			c.draw_circle(z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
 	obj.dibujar(c)
+	# 0.8: aura de las élites con el color de su modificador
+	for e in enemigos:
+		if e.vivo and not e.mods.is_empty() and vis.has_point(e.position):
+			var cm: Color = e.color_mod()
+			c.draw_arc(e.position + Vector2(0, 6), e.radio + 14.0, 0, TAU, 28, Color(cm, 0.85), 4.0)
+			c.draw_arc(e.position + Vector2(0, 6), e.radio + 22.0, 0, TAU, 28, Color(cm, 0.3 + 0.2 * sin(tiempo * 5.0)), 3.0)
 	for g in gemas:
 		if not vis.has_point(g[0]):
 			continue

@@ -75,6 +75,9 @@ for (const par of anims) {
   let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9; const off=new spine.Vector2(), size=new spine.Vector2();
   for (let f=0; f<frames; f++) { sk.setToSetupPose(); state.setAnimation(0, an, true); state.update(tf(f)); state.apply(sk); sk.updateWorldTransform();
     sk.getBounds(off,size,[]); minX=Math.min(minX,off.x);minY=Math.min(minY,off.y);maxX=Math.max(maxX,off.x+size.x);maxY=Math.max(maxY,off.y+size.y); }
+  // 0.8: algunas animaciones (aliento, rayos, saltos) tienen efectos que se van muy lejos: el cuadro se recorta alrededor del cuerpo
+  const MAXD = +(process.env.MAXDIM || 0);
+  if (MAXD > 0) { minX = Math.max(minX, -MAXD / 2); maxX = Math.min(maxX, MAXD / 2); minY = Math.max(minY, -MAXD * 0.25); maxY = Math.min(maxY, MAXD * 0.75); }
   console.error("bounds",an,minX,minY,maxX,maxY);
   const pad=4; let W=Math.ceil(maxX-minX)+pad*2, H=Math.ceil(maxY-minY)+pad*2; W+=W%2; H+=H%2;
   const cols=Math.max(1,Math.min(frames,8,Math.floor(8192/W))), rows=Math.ceil(frames/cols);

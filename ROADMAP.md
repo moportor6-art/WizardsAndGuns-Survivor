@@ -30,7 +30,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.5** | **Árboles de investigación del original**: los **11 árboles** del cliente (174 nodos, 305 recetas) con sus reglas, la **arcana** entre partidas, los niveles **«+1» a «+4»** de las balas con los proyectiles originales, la carta de investigación dentro de la partida, los bloqueos del original como opción y prueba de combos con tope de seguridad | ✅ |
 | **0.6** | **Objetos**: las 18 pociones (vida, café, regeneración, resistencias, frío y calor, reducir el Caos, teletransporte a la Torre…), los **43 encantamientos** (sombrero, túnica, guantes, botas, amuleto y mochila) como mejoras pasivas, cofres, objetos de un uso y **tienda del Armero** dentro de la partida con venta y recompra | ✅ |
 | **0.7** | **HUD e interfaz originales de Wizard with a Gun**: barras, tambor visible con las balas cargadas, iconos de balas, pólvoras y encantamientos, descripciones originales, barra de jefe, pantallas de mejora, pausa, victoria y derrota con su estilo | ✅ |
-| **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ⬜ |
+| **0.8** | **Enemigos**: los 63 del original por región (Wastes, Barren Sea, The Fell, Imperium y Gunslingers), con sus ataques (melé, a distancia, granadas, embestidas, aliento helado), élites con los modificadores de recompensa del original (resistencias, regeneración, invocadores, morteros…) y comportamientos (manadas, los que huyen, ladrones); los 9 del **Caos** (mite, ojo, babosa, emisario, testigo, acechadores) | ✅ |
 | **0.9** | **Mapas originales**: las 4 regiones (Frozen Wastes, Barren Sea, The Fell e Imperium) con sus tiles, decorados y biomas de `worldgen`; **eventos** del original: carteles de recompensas, fallas del Caos, fragmentos de mundo, altares de mapa, depósitos de recursos; minimapa con flecha al jefe y dificultad ★ → ★★★★★ | ⬜ |
 | **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz) y los efectos de partículas originales de balas e impactos (versión ligera para móvil) | ⬜ |
 | **0.11** | **La Torre y la progresión**: la base del original como pantalla de campamento (estaciones de fabricación: mesa de carga, mortero, mesa de encantamiento, estación de pociones), **escanear** enemigos y edificios para investigar, construir y decorar la Torre (versión ligera), recursos de la partida, logros y desbloqueos | ⬜ |
@@ -175,6 +175,17 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.8 en detalle: enemigos de todas las regiones (hecha)
+- **Región a elegir** al jugar: Imperium ★, El Páramo ★★, Los Yermos gélidos ★★★ y El mar Árido ★★★★, cada una con su suelo original.
+- Los **63 enemigos de la wiki** pre-renderizados desde su Spine, con la vida del cliente:
+  - incluye los 4 cultos pistoleros, uno por región;
+  - y 5 del Caos desde el minuto 12.
+- IA nueva: salto, aliento, francotirador, escondidos, ladrón, kamikaze, rayo, invocadores y manadas.
+- Ataques con elemento y estados en el jugador. Las resistencias e inmunidades del equipo ya funcionan.
+- Los 18 modificadores de élite del original.
+- **Pendiente para la 0.9**: decorados, biomas y eventos de cada región.
+- **Pendiente para la 0.14**: Acólito, Heraldo y grietas del Caos.
 
 ## Sistemas del original y dónde entran
 | Sistema original | Cómo entra en el survivor | Versión |

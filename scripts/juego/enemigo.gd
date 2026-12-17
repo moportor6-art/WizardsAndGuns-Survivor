@@ -1,5 +1,6 @@
 extends Node2D
-## Enemigo del Imperium con su vida y daño del original, estados de las balas (fuego, frío, veneno...) y su IA de survivor.
+## Enemigo con su vida y daño del original, estados de las balas (fuego, frío, veneno...) y su IA de survivor.
+## 0.8: enemigos de las 4 regiones, del Caos y de los cultos; ataques con elemento; élites con los modificadores del original.
 
 const Animado := preload("res://scripts/juego/animado.gd")
 
@@ -51,6 +52,15 @@ var _rafaga := 0
 var _fase := 1
 var _invoca := 0.0
 var _alt := 0
+# 0.8
+var mods: Array = []           # modificadores de élite del original (fuerte, ígneo, mortero de fuego...)
+var _mod_t := {}
+var inmunidades: Array = []
+var resiste := ""
+var elemento := ""
+var oculto := false
+var robado := 0
+var _huir_t := 0.0
 
 func _init() -> void:
 	spr = Animado.new()
@@ -65,6 +75,7 @@ func _reiniciar() -> void:
 	aceite = 0.0; mojado = 0.0; empuje = Vector2.ZERO; golpe_flash = 0.0
 	dano_hielo = 0.0; frio_t = 0.0; marcas = {}; encanto_dano = 1.0; _propaga_t = 0.0
 	_toque = 0.0; _estado = ""; _estado_t = 0.0; _dir_carga = Vector2.ZERO; _rafaga = 0; _fase = 1; _alt = 0
+	mods = []; _mod_t = {}; inmunidades = []; resiste = ""; elemento = ""; oculto = false; robado = 0; _huir_t = 0.0
 	quitado = false
 	modulate = Color.WHITE
 	z_index = 0
@@ -86,11 +97,14 @@ func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
 	elite = bool(d.get("elite", false))
 	var mult := float(Datos.b("survivor", "vida_jefes", 1.0)) if (jefe or elite) else float(Datos.b("survivor", "vida_enemigos", 0.42))
 	mult *= 1.0 + float(Datos.b("survivor", "vida_por_minuto", 0.045)) * minuto * (0.4 if jefe else 1.0)
-	vida_max = float(d.get("vida", 100)) * mult * float(d.get("mult_vida", 1.0))
+	var reg: Dictionary = Datos.region_datos()
+	vida_max = float(d.get("vida", 100)) * mult * float(d.get("mult_vida", 1.0)) * float(reg.get("mult_vida", 1.0))
 	vida = vida_max
 	radio = float(d.get("radio", 18))
 	velocidad = float(d.get("velocidad", 80))
-	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55))
+	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55)) * float(reg.get("mult_dano", 1.0))
+	elemento = str(d.get("elemento", ""))
+	oculto = ia == "oculto"
 	spr.scale = Vector2.ONE * float(d.get("escala", 1.0))
 	if d.has("tinte"):
 		spr.modulate = Color(str(d.tinte)).lightened(0.35)
@@ -98,7 +112,68 @@ func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
 	if not spr.tiene("mover"):
 		spr.poner(str(d.sprite), "idle", true)
 	_cd = randf_range(0.5, float(d.get("cada", 3.0)))
-	_invoca = 12.0
+	_invoca = float(d.get("cada", 12.0)) if ia == "invocador" else 12.0
+	if oculto and spr.tiene("oculto"):
+		spr.poner(str(d.sprite), "oculto", true)
+
+## 0.8: convierte en élite con un modificador del original (vida, daño, velocidad, inmunidades, rastros, morteros...)
+func hacer_elite(mod: String) -> void:
+	var m: Dictionary = Datos.enemigos_mods().get(mod, {})
+	if m.is_empty():
+		return
+	mods.append(mod)
+	elite = true
+	vida_max *= float(m.get("vida", 1.0))
+	vida = vida_max
+	dano *= float(m.get("dano", 1.0))
+	velocidad *= float(m.get("velocidad", 1.0))
+	for k in m.get("inmune", []):
+		if not k in inmunidades:
+			inmunidades.append(k)
+	if m.has("resiste"):
+		resiste = str(m.resiste)
+	modulate = Color(str(m.get("color", "ffffff"))).lerp(Color.WHITE, 0.55)
+
+func color_mod() -> Color:
+	if mods.is_empty():
+		return Color(0, 0, 0, 0)
+	return Color(str(Datos.enemigos_mods().get(mods[0], {}).get("color", "ffffff")))
+
+## Efectos de los modificadores en cada cuadro (rastros, regeneración, morteros, ondas, anillos)
+func _modificadores(dt: float) -> void:
+	var el: Dictionary = Datos.balance.get("elites", {})
+	for mod in mods:
+		var m: Dictionary = Datos.enemigos_mods().get(mod, {})
+		_mod_t[mod] = float(_mod_t.get(mod, randf() * 2.0)) - dt
+		if m.has("regen"):
+			if _mod_t[mod] <= 0:
+				_mod_t[mod] = float(m.get("regen_cada", 0.55))
+				vida = minf(vida_max, vida + vida_max * float(m.regen))
+			continue
+		if _mod_t[mod] > 0:
+			continue
+		if m.has("rastro"):
+			_mod_t[mod] = float(el.get("rastro_cada", 1.2))
+			partida.peligro(position, 55.0, 4.0, str(m.rastro), dano * 0.2)
+		elif m.has("mortero"):
+			_mod_t[mod] = float(el.get("mortero_cada", 4.5))
+			partida.bomba_enemiga(position + Vector2(0, -40), partida.jugador.position, dano * 1.2, 70.0, str(m.mortero))
+		elif m.has("onda"):
+			_mod_t[mod] = float(el.get("onda_cada", 5.5))
+			var jd: Vector2 = partida.jugador.position - position
+			if jd.length() < 320.0:
+				partida.aviso_area(position, 320.0, 0.2)
+				partida.jugador.empujar(jd.normalized() * (700.0 if m.onda == "fuerza" else -520.0))
+		elif m.has("anillo"):
+			_mod_t[mod] = float(el.get("anillo_cada", 5.0))
+			var n := int(m.anillo)
+			for i in n:
+				partida.disparo_enemigo(position + Vector2(0, -24), Vector2.RIGHT.rotated(TAU * i / n), 200.0, dano * 0.8, color_mod())
+		else:
+			_mod_t[mod] = 999.0
+
+func es_inmune(estado: String) -> bool:
+	return estado in inmunidades
 
 func frenado() -> bool:
 	return congelado > 0 or estasis > 0 or aturdido > 0
@@ -115,6 +190,8 @@ func paso(dt: float) -> void:
 	_estados(dt)
 	if not vivo:
 		return
+	if not mods.is_empty():
+		_modificadores(dt)
 	golpe_flash = maxf(0.0, golpe_flash - dt)
 	spr.self_modulate = Color(1, 0.55, 0.55) if golpe_flash > 0 else (Color(0.7, 0.9, 1.3) if congelado > 0 else (Color(1.2, 0.75, 1.15) if encantado > 0 else (Color(0.75, 0.68, 0.55) if aceite > 0 else Color.WHITE)))
 	if frenado():
@@ -145,6 +222,14 @@ func paso(dt: float) -> void:
 		"jefe_aojato": _ia_jefe_aojato(dt, dir, dist, lento)
 		"jefe_bill": _ia_jefe_bill(dt, dir, dist, lento)
 		"jefe_mecantadora": _ia_mecantadora(dt, dir, dist, lento)
+		"salto": _ia_salto(dt, dir, dist, lento)
+		"aliento": _ia_aliento(dt, dir, dist, lento)
+		"francotirador": _ia_francotirador(dt, dir, dist, lento)
+		"oculto": _ia_oculto(dt, dir, dist, lento)
+		"ladron": _ia_ladron(dt, dir, dist, lento)
+		"explota": _ia_explota(dt, dir, dist, lento)
+		"rayo": _ia_rayo(dt, dir, dist, lento)
+		"invocador": _ia_invocador(dt, dir, dist, lento)
 	position += empuje * dt
 	empuje = empuje.move_toward(Vector2.ZERO, 900 * dt)
 	if _estado == "" and absf(dir.x) > 0.15:
@@ -157,8 +242,8 @@ func paso(dt: float) -> void:
 			if e:
 				e.herir(maxf(dano * 2.0, 40.0) * encanto_dano, Vector2.ZERO, "encanto")
 				_toque = 0.7
-		elif dist < radio + partida.jugador.radio and miedo <= 0:
-			partida.herir_jugador(dano * (1.0 if ia in ["cuerpo", "embestida", "jefe_aojato", "jefe_bill"] else 0.5), position, "toque_" + id)
+		elif dist < radio + partida.jugador.radio and miedo <= 0 and not oculto and ia != "ladron":
+			partida.herir_jugador(dano * (1.0 if ia in ["cuerpo", "embestida", "salto", "jefe_aojato", "jefe_bill"] else 0.5), position, "toque_" + id, elemento if ia in ["cuerpo", "salto", "golpe"] else "")
 			_toque = 0.8
 
 func _mover(dir: Vector2, vel: float, dt: float) -> void:
@@ -197,13 +282,14 @@ func _disparar(dir: Vector2) -> void:
 	var n := int(d.get("rafaga", 1))
 	var vel := float(d.get("bala_vel", 260))
 	var dano_b := dano
-	if ia == "lanzador":
-		partida.bomba_enemiga(position + Vector2(0, -30), partida.jugador.position, dano_b * 1.2, 60.0)
+	if ia == "lanzador" or d.get("base_ia", "") == "lanzador":
+		partida.bomba_enemiga(position + Vector2(0, -30), partida.jugador.position, dano_b * 1.2, 60.0 if elemento == "" else 75.0, elemento)
 		Sonido.efecto("grito_saqueador", -6)
 		return
+	var abanico := float(d.get("abanico", 0.16))
 	for i in n:
-		var ang := (i - (n - 1) / 2.0) * 0.16
-		partida.disparo_enemigo(position + Vector2(0, -24), dir.rotated(ang), vel, dano_b, Color(1.0, 0.55, 0.3) if not elite else Color(0.7, 0.5, 1.0))
+		var ang := (i - (n - 1) / 2.0) * abanico
+		partida.disparo_enemigo(position + Vector2(0, -24), dir.rotated(ang), vel, dano_b, Color(1.0, 0.55, 0.3) if not elite else Color(0.7, 0.5, 1.0), elemento)
 	if id.begins_with("mecaguardian"):
 		Sonido.efecto("grito_mecaguardian", -8, 0.5)
 
@@ -351,8 +437,222 @@ func _ia_mecantadora(dt: float, dir: Vector2, dist: float, lento: float) -> void
 		if _fase >= 2:
 			partida.aparecer("torreta", partida.jugador.position + Vector2(260, 0).rotated(randf() * TAU))
 
+# ---------------------------------------------------------------- 0.8: IA de los enemigos de las regiones
+## Salto o mordisco a la carrera (vulfs, rapes): como la embestida, más corto y rápido
+func _ia_salto(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	match _estado:
+		"aviso":
+			_estado_t -= dt
+			if _estado_t <= 0:
+				_estado = "carga"
+				_estado_t = 0.4
+		"carga":
+			_estado_t -= dt
+			position += _dir_carga * velocidad * 5.0 * lento * dt
+			if _estado_t <= 0:
+				_estado = ""
+				spr.poner(spr.sprite_id, "mover")
+		_:
+			_mover(dir, velocidad * lento, dt)
+			_cd -= dt
+			if _cd <= 0 and dist < 300 and calma <= 0 and miedo <= 0:
+				_cd = float(d.get("cada", 3.0)) * randf_range(0.8, 1.2)
+				_estado = "aviso"
+				_estado_t = 0.4
+				_dir_carga = dir
+				spr.mirar(dir.x > 0)
+				spr.poner(spr.sprite_id, "salto" if spr.tiene("salto") else "atacar", true)
+
+## Aliento en cono (cangrejos violinistas, vulf real, Colmillolargo): se acerca, avisa y sopla balas cortas del elemento
+func _ia_aliento(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	var quiere := float(d.get("distancia", 150))
+	match _estado:
+		"aviso":
+			_estado_t -= dt
+			if _estado_t <= 0:
+				_estado = "soplo"
+				_estado_t = 0.9
+				_rafaga = 0
+		"soplo":
+			_estado_t -= dt
+			_rafaga += 1
+			if _rafaga % 3 == 0:
+				for k in 3:
+					partida.disparo_enemigo(position + _dir_carga * radio + Vector2(0, -20), _dir_carga.rotated(randf_range(-0.45, 0.45)), 260.0 * randf_range(0.8, 1.15), dano * 0.45, Color.WHITE, elemento, 0.85)
+			if _estado_t <= 0:
+				_estado = ""
+				spr.poner(spr.sprite_id, "mover")
+		"carga":
+			_estado_t -= dt
+			position += _dir_carga * velocidad * 5.0 * lento * dt
+			if _estado_t <= 0:
+				_estado = ""
+				spr.poner(spr.sprite_id, "mover")
+		_:
+			if dist > quiere:
+				_mover(dir, velocidad * lento, dt)
+			else:
+				_mover(dir.orthogonal() * (1 if _alt % 2 == 0 else -1), velocidad * 0.3 * lento, dt)
+			_cd -= dt
+			# Colmillolargo salta sobre ti cuando estás lejos
+			if bool(d.get("salta", false)) and dist > 380 and dist < 700 and _cd > 0.6 and randf() < dt * 0.5:
+				_estado = "carga"
+				_estado_t = 0.45
+				_dir_carga = dir
+				partida.aviso_linea(position, dir, 400.0, 0.3)
+				return
+			if _cd <= 0 and dist < quiere + 90 and calma <= 0 and miedo <= 0:
+				_cd = float(d.get("cada", 3.5)) * randf_range(0.85, 1.15)
+				_estado = "aviso"
+				_estado_t = 0.6
+				_alt += 1
+				_dir_carga = dir
+				spr.mirar(dir.x > 0)
+				partida.aviso_linea(position, dir, 260.0, 0.6)
+				spr.poner(spr.sprite_id, "especial" if spr.tiene("especial") else "atacar", true)
+
+## Francotirador (rifles de los cultos, cazamagos): guarda mucha distancia, apunta con una línea y dispara rápido
+func _ia_francotirador(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	var quiere := float(d.get("distancia", 400))
+	if _estado == "aviso":
+		_estado_t -= dt
+		if _estado_t <= 0:
+			var o := position + Vector2(0, -26)
+			partida.disparo_enemigo(o, (partida.jugador.position + Vector2(0, -30) - o).normalized(), 760.0, dano * 1.3, Color(1, 0.9, 0.5), elemento)
+			Sonido.efecto("escopeta_isa", -10, 0.2)
+			_estado = ""
+			spr.poner(spr.sprite_id, "mover" if spr.tiene("mover") else "idle")
+		return
+	if dist > quiere + 60:
+		_mover(dir, velocidad * lento, dt)
+	elif dist < quiere - 80:
+		_mover(-dir, velocidad * 0.8 * lento, dt)
+	_cd -= dt * lento
+	if _cd <= 0 and dist < quiere + 220 and calma <= 0 and miedo <= 0 and encantado <= 0:
+		_cd = float(d.get("cada", 3.6)) * randf_range(0.9, 1.1)
+		_estado = "aviso"
+		_estado_t = 0.9
+		partida.aviso_linea(position + Vector2(0, -26), dir, minf(dist + 120.0, 900.0), 0.9)
+		spr.mirar(dir.x > 0)
+		if spr.tiene("atacar"):
+			spr.poner(spr.sprite_id, "atacar", true)
+
+## Escondido (cangrejo ermitaño en su concha, cazamagos, el Primo enterrado): casi no recibe daño
+## hasta que el jugador se acerca; entonces sale y ataca con su IA (ia_revelado)
+func _ia_oculto(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	var revela := float(d.get("revela", 220))
+	if oculto:
+		if dist < revela or vida < vida_max * 0.9:
+			oculto = false
+			_estado = ""
+			spr.poner(spr.sprite_id, "mover" if spr.tiene("mover") else "idle", true)
+		else:
+			_mover(dir, velocidad * 0.25 * lento, dt)
+			if spr.anim != "oculto" and spr.tiene("oculto"):
+				spr.poner(spr.sprite_id, "oculto", true)
+		return
+	match str(d.get("ia_revelado", "cuerpo")):
+		"embestida": _ia_embestida(dt, dir, dist, lento)
+		"francotirador": _ia_francotirador(dt, dir, dist, lento)
+		"golpe": _ia_golpe(dt, dir, dist, lento)
+		_: _ia_cuerpo(dt, dir, dist, lento)
+	if dist > revela * 2.2 and _estado == "":
+		oculto = true
+
+## Ladrón (phibb): va a por ti, te roba oro al tocarte y huye; si lo matas suelta lo robado y algo más
+func _ia_ladron(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	if robado > 0 or _huir_t > 0:
+		_huir_t -= dt
+		position -= dir * velocidad * 1.15 * lento * dt
+		if spr.anim != "huir" and spr.tiene("huir"):
+			spr.poner(spr.sprite_id, "huir")
+		if dist > 1100.0 and robado > 0:
+			partida.hud.aviso("Un phibb se escapó con %d de oro" % robado)
+			robado = 0
+			partida.quitar_enemigo(self)   # se escapa con el oro
+		return
+	_mover(dir, velocidad * lento, dt)
+	if dist < radio + partida.jugador.radio + 6:
+		robado = mini(int(partida.oro), int(Datos.b("objetos", "robo_base", 8)) + int(partida.minuto() * 2.0))
+		partida.oro -= robado
+		_huir_t = 6.0
+		Sonido.efecto("objeto", -2, 0.3)
+
+## Se acerca, avisa y explota (ácaro del Caos)
+func _ia_explota(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	var area := float(d.get("area", 90))
+	if _estado == "aviso":
+		_estado_t -= dt
+		if _estado_t <= 0:
+			partida.onda(position, area, dano * 2.2, partida.COLOR_ELEMENTO.get(elemento, Color.RED), elemento)
+			herir(vida + 1.0, Vector2.ZERO, "explota", false)
+		return
+	_mover(dir, velocidad * lento, dt)
+	if dist < area * 0.7 and calma <= 0:
+		_estado = "aviso"
+		_estado_t = 0.6
+		partida.aviso_area(position, area, 0.6)
+		spr.poner(spr.sprite_id, "atacar", true)
+
+## Rayo: guarda distancia, apunta con una línea y lanza un rayo del elemento (Ojo y Testigo del Caos, autómatas, Reina rape)
+func _ia_rayo(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	var quiere := float(d.get("distancia", 300))
+	if _estado == "aviso":
+		_estado_t -= dt
+		if _estado_t <= 0:
+			partida.rayo_enemigo(position + Vector2(0, -radio), _dir_carga, minf(quiere + 260.0, 900.0), 22.0, dano * 1.4, elemento)
+			Sonido.efecto("rayo", -6, 0.2)
+			_rafaga -= 1
+			if _rafaga > 0:
+				_estado_t = 0.35
+				_dir_carga = _dir_carga.rotated(randf_range(-0.35, 0.35))
+			else:
+				_estado = ""
+				spr.poner(spr.sprite_id, "mover" if spr.tiene("mover") else "idle")
+		return
+	if dist > quiere + 50:
+		_mover(dir, velocidad * lento, dt)
+	elif dist < quiere - 70:
+		_mover(-dir, velocidad * 0.6 * lento, dt)
+	else:
+		_mover(dir.orthogonal() * (1 if _alt % 2 == 0 else -1), velocidad * 0.3 * lento, dt)
+	_cd -= dt * lento
+	if _cd <= 0 and dist < quiere + 220 and calma <= 0 and miedo <= 0 and encantado <= 0:
+		_cd = float(d.get("cada", 3.6)) * randf_range(0.9, 1.1)
+		_estado = "aviso"
+		_estado_t = 0.8
+		_rafaga = int(d.get("rafaga", 1))
+		_alt += 1
+		_dir_carga = (partida.jugador.position - position).normalized()
+		partida.aviso_linea(position + Vector2(0, -radio), _dir_carga, minf(quiere + 260.0, 900.0), 0.8)
+		spr.mirar(dir.x > 0)
+		if spr.tiene("atacar"):
+			spr.poner(spr.sprite_id, "atacar", true)
+
+## Invocador (Mamá phibb, Reina rape, Devorador del Caos): su IA base y cada cierto tiempo llama a sus crías
+func _ia_invocador(dt: float, dir: Vector2, dist: float, lento: float) -> void:
+	match str(d.get("base_ia", "cuerpo")):
+		"rayo": _ia_rayo(dt, dir, dist, lento)
+		"lanzador": _ia_tirador(dt, dir, dist, lento)
+		_: _ia_cuerpo(dt, dir, dist, lento)
+	_invoca -= dt
+	if _invoca <= 0 and partida.enemigos.size() < int(Datos.b("mundo", "tope_enemigos", 220)):
+		_invoca = float(d.get("cada", 10.0)) * randf_range(0.9, 1.2)
+		var n := int(d.get("invoca_n", 3))
+		for i in n:
+			partida.aparecer(str(d.get("invoca", "aojato")), position + Vector2(radio + 40, 0).rotated(TAU * i / n))
+		if spr.tiene("especial"):
+			spr.poner(spr.sprite_id, "especial", true)
+
 # ---------------------------------------------------------------- estados y daño
 func _estados(dt: float) -> void:
+	if not inmunidades.is_empty():
+		if "fuego" in inmunidades: quema = 0.0
+		if "veneno" in inmunidades: veneno = 0
+		if "frio" in inmunidades: frio = 0.0
+		if "congelar" in inmunidades: congelado = 0.0
+		if "miedo" in inmunidades: miedo = 0.0
+		if "aturdir" in inmunidades: aturdido = 0.0
 	for k in ["congelado", "estasis", "miedo", "aturdido", "calma", "encantado", "aceite", "mojado"]:
 		var x: float = get(k)
 		if x > 0:
@@ -386,6 +686,8 @@ func _estados(dt: float) -> void:
 func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = true, critico: bool = false) -> void:
 	if not vivo or cant <= 0 and empujon == Vector2.ZERO:
 		return
+	if cant > 0 and (resiste != "" or oculto):
+		cant *= _factor_dano(fuente)
 	if cant > 0:
 		vida -= cant
 		golpe_flash = 0.08 if mostrar else golpe_flash
@@ -396,6 +698,17 @@ func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = t
 		empuje += empujon
 	if vida <= 0:
 		morir()
+
+## 0.8: los élites resisten su elemento (x1/3, «resistencia +200 %» del original); escondido apenas recibe daño
+const FUENTE_ELEMENTO := {"fire": "fuego", "quemadura": "fuego", "cold": "frio", "freeze": "frio", "poison": "veneno", "veneno": "veneno",
+	"spark": "electrico", "lightning": "electrico", "force": "fuerza"}
+func _factor_dano(fuente: String) -> float:
+	var f := 1.0
+	if resiste != "" and FUENTE_ELEMENTO.get(fuente, "") == resiste:
+		f /= 3.0
+	if oculto:
+		f *= float(Datos.b("elites", "oculto_dano", 0.25))
+	return f
 
 func morir() -> void:
 	if not vivo:

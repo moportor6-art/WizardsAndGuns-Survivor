@@ -4,6 +4,9 @@ const Comun := preload("res://_test/bot_comun.gd")
 ## xvfb-run godot --rendering-driver opengl3 --resolution 1280x720 --script res://_test/captura.gd -- <seg> <salida.png> [menu|mejora|pausa|inmortal]
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
+	for a in args:   # 0.8: region=fell | wastes | barrenSea (por defecto, el Imperium)
+		if str(a).begins_with("region="):
+			root.get_node("Datos").region = str(a).substr(7)
 	var seg := float(args[0]) if args.size() > 0 else 60.0
 	var salida := args[1] if args.size() > 1 else "/tmp/cap.png"
 	await process_frame

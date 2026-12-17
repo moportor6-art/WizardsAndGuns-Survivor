@@ -72,8 +72,8 @@ def efecto_estado(s, dur_frames=0):
     return e
 
 # lo que el survivor aún no tiene: el efecto llega en una versión posterior
-LLEGA = {"temperatura": "0.9", "caos": "0.14", "torre": "0.11", "esquiva_distancia": "0.13", "esquiva_recarga": "0.13", "inmunidad": "0.8",
-         "resistencia": "0.8", "seguridad": "0.11"}
+LLEGA = {"temperatura": "0.9", "caos": "0.14", "torre": "0.11", "esquiva_distancia": "0.13", "esquiva_recarga": "0.13", "seguridad": "0.11"}
+# 0.8: resistencias e inmunidades ya funcionan (los enemigos atacan con elemento)
 
 pociones, encant, iconos = {}, {}, {}
 for k, v in d.items():

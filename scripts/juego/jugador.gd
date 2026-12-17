@@ -32,6 +32,14 @@ var pociones: Array = []          # [{"id": "healing-01", "n": 2}]
 var estados: Array = []           # [{"clave": "movimiento", "valor": 0.15, "t": 125.0, "id": "coffee-1"}]
 var espera_pocion := 0.0
 var _bono: Dictionary = {}        # suma de los efectos del equipo y de las pociones, por clave de pasiva
+# 0.8: estados elementales que causan los ataques enemigos
+var quema_t := 0.0
+var quema_dps := 0.0
+var frio_t := 0.0
+var congelado_t := 0.0
+var veneno_pilas := 0
+var veneno_t := 0.0
+var _empuje := Vector2.ZERO
 var _anim_especial := ""
 var _anim_t := 0.0
 
@@ -228,6 +236,8 @@ static func bono_de(ef: Dictionary) -> Array:
 		"vida_max": return ["vida_plana", float(ef.cantidad)]
 		"mochila": return ["mochila", float(ef.cantidad)]
 		"retroceso": return ["retroceso", float(ef.cantidad)]
+		"resistencia": return ["res_" + str(ef.elemento), float(ef.cantidad)]   # 0.8
+		"inmunidad": return ["inm_" + str(ef.estado), 1.0]
 	return []
 
 func recalcular_bonos() -> void:
@@ -311,7 +321,63 @@ func usar_pocion(i: int) -> bool:
 	Sonido.efecto("curar", -4)
 	return true
 
+## 0.8: el ataque de un enemigo deja su estado (si el equipo no da inmunidad)
+func inmune(estado: String) -> bool:
+	return pasiva("inm_" + estado) > 0.0
+
+func estado_elemental(elemento: String, dano: float) -> void:
+	var e: Dictionary = Datos.b("efectos_jugador", elemento, {})
+	match elemento:
+		"fuego":
+			if not inmune("fuego"):
+				quema_t = float(e.get("seg", 3.0))
+				quema_dps = maxf(quema_dps if quema_t > 0 else 0.0, dano * float(e.get("parte", 0.12)))
+		"frio":
+			if not inmune("frio"):
+				frio_t = float(e.get("seg", 2.5))
+		"congelar":
+			if not inmune("frio"):
+				frio_t = float(e.get("seg", 2.5))
+			if not inmune("congelar") and frio_t > 0:
+				congelado_t = float(Datos.b("efectos_jugador", "congelar_seg", 0.8))
+		"veneno":
+			if not inmune("veneno"):
+				veneno_pilas = mini(int(e.get("max", 10)), veneno_pilas + 1)
+				veneno_t = float(e.get("seg", 4.0))
+		"electrico":
+			if not inmune("arcos"):
+				vida -= dano * float(e.get("arco", 0.25))   # el arco salta a quien lo recibe
+		"fuerza":
+			pass   # el empujón lo da la onda
+
+func empujar(v: Vector2) -> void:
+	_empuje += v * maxf(0.2, 1.0 - pasiva("res_fuerza"))
+
+func _elementales(dt: float) -> void:
+	if quema_t > 0:
+		quema_t -= dt
+		vida -= quema_dps * dt
+	if veneno_pilas > 0:
+		vida -= veneno_pilas * float(Datos.b("efectos_jugador", "veneno_dps_pila", 3.0)) * maxf(0.2, 1.0 - pasiva("res_veneno")) * dt
+		veneno_t -= dt
+		if veneno_t <= 0:
+			veneno_pilas -= 1
+			veneno_t = 1.0
+	frio_t = maxf(0.0, frio_t - dt)
+	congelado_t = maxf(0.0, congelado_t - dt)
+	if vida <= 0 and vivo:
+		vida = 0
+		vivo = false   # muere por la quemadura o el veneno
+		spr.poner("gunmancer", "morir")
+
+## Multiplicador de movimiento por los estados (frío ralentiza, congelado no se mueve)
+func lentitud() -> float:
+	if congelado_t > 0:
+		return 0.0
+	return 1.0 - float(Datos.b("efectos_jugador", "frio_lento", 0.4)) if frio_t > 0 else 1.0
+
 func _estados(dt: float) -> void:
+	_elementales(dt)
 	espera_pocion = maxf(0.0, espera_pocion - dt)
 	if estados.is_empty():
 		return
@@ -330,7 +396,8 @@ func paso(dt: float, entrada: Vector2) -> void:
 	_estados(dt)
 	var mv := entrada.limit_length(1.0)
 	_ultimo_mv = mv
-	position += mv * velocidad * (1.0 + pasiva("movimiento")) * dt
+	position += mv * velocidad * (1.0 + pasiva("movimiento")) * lentitud() * dt + _empuje * dt
+	_empuje = _empuje.move_toward(Vector2.ZERO, 1800.0 * dt)
 	var regen := pasiva("regen")
 	if regen > 0:
 		vida = minf(vida_max, vida + regen * dt)

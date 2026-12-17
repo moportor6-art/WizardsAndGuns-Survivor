@@ -103,8 +103,55 @@ func _mostrar_aviso(t: String) -> void:
 	_aviso.text = t
 	_aviso.visible = true
 
+## 0.8: elegir región (oleadas, enemigos, jefes y suelo de cada una)
 func _jugar() -> void:
-	get_tree().change_scene_to_file("res://escenas/partida.tscn")
+	var Estilo = load("res://scripts/ui/estilo.gd")
+	var capa := Control.new()
+	capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(capa)
+	var f := ColorRect.new()
+	f.color = Color(0.02, 0.01, 0.04, 0.8)
+	f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	capa.add_child(f)
+	var vp := get_viewport().get_visible_rect().size
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", Estilo.ventana())
+	panel.custom_minimum_size = Vector2(minf(vp.x - 30, 760.0), 0)
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	capa.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	v.add_child(Estilo.titulo("Elige la región", 42))
+	v.add_child(Estilo.separador())
+	var ultima := str(Datos.progreso.get("region", "imperium"))
+	for id in Datos.orden_regiones:
+		var r: Dictionary = Datos.regiones.get(id, {})
+		var b := Button.new()
+		var jefe_final := ""
+		for j in r.get("jefes", []):
+			if bool(j.get("final", false)):
+				jefe_final = str(j.get("nombre", ""))
+		b.text = "%s   %s\nJefe final: %s" % [str(r.get("nombre", id)), "★".repeat(int(r.get("estrellas", 1))), jefe_final]
+		b.custom_minimum_size = Vector2(0, 92)
+		b.add_theme_font_size_override("font_size", 26)
+		if id == ultima:
+			Estilo.boton_principal(b)
+		b.pressed.connect(func():
+			Sonido.efecto("clic", -4)
+			Datos.region = id
+			Datos.progreso["region"] = id
+			Datos.guardar_progreso()
+			get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+		v.add_child(b)
+	var volver := Button.new()
+	volver.text = "Volver"
+	volver.custom_minimum_size = Vector2(0, 60)
+	volver.pressed.connect(func(): capa.queue_free())
+	v.add_child(volver)
 
 func _refrescar_records() -> void:
 	var p: Dictionary = Datos.progreso

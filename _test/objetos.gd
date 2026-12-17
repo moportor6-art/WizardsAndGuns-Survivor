@@ -94,6 +94,8 @@ func _initialize():
 			"regen": cambia = j.pasiva("regen") > antes.reg
 			"retroceso": cambia = j.pasiva("retroceso") > antes.ret
 			"dano_elemento": cambia = j.pasiva(str(ef.elemento)) > float(antes.get(str(ef.elemento), 0.0))
+			"resistencia": cambia = j.pasiva("res_" + str(ef.elemento)) > 0.0   # 0.8
+			"inmunidad": cambia = j.inmune(str(ef.estado))
 		_ok(cambia, "%s cambia su número (%s)" % [k, ef.tipo])
 		for rr in j.equipo.keys():
 			j.quitar_equipo(rr)
@@ -119,9 +121,9 @@ func _initialize():
 	_ok(eleccion != null and eleccion.opciones.size() == 3 and eleccion.opciones[0].tipo == "encantamiento", "el cofre de hierro ofrece 3 encantamientos")
 	if eleccion:
 		await process_frame
-		var n0: int = j.equipo.size()
+		var elegido: String = str(eleccion.opciones[0].id)
 		eleccion.elegido.emit(eleccion.opciones[0])
-		_ok(j.equipo.size() == n0 + 1 and not p.en_pausa, "se equipa el elegido y sigue la partida")
+		_ok(j.equipo.values().has(elegido) and not p.en_pausa, "se equipa el elegido y sigue la partida")
 	var e2 = p.aparecer("cabricornio", j.position + Vector2(300, 0))
 	e2.elite = true
 	p.obj.al_morir(e2)

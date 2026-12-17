@@ -119,5 +119,41 @@
   },
   "venta": 0.4,
   "inflacion_minuto": 0.03
+ },
+ "efectos_jugador": {
+  "_nota": "0.8: estados que dejan en el jugador los ataques enemigos con elemento (reducidos por las resistencias e inmunidades del equipo)",
+  "fuego": {
+   "seg": 3.0,
+   "parte": 0.12
+  },
+  "frio": {
+   "seg": 2.5
+  },
+  "congelar": {
+   "seg": 2.5
+  },
+  "congelar_seg": 0.8,
+  "frio_lento": 0.4,
+  "veneno": {
+   "seg": 4.0,
+   "max": 6
+  },
+  "veneno_dps_pila": 1.5,
+  "electrico": {
+   "arco": 0.25
+  }
+ },
+ "elites": {
+  "_nota": "0.8: élites al azar en las oleadas, con un modificador del original (data/enemigos.json -> modificadores)",
+  "desde_min": 5,
+  "prob": 0.012,
+  "prob_por_min": 0.0012,
+  "vida": 3.0,
+  "escala": 1.25,
+  "exp": 8,
+  "rastro_cada": 1.2,
+  "mortero_cada": 4.5,
+  "onda_cada": 5.5,
+  "anillo_cada": 5.0
  }
 }

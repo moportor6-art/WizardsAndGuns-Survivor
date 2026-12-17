@@ -7,6 +7,9 @@ func _initialize():
 	var D = root.get_node("Datos")
 	D.sin_guardar = true
 	var args := OS.get_cmdline_user_args()
+	for a in args:   # 0.8: region=fell | wastes | barrenSea (por defecto, el Imperium)
+		if str(a).begins_with("region="):
+			root.get_node("Datos").region = str(a).substr(7)
 	var partidas := int(args[0]) if args.size() > 0 else 4
 	var minutos := float(args[1]) if args.size() > 1 else 36.0
 	for a in args:

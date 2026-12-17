@@ -14,6 +14,10 @@ var polvoras: Dictionary = {}          # 0.4: las pólvoras del original
 var familias_armas: Dictionary = {}    # 0.3: niveles de cada familia de arma
 var investigacion: Dictionary = {}     # 0.5: los 11 árboles de investigación del original
 var objetos: Dictionary = {}           # 0.6: las 18 pociones y los 43 encantamientos del original
+var regiones: Dictionary = {}          # 0.8: las 4 regiones (oleadas, jefes, suelo, dificultad)
+var orden_regiones: Array = []
+var region := "imperium"
+var _mods: Dictionary = {}
 
 const ARCHIVO := "user://progreso.json"
 var sin_guardar := false   # las pruebas no tocan el progreso del jugador
@@ -30,6 +34,9 @@ func _ready() -> void:
 	enemigos = e.get("enemigos", {})
 	jefes = e.get("jefes", [])
 	oleadas = e.get("oleadas", [])
+	regiones = e.get("regiones", {})
+	orden_regiones = e.get("orden_regiones", ["imperium"])
+	_mods = e.get("modificadores", {})
 	vida_jugador = float(e.get("jugador_vida", 1000))
 	mejoras = _json("res://data/mejoras.json")
 	balance = _json("res://data/balance.json")
@@ -47,6 +54,21 @@ func _json(ruta: String) -> Dictionary:
 		return {}
 	var d = JSON.parse_string(f.get_as_text())
 	return d if d is Dictionary else {}
+
+## 0.8: región de la partida (oleadas y jefes); sin región en los datos se queda el Imperium de la 0.1
+func usar_region(id: String) -> void:
+	if not regiones.has(id):
+		id = "imperium"
+	region = id
+	if regiones.has(id):
+		oleadas = regiones[id].get("oleadas", oleadas)
+		jefes = regiones[id].get("jefes", jefes)
+
+func region_datos() -> Dictionary:
+	return regiones.get(region, {})
+
+func enemigos_mods() -> Dictionary:
+	return _mods
 
 ## Parámetro de data/balance.json
 func b(seccion: String, clave: String, def: Variant = null) -> Variant:

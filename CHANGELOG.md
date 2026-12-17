@@ -1,5 +1,81 @@
 # Cambios
 
+## 0.8 — Enemigos de todas las regiones
+**Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma.
+
+### Funcionalidades
+- **Elegir región** al pulsar *Jugar*. Cada una tiene sus enemigos, sus jefes en los minutos 10, 20 y 30, sus élites en el 15 y el 25, su suelo original y su dificultad:
+  - **Imperium** (★): lo de siempre, más la Mecana, la Constructora de la archimaga, el Culto del Hierro y el Caos;
+  - **El Páramo** (★★): phibbs ladrones, rranas, tíos, milicianos, anarquistas, mecanas corruptas, saqueadores del pantano y Jeremy Edward. Jefes: Mamá phibb, Molybdos el Demente y el **Primo del Páramo**;
+  - **Los Yermos gélidos** (★★★): cachorros y vulfs en manada, vulfs reales, exploradores, granaderos y guardias bárbaros, autómatas de guerra y saqueadores de la nieve. Jefes: Zyra, General Magna y **Colmillolargo**;
+  - **El mar Árido** (★★★★): cangrejos ermitaños, violinistas y de obsidiana, rapes, cazamagos, cañones piratas y percebes saqueadores. Jefes: el Rey pirata, el Cazamagos de élite y la **Reina rape**.
+- **Los 63 enemigos de la wiki del original**, con su esqueleto Spine pre-renderizado, su vida del cliente y su nombre en español:
+  - 15 del Imperium, 13 del Páramo, 15 de los Yermos y 12 del mar Árido;
+  - los **4 cultos pistoleros** (Hierro, Plomo, Cobalto y Acero, uno por región), con pistola, rifle, trabuco o varitralladora, y su bombardero;
+  - **5 del Caos** en todas las regiones desde el minuto 12: ácaros que explotan, ojos y testigos con rayos, devoradores que invocan ácaros y emisarios.
+- **IA nueva**:
+  - salto y mordisco (vulfs, rapes);
+  - **aliento** en cono de hielo o fuego (violinistas, vulf real, Colmillolargo, que además salta);
+  - **francotirador** con línea de aviso (rifles, cazamagos);
+  - **escondidos** que apenas reciben daño hasta que te acercas (cangrejo ermitaño en su concha, cazamagos, el Primo enterrado);
+  - **ladrón**: el phibb te roba oro y huye; si lo matas, suelta lo robado y la mitad más;
+  - kamikaze del Caos;
+  - **rayo** con aviso;
+  - **invocadores** (Mamá phibb, Reina rape, Devorador del Caos);
+  - **manadas** de vulfs;
+  - trabucos con abanico y ráfagas de varitralladora.
+- **Ataques con elemento** y **estados en el jugador**:
+  - fuego (quemadura), frío (te ralentiza), congelación (te para un momento), veneno (pilas), electricidad (arco extra), fuerza (empujón) y Caos;
+  - bombas que dejan charcos del elemento y avisos en el suelo.
+- **Los modificadores de élite del original** (`mod-table-generic-phase1`): fuerte, robusto, veloz, inmune, regenerador, ígneo, gélido, venenoso, eléctrico, morteros de fuego, hielo, veneno, electricidad y fuerza, onda de fuerza, gravedad, anillo de proyectiles y vida doble.
+  - Los élites ígneos, gélidos, venenosos y eléctricos son inmunes a su estado, resisten su elemento (×1/3) y dejan un rastro que hace daño.
+  - Aparecen al azar desde el minuto 5 y en los minutos 15 y 25. Llevan un aura del color de su modificador y sueltan un cofre de hierro.
+- **Ya funcionan las resistencias e inmunidades** del equipo (0.6): 11 encantamientos más y la poción de resistencia al veneno. Ahora hay 35 encantamientos y 11 pociones usables.
+
+### Herramientas nuevas
+- `tools/datos_08.py`: los enemigos nuevos (vida del prefab y daño del ataque del cliente), las 4 regiones con sus oleadas y jefes, y los 18 modificadores.
+- `tools/spine/lote_08.sh`: pre-render de 45 esqueletos y pieles. `render.mjs` gana `MAXDIM`, para recortar el cuadro en animaciones con efectos muy grandes.
+- `tools/assets_08.py`: copia los sprites cuantizados a 256 colores con alfa (se ven igual y pesan unas 4,6 veces menos) y los suelos de las regiones.
+- `tools/auditoria/tex_nombre.py`: exporta del cliente texturas o sprites por nombre.
+- Los bots (`bot.gd`, `simulador.gd`, `captura.gd`) aceptan `region=fell | wastes | barrenSea`.
+
+### Pruebas
+- **`_test/enemigos.gd` (nueva)**:
+  - los 76 tipos (63 de la wiki, más los cultos por arma y el Caos) con sprite, vida, daño y nombre;
+  - cada uno aparece en su región y **ataca al jugador antes de 8 s**;
+  - los 18 modificadores hacen lo suyo (vida, resistencia, rastro, mortero, anillo, regeneración);
+  - estados del jugador, inmunidades y resistencias del equipo;
+  - el phibb roba y devuelve oro; el ermitaño escondido apenas recibe daño; la Mamá phibb invoca.
+- Todo `_test/todas.sh` pasa. El bot de 36 minutos gana en el Imperium. Prueba de estrés: 3,25 ms por cuadro.
+- **Simulador de balance** (`simulador.gd`, sin inmortalidad), con los valores finales: **10 victorias de 10, ninguna muerte**.
+  - Imperium, 2 partidas, nivel medio 106: Madre de los aojatos 18 s, Bill 75 s, La Mecantadora 39 s.
+  - El Páramo, 2 partidas, nivel medio 92: Mamá phibb 12 s, Molybdos 60 s, el Primo 137 s.
+  - Los Yermos gélidos, 4 partidas, niveles 103 y 116: Zyra 45–91 s, General Magna 22 s, Colmillolargo 16–29 s.
+  - El mar Árido, 2 partidas, nivel medio 106: Rey pirata 87 s, Cazamagos de élite 45 s, Reina rape 61 s.
+  - Ajustes:
+    - el Páramo moría en el minuto 3–5 (balas de rrana y veneno);
+    - en los Yermos, Colmillolargo no caía antes del minuto 36 (vida ×1,4 → ×1,0, Zyra ×0,45 → ×0,35);
+    - el mar Árido tenía jefes de más de 3 minutos.
+- Capturas de las 3 regiones nuevas.
+
+### Simplificaciones (honestas)
+- **Mapas**: las regiones usan el suelo original de cada una (hierba, nieve y arena), pero **todavía no sus decorados ni sus biomas**. El decorado del Imperium solo sale en el Imperium. Los mapas completos llegan en la 0.9.
+- **Música**: todas las regiones usan la del Imperium hasta la 0.10 (audio original).
+- **Daño cuerpo a cuerpo**: no está en los prefabs del cliente (va en las líneas de tiempo de la IA). Se calcula por el nivel del enemigo (T01–T20) con la regla de la 0.1. El daño a distancia sí es el del cliente.
+- **Cultos pistoleros**: en el original son el muñeco del mago con piezas de su culto. Aquí son el mago del original teñido del color de su metal. El muñeco por piezas llega en la 1.2. El bombardero usa la vida del pistolero.
+- **Animaciones**: 5 animaciones del cliente agotan la memoria del pre-render y se sustituyen:
+  - la invocación de la Reina rape usa su rayo;
+  - Colmillolargo usa el mordisco y la muerte del vulf normal;
+  - los granaderos bárbaros no tienen animación de muerte y se desvanecen.
+- **Jeremy Edward** usa provisionalmente la forma de monstruo de la Abuela del Páramo, porque el cliente no trae un esqueleto propio con ese nombre.
+- **Caos**: ácaro, ojo, devorador, emisario y testigo. El Acólito, el Heraldo y las grietas llegan con el Caos y los jefes (0.14–0.15).
+- **Regiones y dificultad**: la vida y el daño de cada región se ajustan (`mult_vida` y `mult_dano`) para que se puedan jugar desde el minuto 0. En el original se llega más fuerte a las regiones avanzadas.
+- **Modificadores**: muro de hielo y mortero de francotirador no entran. Los nombres de los modificadores son del port; el cliente no los trae en español.
+
+### Compatibilidad
+- Parche sobre la APK 0.1: no cambia el motor, `project.godot` ni el actualizador.
+- Guardados, perfiles de HUD e investigación de versiones anteriores siguen valiendo. La última región elegida se recuerda.
+
 ## 0.6 + 0.7 — Objetos del original e interfaz original
 **Llega como parche** desde **Opciones → Actualizador** sobre la APK 0.1. La [APK](https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds/apk) sigue siendo la misma. Las dos versiones salen juntas.
 

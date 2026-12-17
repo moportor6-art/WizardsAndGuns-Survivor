@@ -36,7 +36,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.10** | **Audio y efectos originales**: los 19 bancos **FMOD** convertidos a `.ogg` (música de cada región y de jefes, armas, balas, enemigos, NPC e interfaz); **de MagicCraft 2.1.x**: **HUD por piezas sueltas** (vida, nivel, vida en texto, reloj, cronómetro, bajas y oro se mueven por separado, con flechas de ajuste fino, centrar, imán a guías y «pegar al grupo»), menús que caben en vertical con listas que se arrastran con el dedo, **prueba automática de todas las pantallas en vertical, horizontal y PC** y pestaña **Mod Plus** en Opciones | ✅ |
 | **0.10.1** | **URGENTE · Actualizador por capas** (de MagicCraft 2.1.13): cada versión publica solo lo que cambió (KB en lugar de ~66 MB). Datos, texturas y sonidos se aplican sin reiniciar; el código pide reinicio. Si te saltas versiones, bajas solo las capas que faltan. Sin APK nueva: el cargador de capas viaja en el parche. Esta 0.10.1 es la última descarga grande (deja la base) | ✅ |
 | 0.10.2 | **Efectos y visibilidad**: partículas originales de balas e impactos (versión ligera para móvil), con estilo Original o Remaster y calidad de partículas (MagicCraft 2.1.8); **auditoría de visibilidad** con capturas de cada objeto, evento, NPC y enemigo (MagicCraft 2.1.1) | ✅ |
-| 0.10.3 | **Reto y progresión** (MagicCraft 2.1.4, 2.1.5 y 2.1.11): **tope de daño por segundo a los jefes** (siempre duran un mínimo), dificultad por defecto que sea un reto, economía (oro, arcana y botín) revisada con el bot, y **progresión por orden**: ganar la región anterior abre la siguiente, y cada dificultad abre la siguiente en esa región | ⬜ |
+| 0.10.3 | **Reto y progresión** (MagicCraft 2.1.4, 2.1.5 y 2.1.11): **tope de daño por segundo a los jefes** (siempre duran un mínimo), dificultad por defecto que sea un reto, economía (oro, arcana y botín) revisada con el bot, y **progresión por orden**: ganar la región anterior abre la siguiente, y cada dificultad abre la siguiente en esa región; **icono y logo** del juego | ✅ |
 | **0.11** | **Controles avanzados**: el original es *twin-stick*, así que llega el **apuntado manual** con un segundo joystick (opcional; si no, apuntan solas), esquiva y carrera con su recarga, cambio rápido de arma, botones de pociones, vibración y **mando Bluetooth** | ⬜ |
 | 0.12 | **Automatización** (MagicCraft 2.1.7 y 2.1.12): pociones automáticas según la situación, mejoras automáticas según tu estilo y **botón flotante AUTO** editable en el HUD y desactivable desde Mod Plus | ⬜ |
 | **0.13** | **Guardado**: 3 ranuras, respaldo automático, exportar/importar y guardar a mitad de partida (antes de la Torre, para no perder progreso) | ⬜ |
@@ -213,6 +213,13 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
   - corazón, figura encapuchada, reloj del Caos, barra de jefe, tambor, cinturón y viñeta;
   - ventanas con filigrana, botones naranjas y cajas del árbol de investigación.
 - El editor de HUD gana el bloque *Pociones*.
+
+## 0.10.3 en detalle: reto, progresión e icono (hecha)
+- `enemigo.gd`: aguante de los jefes (`_iniciar_aguante`, `_aguantar`), parámetros en `balance.json` → `jefes`.
+- `balance.json` → `survivor` (vida 0.36, daño 0.45, vida por minuto 0.10) y `economia` (oro y corazones), medidos con `_test/simulador.gd -- 3 31 dif=1`.
+- `scripts/core/progresion.gd`: regiones y dificultades por orden, con migración de guardados viejos y modo libre. Va aparte de `datos.gd` para que la versión sea una capa pequeña.
+- Menú: logo (`assets/ui/logo/`) y ventana de región con selección y «¡A jugar!». Icono de la app y adaptativo en `export_presets.cfg` (APK nueva).
+- `_test/progresion.gd` en `todas.sh`.
 
 ## 0.10.2 en detalle: efectos del original y visibilidad (hecha)
 - `tools/vfx/exportar_vfx.py` saca los 174 prefabs de efectos del cliente (módulos del ParticleSystem, material y textura).

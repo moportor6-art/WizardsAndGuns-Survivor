@@ -161,7 +161,9 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_check("Mostrar FPS", "mostrar_fps"))
 	c.add_child(_check("Vibración", "vibracion"))
 	c.add_child(_texto("Editor de HUD: desde la pausa de la partida (Editar HUD). Cada pieza (vida, nivel, reloj, cronómetro, bajas, oro...) se mueve por separado; flechas para el ajuste fino, Centrar, imán a guías y Pegar al grupo. Hay un perfil para horizontal y otro para vertical.", 18))
-	c.add_child(_texto("Dificultad ★ a ★★★★★: se elige en la ventana de región al pulsar Jugar.", 18))
+	c.add_child(_texto("Dificultad ★ a ★★★★★: se elige en la ventana de región al pulsar Jugar. Cada región se abre al ganar la anterior, y cada dificultad al ganar la anterior en esa región.", 18))
+	c.add_child(_texto("Pruebas"))
+	c.add_child(_check("Modo libre: todas las regiones y dificultades abiertas", "modo_libre"))
 	c.add_child(_texto("Editor del tambor: desde la pausa.", 18))
 	return c.get_parent()
 

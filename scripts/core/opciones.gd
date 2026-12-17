@@ -16,10 +16,11 @@ var v := {
 	"calidad": "alta",         # alta: brillo y estela en las balas / baja: solo el núcleo
 	"muertes": true,           # animación de muerte original de cada enemigo
 	"decorado": true,          # 0.9: árboles, rocas y ruinas del mapa original (los cofres, recursos y eventos salen siempre)
-	"minimapa": true,
-	"suelo_detallado": true,
+	"minimapa": true,              # 0.9: minimapa con eventos y flecha al jefe
+	"suelo_detallado": true,       # 0.9: bordes entintados entre terrenos (desactivar en móviles modestos)
 	"estilo_efectos": "original",  # 0.10.2: original (partículas del juego) o remaster (dibujado del port)
-	"particulas": "alta",          # 0.10.2: alta, media, baja o no (cuántos efectos a la vez)   # 0.9: bordes entintados entre terrenos (desactivar en móviles modestos)          # 0.9: minimapa con eventos y flecha al jefe
+	"particulas": "alta",          # 0.10.2: alta, media, baja o no (cuántos efectos a la vez)
+	"modo_libre": false,           # 0.10.3: abre todas las regiones y dificultades (Mod Plus > Pruebas)
 	# 0.5
 	"bloqueos_investigacion": false,   # true: solo salen las balas y pólvoras investigadas (como en el original)
 }

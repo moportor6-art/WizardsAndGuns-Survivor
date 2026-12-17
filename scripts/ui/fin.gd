@@ -23,7 +23,12 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	panel.add_child(v)
-	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % Datos.t("Name/NPC/IsaGladwell", "Isa Gladwell") if partida.victoria else "Has caído", 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
+	# 0.10.3: el jefe final de la región jugada (antes decía siempre Isa Gladwell)
+	var jf := "el jefe final"
+	for j in Datos.regiones.get(Datos.region, {}).get("jefes", []):
+		if bool(j.get("final", false)):
+			jf = str(j.get("nombre", jf))
+	var t := Estilo.titulo("¡Victoria! Derrotaste a %s" % jf if partida.victoria else "Has caído", 44, Estilo.ORO if partida.victoria else Color(1, 0.45, 0.4))
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(t)
 	v.add_child(Estilo.separador())
@@ -32,6 +37,8 @@ func _ready() -> void:
 	est.text = "Tiempo %02d:%02d\nNivel %d · Bajas %d · Oro %d\nDaño total %d\nBalas: %s" % [s / 60, s % 60, partida.nivel, partida.bajas, partida.oro, int(partida.dano_total),
 		", ".join(partida.jugador.tambor.map(func(id): return str(Datos.balas.get(id, {}).get("nombre", id))))]
 	# 0.5: arcana ganada para los árboles de investigación
+	for ab in partida.abierto:   # 0.10.3
+		est.text += "\n» " + str(ab)
 	est.text += "\nArcana +%d (tienes %d) · Investigación en el menú" % [int(partida.arcana), int(Datos.progreso.get("arcana", 0))]
 	est.add_theme_font_size_override("font_size", 22)
 	est.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

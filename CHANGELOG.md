@@ -1,5 +1,34 @@
 # Cambios
 
+## 0.10.3 — Reto, progresión por orden e icono
+**Llega como capa** desde **Opciones → Actualizador**. Hay que reiniciar (trae código).
+
+- **Icono y logo de Wizard with a Gun**:
+  - el menú principal enseña el logo, con «Survivor» al lado;
+  - el icono de la app (y el adaptativo de Android) pasa a ser el logo. **El icono del lanzador solo cambia con una APK nueva**: queda listo para la próxima.
+- **Los jefes aguantan** (de MagicCraft 2.1.4):
+  - pierden como mucho su vida en unos 30 s (+15 % por cada ★ extra), con una reserva de 3 s para los golpes fuertes;
+  - el daño que pasa del tope cuenta al 10 %;
+  - con el bot, Bill y la Mecantadora duraban 15 s; ahora, de 23 a 80 s.
+- **Más reto** (de MagicCraft 2.1.5), medido con el bot en ★:
+  - enemigos con +44 % de vida y +40 % de daño, y la vida sube más rápido con los minutos (+10 % por minuto en vez de +8 %);
+  - el bot antes ganaba siempre casi sin daño; ahora gana unas 3 de cada 5 y a veces cae.
+- **Economía**:
+  - las monedas salen el 30 % de las veces (antes 35 %) y valen un 60 % (los decimales se acumulan, no se pierden);
+  - los corazones caen menos (0,8 % en vez de 1,2 %);
+  - los jefes sueltan lo mismo;
+  - todo está en `balance.json` → `economia` y `jefes`.
+- **Progresión por orden** (de MagicCraft 2.1.11):
+  - cada región se abre al ganar la anterior, con cualquier dificultad;
+  - en cada región solo empieza abierta ★, y cada dificultad se abre al ganar la anterior allí;
+  - lo cerrado sale en gris con lo que tienes que ganar;
+  - al ganar, la pantalla final dice qué se abrió;
+  - la ventana de región ahora se elige y luego se pulsa **¡A jugar!**.
+- **Tu guardado no pierde nada**: si ya tenías victorias, la última región que jugabas y las anteriores cuentan como ganadas (la última, en la dificultad que tenías elegida).
+- **Modo libre** en Opciones → Mod Plus → Pruebas: abre todas las regiones y dificultades.
+- Arreglado: la pantalla de victoria decía siempre «Derrotaste a Isa Gladwell»; ahora nombra al jefe final de la región.
+- Nueva prueba `_test/progresion.gd` (bloqueos, guardados viejos, modo libre, aguante de jefes y oro). El bot y el simulador aceptan `dif=N`.
+
 ## 0.10.2 — Efectos del original y auditoría de visibilidad
 **Llega como capa** desde **Opciones → Actualizador** (sobre la base 0.10.1). Hay que reiniciar (trae código).
 

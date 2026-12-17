@@ -9,6 +9,8 @@ func _initialize():
 	for a in args:   # 0.8: region=fell | wastes | barrenSea (por defecto, el Imperium)
 		if str(a).begins_with("region="):
 			root.get_node("Datos").region = str(a).substr(7)
+		if str(a).begins_with("dif="):   # 0.10.3: dificultad 1..5
+			root.get_node("Datos").dificultad = int(str(a).substr(4))
 	var minutos := float(args[0]) if args.size() > 0 else 31.0
 	var inmortal := args.has("inmortal")
 	var p: Node2D = load("res://escenas/partida.tscn").instantiate()

@@ -37,14 +37,26 @@ func _ready() -> void:
 	v.custom_minimum_size = Vector2(minf(560.0, vp.x - 120), 0)
 	v.add_theme_constant_override("separation", 14)
 	add_child(v)
+	# 0.10.3: el logo de Wizard with a Gun, y "Survivor" debajo con la fuente del original
+	var logo := TextureRect.new()
+	logo.texture = Datos.textura("res://assets/ui/logo/logo.png")
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var alto_logo := clampf(vp.y * 0.22, 110.0, 230.0)
+	logo.custom_minimum_size = Vector2(alto_logo * 1.32, alto_logo)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 6)
+	v.add_child(fila)
+	fila.add_child(logo)
 	var t := Label.new()
-	t.text = "Wizards and Guns\nSurvivor"
+	t.text = "Survivor"
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	t.add_theme_font_override("font", load("res://scripts/ui/estilo.gd").fuente(true))   # 0.7: fuente del original
-	t.add_theme_font_size_override("font_size", 66)
+	t.add_theme_font_size_override("font_size", 52)
 	t.add_theme_color_override("font_color", Color(1.0, 0.82, 0.45))
 	t.add_theme_color_override("font_outline_color", Color(0.12, 0.05, 0.02))
 	t.add_theme_constant_override("outline_size", 12)
-	v.add_child(t)
+	fila.add_child(t)
 	var sub := Label.new()
 	sub.text = "El Imperium · 30 minutos · jefes en los minutos 10, 20 y 30"
 	sub.add_theme_font_size_override("font_size", 20)
@@ -128,9 +140,14 @@ func _jugar() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
-	v.add_child(Estilo.titulo("Elige la región", 42))
+	v.add_child(Estilo.titulo("Elige la región", 34 if vp.x > vp.y else 42))
 	v.add_child(Estilo.separador())
-	# 0.9: dificultad de la partida (★ a ★★★★★): más vida y daño enemigos, más premio
+	# 0.9: dificultad de la partida (★ a ★★★★★). 0.10.3: progresión por orden: se elige región y dificultad
+	# entre las abiertas (ganar una región abre la siguiente; ganar una dificultad abre la siguiente en esa región)
+	var P = load("res://scripts/core/progresion.gd")
+	var sel := [str(Datos.progreso.get("region", "imperium"))]
+	if not P.region_abierta(sel[0]):
+		sel[0] = str(Datos.orden_regiones[0])
 	Datos.dificultad = clampi(int(Datos.progreso.get("dificultad", 1)), 1, 5)
 	var fila := HBoxContainer.new()
 	fila.add_theme_constant_override("separation", 6)
@@ -140,16 +157,26 @@ func _jugar() -> void:
 	fila.add_child(lb)
 	var info := Label.new()
 	info.add_theme_font_size_override("font_size", 18)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var grupo := ButtonGroup.new()
-	var poner_info := func():
+	var estrellas: Array = []
+	var refrescar := func():
+		var tope: int = P.dificultad_max(sel[0])
+		Datos.dificultad = mini(Datos.dificultad, tope)
+		for n in 5:
+			var bd: Button = estrellas[n]
+			bd.disabled = n + 1 > tope
+			bd.modulate = Color(0.45, 0.45, 0.45) if bd.disabled else Color.WHITE
+			bd.set_pressed_no_signal(n + 1 == Datos.dificultad)
 		var d: Dictionary = Datos.dificultad_datos()
 		info.text = "vida x%.1f · daño x%.2f · premio x%.2f" % [float(d.vida), float(d.dano), float(d.premio)]
+		if tope < 5:
+			info.text += "\nGana %s en %s para abrir %s" % ["★".repeat(tope), str(Datos.regiones.get(sel[0], {}).get("nombre", sel[0])), "★".repeat(tope + 1)]
 	for n in range(1, 6):
 		var bd := Button.new()
 		bd.text = "★".repeat(n)
 		bd.toggle_mode = true
 		bd.button_group = grupo
-		bd.button_pressed = n == Datos.dificultad
 		bd.custom_minimum_size = Vector2(0, 52)
 		bd.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bd.add_theme_font_size_override("font_size", 18)
@@ -157,37 +184,65 @@ func _jugar() -> void:
 			Sonido.efecto("clic", -6)
 			Datos.dificultad = n
 			Datos.progreso["dificultad"] = n
-			poner_info.call())
+			refrescar.call())
+		estrellas.append(bd)
 		fila.add_child(bd)
 	v.add_child(fila)
-	poner_info.call()
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(info)
-	var ultima := str(Datos.progreso.get("region", "imperium"))
-	for id in Datos.orden_regiones:
+	var grupo_r := ButtonGroup.new()
+	var horizontal := vp.x > vp.y
+	for k in Datos.orden_regiones.size():
+		var id: String = Datos.orden_regiones[k]
 		var r: Dictionary = Datos.regiones.get(id, {})
 		var b := Button.new()
 		var jefe_final := ""
 		for j in r.get("jefes", []):
 			if bool(j.get("final", false)):
 				jefe_final = str(j.get("nombre", ""))
-		b.text = "%s   %s\nJefe final: %s" % [str(r.get("nombre", id)), "★".repeat(int(r.get("estrellas", 1))), jefe_final]
-		b.custom_minimum_size = Vector2(0, 80)
-		b.add_theme_font_size_override("font_size", 26)
-		if id == ultima:
-			Estilo.boton_principal(b)
+		var ganada := int(P.ganadas().get(id, 0))
+		b.text = "%s (%s)%s\nJefe final: %s" % [str(r.get("nombre", id)), "★".repeat(int(r.get("estrellas", 1))), ("   · ganaste " + "★".repeat(ganada)) if ganada > 0 else "", jefe_final]
+		b.custom_minimum_size = Vector2(0, 64 if horizontal else 80)
+		b.add_theme_font_size_override("font_size", 22 if horizontal else 26)
+		b.toggle_mode = true
+		b.button_group = grupo_r
+		if not P.region_abierta(id):
+			b.disabled = true
+			b.modulate = Color(0.45, 0.45, 0.45)
+			var prev: String = Datos.orden_regiones[k - 1]
+			b.text = "%s   (cerrada)\nGana %s para abrirla" % [str(r.get("nombre", id)), str(Datos.regiones.get(prev, {}).get("nombre", prev))]
+		b.set_pressed_no_signal(id == sel[0])
 		b.pressed.connect(func():
-			Sonido.efecto("clic", -4)
-			Datos.region = id
-			Datos.progreso["region"] = id
-			Datos.guardar_progreso()
-			get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+			Sonido.efecto("clic", -6)
+			sel[0] = id
+			refrescar.call())
 		v.add_child(b)
+	refrescar.call()
+	var abajo := HBoxContainer.new()
+	abajo.add_theme_constant_override("separation", 10)
+	v.add_child(abajo)
+	var jugar := Button.new()
+	jugar.text = "¡A jugar!"
+	jugar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	jugar.size_flags_stretch_ratio = 2.0
+	jugar.custom_minimum_size = Vector2(0, 64)
+	jugar.add_theme_font_size_override("font_size", 30)
+	Estilo.boton_principal(jugar)
+	jugar.pressed.connect(func():
+		Sonido.efecto("clic", -4)
+		Datos.region = sel[0]
+		Datos.progreso["region"] = sel[0]
+		Datos.progreso["dificultad"] = Datos.dificultad
+		Datos.guardar_progreso()
+		get_tree().change_scene_to_file("res://escenas/partida.tscn"))
+	abajo.add_child(jugar)
 	var volver := Button.new()
 	volver.text = "Volver"
-	volver.custom_minimum_size = Vector2(0, 60)
+	volver.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	volver.custom_minimum_size = Vector2(0, 64)
+	volver.add_theme_font_size_override("font_size", 26)
 	volver.pressed.connect(func(): capa.queue_free())
-	v.add_child(volver)
+	abajo.add_child(volver)
 
 func _refrescar_records() -> void:
 	var p: Dictionary = Datos.progreso

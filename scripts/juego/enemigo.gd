@@ -104,6 +104,7 @@ func iniciar(p: Node2D, tipo: String, datos: Dictionary, minuto: float) -> void:
 	vida_max *= float(dif.get("vida", 1.0))
 	evento = null
 	vida = vida_max
+	_iniciar_aguante()
 	radio = float(d.get("radio", 18))
 	velocidad = float(d.get("velocidad", 80))
 	dano = float(d.get("dano_ataque", 50)) * float(Datos.b("survivor", "dano_enemigos", 0.55)) * float(reg.get("mult_dano", 1.0)) * float(dif.get("dano", 1.0))
@@ -129,6 +130,7 @@ func hacer_elite(mod: String) -> void:
 	elite = true
 	vida_max *= float(m.get("vida", 1.0))
 	vida = vida_max
+	_iniciar_aguante()
 	dano *= float(m.get("dano", 1.0))
 	velocidad *= float(m.get("velocidad", 1.0))
 	for k in m.get("inmune", []):
@@ -191,6 +193,8 @@ func paso(dt: float) -> void:
 		if muriendo <= 0:
 			partida.quitar_enemigo(self)
 		return
+	if _aguante_ritmo > 0.0:
+		_aguante = minf(_aguante_max, _aguante + _aguante_ritmo * dt)
 	_estados(dt)
 	if not vivo:
 		return
@@ -699,6 +703,8 @@ func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = t
 		return
 	if cant > 0 and (resiste != "" or oculto):
 		cant *= _factor_dano(fuente)
+	if cant > 0 and _aguante_ritmo > 0.0:
+		cant = _aguantar(cant)
 	if cant > 0:
 		vida -= cant
 		golpe_flash = 0.08 if mostrar else golpe_flash
@@ -709,6 +715,28 @@ func herir(cant: float, empujon: Vector2, fuente: String = "", mostrar: bool = t
 		empuje += empujon
 	if vida <= 0:
 		morir()
+
+## 0.10.3 (MagicCraft 2.1.4): los jefes aguantan. Pierden como mucho su vida en balance "jefes.seg" segundos
+## (+15 % por cada ★ extra), con una reserva de unos segundos para los golpes fuertes; lo que pasa del tope cuenta al 10 %.
+var _aguante := 0.0
+var _aguante_ritmo := 0.0
+var _aguante_max := 0.0
+func _iniciar_aguante() -> void:
+	_aguante_ritmo = 0.0
+	if not (jefe or (elite and bool(Datos.b("jefes", "elites", false)))):
+		return
+	var seg := float(Datos.b("jefes", "seg", 30.0)) * (1.0 + float(Datos.b("jefes", "seg_por_estrella", 0.15)) * (Datos.dificultad - 1))
+	_aguante_ritmo = vida_max / maxf(seg, 1.0)
+	_aguante_max = _aguante_ritmo * float(Datos.b("jefes", "reserva", 3.0))
+	_aguante = _aguante_max
+
+func _aguantar(cant: float) -> float:
+	if cant <= _aguante:
+		_aguante -= cant
+		return cant
+	var pasa := _aguante + (cant - _aguante) * float(Datos.b("jefes", "exceso", 0.1))
+	_aguante = 0.0
+	return pasa
 
 ## 0.8: los élites resisten su elemento (x1/3, «resistencia +200 %» del original); escondido apenas recibe daño
 const FUENTE_ELEMENTO := {"fire": "fuego", "quemadura": "fuego", "cold": "frio", "freeze": "frio", "poison": "veneno", "veneno": "veneno",

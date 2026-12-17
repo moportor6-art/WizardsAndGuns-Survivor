@@ -10,6 +10,12 @@ func _initialize():
 	for a in args:   # 0.8: region=fell | wastes | barrenSea (por defecto, el Imperium)
 		if str(a).begins_with("region="):
 			root.get_node("Datos").region = str(a).substr(7)
+		if str(a).begins_with("dif="):   # 0.10.3: dificultad 1..5
+			D.dificultad = int(str(a).substr(4))
+	var semilla := 1000
+	for a in args:
+		if str(a).begins_with("semilla="):
+			semilla = int(str(a).substr(8))
 	var partidas := int(args[0]) if args.size() > 0 else 4
 	var minutos := float(args[1]) if args.size() > 1 else 36.0
 	for a in args:
@@ -19,7 +25,7 @@ func _initialize():
 			print("balance %s = %s" % [a.split("=")[0], a.split("=")[1]])
 	var res: Array = []
 	for n in partidas:
-		seed(1000 + n)
+		seed(semilla + n)
 		var r := await _partida(minutos)
 		res.append(r)
 		print("partida %d: %s" % [n + 1, r])

@@ -7,6 +7,7 @@ const Enemigo := preload("res://scripts/juego/enemigo.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const Mejora := preload("res://scripts/ui/mejora.gd")
 const Fin := preload("res://scripts/ui/fin.gd")
+const Progresion := preload("res://scripts/core/progresion.gd")   # 0.10.3
 const Balistica := preload("res://scripts/juego/balistica.gd")
 const Objetos := preload("res://scripts/juego/objetos.gd")
 const Mapa := preload("res://scripts/juego/mapa.gd")                 # 0.9: mapas originales
@@ -37,6 +38,7 @@ var decor: Node2D          # sombras de los objetos del mapa (bajo las entidades
 var mapa                   # 0.9: suelo, objetos, obstáculos y eventos de la región
 var ev_mapa                # 0.9: recompensas, campamentos, fallas, altares, emboscadas, recursos
 var efx                    # 0.10.2: disparo, impacto y proyectil del original
+var abierto: Array = []    # 0.10.3: lo que abrió esta victoria (región o dificultad)
 
 var enemigos: Array = []
 var balas: Array = []          # las balas del jugador (las mueve Balistica)
@@ -267,6 +269,7 @@ func quitar_enemigo(e: Node2D) -> void:
 	_hay_quitados = true
 	_pool_e.append(e)
 
+var _oro_resto := 0.0
 func al_morir(e: Node2D) -> void:
 	bajas += 1
 	if e.encantado > 0:
@@ -278,9 +281,13 @@ func al_morir(e: Node2D) -> void:
 			_soltar(e.position + Vector2(40, 0).rotated(TAU * i / 8.0), 3, 0)
 		_soltar(e.position, 1, 2)
 	_soltar(e.position, valor, 0)
-	if _rng.randf() < 0.35 or e.jefe:
-		_soltar(e.position + Vector2(12, 6), int(e.d.get("oro", 1)) * (10 if e.jefe else 1), 1)
-	if _rng.randf() < 0.012:
+	# 0.10.3: economía en balance.json "economia" (el oro sale a medias y los decimales se acumulan)
+	if _rng.randf() < float(Datos.b("economia", "prob_oro", 0.35)) or e.jefe:
+		_oro_resto += float(e.d.get("oro", 1)) * (float(Datos.b("economia", "mult_oro_jefe", 10)) if e.jefe else float(Datos.b("economia", "mult_oro", 1.0)))
+		if _oro_resto >= 1.0:
+			_soltar(e.position + Vector2(12, 6), int(_oro_resto), 1)
+			_oro_resto -= int(_oro_resto)
+	if _rng.randf() < float(Datos.b("economia", "prob_corazon", 0.012)):
 		_soltar(e.position + Vector2(-12, 6), 1, 2)
 	var s := Sonido.voz_de(e.id, "muerte")   # 0.10: la muerte de cada enemigo del original
 	if s == "":
@@ -928,6 +935,8 @@ func _terminar(gano: bool) -> void:
 	Sonido.ambiente("")
 	if not gano:
 		Sonido.efecto("caida", -2)
+	if gano and not Datos.sin_guardar:   # 0.10.3: la victoria abre la región siguiente o la dificultad siguiente
+		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
 	if not Datos.sin_guardar:

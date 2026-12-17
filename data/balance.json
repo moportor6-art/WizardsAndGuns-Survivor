@@ -19,10 +19,10 @@
   "arma_inicio": "pistol-1-crafted"
  },
  "survivor": {
-  "vida_enemigos": 0.25,
+  "vida_enemigos": 0.36,
   "vida_jefes": 3.0,
-  "dano_enemigos": 0.32,
-  "vida_por_minuto": 0.08,
+  "dano_enemigos": 0.45,
+  "vida_por_minuto": 0.1,
   "cadencia_lenta": 0.15,
   "exp_base": 6,
   "exp_crece": 1.12,
@@ -234,5 +234,20 @@
     "premio": 2.7
    }
   ]
+ },
+ "jefes": {
+  "_nota": "0.10.3 (MagicCraft 2.1.4): aguante de los jefes. Pierden como mucho su vida en 'seg' segundos (más por cada ★ extra), con 'reserva' segundos acumulados para los golpes fuertes; el daño que pasa del tope cuenta al 'exceso'.",
+  "seg": 30.0,
+  "seg_por_estrella": 0.15,
+  "reserva": 3.0,
+  "exceso": 0.1,
+  "elites": false
+ },
+ "economia": {
+  "_nota": "0.10.3 (MagicCraft 2.1.5): oro y botín de los enemigos. prob_oro: probabilidad de soltar monedas; mult_oro: lo que vale cada una (se acumulan los decimales); prob_corazon: corazón al morir.",
+  "prob_oro": 0.3,
+  "mult_oro": 0.6,
+  "mult_oro_jefe": 10,
+  "prob_corazon": 0.008
  }
 }

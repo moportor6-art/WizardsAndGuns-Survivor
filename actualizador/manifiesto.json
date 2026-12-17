@@ -1,9 +1,9 @@
 {
- "version": "1.0.4",
+ "version": "1.0.5",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.4: guía de misión y materiales con halo, minimapa e Ir solo",
+ "notas": "1.0.5: Armería en la Torre (entrena cada arma y sus carencias) y pasivas del Armero",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "bb8f1df9d8ef356822e98ccfb2fae39e7cad4c35",
+ "commit": "90e672ae51d875889094abd66cee06118c919720",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1413,6 +1413,22 @@
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/hud_piezas.gd",
     "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.5",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.5.pck",
+   "tam": 90176,
+   "sha256": "44befdb9d9b4c53000b68f0e240c4040ced5875ac13c37873197e0b7727b2fb7",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/torre.json",
+    "res://data/version.json",
+    "res://scripts/core/armeria.gd",
+    "res://scripts/core/guardado.gd",
+    "res://scripts/juego/arma.gd",
+    "res://scripts/juego/objetos.gd",
+    "res://scripts/ui/torre_ui.gd"
    ]
   }
  ],

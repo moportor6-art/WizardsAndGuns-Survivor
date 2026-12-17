@@ -662,6 +662,27 @@
    ]
   },
   {
+   "v": "0.20.1",
+   "titulo": "Pulido de historia y jefes",
+   "desc": "Tareas y voces de NPC, Snarl, Bill y Jynx.",
+   "issues": [
+    {
+     "t": "Pulido",
+     "l": [
+      "historia",
+      "enemigos"
+     ],
+     "b": [
+      "Marcos de viñeta del original",
+      "Tareas de cada NPC (Hilda, Armero, Darnaby, Faunaby, Barnaby)",
+      "Voces de los NPC (FMOD)",
+      "Snarl, Bill y Jynx como minijefes; constructos que faltan",
+      "Revisar el inicio de partida con el bot de 8 min"
+     ]
+    }
+   ]
+  },
+  {
    "v": "0.22",
    "titulo": "Libros y enciclopedia",
    "desc": "Los libros y la wiki del original.",
@@ -675,6 +696,24 @@
       "Los 58 libros (alquimista, mago, nigromante, hechicero, brujo)",
       "Wiki interna: enemigos, jefes, aliados, edificios y Caos",
       "Porcentaje descubierto y bonos"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.22.1",
+   "titulo": "Grimorio",
+   "desc": "La wiki interna con porcentaje y bonos.",
+   "issues": [
+    {
+     "t": "Grimorio",
+     "l": [
+      "historia"
+     ],
+     "b": [
+      "Páginas de enemigos, jefes, aliados, edificios y Caos",
+      "Porcentaje descubierto por escaneo",
+      "Bonos por completar páginas"
      ]
     }
    ]
@@ -698,6 +737,43 @@
    ]
   },
   {
+   "v": "0.23.1",
+   "titulo": "Mundo restante",
+   "desc": "Procesamiento, abismos, puentes y objetos con Spine.",
+   "issues": [
+    {
+     "t": "Mundo",
+     "l": [
+      "mapas",
+      "objetos"
+     ],
+     "b": [
+      "Vitae, cobalto y carbón en el Horno",
+      "Abismos y puentes (region-chasm)",
+      "Objetos con Spine del mapa",
+      "Eventos del mapa que falten"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.23.2",
+   "titulo": "Audio restante",
+   "desc": "Capas de la música del original.",
+   "issues": [
+    {
+     "t": "Audio",
+     "l": [
+      "audio"
+     ],
+     "b": [
+      "Capas de noche, combate y Caos de la música",
+      "Sonidos de eventos y de la Torre que falten"
+     ]
+    }
+   ]
+  },
+  {
    "v": "0.24",
    "titulo": "Modo Sin Fin",
    "desc": "Oleadas del Caos sin fin.",
@@ -711,6 +787,25 @@
       "Oleadas con los grupos del original (chaos-entitytable)",
       "Jefe cada 5 oleadas",
       "Récord y ranking local"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "0.25",
+   "titulo": "Revisión antes de la 1.0",
+   "desc": "Comparación con el original y balance.",
+   "issues": [
+    {
+     "t": "Revisión",
+     "l": [
+      "estabilidad"
+     ],
+     "b": [
+      "Comparación completa con el original",
+      "Balance de regiones y dificultades con el bot",
+      "Auditoría de visibilidad",
+      "Rendimiento en móvil y acumulado nuevo de capas"
      ]
     }
    ]
@@ -761,6 +856,24 @@
    ]
   },
   {
+   "v": "1.1.1",
+   "titulo": "Modo clásico II",
+   "desc": "Construir, la Rueda y volver a la Torre.",
+   "issues": [
+    {
+     "t": "Modo clásico II",
+     "l": [
+      "sistema"
+     ],
+     "b": [
+      "Construir en el mundo",
+      "La Rueda de cronomancia",
+      "Volver a la Torre antes del fin del mundo"
+     ]
+    }
+   ]
+  },
+  {
    "v": "1.2",
    "titulo": "Contenido extra del cliente",
    "desc": "Los DLC, colaboraciones y glamours que trae el juego.",
@@ -783,6 +896,22 @@
      ],
      "b": [
       "Los 274 glamours (sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas)"
+     ]
+    }
+   ]
+  },
+  {
+   "v": "1.2.1",
+   "titulo": "Los 274 glamours",
+   "desc": "Aspectos del equipo y las armas.",
+   "issues": [
+    {
+     "t": "Glamours",
+     "l": [
+      "objetos"
+     ],
+     "b": [
+      "274 glamours en la Sastrería"
      ]
     }
    ]

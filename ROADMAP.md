@@ -50,15 +50,36 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | **0.19** | **Jefes originales II**: la Cazadora (Talia), Man-o-War, el jefe del Caos y el **Caos verdadero**; los jefes de evento del Caos | ✅ |
 | **0.20** | **NPC e historia I**: Hilda, el Criptomante, el Armero, el Bardo, Barnaby, Faunaby, Darnaby y Marnaby, la Abuela del Fell, el Voidskimmer, el Bartender, el Bárbaro y el mago en ámbar, con los **141 diálogos** en español en **viñeta de cómic** que crece hacia arriba y nunca se sale de la pantalla (MagicCraft 2.1.4) | ✅ |
 | 0.21 | **NPC e historia II**: las **16 misiones**, **cinemáticas** con botón Saltar, **jefes encantables** (bala de Encanto) y los finales bueno y malo | ✅ (llegó junto a la 0.20) |
-| **0.22** | **Libros y enciclopedia**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo) y la **wiki interna** (enemigos, jefes, aliados, edificios, Caos) como Grimorio con porcentaje descubierto y bonos | ⬜ |
-| **0.23** | **Todo el contenido restante** que falte tras comparar con el original: balas y pólvoras raras, recetas especiales, objetos de procesamiento (vitae, cobalto, carbón), armas de jefe, eventos, abismos y puentes del mapa, objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) | ⬜ |
+| 0.20.1 | **Pulido de historia y jefes**: marcos de viñeta del original como textura, tareas de cada NPC (chatarra y horno de Hilda, planos del Armero, liberar a Darnaby con el Creasuelos, escaneos de Faunaby, tripulación de Barnaby), voces de los NPC (FMOD), **Snarl, Bill y Jynx** como minijefes propios y los constructos que faltan; revisar el inicio de partida (el bot de 8 min muere a veces entre los minutos 3 y 5) | ⬜ |
+| **0.22** | **Libros**: los 58 libros del original (alquimista, mago, nigromante, hechicero, brujo), los diarios de Hilda y los carteles de «Se busca», con lector y su receta o bono al leerlos | ⬜ |
+| 0.22.1 | **Grimorio**: la wiki interna del original (enemigos, jefes, aliados, edificios, Caos) con porcentaje descubierto por escaneo y bonos por completar cada página | ⬜ |
+| **0.23** | **Contenido restante I**: balas y pólvoras raras (las 30 familias de pólvora que aún no se juegan), recetas especiales y armas de jefe | ⬜ |
+| 0.23.1 | **Mundo restante**: objetos de procesamiento (vitae, cobalto, carbón) en el Horno, **abismos y puentes** (`region-chasm`), objetos con Spine (plantas recolectables, esqueletos, copa de las magnolias) y eventos del mapa que falten | ⬜ |
+| 0.23.2 | **Audio restante**: capas de la música del original (noche, combate y Caos, mezcladas como los parámetros de FMOD), sonidos de eventos y de la Torre que falten | ⬜ |
 | **0.24** | **Modo Sin Fin**: oleadas crecientes del Caos con los grupos de enemigos del original (`chaos-entitytable`), jefe cada 5 oleadas, récord y ranking local | ⬜ |
+| 0.25 | **Revisión antes de la 1.0**: comparación completa con el original, balance de las 4 regiones y las 5 dificultades con el bot, auditoría de visibilidad con capturas, rendimiento en móvil y acumulado nuevo de capas | ⬜ |
 | **1.0** | **Versión estable**: las 4 regiones en orden con la Torre entre medias, el **Oculus** y el combate final del original, balance revisado con el bot y pruebas automáticas sin fallos | ⬜ |
-| 1.1 | **Modo clásico**: el original *twin-stick* por regiones (explorar, recoger, construir y volver a la Torre antes de que el Caos acabe con el mundo), con las armas y balas del survivor | ⬜ |
-| 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) y los **274 *glamours*** (aspectos de sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas) | ⬜ |
+| 1.1 | **Modo clásico I**: el original *twin-stick* por regiones (explorar y recoger), con las armas y balas del survivor | ⬜ |
+| 1.1.1 | **Modo clásico II**: construir en el mundo, la Rueda de cronomancia y volver a la Torre antes de que el Caos acabe con el mundo | ⬜ |
+| 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) | ⬜ |
+| 1.2.1 | **Los 274 *glamours***: aspectos de sombrero, túnica, botas, guantes, máscara, amuleto, mochila y armas en la Sastrería | ⬜ |
 | 2.0 | **Juego completo en Android**: revisión de 0 a 100 contra el original, todos los logros, enciclopedia al 100 % y modo libre; **APK optimizada en espacio** (de MagicCraft 2.1.15): texturas grandes (personajes, enemigos, jefes, mapas, efectos) en WebP con pérdida a calidad 0,85 comprobada con capturas antes/después, interfaz e iconos sin pérdida, APK por debajo de **100 MB** (límite de GitHub) para subirla completa a `builds/apk/`, con el icono en el lanzador; desde esa APK las **capas van directamente sobre la APK** (sin parche grande de base) | ⬜ |
 | **2.1** | **Port a PC (Windows)**, al final del desarrollo: teclado y ratón (apuntado con el ratón, como el original), mando, pantalla completa y resoluciones, opciones gráficas de PC, perfil de HUD de PC y el mismo actualizador; el progreso pasa entre Android y PC con exportar/importar | ⬜ |
 | 2.2 | **Crossover con MagicCraft Survivors**: el Gunmancer jugable allí (sus armas como varitas especiales, sus balas como hechizos) y el mago de Magicraft jugable aquí (sus varitas como armas especiales), con una región de cada juego como mapa extra y el mismo actualizador | ⬜ |
+
+## Calendario de actualizaciones (desde la 0.20)
+Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda siguiente completa (cada versión con sus pruebas, su CHANGELOG y su capa). No hay fechas fijas: el ritmo lo marcas tú.
+
+| Tanda | Versiones | Qué trae |
+|---|---|---|
+| 1 | **0.20.1 · 0.22 · 0.22.1** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
+| 2 | **0.23 · 0.23.1 · 0.23.2** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
+| 3 | **0.24 · 0.25 · 1.0** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
+| 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
+| 5 | **1.2.1 · 2.0** | Los 274 *glamours*; juego completo en Android con la APK optimizada de menos de 100 MB |
+| 6 | **2.1 · 2.2** | Port a PC (Windows) y crossover con MagicCraft Survivors |
+
+Si algo se rompe o frena en el móvil, va una versión de arreglo (0.x.y) antes de la tanda siguiente, como manda «Cómo se ordena».
 
 ## Cómo se ordena (desde la 0.10.1)
 Las versiones van **por urgencia** y en **etapas cortas**, con una sola cosa grande por versión:
@@ -398,7 +419,7 @@ El plan completo también está en GitHub: un **hito por versión** y, dentro, *
 | Reloj y niveles del Caos | Tiempo de la partida y dificultad | 0.17 |
 | Jefes (6 + Caos verdadero) | Jefes de los minutos 10, 20 y 30 y final | 0.8 / 0.18 / 0.19 |
 | NPC, misiones y diálogos | Historia y cinemáticas | 0.20 / 0.21 |
-| Libros y wiki | Enciclopedia | 0.22 |
+| Libros y wiki | Libros y Grimorio | 0.22 / 0.22.1 |
 | Oleadas del Caos | Modo Sin Fin | 0.24 |
 | Exploración por regiones | Modo clásico | 1.1 |
 | DLC, colaboraciones y *glamours* | Contenido extra | 1.2 |

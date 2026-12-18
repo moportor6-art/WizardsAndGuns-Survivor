@@ -1,9 +1,9 @@
 {
- "version": "1.0.9",
+ "version": "1.0.10",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.9: Armería ampliada, el Gunmancer y más pasivas del Armero",
+ "notas": "1.0.10: Esencia del Caos, niveles abisales, pasivas del Caos y aura",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "fe3edaed11385f1e3fb70649fc59905fd9c0754b",
+ "commit": "f62ed04b5993d2f191c2bc6f23d090c7f1455314",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1488,6 +1488,22 @@
     "res://scripts/juego/objetos.gd",
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/mejora.gd",
+    "res://scripts/ui/torre_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.10",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.10.pck",
+   "tam": 137408,
+   "sha256": "449e09e8bac7a8ae28307e2b62fc789c20317353ae88adedbff4c509f7ef177f",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/core/armeria.gd",
+    "res://scripts/juego/arma.gd",
+    "res://scripts/juego/balistica.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd",
     "res://scripts/ui/torre_ui.gd"
    ]
   }

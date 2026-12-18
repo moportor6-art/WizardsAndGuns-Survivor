@@ -1,9 +1,9 @@
 {
- "version": "1.0.6",
+ "version": "1.0.7",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.6: la guía dice de dónde sale cada material y siempre te lleva a algo",
+ "notas": "1.0.7: las armas flotantes ya no tapan al Gunmancer",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "c560fde2bbabea7c1895079deb5dd80ee12a176d",
+ "commit": "ba974edbad958a8a40a976ae0dc8574dc38d88e6",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1442,6 +1442,20 @@
     "res://scripts/juego/guia.gd",
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/hud_piezas.gd"
+   ]
+  },
+  {
+   "version": "1.0.7",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.7.pck",
+   "tam": 79328,
+   "sha256": "3c50e49e787b55b0e74ce14e01eeab0dbdf3e9c136b277e6005f09572bca23af",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/core/opciones.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/opciones_ui.gd"
    ]
   }
  ],

@@ -46,6 +46,27 @@ func _initialize() -> void:
 	g.paso(0.0)
 	print("objetivo: ", g.objetivo_txt, " ", g.objetivo)
 	_ok(g.objetivo_txt.find("/") > 0, "texto del material con contador")
+	# fuentes de cada material en el Imperium: siempre dice de dónde sale
+	var T2 = load("res://scripts/core/torre.gd")
+	for rid in T2.D().recursos:
+		var f: Array = g.fuentes(str(rid))
+		print("  %s: %s" % [rid, f[0]])
+		_ok(str(f[0]) != "", "fuente de %s" % rid)
+	_ok(str(g.fuentes("madera")[0]).find("saqueador") >= 0 and str(g.fuentes("madera")[0]).find("minuto 8") >= 0, "madera en el Imperium: saqueador desde el minuto 8")
+	_ok(not bool(g.fuentes("sal")[1]) and str(g.fuentes("sal")[0]).find("Mar Yermo") >= 0, "sal: no sale aquí, dice dónde")
+	_ok(str(g.fuentes("hierro")[0]).find("depósitos") >= 0, "hierro: depósitos del mapa")
+	# con un saqueador en el mapa, el halo va hacia él
+	p.aparecer("saqueador", p.jugador.position + Vector2(1500, 0))
+	g.eleccion = 1
+	g._t = 0.0
+	g.paso(0.0)
+	var idx := -1
+	for i in g.materiales.size():
+		if str(g.materiales[i][0]) == "madera":
+			idx = i
+	g.eleccion = idx + 1
+	g._elegir_objetivo()
+	_ok(g.objetivo != Vector2.INF and g.objetivo.x > p.jugador.position.x + 1000, "el halo apunta al saqueador lejano")
 	# cambiar recorre misión -> materiales -> misión
 	var antes: int = g.eleccion
 	g.cambiar()

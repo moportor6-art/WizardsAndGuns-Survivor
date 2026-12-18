@@ -456,7 +456,7 @@ class RelojCaos extends Control:
 class GuiaPanel extends Control:
 	var hud: Node
 	func _init() -> void:
-		custom_minimum_size = Vector2(340, 118)
+		custom_minimum_size = Vector2(360, 160)
 		size = custom_minimum_size
 		mouse_filter = Control.MOUSE_FILTER_STOP
 	func _gui_input(ev: InputEvent) -> void:
@@ -479,7 +479,9 @@ class GuiaPanel extends Control:
 		draw_multiline_string_outline(f, Vector2(8, 42), g.instruccion, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, 2, 4, Color(0.05, 0.02, 0.01))
 		draw_multiline_string(f, Vector2(8, 42), g.instruccion, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, 2, Color(0.92, 0.9, 0.85))
 		var o: String = ("→ " + g.objetivo_txt) if g.objetivo_txt != "" else "→ sin objetivo en este mapa"
-		draw_multiline_string_outline(f, Vector2(8, 84), o, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 15, 2, 4, Color(0.05, 0.02, 0.01))
-		draw_multiline_string(f, Vector2(8, 84), o, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 15, 2, Color(0.75, 1.0, 0.7))
+		if g.fuente_txt != "":
+			o += "\n" + g.fuente_txt
+		draw_multiline_string_outline(f, Vector2(8, 84), o, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, 4, 4, Color(0.05, 0.02, 0.01))
+		draw_multiline_string(f, Vector2(8, 84), o, HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 14, 4, Color(0.75, 1.0, 0.7))
 		if not g.materiales.is_empty():
 			H.texto(self, Vector2(8, size.y - 6), "toca: %d/%d" % [g.eleccion, g.materiales.size()], 13, Color(1, 1, 1, 0.7), size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT)

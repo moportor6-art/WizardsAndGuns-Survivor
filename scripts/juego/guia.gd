@@ -15,11 +15,13 @@ const NOMBRE_REGION := {"imperium": "el Imperium", "fell": "la Ciénaga", "waste
 
 var p: Node2D
 var eleccion := 0            # 0 = misión; 1.. = material n
+var manual := false          # el jugador eligió el objetivo tocando el panel
 var mision_txt := ""         # «Misión: paso»
 var instruccion := ""        # qué hacer exactamente
 var materiales: Array = []   # [[id, tengo, pide, motivo]]
 var objetivo := Vector2.INF  # a dónde apunta el halo
 var objetivo_txt := ""
+var fuente_txt := ""        # de dónde sale el material elegido
 var _t := 0.0
 
 func _init(partida: Node2D) -> void:
@@ -45,6 +47,7 @@ func paso(dt: float) -> void:
 ## Toque en el panel: misión -> material 1 -> material 2 -> ... -> misión
 func cambiar() -> void:
 	eleccion = (eleccion + 1) % (materiales.size() + 1)
+	manual = eleccion != 0
 	_t = 0.0
 	paso(0.0)
 	if p.hud:
@@ -71,7 +74,7 @@ func explicar(cond: String) -> String:
 	match c[0]:
 		"stat":
 			match c[1]:
-				"partidas": return "Juega una partida."
+				"partidas": return "Termina esta partida (ganando o perdiendo): se cumple al acabar."
 				"escaneos": return "Quédate cerca de enemigos y edificios que no conozcas: el escáner los registra solo (%d/%s)." % [T.stat("escaneos"), c[2]]
 				"edificios": return "Vuelve a la Torre y construye un edificio."
 				"pruebas_canjeadas": return "Completa un cartel de «Se busca» del mapa y recoge la prueba."
@@ -154,26 +157,92 @@ func materiales_necesarios() -> Array:
 			if _tengo(rid) < int(b.coste[rid]):
 				vistos[rid] = true
 				r.append([rid, _tengo(rid), int(b.coste[rid]), str(b.nombre)])
-	return r
+	# primero lo que se puede conseguir en esta región (sin perder el orden de prioridad)
+	var aqui: Array = r.filter(func(x): return bool(fuentes(str(x[0]))[1]))
+	var fuera: Array = r.filter(func(x): return not bool(fuentes(str(x[0]))[1]))
+	return aqui + fuera
 
-## Lo más cercano que da ese material: un depósito del mapa o un enemigo que lo suelta
+## Lo más cercano que da ese material: depósito del mapa, enemigo que lo suelta, falla (caos) o cualquier enemigo (vitae)
 func pos_material(id: String) -> Vector2:
 	var jp: Vector2 = p.jugador.position
 	var mejor := Vector2.INF
 	var md := 1e12
 	for ev in p.mapa.eventos:
-		if str(ev.tipo) != "objeto_recurso" or ev.estado == "hecho":
+		if ev.estado == "hecho":
 			continue
 		var da := ""
-		for par in T.D().objetos_mapa:
-			if str(par[0]) in str(ev.get("nombre", "")).to_lower():
-				da = str(par[1])
+		if str(ev.tipo) == "objeto_recurso":
+			for par in T.D().objetos_mapa:
+				if str(par[0]) in str(ev.get("nombre", "")).to_lower():
+					da = str(par[1])
+		elif str(ev.tipo) == "falla":
+			da = "caos"
 		if da == id and ev.pos.distance_squared_to(jp) < md:
 			md = ev.pos.distance_squared_to(jp)
 			mejor = ev.pos
 	if mejor != Vector2.INF:
 		return mejor
-	return _enemigo_cercano(id)
+	if id == "caos" and p.jefe_actual != null and is_instance_valid(p.jefe_actual):
+		return p.jefe_actual.position
+	return _enemigo_cercano("" if id == "vitae" else id)
+
+## De dónde sale un material en la región actual: [texto, se_puede_aquí]
+func fuentes(id: String) -> Array:
+	var reg := Datos.region
+	var partes: Array = []
+	for par in T.D().objetos_mapa:
+		if str(par[1]) == id:
+			for o in _nombres_objetos():
+				if str(par[0]) in o.to_lower() and (o.begins_with(reg) or o.begins_with("randomizer-" + reg)):
+					partes.append("depósitos del mapa")
+					break
+	var ene: Array = []
+	var desde := 99.0
+	for o in Datos.regiones.get(reg, {}).get("oleadas", []):
+		for eid in o.get("tipos", {}):
+			if T._recurso_de(str(eid)) == id:
+				var nom := str(Datos.enemigos.get(eid, {}).get("nombre", eid)).to_lower()
+				if not nom in ene:
+					ene.append(nom)
+				desde = minf(desde, float(o.get("desde", 0)))
+	if not ene.is_empty():
+		partes.append("%s (desde el minuto %d; 5 %%, élites siempre)" % [", ".join(ene.slice(0, 3)), int(desde)])
+	match id:
+		"vitae": partes.append("cualquier enemigo (poco) y los jefes")
+		"caos": partes.append("las fallas del Caos y los jefes")
+	var proc: Array = []
+	for est in T.D().procesado:
+		for rc in T.D().procesado[est].recetas:
+			if (rc.get("da", {}) as Dictionary).has(id):
+				proc.append("en el %s de la Torre con %s" % [str(T.D().procesado[est].nombre), T.texto_coste(rc.coste)])
+	var txt := ""
+	var aqui := not partes.is_empty()
+	if aqui:
+		txt = "Sale de " + "; ".join(partes) + "."
+	else:
+		var otras: Array = []
+		for r in T.D().region_defecto:
+			if r != reg and (str(T.D().region_defecto[r]) == id or _region_suelta(r, id)):
+				otras.append(str(NOMBRE_REGION.get(r, r)))
+		txt = "No sale en esta región" + (": búscalo en " + ", ".join(otras) + "." if not otras.is_empty() else ".")
+	if not proc.is_empty():
+		txt += " Se procesa " + " o ".join(proc) + "."
+	return [txt, aqui]
+
+func _region_suelta(reg: String, id: String) -> bool:
+	for o in Datos.regiones.get(reg, {}).get("oleadas", []):
+		for eid in o.get("tipos", {}):
+			if T._recurso_de(str(eid)) == id:
+				return true
+	return false
+
+static var _objs: Array = []
+func _nombres_objetos() -> Array:
+	if _objs.is_empty():
+		var m: Dictionary = Datos._json("res://data/mapas.json")
+		for k in m.get("objetos", {}):
+			_objs.append(str(k))
+	return _objs
 
 func _enemigo_cercano(recurso: String) -> Vector2:
 	var jp: Vector2 = p.jugador.position
@@ -194,6 +263,7 @@ func _elegir_objetivo() -> void:
 	eleccion = clampi(eleccion, 0, materiales.size())
 	objetivo = Vector2.INF
 	objetivo_txt = ""
+	fuente_txt = ""
 	if eleccion == 0:
 		objetivo = _pos_mision()
 		if objetivo != Vector2.INF:
@@ -204,10 +274,19 @@ func _elegir_objetivo() -> void:
 	var m: Array = materiales[maxi(0, eleccion - 1)]
 	objetivo = pos_material(str(m[0]))
 	objetivo_txt = "%s %d/%d" % [T.nombre_recurso(str(m[0])), m[1], m[2]]
-	if objetivo == Vector2.INF:   # no hay nada cerca que lo dé: dónde abunda
-		for reg in T.D().region_defecto:
-			if str(T.D().region_defecto[reg]) == str(m[0]) and reg != Datos.region:
-				objetivo_txt += (" (abunda en %s)" % NOMBRE_REGION.get(reg, reg)).replace("en el ", "en el ")
+	fuente_txt = str(fuentes(str(m[0]))[0])
+	if objetivo == Vector2.INF and not manual:
+		# sin elección del jugador: el siguiente material que ahora sí tiene dónde ir
+		for k in materiales.size():
+			var m2: Array = materiales[k]
+			var q := pos_material(str(m2[0]))
+			if q != Vector2.INF:
+				objetivo = q
+				objetivo_txt = "%s %d/%d" % [T.nombre_recurso(str(m2[0])), m2[1], m2[2]]
+				fuente_txt = "(%s aún no aparece) %s" % [T.nombre_recurso(str(m[0])), str(fuentes(str(m2[0]))[0])]
+				return
+	if objetivo == Vector2.INF:
+		fuente_txt += " Ahora no hay ninguno cerca."
 
 # ---------------------------------------------------------------- «Ir solo»
 ## Hacia dónde caminar sin joystick (ZERO: quedarse a pelear o sin objetivo)

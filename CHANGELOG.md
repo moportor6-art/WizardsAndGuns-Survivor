@@ -1,5 +1,18 @@
 # Cambios
 
+## 1.0.6 — La guía dice de dónde sale cada material (capa 1.0.6)
+**Llega como capa 1.0.6** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Arreglo: la guía no llevaba a la madera.** En el Imperium no hay depósitos de madera: solo la suelta el **saqueador**, que sale desde el minuto 8. La guía se quedaba sin objetivo.
+  - Ahora **cada material dice de dónde sale en tu región**: depósitos del mapa, qué enemigos lo sueltan y desde qué minuto (5 %, las élites siempre), fallas del Caos y jefes (caos), cualquier enemigo (vitae) y en qué estación de la Torre se procesa (carbón, acero, plomo, sal, lingote de cobalto…).
+  - Si **no sale en esta región**, dice en cuál buscarlo.
+  - Los materiales que **se consiguen aquí van primero**.
+  - Si el material de turno **aún no aparece**, el halo pasa solo al siguiente que sí tiene dónde ir (y lo avisa). Si lo eliges tú tocando el panel, respeta tu elección.
+  - El halo sigue al enemigo que lo suelta **aunque esté lejos** (flecha y minimapa incluidos).
+- «Ponte en marcha» ya no parece atascada: «Termina esta partida (ganando o perdiendo): se cumple al acabar».
+- En horizontal el panel de la guía pasa a la izquierda: arriba tapaba los avisos.
+- `_test/guia.gd` comprueba la fuente de los 14 materiales.
+
 ## 1.0.5 — La Armería: entrenamiento por arma y pasivas del Armero (capa 1.0.5)
 **Llega como capa 1.0.5** desde **Opciones → Actualizador**. Hay que reiniciar.
 

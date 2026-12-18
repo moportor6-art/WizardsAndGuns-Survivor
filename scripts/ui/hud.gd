@@ -58,7 +58,7 @@ const NOMBRES := {"vida": "Vida (corazón)", "nivel": "Nivel y experiencia", "vi
 const PEGADOS := {"nivel": {"padre": "vida", "off": [240, 18]}, "vida_texto": {"padre": "vida", "off": [242, 92]},
 	"cronometro": {"padre": "reloj", "off": [110, 10]}, "oro": {"padre": "bajas", "off": [150, 0]}}
 const POR_DEFECTO := {
-	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "caos": [0.09, 0.26, 1.0], "adapt": [0.86, 0.165, 1.0], "guia": [0.62, 0.2, 1.0], "joystick": "libre"},
+	"horizontal": {"vida": [0.105, 0.11, 1.0], "reloj": [0.5, 0.075, 1.0], "bajas": [0.74, 0.045, 1.0], "pausa": [0.965, 0.06, 1.0], "tambor": [0.9, 0.82, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.16, 0.9, 1.0], "minimapa": [0.92, 0.33, 0.85], "esquiva": [0.74, 0.86, 1.0], "arma": [0.9, 0.54, 1.0], "auto": [0.955, 0.165, 1.0], "caos": [0.09, 0.26, 1.0], "adapt": [0.86, 0.165, 1.0], "guia": [0.17, 0.5, 1.0], "joystick": "libre"},
 	"vertical": {"vida": [0.2, 0.06, 1.0], "reloj": [0.5, 0.17, 1.0], "bajas": [0.62, 0.105, 1.0], "pausa": [0.92, 0.035, 1.0], "tambor": [0.78, 0.88, 1.0], "jefe": [0.5, 0.2, 1.0], "pociones": [0.27, 0.92, 1.0], "minimapa": [0.84, 0.27, 0.85], "esquiva": [0.56, 0.9, 1.0], "arma": [0.92, 0.73, 1.0], "auto": [0.75, 0.035, 1.0], "caos": [0.18, 0.15, 1.0], "adapt": [0.92, 0.155, 1.0], "guia": [0.3, 0.235, 1.0], "joystick": "libre"},
 }
 var bloques: Dictionary = {}
@@ -115,6 +115,9 @@ func _cargar_perfiles() -> void:
 			var d: Array = pf["datos"]
 			pf["bajas"] = [float(d[0]) - 60.0 / 1280.0, float(d[1]), float(d[2])]
 			pf.erase("datos")
+		# 1.0.6: la guía de la 1.0.4 tapaba los avisos en horizontal; si sigue donde venía, pasa al sitio nuevo
+		if o == "horizontal" and pf.get("guia") is Array and is_equal_approx(float(pf.guia[0]), 0.62) and is_equal_approx(float(pf.guia[1]), 0.2):
+			pf.erase("guia")
 		for k in POR_DEFECTO[o]:
 			if not pf.has(k):
 				pf[k] = POR_DEFECTO[o][k]

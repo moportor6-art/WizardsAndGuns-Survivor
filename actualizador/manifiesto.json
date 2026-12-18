@@ -1,9 +1,9 @@
 {
- "version": "1.0.7",
+ "version": "1.0.8",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.7: las armas flotantes ya no tapan al Gunmancer",
+ "notas": "1.0.8: armas flotantes con profundidad y sombra",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "ba974edbad958a8a40a976ae0dc8574dc38d88e6",
+ "commit": "4b430c78827aaf4e75293e322b9e89167c6b158f",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1456,6 +1456,18 @@
     "res://scripts/juego/jugador.gd",
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/opciones_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.8",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.8.pck",
+   "tam": 61152,
+   "sha256": "71f118bb3823e71d40ec9e33147da7791508b93001e7d8ca75626b5fcc249781",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd"
    ]
   }
  ],

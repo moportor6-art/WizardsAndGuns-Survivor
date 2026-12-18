@@ -1,4 +1,5 @@
 extends Node2D
+const Armeria := preload("res://scripts/core/armeria.gd")   # 1.0.10
 ## Partida survivor de 30 minutos en el Imperium: oleadas, jefes en los minutos 10, 20 y 30, balas del tambor y sus efectos.
 
 const Animado := preload("res://scripts/juego/animado.gd")
@@ -95,6 +96,11 @@ const LibrosMapa := preload("res://scripts/juego/libros_mapa.gd")   # 0.22
 var libros_mapa = null
 var final_historia := ""   # 0.20: "bueno" o "malo" al vencer al Dios exiliado
 var jefe_final_id := ""
+var esencia_partida := 0      # 1.0.10: Esencia del Caos ganada
+var eco_listo := false        # 1.0.10: Eco del Caos
+var _eco_bajas := 0
+var aliento_usado := false    # 1.0.10: Segundo aliento
+var sobrecarga_tiro := false  # 1.0.10: Tambor sobrecargado (lo lee la balística)
 var _recomp_t := 0.0
 const Caos := preload("res://scripts/juego/caos.gd")   # 0.17: el Caos
 var caos
@@ -381,6 +387,16 @@ func quitar_enemigo(e: Node2D) -> void:
 var _oro_resto := 0.0
 func al_morir(e: Node2D) -> void:
 	bajas += 1
+	if e.jefe:   # 1.0.10: Esencia del Caos (jefes finales siempre; los demás jefes, en lo difícil)
+		if bool(e.d.get("final", false)):
+			esencia_partida += 10
+		elif Armeria.extremo(self):
+			esencia_partida += 3
+	if not eco_listo and Armeria.tiene_pasiva("eco"):
+		_eco_bajas += 1
+		if _eco_bajas >= 10:
+			_eco_bajas = 0
+			eco_listo = true
 	if randf() < float(jugador.torre_bono.get("robo", 0.0)):   # 1.0.9: robo de vida
 		jugador.curar(jugador.vida_max * 0.02)
 	if e.encantado > 0:
@@ -1196,10 +1212,16 @@ func _terminar(gano: bool) -> void:
 		recursos_partida[k] = int(round(int(recursos_partida[k]) * mult_premio))
 	if not Datos.sin_guardar:
 		Datos.ganar_arcana(arcana)
+	if gano and Armeria.extremo(self):   # 1.0.10: bono de esencia al ganar en lo difícil
+		esencia_partida += 10 * maxi(1, int(Datos.dificultad) - 3)
+	if esencia_partida > 0 and not Datos.sin_guardar:
+		Armeria.ganar_esencia(esencia_partida)
 	Torre.fin_partida(self)   # 0.14: recursos, lo conocido y estadísticas
 	lineas_recompensas = Recompensas.fin_partida(self)   # 0.16: pruebas, contrato y misiones
 	lineas_recompensas.append_array(lineas_sf)
 	lineas_recompensas.append_array(Jefes.lineas(self))   # 0.19
+	if esencia_partida > 0:
+		lineas_recompensas.append("+%d Esencia del Caos" % esencia_partida)
 	if not Datos.sin_guardar:
 		logros_nuevos = Torre.revisar_logros()   # 0.15
 	Guardado.respaldar("fin de partida")

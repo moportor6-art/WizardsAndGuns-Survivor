@@ -105,6 +105,57 @@ func _initialize() -> void:
 	var opo := {"tipo": "bono_armero", "id": "oro", "actual": 0}
 	opo.precio = p.obj.precio(opo)
 	_ok(p.obj.comprar(opo) and float(j.torre_bono.oro) > o0, "Bolsa de la suerte suma oro")
+	# 1.0.10: Esencia del Caos: niveles abisales y pasivas
+	T.t()["esencia"] = 0
+	_ok(not A.entrenar_abisal("shotgun", "alcance"), "sin esencia no hay nivel abisal")
+	T.t()["esencia"] = 1000
+	for k in 4:
+		A.entrenar_abisal("shotgun", "alcance")
+		A.entrenar_abisal("pistol", "balas_extra")
+	_ok(A.nivel("shotgun", "alcance") == 10 and A.nivel("pistol", "balas_extra") == 2, "abisales: alcance a 10, balas extra sin abisal")
+	T.t()["pasivas_caos"] = []
+	for k in A.PASIVAS_CAOS:
+		_ok(A.comprar_pasiva(k), "comprar %s" % k)
+	_ok(A.aura() and not A.comprar_pasiva("eco"), "aura con las tres y no se compran dos veces")
+	# Eco del Caos: 10 bajas -> recarga instantánea
+	p.eco_listo = false
+	p._eco_bajas = 0
+	p.aparecer(D.enemigos.keys()[0], j.position + Vector2(160, 0))
+	p._rehacer_grid()
+	p.eco_listo = true
+	pis.tiros = 1
+	pis.recargando = 0.0
+	for k in 40:
+		for q in pis.esperas.size():
+			pis.esperas[q] = 0.0
+		pis.paso(0.016, j, p, j.position)
+		if not p.eco_listo:
+			break
+	_ok(not p.eco_listo and pis.recargando <= 0.06, "Eco: recarga instantánea (%.2f)" % pis.recargando)
+	# Tambor sobrecargado: con el tambor lleno, +15 %
+	pis.recargando = 0.0
+	pis.tiros = pis.tam_tambor()
+	for k in pis.esperas.size():
+		pis.esperas[k] = 0.0
+	p.balas.clear()
+	for k in 40:
+		for q in pis.esperas.size():
+			pis.esperas[q] = 0.0
+		pis.paso(0.016, j, p, j.position)
+		if not p.balas.is_empty():
+			break
+	var d1: float = p.balas[0].dano if not p.balas.is_empty() else 0.0
+	_ok(d1 > 37.5 * 1.1, "Tambor sobrecargado +15 %% (%.1f)" % d1)
+	# Segundo aliento
+	p.resurrecciones = 0
+	p.aliento_usado = false
+	j.vivo = true
+	j.invulnerable = 0.0
+	j.torre_bono["esquiva"] = 0.0
+	j.herir(j.vida + 999999.0)
+	_ok(j.vivo and j.vida > 0.0 and p.aliento_usado, "Segundo aliento revive")
+	T.t()["pasivas_caos"] = []
+	T.t()["esencia"] = 0
 	T.t()["entreno"] = {}
 	print("ARMERIA OK" if fallos == 0 else "ARMERIA FALLOS=%d" % fallos)
 	quit()

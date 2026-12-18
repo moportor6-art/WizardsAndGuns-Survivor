@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.0.10 — Esencia del Caos: niveles abisales, pasivas del Caos y aura (capa 1.0.10)
+**Llega como capa 1.0.10** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Esencia del Caos ✦**: los **jefes finales** de región dan 10 siempre; en lo difícil (★★★★ o más, un modo de Caos como el Oculus o el sin fin, o el Caos en nivel 3+) cualquier jefe da 3 y ganar suma 10 por estrella por encima de ★★★ (mínimo 10). Sale en el resumen de la partida.
+- **Niveles abisales**: en la Armería, cuando una estadística (de un arma o del Gunmancer) llega a su tope, el botón **Abisal** la sube **2 niveles más** con esencia (6 ✦ y 12 ✦; los caros, más). Las balas extra no tienen niveles abisales.
+- **Pasivas del Caos** (una vez, valen en todas las partidas):
+  - **Tambor sobrecargado** (30 ✦): con el tambor lleno, la primera tanda de cada arma hace **+15 %** de daño.
+  - **Segundo aliento** (40 ✦): una vez por partida, al caer **revives con el 30 %** de la vida (después del Altar de resurrección si lo tienes).
+  - **Eco del Caos** (35 ✦): cada **10 bajas**, la siguiente recarga es **instantánea**.
+- **Aura del Caos**: con las tres, un anillo rosa que late a los pies del Gunmancer, con chispas que suben.
+
 ## 1.0.9 — Armería ampliada, el Gunmancer y más pasivas del Armero (capa 1.0.9)
 **Llega como capa 1.0.9** desde **Opciones → Actualizador**. Hay que reiniciar.
 

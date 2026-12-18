@@ -154,6 +154,8 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 	b.manual = p.jugador.apuntado.length() > 0.25
 	b.nivel = int(d.get("nivel", 1))
 	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0)) * (1.0 + Armeria.bono(fam, "dano"))
+	if p.sobrecarga_tiro:   # 1.0.10: Tambor sobrecargado
+		b.dano *= 1.15
 	b.arm = {"dano_critico": Armeria.bono(fam, "dano_critico"), "empuje": Armeria.bono(fam, "empuje"), "elemental": Armeria.bono(fam, "elemental")}
 	b.radio = maxf(6.0, float(d.get("tamano", 0.5)) * 16.0 * float(arma.get("mult_tamano", 1.0)))
 	b.perfora = 9999 if b.mods.get("atraviesa", false) else int(d.get("perfora", 0))

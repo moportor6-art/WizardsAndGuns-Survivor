@@ -127,6 +127,62 @@ static func entrenar(fam: String, st: String) -> bool:
 	T.guardar()
 	return true
 
+# ---------------------------------------------------------------- 1.0.10: Esencia del Caos
+## Se gana en lo difícil: jefes en ★★★★ o más, en un modo de Caos (Oculus, sin fin…) o con el Caos alto,
+## y siempre los jefes finales de región. Sube 2 niveles abisales sobre el tope y compra 3 pasivas exclusivas.
+const NIVELES_ABISALES := 2
+const PASIVAS_CAOS := {
+	"tambor": {"nombre": "Tambor sobrecargado", "desc": "Con el tambor lleno, la primera bala de cada arma hace +15 % de daño.", "coste": 30},
+	"aliento": {"nombre": "Segundo aliento", "desc": "Una vez por partida, al caer revives con el 30 % de la vida.", "coste": 40},
+	"eco": {"nombre": "Eco del Caos", "desc": "Cada 10 bajas, la siguiente recarga es instantánea.", "coste": 35},
+}
+
+static func esencia() -> int:
+	return int(T.t().get("esencia", 0))
+
+static func ganar_esencia(n: int) -> void:
+	T.t()["esencia"] = esencia() + n
+	T.guardar()
+
+static func extremo(p: Node2D) -> bool:
+	var Jf = load("res://scripts/juego/jefes.gd")
+	return int(Datos.dificultad) >= 4 or str(Jf.modo_activo()) != "normal" or (p != null and p.get("caos") != null and int(p.caos.nivel) >= 3)
+
+static func niveles_abisales(fam: String, st: String) -> int:
+	return 0 if bool(_def(fam, st).get("sin_abisal", false)) else NIVELES_ABISALES
+
+static func abisal_coste(fam: String, st: String) -> int:
+	return (6 + 6 * (nivel(fam, st) - tope(fam, st))) * int(_def(fam, st).get("mult", 1))
+
+static func entrenar_abisal(fam: String, st: String) -> bool:
+	var n := nivel(fam, st)
+	var c := abisal_coste(fam, st)
+	if n < tope(fam, st) or n >= tope(fam, st) + niveles_abisales(fam, st) or esencia() < c:
+		return false
+	T.t()["esencia"] = esencia() - c
+	if not (_t().get(fam) is Dictionary):
+		_t()[fam] = {}
+	_t()[fam][st] = n + 1
+	T.guardar()
+	return true
+
+static func tiene_pasiva(k: String) -> bool:
+	return k in (T.t().get("pasivas_caos", []) as Array)
+
+static func aura() -> bool:
+	return PASIVAS_CAOS.keys().all(func(k): return tiene_pasiva(k))
+
+static func comprar_pasiva(k: String) -> bool:
+	var c := int(PASIVAS_CAOS[k].coste)
+	if tiene_pasiva(k) or esencia() < c:
+		return false
+	T.t()["esencia"] = esencia() - c
+	if not (T.t().get("pasivas_caos") is Array):
+		T.t()["pasivas_caos"] = []
+	T.t().pasivas_caos.append(k)
+	T.guardar()
+	return true
+
 ## Bono total de un stat para una familia de arma (fracción: 0.12 = 12 %)
 static func bono(fam: String, st: String) -> float:
 	if fam == "":

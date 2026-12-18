@@ -686,6 +686,24 @@ var _arm_sel := ""
 func _ver_armeria(lista: VBoxContainer) -> void:
 	var A = load("res://scripts/core/armeria.gd")
 	if _arm_sel == "":
+		# 1.0.10: Esencia del Caos y pasivas del Caos
+		_titulo_lista(lista, "Esencia del Caos: %d ✦" % A.esencia())
+		var expl := Label.new()
+		expl.text = "Se gana con los jefes finales y, en lo difícil (★★★★ o más, modos de Caos o Caos alto), con cualquier jefe. Sube 2 niveles por encima del tope y compra estas pasivas; con las tres, aura del Caos."
+		expl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		expl.add_theme_font_size_override("font_size", 16)
+		expl.add_theme_color_override("font_color", Color(0.85, 0.75, 0.95))
+		lista.add_child(expl)
+		for k in A.PASIVAS_CAOS:
+			var pc: Dictionary = A.PASIVAS_CAOS[k]
+			var la_tiene: bool = A.tiene_pasiva(k)
+			var kk: String = k
+			lista.add_child(_fila(Datos.textura("res://assets/iconos/pasivas/fuerza.png"), str(pc.nombre) + (" ✓" if la_tiene else ""),
+				str(pc.desc) + ("" if la_tiene else "\nPrecio: %d de Esencia del Caos" % int(pc.coste)),
+				"La tienes" if la_tiene else "Comprar", func():
+					if A.comprar_pasiva(kk):
+						_aviso("Pasiva del Caos: %s" % str(A.PASIVAS_CAOS[kk].nombre) + (" · ¡aura del Caos!" if A.aura() else ""))
+					_rehacer("armeria"), not la_tiene and A.esencia() >= int(pc.coste)))
 		_titulo_lista(lista, "Gunmancer (todas las partidas)")
 		lista.add_child(_fila(Datos.textura("res://assets/iconos/armas/%s.png" % str(Datos.familias_armas.pistol.niveles[0])), "Gunmancer",
 			"Vida, regeneración, armadura, esquiva, dash, velocidad, robo de vida, imán, experiencia y oro.", "Entrenar", func():
@@ -719,15 +737,18 @@ func _ver_armeria(lista: VBoxContainer) -> void:
 		var n: int = A.nivel(fam, st)
 		var tp: int = A.tope(fam, st)
 		var es_car: bool = st in car
-		var maximo: bool = n >= tp
-		var c: int = A.coste(fam, st)
+		var abis: int = A.niveles_abisales(fam, st)
+		var maximo: bool = n >= tp + abis
+		var en_abisal: bool = n >= tp and not maximo   # 1.0.10: por encima del tope, con Esencia del Caos
+		var c: int = A.abisal_coste(fam, st) if en_abisal else A.coste(fam, st)
+		var precio: String = "" if maximo else ("\nPrecio: %d de Esencia del Caos (nivel abisal)" % c if en_abisal else "\nPrecio: %d arcana" % c)
 		lista.add_child(_fila(icono,
-			"%s%s · nivel %d/%d" % [str(tabla[st].nombre), " (CARENCIA)" if es_car else "", n, tp],
-			"Cada nivel: %s." % str(tabla[st].desc) + ("" if maximo else "\nPrecio: %d arcana" % c),
-			"Al máximo" if maximo else "Entrenar", func():
-				if A.entrenar(fam, st):
+			"%s%s · nivel %d/%d%s" % [str(tabla[st].nombre), " (CARENCIA)" if es_car else "", n, tp, (" ✦+%d" % (n - tp)) if n > tp else ""],
+			"Cada nivel: %s." % str(tabla[st].desc) + precio,
+			"Al máximo" if maximo else ("Abisal" if en_abisal else "Entrenar"), func():
+				if (A.entrenar_abisal(fam, st) if en_abisal else A.entrenar(fam, st)):
 					_aviso("%s: %s nivel %d" % [nombre, str(tabla[st].nombre), A.nivel(fam, st)])
-				_rehacer("armeria"), not maximo and T.cantidad("arcana") >= c))
+				_rehacer("armeria"), not maximo and ((A.esencia() >= c) if en_abisal else (T.cantidad("arcana") >= c))))
 
 func _ver_tienda(lista: VBoxContainer) -> void:
 	_titulo_lista(lista, "Mejoras y recursos")

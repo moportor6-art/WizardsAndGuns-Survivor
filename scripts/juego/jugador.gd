@@ -82,6 +82,14 @@ var torre_bono: Dictionary = {}   # 0.14/0.15: bonos de las salas de la Torre y 
 ## 0.15: el Altar de resurrección de la Torre te devuelve a la vida una vez por partida
 func _resucitar() -> void:
 	if int(partida.get("resurrecciones") if partida.get("resurrecciones") != null else 0) <= 0:
+		# 1.0.10: Segundo aliento (pasiva del Caos): una vez por partida, al 30 %
+		if not partida.aliento_usado and load("res://scripts/core/armeria.gd").tiene_pasiva("aliento"):
+			partida.aliento_usado = true
+			vida = vida_max * 0.3
+			invulnerable = 2.5
+			_especial("tele_in", 0.5, false)
+			partida.hud.aviso("¡Segundo aliento!")
+			vibrar(300, 1.0)
 		return
 	partida.resurrecciones -= 1
 	vida = vida_max * 0.5
@@ -210,6 +218,7 @@ func iniciar(p: Node2D) -> void:
 	_armas_atras.z_index = -1
 	_armas_atras.draw.connect(func(): dibujar_armas_flotantes(_armas_atras, false, -position))
 	add_child(_armas_atras)
+	_aura_caos = load("res://scripts/core/armeria.gd").aura()
 	spr = Animado.new()
 	add_child(spr)
 	spr.poner("gunmancer", "idle")
@@ -631,6 +640,7 @@ func _disparar(dt: float, mv: Vector2) -> void:
 ## 1.0.7: distancia ajustable en Mod Plus (1 = la de antes; por defecto 1,7 para que no tapen al Gunmancer)
 ## 1.0.8: cada arma lleva su propia fase (más lenta, se para al disparar)
 var _armas_atras: Node2D
+var _aura_caos := false   # 1.0.10
 func _fase_arma(i: int) -> float:
 	return float(armas[i].get_meta("fase", i * PI)) if i < armas.size() else i * PI
 
@@ -648,6 +658,18 @@ func arma_atras(i: int) -> bool:
 ## 1.0.8: dibuja las armas flotantes. delante=false: sombras + las de atrás (capa detrás del Gunmancer);
 ## delante=true: las de delante (capa de efectos). desp: de coordenadas del mundo a las de la capa.
 func dibujar_armas_flotantes(c: CanvasItem, delante: bool, desp := Vector2.ZERO) -> void:
+	if not delante and _aura_caos:   # 1.0.10: aura del Caos (las tres pasivas del Caos)
+		var t := Time.get_ticks_msec() / 1000.0
+		var pul := 0.5 + 0.5 * sin(t * 3.0)
+		var cc := Color(0.85, 0.2, 0.55)
+		c.draw_set_transform(position + desp + Vector2(0, 4), 0.0, Vector2(1.0, 0.38))
+		c.draw_circle(Vector2.ZERO, 40.0 + 5.0 * pul, Color(cc, 0.16 + 0.08 * pul))
+		c.draw_arc(Vector2.ZERO, 40.0 + 5.0 * pul, 0, TAU, 32, Color(1.0, 0.45, 0.75, 0.8), 3.0)
+		c.draw_arc(Vector2.ZERO, 28.0, t * 2.0, t * 2.0 + PI * 1.2, 20, Color(cc, 0.7), 2.5)
+		c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		for k in 5:
+			var f := fmod(t * 0.6 + k * 0.2, 1.0)
+			c.draw_circle(position + desp + Vector2(sin(k * 2.3 + t) * 26.0, -f * 80.0), 3.0 * (1.0 - f), Color(1.0, 0.5, 0.8, 0.8 * (1.0 - f)))
 	for i in range(1, armas.size()):
 		var a = armas[i]
 		var tx: Texture2D = a.icono()

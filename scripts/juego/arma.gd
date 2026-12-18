@@ -120,6 +120,8 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	var por_tiro := maxi(1, int(datos.get("balas_por_tiro", 1))) + int(Armeria.bono(familia, "balas_extra"))   # 1.0.9
 	var abanico := float(datos.get("dispersion", 0.0)) * (1.0 - Armeria.bono(familia, "precision"))
 	var azar := (float(datos.get("azar", 0.0)) + (0.05 if familia in ["smg", "minigun", "tommygun"] else 0.0)) * maxf(0.0, 1.0 - j.pasiva("retroceso"))   # 0.6: reducción de retroceso
+	# 1.0.10: Tambor sobrecargado: con el tambor lleno, la primera tanda hace +15 %
+	partida.sobrecarga_tiro = tiros >= tam_tambor() and Armeria.tiene_pasiva("tambor")
 	for k in n:
 		var i: int = listas[k]
 		var c: Dictionary = recamaras[i]
@@ -135,10 +137,14 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 			cad += float(Datos.polvoras.get(pid, {}).get("cadencia", 0.0))
 		cad = 1.0 + (cad - 1.0) * float(Datos.b("survivor", "cadencia_lenta", 0.15))
 		esperas[i] = pulso * cad
+	partida.sobrecarga_tiro = false
 	siguiente = listas[0] + 1
 	tiros -= 1
 	if tiros <= 0:
 		recargando = float(datos.get("recarga", 1.2)) * maxf(0.2, 1.0 - j.pasiva("recarga")) * (1.0 - Armeria.bono(familia, "recarga"))
+		if partida.eco_listo:   # 1.0.10: Eco del Caos: recarga instantánea
+			partida.eco_listo = false
+			recargando = 0.05
 		Sonido.recarga(str(datos.get("id", "pistol")))   # 0.10: recarga del original según el arma
 	return true
 

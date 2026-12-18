@@ -66,6 +66,7 @@ Fangame **sin fines de lucro** de *Wizard with a Gun* (Galvanic / Devolver Digit
 | 1.0.5 | **De MagicCraft 2.1.20, por arma** (aquí el personaje es siempre el Gunmancer: lo que cambia es el arma): **entrenamiento permanente en la Torre por familia de arma** (con arcana) con sus **carencias detectadas solas** comparando con la media de las 55 armas (tambor, recarga, cadencia, alcance y dispersión: el trabuco, alcance y tambor; la carabina, recarga y cadencia; la varita cañón, tambor y cadencia; el Esquirol y el Propagaplagas, recarga; el Revientacultos, precisión…), más baratas y con más niveles; y **pasivas del Armero** en la partida (regeneración, recarga, cadencia, alcance, vida…) que suben de precio con cada compra | ✅ |
 | 1.0.6 | **Arreglo de la guía**: cada material dice de dónde sale en la región (depósitos, enemigos y minuto, fallas, jefes, procesado en la Torre) o en qué región buscarlo; los que se consiguen aquí van primero y el halo pasa al siguiente si el de turno aún no aparece | ✅ |
 | 1.0.7 | **Armas flotantes separadas** del Gunmancer (distancia ajustable en Mod Plus, semitransparentes al cruzar por delante) | ✅ |
+| 1.0.8 | **Armas flotantes con profundidad** (detrás del Gunmancer en la mitad de atrás del giro, a los pies por delante), sombra en el suelo, giro más lento y quietas al disparar | ✅ |
 | 1.1 | **Modo clásico I**: el original *twin-stick* por regiones (explorar y recoger), con las armas y balas del survivor | ⬜ |
 | 1.1.1 | **Modo clásico II**: construir en el mundo, la Rueda de cronomancia y volver a la Torre antes de que el Caos acabe con el mundo | ⬜ |
 | 1.2 | **Contenido extra del cliente**: los DLC y colaboraciones que trae el juego (Cult of the Lamb, Don't Starve, Invierno, Twitch 2023 y 2024, Bounty of Guns, Gunmancer de lanzamiento y reserva) | ⬜ |
@@ -82,7 +83,7 @@ Las versiones salen por **tandas**: cada vez que se pide seguir, sale la tanda s
 | 1 ✅ | **0.20.1 ✅ · 0.22 ✅ · 0.22.1 ✅** | Pulido de historia y jefes (Snarl, Bill y Jynx; voces y tareas de NPC); los 58 libros; el Grimorio |
 | 2 ✅ | **0.23 ✅ · 0.23.1 ✅ · 0.23.2 ✅** | Balas, pólvoras y recetas que faltan; vitae, cobalto, carbón, abismos y puentes; capas de la música |
 | 3 ✅ | **0.24 ✅ · 0.25 ✅ · 1.0 ✅** | Modo Sin Fin; revisión completa contra el original y balance; **versión estable** |
-| 3.5 | **1.0.1 ✅ · 1.0.2 ✅ · 1.0.3 ✅ · 1.0.4 ✅ · 1.0.5 ✅ · 1.0.6 ✅ · 1.0.7 ✅** | Arreglos y automatización: balas visibles, ADAPT y tienda sola; HUD dinámico, partículas y actualizador; guía de misión y materiales con halo y minimapa; pasivas del Armero y entrenamiento |
+| 3.5 | **1.0.1 ✅ · 1.0.2 ✅ · 1.0.3 ✅ · 1.0.4 ✅ · 1.0.5 ✅ · 1.0.6 ✅ · 1.0.7 ✅ · 1.0.8 ✅** | Arreglos y automatización: balas visibles, ADAPT y tienda sola; HUD dinámico, partículas y actualizador; guía de misión y materiales con halo y minimapa; pasivas del Armero y entrenamiento |
 | 4 | **1.1 · 1.1.1 · 1.2** | Modo clásico (explorar, construir, la Rueda) y los DLC y colaboraciones |
 | 5 | **1.2.1 · 2.0** | Los 274 *glamours*; juego completo en Android con la APK optimizada de menos de 100 MB |
 | 6 | **2.1 · 2.2** | Port a PC (Windows) y crossover con MagicCraft Survivors |

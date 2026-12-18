@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.0.8 — Armas flotantes con profundidad y sombra (capa 1.0.8)
+**Llega como capa 1.0.8** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Profundidad**: el arma que va por la parte de atrás del giro se dibuja **detrás del Gunmancer**, un poco más chica y apagada; la de delante, encima.
+- **Por delante pasa a la altura de los pies**: ya no cruza por la cara ni el pecho (y se vuelve semitransparente si se acerca al cuerpo).
+- **Sombra en el suelo** bajo cada arma flotante.
+- **Giro más lento** (una vuelta cada 7 s en vez de 4,5 s).
+- **Se quedan quietas al disparar** su ráfaga y retoman el giro al recargar (nunca se paran justo delante del cuerpo).
+
 ## 1.0.7 — Las armas flotantes ya no tapan al Gunmancer (capa 1.0.7)
 **Llega como capa 1.0.7** desde **Opciones → Actualizador**. Hay que reiniciar.
 

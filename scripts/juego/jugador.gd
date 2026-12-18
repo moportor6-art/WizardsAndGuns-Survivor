@@ -205,6 +205,11 @@ func iniciar(p: Node2D) -> void:
 	for i in int(Datos.b("jugador", "recamaras_inicio", 1)) - 1:
 		a.recamaras.append({"bala": "", "polvoras": []})
 	armas.append(a)
+	# 1.0.8: capa detrás del Gunmancer para las armas que pasan por atrás de su giro y las sombras
+	_armas_atras = Node2D.new()
+	_armas_atras.z_index = -1
+	_armas_atras.draw.connect(func(): dibujar_armas_flotantes(_armas_atras, false, -position))
+	add_child(_armas_atras)
 	spr = Animado.new()
 	add_child(spr)
 	spr.poner("gunmancer", "idle")
@@ -605,6 +610,13 @@ func _disparar(dt: float, mv: Vector2) -> void:
 		var origen := position + (Vector2(mirando.x * 30, -34) if i == 0 else _pos_arma_flotante(i))
 		if a.paso(dt, self, partida, origen):
 			algo = true
+			a.set_meta("ult_disparo", partida.tiempo)
+		# 1.0.8: el giro avanza más lento y se para mientras el arma dispara su ráfaga
+		# (no se queda quieta justo delante del cuerpo)
+		if i > 0 and (partida.tiempo - float(a.get_meta("ult_disparo", -9.0)) > 0.35 or (sin(_fase_arma(i)) > 0.0 and absf(cos(_fase_arma(i))) < 0.6)):
+			a.set_meta("fase", float(a.get_meta("fase", i * PI)) + dt * 0.9)
+	if _armas_atras:
+		_armas_atras.queue_redraw()
 	if not armas.is_empty():
 		var a0 = armas[0]
 		if apuntado.length() > 0.25:
@@ -617,10 +629,48 @@ func _disparar(dt: float, mv: Vector2) -> void:
 		_especial("disparar", 0.3, true)
 
 ## 1.0.7: distancia ajustable en Mod Plus (1 = la de antes; por defecto 1,7 para que no tapen al Gunmancer)
+## 1.0.8: cada arma lleva su propia fase (más lenta, se para al disparar)
+var _armas_atras: Node2D
+func _fase_arma(i: int) -> float:
+	return float(armas[i].get_meta("fase", i * PI)) if i < armas.size() else i * PI
+
 func _pos_arma_flotante(i: int) -> Vector2:
-	var t: float = partida.tiempo * 1.4 + i * PI
+	var t := _fase_arma(i)
 	var d := clampf(float(Opciones.v.get("armas_distancia", 1.7)), 1.0, 2.5)
-	return Vector2(cos(t) * 46.0 * d, -50.0 + sin(t) * 12.0 * d)
+	var sn := sin(t)
+	# 1.0.8: por delante baja hasta los pies para no tapar la cara ni el cuerpo
+	return Vector2(cos(t) * 46.0 * d, -50.0 + sn * 12.0 * d + maxf(sn, 0.0) * 36.0)
+
+## true si el arma va por la mitad de atrás del giro (más arriba en pantalla que el centro)
+func arma_atras(i: int) -> bool:
+	return sin(_fase_arma(i)) < 0.0
+
+## 1.0.8: dibuja las armas flotantes. delante=false: sombras + las de atrás (capa detrás del Gunmancer);
+## delante=true: las de delante (capa de efectos). desp: de coordenadas del mundo a las de la capa.
+func dibujar_armas_flotantes(c: CanvasItem, delante: bool, desp := Vector2.ZERO) -> void:
+	for i in range(1, armas.size()):
+		var a = armas[i]
+		var tx: Texture2D = a.icono()
+		if tx == null:
+			continue
+		var pa: Vector2 = pos_arma(i)
+		var atras := arma_atras(i)
+		if not delante:   # sombra en el suelo, a los pies del arma
+			var sp := Vector2(pa.x, position.y + 6.0 + sin(_fase_arma(i)) * 10.0) + desp
+			c.draw_set_transform(sp, 0.0, Vector2(1.0, 0.35))
+			c.draw_circle(Vector2.ZERO, 14.0, Color(0, 0, 0, 0.28))
+			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if atras == delante:
+			continue
+		var ang: float = a.mira.angle()
+		var flip := absf(ang) > PI / 2
+		var esc := 0.42 if atras else 0.5   # atrás, un poco más chica (profundidad)
+		var alfa := 1.0 if atras else lerpf(0.45, 1.0, clampf((absf(pa.x - position.x) - 30.0) / 45.0, 0.0, 1.0))
+		c.draw_set_transform(pa + desp, ang + (PI if flip else 0.0), Vector2(-esc if flip else esc, esc))
+		c.draw_texture(tx, -tx.get_size() / 2, Color(0.85, 0.85, 0.9, alfa) if atras else Color(1, 1, 1, alfa))
+		c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		if a.recargando > 0:
+			c.draw_arc(pa + desp, 26, -PI / 2, -PI / 2 + TAU * a.progreso_recarga(self), 20, Color(1, 0.85, 0.4, 0.8), 3.0)
 
 func pos_arma(i: int) -> Vector2:
 	return position + _pos_arma_flotante(i)

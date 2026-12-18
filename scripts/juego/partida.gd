@@ -1097,8 +1097,10 @@ func _dibujar() -> void:
 			var pa: Vector2 = jugador.pos_arma(i)
 			var ang: float = a.mira.angle()
 			var flip := absf(ang) > PI / 2
+			# 1.0.7: semitransparente mientras cruza por delante del Gunmancer
+			var alfa := lerpf(0.4, 1.0, clampf((absf(pa.x - jugador.position.x) - 22.0) / 30.0, 0.0, 1.0))
 			c.draw_set_transform(pa, ang + (PI if flip else 0.0), Vector2(-0.5 if flip else 0.5, 0.5))
-			c.draw_texture(tx, -tx.get_size() / 2)
+			c.draw_texture(tx, -tx.get_size() / 2, Color(1, 1, 1, alfa))
 			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			if a.recargando > 0:
 				c.draw_arc(pa, 26, -PI / 2, -PI / 2 + TAU * a.progreso_recarga(jugador), 20, Color(1, 0.85, 0.4, 0.8), 3.0)

@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.0.7 — Las armas flotantes ya no tapan al Gunmancer (capa 1.0.7)
+**Llega como capa 1.0.7** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+- **Armas flotantes más separadas**: giran a 1,7 veces la distancia de antes, a los lados del Gunmancer en vez de encima.
+- **Ajustable** en Opciones → Mod Plus → «Distancia de las armas flotantes» (de 1, pegadas como antes, a 2,5).
+- Cuando una pasa por delante del cuerpo se vuelve **semitransparente**, así siempre se ve al personaje.
+- Los disparos salen desde donde está cada arma.
+
 ## 1.0.6 — La guía dice de dónde sale cada material (capa 1.0.6)
 **Llega como capa 1.0.6** desde **Opciones → Actualizador**. Hay que reiniciar.
 

@@ -42,6 +42,7 @@ var v := {
 	"hud_dinamico": false,         # 1.0.3: el arma cambia sola, botón de cambio oculto y tambor que solo aparece cuando importa
 	"guia": false,                 # 1.0.4: guía de misión y materiales (halo, flecha, columna de luz y minimapa)
 	"guia_ir_solo": false,         # 1.0.4: sin joystick, camina solo al objetivo de la guía
+	"armas_distancia": 1.7,        # 1.0.7: distancia de las armas flotantes al Gunmancer (1 = pegadas, como antes)
 	"auto_umbral": 0.4,            # vida (fracción) por debajo de la cual se cura
 	"boton_auto": true,            # botón flotante AUTO en el HUD           # 0.10.3: abre todas las regiones y dificultades (Mod Plus > Pruebas)
 	# 0.5

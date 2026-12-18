@@ -178,6 +178,13 @@ func _pestana_mod_plus() -> Control:
 	c.add_child(_texto("Defensa con poca vida, potencia con el jefe cerca y elementos si te rodean; si no, tu estilo. Prefiere combos de elementos (aceite y fuego, agua y rayo, agua y frío).", 18))
 	c.add_child(_check("Tienda sola (Armero)", "auto_tienda"))
 	c.add_child(_texto("Al tocar la forja del Armero compra lo que te conviene sin abrir la tienda ni parar la partida.", 18))
+	c.add_child(_texto("Distancia de las armas flotantes (izquierda: pegadas, como antes; derecha: más lejos)", 18))
+	var sd := HSlider.new()
+	sd.min_value = 1.0; sd.max_value = 2.5; sd.step = 0.1
+	sd.value = float(Opciones.v.get("armas_distancia", 1.7))
+	sd.custom_minimum_size = Vector2(0, 44)
+	sd.value_changed.connect(func(x): Opciones.poner("armas_distancia", x))
+	c.add_child(sd)
 	c.add_child(_check("HUD dinámico", "hud_dinamico"))
 	c.add_child(_texto("El arma cambia sola (a la mano la que tiene balas, o la más fuerte con el jefe), el botón de cambio de arma se oculta y el tambor solo aparece al recargar, cambiar o cargar balas. El editor de tambor sigue en la pausa.", 18))
 	c.add_child(_check("Guía de misión y materiales", "guia"))

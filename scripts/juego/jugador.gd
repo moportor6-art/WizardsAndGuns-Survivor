@@ -616,9 +616,11 @@ func _disparar(dt: float, mv: Vector2) -> void:
 	if algo and _anim_especial != "dano" and not (mirando.y < -0.35):
 		_especial("disparar", 0.3, true)
 
+## 1.0.7: distancia ajustable en Mod Plus (1 = la de antes; por defecto 1,7 para que no tapen al Gunmancer)
 func _pos_arma_flotante(i: int) -> Vector2:
 	var t: float = partida.tiempo * 1.4 + i * PI
-	return Vector2(cos(t) * 46.0, -50.0 + sin(t) * 12.0)
+	var d := clampf(float(Opciones.v.get("armas_distancia", 1.7)), 1.0, 2.5)
+	return Vector2(cos(t) * 46.0 * d, -50.0 + sin(t) * 12.0 * d)
 
 func pos_arma(i: int) -> Vector2:
 	return position + _pos_arma_flotante(i)

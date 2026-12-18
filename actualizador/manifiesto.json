@@ -1,9 +1,9 @@
 {
- "version": "1.0.8",
+ "version": "1.0.9",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-17",
- "notas": "1.0.8: armas flotantes con profundidad y sombra",
+ "notas": "1.0.9: Armería ampliada, el Gunmancer y más pasivas del Armero",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "4b430c78827aaf4e75293e322b9e89167c6b158f",
+ "commit": "fe3edaed11385f1e3fb70649fc59905fd9c0754b",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1468,6 +1468,27 @@
     "res://data/version.json",
     "res://scripts/juego/jugador.gd",
     "res://scripts/juego/partida.gd"
+   ]
+  },
+  {
+   "version": "1.0.9",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.9.pck",
+   "tam": 191840,
+   "sha256": "03ee189805f6a9cc19e5e2f0c02021c9bc9c597220a52c0b5107b58eb105ef34",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/version.json",
+    "res://scripts/core/armeria.gd",
+    "res://scripts/core/guardado.gd",
+    "res://scripts/core/torre.gd",
+    "res://scripts/juego/arma.gd",
+    "res://scripts/juego/auto.gd",
+    "res://scripts/juego/balistica.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/objetos.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/mejora.gd",
+    "res://scripts/ui/torre_ui.gd"
    ]
   }
  ],

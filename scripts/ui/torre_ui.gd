@@ -530,6 +530,8 @@ func _titulo_lista(lista: VBoxContainer, t: String) -> void:
 	lista.add_child(s)
 
 func abrir(k: String) -> void:
+	if k == "armeria":
+		_arm_sel = ""   # 1.0.9: la Armería abre en la lista
 	var e: Dictionary = _datos_estacion(k)
 	if k == "tablon":
 		e = {"nombre": R.D().tablon.nombre, "desc": "Contratos de caza: una región, un objetivo y unos desafíos. Acepta uno y cúmplelo en esa región para cobrar el premio."}
@@ -679,27 +681,53 @@ func _ver_construir(lista: VBoxContainer) -> void:
 				_rehacer("construir"), not maximo and T.puede_pagar(coste)))
 
 ## 1.0.5: Armería: entrenamiento permanente por familia de arma (carencias más baratas y con más niveles)
+## 1.0.5 / 1.0.9: Armería. Primero eliges qué entrenar (el Gunmancer o una familia de arma) y luego ves sus estadísticas.
+var _arm_sel := ""
 func _ver_armeria(lista: VBoxContainer) -> void:
 	var A = load("res://scripts/core/armeria.gd")
-	for fam in Datos.familias_armas:
-		var b: Dictionary = A.base(fam)
-		if b.is_empty():
-			continue
-		var car: Array = A.carencias(fam)
-		_titulo_lista(lista, str(Datos.familias_armas[fam].nombre) + (" · carencias: " + ", ".join(car.map(func(x): return str(A.STATS[x].nombre).to_lower())) if not car.is_empty() else " · equilibrada"))
-		for st in A.STATS:
-			var n: int = A.nivel(fam, st)
-			var tp: int = A.tope(fam, st)
-			var es_car: bool = st in car
-			var maximo: bool = n >= tp
-			var c: int = A.coste(fam, st)
+	if _arm_sel == "":
+		_titulo_lista(lista, "Gunmancer (todas las partidas)")
+		lista.add_child(_fila(Datos.textura("res://assets/iconos/armas/%s.png" % str(Datos.familias_armas.pistol.niveles[0])), "Gunmancer",
+			"Vida, regeneración, armadura, esquiva, dash, velocidad, robo de vida, imán, experiencia y oro.", "Entrenar", func():
+				_arm_sel = A.GUNMANCER
+				_rehacer("armeria")))
+		_titulo_lista(lista, "Armas (cada familia por separado)")
+		for fam in Datos.familias_armas:
+			if A.base(fam).is_empty():
+				continue
+			var car: Array = A.carencias(fam)
+			var hechos := 0
+			for st in A.STATS:
+				hechos += A.nivel(fam, st)
 			lista.add_child(_fila(Datos.textura("res://assets/iconos/armas/%s.png" % str(Datos.familias_armas[fam].niveles[0])),
-				"%s%s · nivel %d/%d" % [str(A.STATS[st].nombre), " (CARENCIA)" if es_car else "", n, tp],
-				"Cada nivel: %s." % str(A.STATS[st].desc) + ("" if maximo else "\nPrecio: %d arcana" % c),
-				"Al máximo" if maximo else "Entrenar", func():
-					if A.entrenar(fam, st):
-						_aviso("%s: %s nivel %d" % [str(Datos.familias_armas[fam].nombre), str(A.STATS[st].nombre), A.nivel(fam, st)])
-					_rehacer("armeria"), not maximo and T.cantidad("arcana") >= c))
+				str(Datos.familias_armas[fam].nombre) + (" · %d niveles" % hechos if hechos > 0 else ""),
+				("Carencias: " + ", ".join(car.map(func(x): return str(A.STATS[x].nombre).to_lower()))) if not car.is_empty() else "Equilibrada", "Entrenar", func():
+					_arm_sel = fam
+					_rehacer("armeria")))
+		return
+	var fam: String = _arm_sel
+	var es_g: bool = fam == A.GUNMANCER
+	var tabla: Dictionary = A.STATS_G if es_g else A.STATS
+	var car: Array = [] if es_g else A.carencias(fam)
+	var nombre: String = "Gunmancer" if es_g else str(Datos.familias_armas[fam].nombre)
+	var icono: Texture2D = Datos.textura("res://assets/iconos/armas/%s.png" % str(Datos.familias_armas["pistol" if es_g else fam].niveles[0]))
+	lista.add_child(_fila(icono, "← Volver a la lista", "", "Volver", func():
+		_arm_sel = ""
+		_rehacer("armeria")))
+	_titulo_lista(lista, nombre + ("" if es_g else (" · carencias: " + ", ".join(car.map(func(x): return str(A.STATS[x].nombre).to_lower())) if not car.is_empty() else " · equilibrada")))
+	for st in tabla:
+		var n: int = A.nivel(fam, st)
+		var tp: int = A.tope(fam, st)
+		var es_car: bool = st in car
+		var maximo: bool = n >= tp
+		var c: int = A.coste(fam, st)
+		lista.add_child(_fila(icono,
+			"%s%s · nivel %d/%d" % [str(tabla[st].nombre), " (CARENCIA)" if es_car else "", n, tp],
+			"Cada nivel: %s." % str(tabla[st].desc) + ("" if maximo else "\nPrecio: %d arcana" % c),
+			"Al máximo" if maximo else "Entrenar", func():
+				if A.entrenar(fam, st):
+					_aviso("%s: %s nivel %d" % [nombre, str(tabla[st].nombre), A.nivel(fam, st)])
+				_rehacer("armeria"), not maximo and T.cantidad("arcana") >= c))
 
 func _ver_tienda(lista: VBoxContainer) -> void:
 	_titulo_lista(lista, "Mejoras y recursos")

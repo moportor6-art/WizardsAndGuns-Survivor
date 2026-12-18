@@ -12,7 +12,42 @@ const STATS := {
 	"cadencia": {"nombre": "Cadencia", "desc": "dispara un 6 % más seguido", "por": 0.06},
 	"alcance": {"nombre": "Alcance", "desc": "+6 % de alcance", "por": 0.06},
 	"precision": {"nombre": "Precisión", "desc": "−12 % de dispersión", "por": 0.12},
+	# 1.0.9: daño, críticos, velocidad de bala, empuje, elementos y balas extra
+	"dano": {"nombre": "Daño", "desc": "+5 % de daño de sus balas", "por": 0.05},
+	"critico": {"nombre": "Probabilidad de crítico", "desc": "+3 % de crítico", "por": 0.03, "mult": 2},
+	"dano_critico": {"nombre": "Daño crítico", "desc": "+10 % de daño en los críticos", "por": 0.10, "mult": 2},
+	"vel_bala": {"nombre": "Velocidad de bala", "desc": "balas un 6 % más rápidas", "por": 0.06},
+	"empuje": {"nombre": "Empuje", "desc": "+10 % de empuje", "por": 0.10},
+	"elemental": {"nombre": "Daño elemental", "desc": "+6 % al fuego, frío, rayo y veneno de sus balas", "por": 0.06},
+	"balas_extra": {"nombre": "Balas extra por tiro", "desc": "+1 bala en cada disparo", "por": 1.0, "mult": 6, "tope": 2, "sin_abisal": true},
 }
+## 1.0.9: el Gunmancer (global, siempre el mismo personaje): se guarda como la familia "_gunmancer"
+const GUNMANCER := "_gunmancer"
+const STATS_G := {
+	"vida_pct": {"nombre": "Vida máxima", "desc": "+5 % de vida máxima", "por": 0.05},
+	"p_regen": {"nombre": "Regeneración", "desc": "+2 PS por segundo", "por": 2.0},
+	"armadura": {"nombre": "Armadura", "desc": "−3 % de daño recibido", "por": 0.03},
+	"esquiva": {"nombre": "Esquiva", "desc": "+2 % de esquivar un golpe", "por": 0.02, "mult": 2},
+	"p_esquiva_recarga": {"nombre": "Recarga del dash", "desc": "el dash se recarga un 6 % más rápido", "por": 0.06},
+	"p_movimiento": {"nombre": "Velocidad de movimiento", "desc": "+4 % de velocidad", "por": 0.04},
+	"robo": {"nombre": "Robo de vida", "desc": "+3 % de curarte un 2 % de la vida al matar", "por": 0.03, "mult": 2},
+	"iman": {"nombre": "Imán", "desc": "+12 % de radio para recoger gemas y oro", "por": 0.12},
+	"experiencia": {"nombre": "Experiencia", "desc": "+5 % de experiencia", "por": 0.05},
+	"oro": {"nombre": "Oro", "desc": "+10 % de oro", "por": 0.10},
+}
+
+static func _def(fam: String, st: String) -> Dictionary:
+	return STATS_G[st] if fam == GUNMANCER else STATS[st]
+
+## Bonos del Gunmancer para la partida (se suman a los de la Torre)
+static func bonos_gunmancer() -> Dictionary:
+	var r := {}
+	for st in STATS_G:
+		var n := nivel(GUNMANCER, st)
+		if n > 0:
+			r[st] = n * float(STATS_G[st].por)
+	return r
+
 const TOPE := 5
 const TOPE_CARENCIA := 8
 const COSTE_BASE := 40
@@ -61,6 +96,8 @@ static func carencias(fam: String) -> Array:
 		r.append("alcance")
 	if float(b.get("dispersion", 0.0)) > 0.3:
 		r.append("precision")
+	if float(b.get("mult_efecto", 1.0)) < 1.0:   # 1.0.9: arma de poco daño
+		r.append("dano")
 	return r
 
 static func _t() -> Dictionary:
@@ -73,11 +110,13 @@ static func nivel(fam: String, st: String) -> int:
 	return int((_t().get(fam, {}) as Dictionary).get(st, 0))
 
 static func tope(fam: String, st: String) -> int:
-	return TOPE_CARENCIA if st in carencias(fam) else TOPE
+	if _def(fam, st).has("tope"):
+		return int(_def(fam, st).tope)
+	return TOPE_CARENCIA if fam != GUNMANCER and st in carencias(fam) else TOPE
 
 static func coste(fam: String, st: String) -> int:
-	var c := COSTE_BASE + COSTE_NIVEL * nivel(fam, st)
-	return int(round(c * 0.6)) if st in carencias(fam) else c
+	var c := (COSTE_BASE + COSTE_NIVEL * nivel(fam, st)) * int(_def(fam, st).get("mult", 1))
+	return int(round(c * 0.6)) if fam != GUNMANCER and st in carencias(fam) else c
 
 static func entrenar(fam: String, st: String) -> bool:
 	if nivel(fam, st) >= tope(fam, st) or not T.pagar({"arcana": coste(fam, st)}):

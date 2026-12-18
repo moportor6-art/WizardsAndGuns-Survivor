@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.0.9 — Armería ampliada, el Gunmancer y más pasivas del Armero (capa 1.0.9)
+**Llega como capa 1.0.9** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+**Armería** (Torre, con arcana): ahora primero eliges qué entrenar y luego ves solo sus estadísticas.
+- **Por familia de arma**, además de tambor, recarga, cadencia, alcance y precisión: **daño** +5 %, **probabilidad de crítico** +3 % y **daño crítico** +10 % (los críticos cuestan el doble), **velocidad de bala** +6 %, **empuje** +10 %, **daño elemental** +6 % (fuego, frío, rayo y veneno) y **balas extra por tiro** (+1; tope 2 y seis veces más cara).
+- Nueva carencia de **daño** para las armas de poco daño (varitralladora, trabuco, Esquirol…).
+- **Gunmancer** (vale en todas las partidas): vida máxima +5 %, regeneración +2 PS/s, armadura −3 % de daño recibido, esquiva +2 % (cara), recarga del dash −6 %, velocidad +4 %, robo de vida +3 % (cura un 2 % de la vida al matar; cara), imán +12 %, experiencia +5 % y **oro +10 %** por nivel.
+
+**Armero** (en la partida, con oro): además de las 2 pasivas de siempre, vende 2 de estas: Piel de cuero (armadura), Paso etéreo (esquiva), Sed de sangre (robo de vida), Imán, Sabiduría (experiencia) y **Bolsa de la suerte** (+20 % de oro). Suben de precio con cada compra y se guardan con la partida. La tienda sola también las compra.
+
 ## 1.0.8 — Armas flotantes con profundidad y sombra (capa 1.0.8)
 **Llega como capa 1.0.8** desde **Opciones → Actualizador**. Hay que reiniciar.
 

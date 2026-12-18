@@ -363,7 +363,7 @@ func nivel_pasiva(k: String) -> int:
 	return int(pasivas.get(k, 0))
 
 func pasiva(k: String) -> float:
-	return nivel_pasiva(k) * float(Datos.mejoras.get("pasivas", {}).get(k, {}).get("por_nivel", 0.0)) + float(_bono.get(k, 0.0))
+	return nivel_pasiva(k) * float(Datos.mejoras.get("pasivas", {}).get(k, {}).get("por_nivel", 0.0)) + float(_bono.get(k, 0.0)) + float(torre_bono.get("p_" + k, 0.0))   # 1.0.9: Gunmancer de la Armería
 
 # ---------------------------------------------------------------- 0.6: equipo, pociones y efectos temporales
 func mochila_max() -> int:
@@ -688,6 +688,11 @@ var _siguiente: int:
 func herir(cant: float) -> bool:
 	if not vivo or invulnerable > 0:
 		return false
+	# 1.0.9: Gunmancer de la Armería y pasivas del Armero: esquiva y armadura
+	if randf() < float(torre_bono.get("esquiva", 0.0)):
+		invulnerable = 0.25
+		return false
+	cant *= maxf(0.25, 1.0 - float(torre_bono.get("armadura", 0.0)))
 	vida -= cant
 	invulnerable = float(Datos.b("jugador", "invulnerable", 0.45))
 	vibrar(40 if cant < vida_max * 0.08 else 90, 0.4 if cant < vida_max * 0.08 else 0.8)   # 0.11

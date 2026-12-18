@@ -381,6 +381,8 @@ func quitar_enemigo(e: Node2D) -> void:
 var _oro_resto := 0.0
 func al_morir(e: Node2D) -> void:
 	bajas += 1
+	if randf() < float(jugador.torre_bono.get("robo", 0.0)):   # 1.0.9: robo de vida
+		jugador.curar(jugador.vida_max * 0.02)
 	if e.encantado > 0:
 		_encantados = maxi(0, _encantados - 1)
 	var valor := int(round(float(e.d.get("exp", 1)) * (1.0 + minuto() * float(Datos.b("survivor", "exp_por_minuto", 0.08)))))
@@ -744,7 +746,7 @@ func _mover_zonas(dt: float) -> void:
 
 # ---------------------------------------------------------------- gemas, experiencia y mejoras
 func _gemas(dt: float) -> void:
-	var iman := float(Datos.b("jugador", "iman", 90)) * (1.0 + 0.15 * (nivel / 5))
+	var iman := float(Datos.b("jugador", "iman", 90)) * (1.0 + 0.15 * (nivel / 5)) * (1.0 + float(jugador.torre_bono.get("iman", 0.0)))
 	var quitar: Array = []
 	for g in gemas:
 		var d: Vector2 = jugador.position - g[0]

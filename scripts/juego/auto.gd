@@ -202,6 +202,11 @@ static func puntuar_tienda(op: Dictionary, p: Node2D) -> float:
 			var actual: String = str(j.equipo.get(r, ""))
 			if actual != "" and Datos.valor_encantamiento(actual) >= Datos.valor_encantamiento(str(op.id)):
 				return 0.0
+		"bono_armero":   # 1.0.9: armadura y robo con poca vida; oro y experiencia si vas bien
+			var k := str(op.id)
+			if k in ["armadura", "esquiva", "robo"]:
+				return 30.0 if j.vida < j.vida_max * 0.6 else 20.0
+			return 19.0
 	return puntuar(op, p)
 
 const MINIMO_TIENDA := 18.0

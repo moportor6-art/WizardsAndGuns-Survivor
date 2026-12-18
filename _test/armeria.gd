@@ -67,6 +67,44 @@ func _initialize() -> void:
 	_ok(pr2 > pr1, "la siguiente pasiva sube de precio (%d -> %d)" % [pr1, pr2])
 	var st: Array = p.obj.generar_stock()
 	_ok(st.any(func(x): return str(x.tipo) == "pasiva"), "el Armero vende pasivas")
+	# 1.0.9: estadísticas nuevas por arma
+	_ok(A.tope("pistol", "balas_extra") == 2 and A.coste("pistol", "balas_extra") == 6 * 40, "balas extra: tope 2 y 6 veces más cara")
+	_ok(A.coste("pistol", "critico") == 2 * A.coste("pistol", "dano"), "críticos al doble")
+	D.progreso["arcana"] = 100000
+	for st2 in ["dano", "critico", "dano_critico", "vel_bala", "empuje", "elemental", "balas_extra"]:
+		for k in 6:
+			A.entrenar("pistol", st2)
+	var pis = null
+	for a in j.armas:
+		if a.familia == "pistol":
+			pis = a
+	p.balas.clear()
+	p.bal.disparar(j.position, Vector2.RIGHT, "damage-1", pis.datos)
+	var bb = p.balas[0] if not p.balas.is_empty() else null
+	_ok(bb != null and bb.critico >= 0.15 and float(bb.arm.dano_critico) >= 0.5 and float(bb.arm.elemental) >= 0.3, "bala con bonos de la Armería")
+	print("bala: crítico %.2f · daño crítico +%.1f · elemental +%.1f · daño %.1f" % [bb.critico, bb.arm.dano_critico, bb.arm.elemental, bb.dano])
+	# Gunmancer global
+	for st3 in A.STATS_G:
+		for k in 6:
+			A.entrenar(A.GUNMANCER, st3)
+	var tb: Dictionary = T.bonos_partida()
+	print("gunmancer: ", tb)
+	_ok(float(tb.get("armadura", 0)) >= 0.15 and float(tb.get("oro", 0)) >= 0.5 and float(tb.get("p_movimiento", 0)) >= 0.2, "bonos del Gunmancer en la partida")
+	j.torre_bono = tb
+	_ok(j.pasiva("movimiento") >= 0.2, "velocidad del Gunmancer en pasiva()")
+	j.vida = j.vida_max
+	j.invulnerable = 0.0
+	tb["esquiva"] = 0.0
+	j.herir(100.0)
+	_ok(absf(j.vida - (j.vida_max - 100.0 * (1.0 - float(tb.armadura)))) < 0.01, "armadura reduce el daño")
+	# Armero: bonos de partida
+	var bo: Array = p.obj.bonos_armero(2)
+	_ok(bo.size() == 2, "el Armero vende 2 bonos")
+	var o0 := float(j.torre_bono.get("oro", 0.0))
+	p.oro = 100000
+	var opo := {"tipo": "bono_armero", "id": "oro", "actual": 0}
+	opo.precio = p.obj.precio(opo)
+	_ok(p.obj.comprar(opo) and float(j.torre_bono.oro) > o0, "Bolsa de la suerte suma oro")
 	T.t()["entreno"] = {}
 	print("ARMERIA OK" if fallos == 0 else "ARMERIA FALLOS=%d" % fallos)
 	quit()

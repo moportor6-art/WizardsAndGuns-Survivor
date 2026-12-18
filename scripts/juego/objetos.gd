@@ -152,7 +152,7 @@ func precio(op: Dictionary) -> int:
 	match str(op.tipo):
 		"pocion": base = float(pr.get("pocion", 20)) + float(Datos.objetos.pociones.get(op.id, {}).get("valor", 10)) * float(pr.get("pocion_por_valor", 1.5))
 		"encantamiento": base = float(pr.get("encantamiento", 90)) + Datos.valor_encantamiento(str(op.id))
-		"pasiva": base = float(pr.get("pasiva", 80)) * (1.0 + 0.5 * int(p.get_meta("pasivas_armero", 0)))   # 1.0.5: sube con cada compra
+		"pasiva", "bono_armero": base = float(pr.get("pasiva", 80)) * (1.0 + 0.5 * int(p.get_meta("pasivas_armero", 0)))   # 1.0.5: sube con cada compra
 		_: base = float(pr.get(str(op.tipo), 70))
 	var desc := float(load("res://scripts/core/historia.gd").bono("descuento_armero"))   # 0.20.1: los planos del Armero
 	return int(round(base * (1.0 + p.minuto() * float(cfg("inflacion_minuto", 0.03))) * (1.0 - desc)))
@@ -182,6 +182,7 @@ func generar_stock() -> Array:
 			s.append(op)
 			otras += 1
 	s.append_array(pasivas_armero(2))
+	s.append_array(bonos_armero(2))   # 1.0.9
 	for op in s:
 		op.precio = precio(op)
 		op.vendido = false
@@ -217,7 +218,7 @@ func comprar(op: Dictionary) -> bool:
 		return false
 	if not dar(op):
 		return false
-	if str(op.tipo) == "pasiva":
+	if str(op.tipo) in ["pasiva", "bono_armero"]:
 		p.set_meta("pasivas_armero", int(p.get_meta("pasivas_armero", 0)) + 1)
 	p.oro -= pr
 	op.vendido = true
@@ -239,8 +240,30 @@ func dar(op: Dictionary) -> bool:
 			return j.cargar_bala(str(op.id)) or true
 		"polvora_suelta":
 			return j.cargar_polvora(str(op.id)) or true
+		"bono_armero":   # 1.0.9
+			var bk: String = str(op.id)
+			j.torre_bono[bk] = float(j.torre_bono.get(bk, 0.0)) + float(BONOS_ARMERO[bk].cant)
+			p.set_meta("bono_" + bk, int(p.get_meta("bono_" + bk, 0)) + 1)
+			return true
 	p.aplicar_mejora(op)
 	return true
+
+## 1.0.9: pasivas de partida del Armero que no son de subir de nivel (se suman a los bonos de la Torre/Armería)
+const BONOS_ARMERO := {
+	"armadura": {"nombre": "Piel de cuero", "desc": "Recibes un 4 % menos de daño.", "cant": 0.04, "tope": 5, "icono": "vida"},
+	"esquiva": {"nombre": "Paso etéreo", "desc": "+3 % de esquivar un golpe.", "cant": 0.03, "tope": 4, "icono": "movimiento"},
+	"robo": {"nombre": "Sed de sangre", "desc": "+4 % de curarte un 2 % de la vida al matar.", "cant": 0.04, "tope": 4, "icono": "regen"},
+	"iman": {"nombre": "Imán", "desc": "Recoges gemas y oro desde un 20 % más lejos.", "cant": 0.20, "tope": 5, "icono": "movimiento"},
+	"experiencia": {"nombre": "Sabiduría", "desc": "+8 % de experiencia.", "cant": 0.08, "tope": 5, "icono": "fuerza"},
+	"oro": {"nombre": "Bolsa de la suerte", "desc": "+20 % de oro.", "cant": 0.20, "tope": 5, "icono": "recarga"},
+}
+func bonos_armero(n: int) -> Array:
+	var r: Array = []
+	var ks := BONOS_ARMERO.keys().filter(func(k): return int(p.get_meta("bono_" + k, 0)) < int(BONOS_ARMERO[k].tope))
+	ks.shuffle()
+	for k in ks.slice(0, n):
+		r.append({"tipo": "bono_armero", "id": k, "actual": int(p.get_meta("bono_" + k, 0))})
+	return r
 
 ## Lo que puedes venderle: pociones del cinturón, encantamientos equipados y lo que hay en la mochila
 func vendibles() -> Array:

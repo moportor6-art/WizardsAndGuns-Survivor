@@ -1,4 +1,5 @@
 extends RefCounted
+const Armeria := preload("res://scripts/core/armeria.gd")   # 1.0.9
 ## 0.3/0.4: las balas del jugador. Movimiento (búsqueda, ondas, deriva, bumerán, aceleración, mortero),
 ## choques por la rejilla, efectos de cada bala, pólvoras del original y reacciones entre elementos
 ## (aceite + fuego, agua + frío, agua + electricidad, chispa + aceite, romper lo congelado).
@@ -19,6 +20,7 @@ class Bala:
 	var golpeados: Array = []
 	var datos: Dictionary
 	var critico: float
+	var arm := {}   # 1.0.9: bonos de la Armería del arma que la disparó (dano_critico, empuje, elemental)
 	var mods: Dictionary = {}
 	var mortero := false
 	var origen: Vector2
@@ -143,14 +145,16 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 	var px := float(Datos.b("mundo", "px_por_unidad", 32))
 	b.mods = mods_de(polvoras)
 	b.pos = pos
-	var vel := float(d.get("velocidad", 34.0)) * px * 0.6 * float(arma.get("mult_velocidad", 1.0)) * float(b.mods.get("vel", 1.0))
+	var fam := Armeria.familia(str(arma.get("id", "")))   # 1.0.9: entrenamiento de la Armería
+	var vel := float(d.get("velocidad", 34.0)) * px * 0.6 * float(arma.get("mult_velocidad", 1.0)) * float(b.mods.get("vel", 1.0)) * (1.0 + Armeria.bono(fam, "vel_bala"))
 	b.vel0 = vel
 	b.vel = dir * vel
 	b.id = id
 	b.familia = str(d.get("familia", id))
 	b.manual = p.jugador.apuntado.length() > 0.25
 	b.nivel = int(d.get("nivel", 1))
-	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0))
+	b.dano = float(d.get("dano", 0.0)) * float(arma.get("mult_efecto", 1.0)) * (1.0 + Armeria.bono(fam, "dano"))
+	b.arm = {"dano_critico": Armeria.bono(fam, "dano_critico"), "empuje": Armeria.bono(fam, "empuje"), "elemental": Armeria.bono(fam, "elemental")}
 	b.radio = maxf(6.0, float(d.get("tamano", 0.5)) * 16.0 * float(arma.get("mult_tamano", 1.0)))
 	b.perfora = 9999 if b.mods.get("atraviesa", false) else int(d.get("perfora", 0))
 	var alcance := float(arma.get("alcance", 11.0)) * px * 1.35
@@ -160,7 +164,7 @@ func disparar(pos: Vector2, dir: Vector2, id: String, arma: Dictionary, polvoras
 	b.vida0 = b.vida
 	b.color = Datos.color_familia(b.familia)
 	b.datos = d
-	b.critico = float(d.get("critico", 0.0)) + float(b.mods.get("critico", 0.0))
+	b.critico = float(d.get("critico", 0.0)) + float(b.mods.get("critico", 0.0)) + Armeria.bono(fam, "critico")
 	b.golpeados.clear()
 	b.mortero = bool(arma.get("mortero", false)) and destino != Vector2.ZERO
 	b.recorrido = 0.0
@@ -388,7 +392,7 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 	var crit := b.critico + (float(m.get("critico_aturdido", 0.0)) if e.aturdido > 0 else 0.0)
 	var es_critico := crit > 0 and _rng.randf() < crit
 	if es_critico:
-		dano *= float(b.datos.get("mult_critico", 1.5)) * float(m.get("mult_critico", 1.0))
+		dano *= (float(b.datos.get("mult_critico", 1.5)) + float(b.arm.get("dano_critico", 0.0))) * float(m.get("mult_critico", 1.0))
 	var emp := Vector2.ZERO
 	var dir: Vector2 = b.vel.normalized() if b.vel != Vector2.ZERO else (e.position - p.jugador.position).normalized()
 	var fuerza := 0.0
@@ -410,19 +414,21 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 			emp = -emp
 	elif b.familia != "lightning":
 		emp = dir * 40.0
+	emp *= 1.0 + float(b.arm.get("empuje", 0.0))   # 1.0.9
+	var elem := 1.0 + float(b.arm.get("elemental", 0.0))
 	# romper lo congelado: la fuerza (o daño suficiente) parte el bloque de hielo
 	if e.congelado > 0:
 		e.dano_hielo += dano
 		if fuerza > 0 or e.dano_hielo >= 100.0:
 			romper(e, b, fuerza > 0)
 	if ef.has("fuego"):
-		dano *= p.mult_elemento("fuego")
+		dano *= p.mult_elemento("fuego") * elem
 		prender(e, b.dano * float(Datos.b("efectos", "quemadura_parte", 0.35)) * (1.0 + 0.5 * (int(ef.fuego.nivel) - 1)), int(ef.fuego.nivel), m)
 	if ef.has("temperatura") and float(ef.temperatura.potencia) < 0:
-		dano *= p.mult_elemento("frio")
+		dano *= p.mult_elemento("frio") * elem
 		enfriar(e, float(Datos.b("efectos", "frio_por_golpe", 0.18)) * (1.0 + 0.15 * (b.nivel - 1)), m)
 	if ef.has("veneno"):
-		dano *= p.mult_elemento("veneno")
+		dano *= p.mult_elemento("veneno") * elem
 		var pilas := int(ef.veneno.pilas) * b.nivel + int(m.get("veneno_pilas", 0))
 		if m.get("veneno_denso", false) and b.familia != "":
 			pilas += 1
@@ -475,10 +481,10 @@ func impacto(b: Bala, e: Node2D, factor: float = 1.0, secundario: bool = false) 
 		p.onda(e.position, 50.0, 0.0, Color(1.0, 0.95, 0.6))
 		dano = 0.0
 	if m.get("aceite_conduce", false) and e.aceite > 0:   # 0.23: aceite conductor
-		dano += 12.0 * p.mult_elemento("electrico")
+		dano += 12.0 * p.mult_elemento("electrico") * elem
 		cadena(e, b, {"dano": 18.0, "distancia": 4.0, "mojado": 1.0, "saltos": 2})
 	if ef.has("arco") and b.familia != "lightning":
-		dano += float(ef.arco.dano) * 0.35 * p.mult_elemento("electrico") * (float(ef.arco.mojado) if e.mojado > 0 else 1.0)
+		dano += float(ef.arco.dano) * 0.35 * p.mult_elemento("electrico") * (float(ef.arco.mojado) if e.mojado > 0 else 1.0) * elem
 		cadena(e, b, ef.arco)
 	if m.get("telequinesis", false):
 		p.atraer_gemas(e.position, 160.0)

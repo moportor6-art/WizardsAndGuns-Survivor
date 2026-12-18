@@ -117,7 +117,7 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 	if listas.is_empty():
 		return false
 	var n := listas.size()
-	var por_tiro := maxi(1, int(datos.get("balas_por_tiro", 1)))
+	var por_tiro := maxi(1, int(datos.get("balas_por_tiro", 1))) + int(Armeria.bono(familia, "balas_extra"))   # 1.0.9
 	var abanico := float(datos.get("dispersion", 0.0)) * (1.0 - Armeria.bono(familia, "precision"))
 	var azar := (float(datos.get("azar", 0.0)) + (0.05 if familia in ["smg", "minigun", "tommygun"] else 0.0)) * maxf(0.0, 1.0 - j.pasiva("retroceso"))   # 0.6: reducción de retroceso
 	for k in n:
@@ -126,8 +126,8 @@ func paso(dt: float, j, partida: Node2D, origen: Vector2) -> bool:
 		var base_ang := (k - (n - 1) / 2.0) * 0.1
 		for t in por_tiro:
 			var ang := base_ang
-			if por_tiro > 1:
-				ang += (t - (por_tiro - 1) / 2.0) * abanico / (por_tiro - 1)
+			if por_tiro > 1:   # 1.0.9: con balas extra, un abanico mínimo para que no salgan encimadas
+				ang += (t - (por_tiro - 1) / 2.0) * maxf(abanico, 0.1 * (por_tiro - 1)) / (por_tiro - 1)
 			ang += randf_range(-azar, azar)
 			partida.disparar_bala(origen, mira.rotated(ang), str(c.bala), datos, c.polvoras, destino if es_mortero() else Vector2.ZERO)
 		var cad := float(Datos.balas.get(c.bala, {}).get("cadencia", 1.0))

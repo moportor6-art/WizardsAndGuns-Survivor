@@ -242,6 +242,13 @@ static func describir(op: Dictionary) -> Dictionary:
 				_: r.desc = "+%d%%." % int(pn * 100)
 			r.icono = Datos.textura("res://assets/iconos/pasivas/%s.png" % op.id)
 			r.color = Color(0.6, 0.85, 1.0)
+		"bono_armero":   # 1.0.9: pasivas de partida del Armero
+			var bd: Dictionary = load("res://scripts/juego/objetos.gd").BONOS_ARMERO.get(op.id, {})
+			r.tipo = "Pasiva del Armero (%d/%d)" % [int(op.get("actual", 0)) + 1, int(bd.get("tope", 5))]
+			r.nombre = str(bd.get("nombre", op.id))
+			r.desc = str(bd.get("desc", ""))
+			r.icono = Datos.textura("res://assets/iconos/pasivas/%s.png" % str(bd.get("icono", "vida")))
+			r.color = Color(0.6, 0.85, 1.0)
 		"encantamiento":
 			# 0.6: encantamiento del original en su ranura de equipo
 			var e: Dictionary = Datos.objetos.encantamientos.get(op.id, {})

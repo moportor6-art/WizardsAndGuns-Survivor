@@ -179,7 +179,7 @@ static func foto(p: Node2D) -> Dictionary:
 	for a in j.armas:
 		armas.append(_arma_a_dic(a))
 	return {"v": VERSION_PARTIDA, "fecha": Time.get_datetime_string_from_system(), "region": Datos.region, "dificultad": Datos.dificultad,
-		"semilla": p.mapa.semilla, "gastados": p.mapa._gastados.duplicate(), "tiempo": p.tiempo, "bajas": p.bajas, "oro": p.oro, "pasivas_armero": int(p.get_meta("pasivas_armero", 0)),
+		"semilla": p.mapa.semilla, "gastados": p.mapa._gastados.duplicate(), "tiempo": p.tiempo, "bajas": p.bajas, "oro": p.oro, "pasivas_armero": int(p.get_meta("pasivas_armero", 0)), "bonos_armero": _bonos_armero(p),
 		"nivel": p.nivel, "experiencia": p.experiencia, "exp_sig": p.exp_sig, "dano_total": p.dano_total, "jefes_hechos": hechos,
 		"jefes_vencidos": p.jefes_vencidos, "arcana_mapa": int(p.ev_mapa.arcana), "mejoras_pendientes": p.mejoras_pendientes,
 		"recursos": p.get("recursos_partida") if p.get("recursos_partida") is Dictionary else {}, "escaneos": p.get("escaneos_partida") if p.get("escaneos_partida") is Array else [],
@@ -221,6 +221,12 @@ static func aplicar(p: Node2D, d: Dictionary) -> void:
 	p.bajas = int(d.bajas)
 	p.oro = int(d.oro)
 	p.set_meta("pasivas_armero", int(d.get("pasivas_armero", 0)))   # 1.0.5
+	var BA: Dictionary = load("res://scripts/juego/objetos.gd").BONOS_ARMERO   # 1.0.9: pasivas de partida del Armero
+	for k in (d.get("bonos_armero", {}) as Dictionary):
+		if BA.has(k):
+			var n := int(d.bonos_armero[k])
+			p.set_meta("bono_" + k, n)
+			p.jugador.torre_bono[k] = float(p.jugador.torre_bono.get(k, 0.0)) + float(BA[k].cant) * n
 	p.nivel = int(d.nivel)
 	p.experiencia = float(d.experiencia)
 	p.exp_sig = float(d.exp_sig)
@@ -268,3 +274,11 @@ static func aplicar(p: Node2D, d: Dictionary) -> void:
 	p.camara.position = j.position
 	p.camara.reset_smoothing()
 	borrar_partida()   # se continúa una vez; vuelve a guardarse cada minuto y al salir
+
+
+static func _bonos_armero(p: Node2D) -> Dictionary:   # 1.0.9
+	var r := {}
+	for k in load("res://scripts/juego/objetos.gd").BONOS_ARMERO:
+		if int(p.get_meta("bono_" + k, 0)) > 0:
+			r[k] = int(p.get_meta("bono_" + k))
+	return r

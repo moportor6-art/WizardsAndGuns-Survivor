@@ -7,7 +7,9 @@
   "tope_proyectiles": 900,
   "tope_balas_enemigas": 260,
   "radio_aparicion": 760,
-  "manada_cada_min": 3.0
+  "manada_cada_min": 3.0,
+  "tope_gemas": 250,
+  "resolver_radio": 1300.0
  },
  "jugador": {
   "velocidad": 230,
@@ -26,9 +28,9 @@
   "carrera": 1.35
  },
  "survivor": {
-  "vida_enemigos": 0.36,
-  "vida_jefes": 2.6,
-  "dano_enemigos": 0.45,
+  "vida_enemigos": 0.54,
+  "vida_jefes": 3.9,
+  "dano_enemigos": 0.675,
   "vida_por_minuto": 0.1,
   "cadencia_lenta": 0.15,
   "exp_base": 6,
@@ -42,7 +44,8 @@
   "vida_jefes_evento": 0.6,
   "dano_rampa_inicio": 0.55,
   "dano_rampa_min": 6,
-  "vida_evento_temprano": 0.5
+  "vida_evento_temprano": 0.5,
+  "_nota_1011": "1.0.11: +50 % de dificultad general (vida de enemigos y jefes y daño de los enemigos ×1,5), para todas las regiones, dificultades y modos"
  },
  "efectos": {
   "quemadura_seg": 3.0,

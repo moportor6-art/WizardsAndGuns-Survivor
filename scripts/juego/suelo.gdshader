@@ -3,7 +3,8 @@ shader_type canvas_item;
 // toca a otro, se dibuja su forma de borde (ground-shape-*: relleno blanco, tinta negra; 4 variantes) sobre el vecino,
 // como hace el juego. La ventana de tiles alrededor del jugador la calcula mapa.gd (biomas, Perlin y estructuras).
 
-uniform sampler2D mapa : filter_nearest;            // R = índice de material (0..255)
+uniform sampler2D mapa : filter_nearest;            // R = índice de material (0..255), G = 1 si un vecino tiene más prioridad (1.0.11)
+uniform sampler2D ruido_tex : filter_linear, repeat_enable;   // 1.0.11: ruido de valor precalculado (256x256)
 uniform vec2 tam;                                     // tiles de la ventana
 uniform vec2 origen;                                  // tile de la esquina de la ventana
 uniform sampler2DArray suelos : filter_linear_mipmap, repeat_enable;
@@ -29,11 +30,13 @@ float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }
 
+// 1.0.11: el mismo ruido de valor suave, pero con una sola lectura de textura (antes 4 hash con seno):
+// el filtro lineal entre los valores de la red, con la fracción suavizada, da la misma interpolación
 float ruido(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+	return texture(ruido_tex, (i + f + 0.5) / 256.0).r;
 }
 
 void fragment() {
@@ -47,7 +50,9 @@ void fragment() {
 	int mejor = propio;
 	float prio = m_prio[propio];
 	int estado = 0;    // 0 propio, 1 tinta, 2 relleno del vecino
-	for (int dy = -1; dy <= (detalle ? 1 : -2); dy++) {
+	// 1.0.11: la mayoría de los tiles no tiene vecinos de más prioridad: se salta la búsqueda de bordes
+	bool hay_borde = texelFetch(mapa, ivec2(clamp(ti, vec2(0.0), tam - 1.0)), 0).g > 0.5;
+	for (int dy = -1; dy <= ((detalle && hay_borde) ? 1 : -2); dy++) {
 		for (int dx = -1; dx <= 1; dx++) {
 			if (dx == 0 && dy == 0) continue;
 			vec2 n = ti + vec2(float(dx), float(dy));

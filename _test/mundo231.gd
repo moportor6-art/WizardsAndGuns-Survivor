@@ -49,6 +49,12 @@ func _initialize() -> void:
 	root.add_child(p)
 	for i in 3: await process_frame
 	p.en_pausa = true
+	for intento in 6:   # los abismos salen al azar en los trozos sin estructura: si no hay cerca, se busca más lejos
+		if p.mapa.abismos.size() > 0:
+			break
+		p.jugador.position += Vector2(2600, 900)
+		p.mapa.paso(0.1)
+		for i in 2: await process_frame
 	_ok(p.mapa.abismos.size() > 0, "abismos generados (%d)" % p.mapa.abismos.size())
 	p.mapa.abismos.clear()
 	var ab := {"pos": p.jugador.position + Vector2(400, 0), "rx": 200.0, "ry": 120.0, "puente": Vector2.RIGHT, "ancho": 54.0, "trozo": Vector2i(99, 99)}

@@ -136,6 +136,13 @@ func _crear_suelo() -> void:
 	var br: Array = Datos.region_datos().get("brillo_mapa", [1.55, 1.5, 1.45])
 	_mat.set_shader_parameter("brillo", Vector3(float(br[0]), float(br[1]), float(br[2])))
 	_mat.set_shader_parameter("tam", Vector2(VW, VH))
+	var ri := Image.create(256, 256, false, Image.FORMAT_R8)   # 1.0.11: ruido de valor para los bordes ondulados
+	var rr := RandomNumberGenerator.new()
+	rr.seed = 7731
+	for yy in 256:
+		for xx in 256:
+			ri.set_pixel(xx, yy, Color(rr.randf(), 0, 0))
+	_mat.set_shader_parameter("ruido_tex", ImageTexture.create_from_image(ri))
 	_mat.set_shader_parameter("detalle", bool(Opciones.v.get("suelo_detallado", true)))
 	rect.material = _mat
 	rect.size = Vector2(VW * TW, VH * TH)
@@ -143,7 +150,7 @@ func _crear_suelo() -> void:
 func _aplicar(res: Array) -> void:
 	origen = res[0]
 	ventana = res[1]
-	_img = Image.create_from_data(VW, VH, false, Image.FORMAT_R8, ventana)
+	_img = Image.create_from_data(VW, VH, false, Image.FORMAT_RG8, res[3])
 	if _tex == null:
 		_tex = ImageTexture.create_from_image(_img)
 	else:
@@ -307,7 +314,33 @@ func _calcular(o: Vector2i) -> Array:
 			col[i * 3] = int(clampf(float(c[0]) * 3.4, 0, 1) * 255)
 			col[i * 3 + 1] = int(clampf(float(c[1]) * 3.4, 0, 1) * 255)
 			col[i * 3 + 2] = int(clampf(float(c[2]) * 3.4, 0, 1) * 255)
-	return [o, bytes, col]
+	# 1.0.11: textura RG del suelo: R = material, G = algún vecino tiene más prioridad (el shader solo busca bordes ahí)
+	var rg := PackedByteArray()
+	rg.resize(VW * VH * 2)
+	var pr := PackedFloat32Array()
+	for m in mats:
+		pr.append(float(m.prioridad))
+	for y in VH:
+		for x in VW:
+			var i := y * VW + x
+			var pm: float = pr[bytes[i]]
+			var borde := 0
+			for dy in range(-1, 2):
+				var yy := y + dy
+				if yy < 0 or yy >= VH:
+					continue
+				for dx in range(-1, 2):
+					var xx := x + dx
+					if xx < 0 or xx >= VW or (dx == 0 and dy == 0):
+						continue
+					if pr[bytes[yy * VW + xx]] > pm:
+						borde = 255
+						break
+				if borde:
+					break
+			rg[i * 2] = bytes[i]
+			rg[i * 2 + 1] = borde
+	return [o, bytes, col, rg]
 
 func _en_hilo(o: Vector2i) -> void:
 	_pendiente = _calcular(o)

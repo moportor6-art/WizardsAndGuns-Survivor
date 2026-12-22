@@ -1,5 +1,28 @@
 # Cambios
 
+## 1.0.11 — +50 % de dificultad y más fluidez (capa 1.0.11)
+**Llega como capa 1.0.11** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+**Dificultad +50 % en general** (todas las regiones, las 5 dificultades y todos los modos: historia, Heraldo, Oculus y Sin Fin):
+- Vida de los enemigos ×1,5 (0,36 → 0,54).
+- Vida de los jefes ×1,5 (2,6 → 3,9).
+- Daño de los enemigos ×1,5 (0,45 → 0,675). Sus balas y ataques de área también suben, porque salen de ese daño.
+- Se ajusta en `data/balance.json` → `survivor`.
+
+**Fluidez** (la caída a unos 45 FPS con muchos enemigos):
+- **Suelo**: el shader hacía 24 senos y 9 lecturas por píxel en toda la pantalla.
+  - Ahora el ruido de los bordes ondulados es una sola lectura de textura, con la misma forma.
+  - Los bordes entre terrenos solo se buscan en los tiles que los tienen, la mayoría ya no.
+  - Es lo que más pesaba en pantallas de alta resolución.
+- **Gemas, balas y charcos**: se dibujan con texturas pequeñas, así el motor los junta en una sola llamada. Antes cada círculo o rombo era una llamada aparte, con decenas de triángulos.
+  - Llamadas de dibujo en una partida de 15 min: de unas 930 a unas 615.
+  - Triángulos: de 26 000 a 11 000.
+- **HUD**: los textos y barras se redibujan 20 veces por segundo y el minimapa 15, en lugar de en cada cuadro. Rehacer el HUD entero costaba unos 3 ms por cuadro. El tambor, la esquiva y el arma siguen en cada cuadro por sus animaciones.
+- **Gemas en el suelo**: con más de 250, la gema nueva se suma a otra igual a menos de 220 px. Antes probaba solo una al azar y llegaba a haber 800 gemas.
+- **Enemigos y obstáculos**: cada enemigo se aparta de rocas y árboles un cuadro de cada dos, y solo cerca de la pantalla.
+- **Medidas** (partida de 15 min, 220 enemigos): el cuadro pasa de unos 11 ms a unos 7,7 ms de CPU, sin contar el dibujo en la GPU, que también baja. La prueba de estrés da 4,4 ms.
+- Nueva medida `_test/fps.gd`: cuadros reales con dibujo, llamadas de dibujo y tiempo de los scripts.
+
 ## 1.0.10 — Esencia del Caos: niveles abisales, pasivas del Caos y aura (capa 1.0.10)
 **Llega como capa 1.0.10** desde **Opciones → Actualizador**. Hay que reiniciar.
 

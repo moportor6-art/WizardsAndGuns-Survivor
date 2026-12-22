@@ -357,6 +357,7 @@ func _circulo(d: float, c: Color) -> Control:
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return p
 
+var _hud_t := 0.0
 func _process(dt: float) -> void:
 	if partida == null:
 		return
@@ -366,15 +367,21 @@ func _process(dt: float) -> void:
 	_lb_fps.text = ("%d FPS · %d enemigos · %d balas" % [Engine.get_frames_per_second(), partida.enemigos.size(), partida.balas.size()]) if bool(Opciones.v.get("mostrar_fps", false)) else ""
 	if not (_jefe and is_instance_valid(_jefe) and _jefe.vivo) and _jefe_box.visible and editor == null:
 		_jefe_box.visible = false
-	_estado.queue_redraw()
-	_nivel.queue_redraw()
-	_vida_texto.queue_redraw()
-	_reloj.queue_redraw()
-	_crono.queue_redraw()
-	_cinturon.queue_redraw()
-	_senales.queue_redraw()
-	if _jefe_box.visible:
-		_jefe_box.queue_redraw()
+	# 1.0.11: las piezas de texto y barras se redibujan 20 veces por segundo (antes cada cuadro: unos 3 ms por cuadro
+	# solo en volver a dibujar el HUD); el tambor, la esquiva y el arma siguen cada cuadro por sus animaciones
+	_hud_t -= dt
+	var lento := _hud_t <= 0.0 or editor != null
+	if lento:
+		_hud_t = 1.0 / 20.0
+		_estado.queue_redraw()
+		_nivel.queue_redraw()
+		_vida_texto.queue_redraw()
+		_reloj.queue_redraw()
+		_crono.queue_redraw()
+		_cinturon.queue_redraw()
+		_senales.queue_redraw()
+		if _jefe_box.visible:
+			_jefe_box.queue_redraw()
 	_aviso_t -= dt
 	_aviso.modulate.a = clampf(_aviso_t, 0.0, 1.0)
 	_rojo.color.a = maxf(0.0, _rojo.color.a - dt * 1.5)
@@ -382,10 +389,11 @@ func _process(dt: float) -> void:
 	_tambor.queue_redraw()
 	_tambor_dinamico(dt)
 	_guia.visible = (partida.guia != null and partida.guia.activa()) or editor != null
-	_guia.queue_redraw()
+	if lento:
+		_guia.queue_redraw()
+		_caos.queue_redraw()
 	_esquiva.queue_redraw()
 	_arma.queue_redraw()
-	_caos.queue_redraw()
 	_auto.visible = bool(Opciones.v.get("boton_auto", true)) or editor != null
 	_auto.text = "AUTO ✓" if bool(Opciones.v.get("auto_mejoras", false)) else "AUTO"
 	_adapt.visible = _auto.visible

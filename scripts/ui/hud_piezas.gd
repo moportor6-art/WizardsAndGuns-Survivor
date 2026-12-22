@@ -247,8 +247,12 @@ class Minimapa extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		custom_minimum_size = Vector2(LADO, LADO)
 		size = custom_minimum_size
-	func _process(_dt: float) -> void:
-		queue_redraw()
+	var _t := 0.0
+	func _process(dt: float) -> void:   # 1.0.11: se redibuja 15 veces por segundo (antes cada cuadro)
+		_t -= dt
+		if _t <= 0.0:
+			_t = 1.0 / 15.0
+			queue_redraw()
 	func _draw() -> void:
 		if hud == null or hud.partida == null or hud.partida.mapa == null or not bool(Opciones.v.get("minimapa", true)):
 			return

@@ -189,6 +189,7 @@ func _ready() -> void:
 func minuto() -> float:
 	return tiempo / 60.0
 
+var _resolver_par := false
 func _process(dt: float) -> void:
 	if en_pausa or terminada:
 		if terminada and victoria and jugador.vivo:   # 0.11.2: el Gunmancer celebra (emote del original)
@@ -234,8 +235,13 @@ func _process(dt: float) -> void:
 		_hay_quitados = false
 		enemigos = enemigos.filter(func(x): return not x.quitado)
 	if not mapa.obst.is_empty():
-		for e in enemigos:
-			if e.vivo:
+		# 1.0.11: cada enemigo se separa de rocas y árboles un cuadro de cada dos, y solo cerca de la pantalla
+		_resolver_par = not _resolver_par
+		var cerca2: float = float(Datos.b("mundo", "resolver_radio", 1300.0)) ** 2
+		var jp := jugador.position
+		for k in range(1 if _resolver_par else 0, enemigos.size(), 2):
+			var e = enemigos[k]
+			if e.vivo and (e.jefe or e.position.distance_squared_to(jp) < cerca2):
 				e.position = mapa.resolver(e.position, e.radio * 0.7)
 	ev_mapa.paso(dt)
 	caos.paso(dt)   # 0.17: reloj del Caos
@@ -261,6 +267,7 @@ func _process(dt: float) -> void:
 	libros_mapa.paso(dt)   # 0.22
 	_efimeros(dt)
 	capa.queue_redraw()
+
 	if not jugador.vivo and not terminada:
 		_terminar(false)
 	elif mejoras_pendientes > 0 and not en_pausa:
@@ -451,11 +458,22 @@ func al_morir(e: Node2D) -> void:
 			_terminar(true)
 
 func _soltar(pos: Vector2, valor: int, tipo: int) -> void:
-	if gemas.size() > 400:
-		# se juntan con la más cercana para no saturar
-		var g = gemas[_rng.randi_range(0, gemas.size() - 1)]
-		if g[2] == tipo:
-			g[1] += valor
+	# 1.0.11: con muchas gemas en el suelo, la nueva se suma a otra del mismo tipo que esté cerca (la más cercana de unas
+	# pocas al azar y a menos de 220 px), para que la experiencia no se vaya lejos de donde cae.
+	# Antes solo probaba una al azar y, si no era del mismo tipo, se añadía igual (llegaba a 800 gemas).
+	var tope := int(Datos.b("mundo", "tope_gemas", 250))
+	if gemas.size() > tope and tipo != 2:   # experiencia y oro; los corazones no
+		var mejor = null
+		var md := INF
+		for k in 16:
+			var g = gemas[_rng.randi_range(0, gemas.size() - 1)]
+			if int(g[2]) == tipo and g.size() <= 3:
+				var d2: float = g[0].distance_squared_to(pos)
+				if d2 < md:
+					md = d2
+					mejor = g
+		if mejor != null and md < 220.0 * 220.0:
+			mejor[1] += valor
 			return
 	gemas.append([pos, valor, tipo])
 
@@ -984,8 +1002,48 @@ func _efimeros(dt: float) -> void:
 	rayos = rayos.filter(func(r): return r[2] > 0)
 
 # ---------------------------------------------------------------- dibujo por lotes
+# ---------------------------------------------------------------- 1.0.11: dibujo por lotes
+## Círculos y gemas como texturas pequeñas: el motor junta en una sola llamada de dibujo todos los rectángulos con la
+## misma textura, mientras que cada draw_circle o polígono era una llamada aparte con decenas de triángulos.
+var _disco: Texture2D
+var _tex_gema: Array = []   # rombo (se tiñe), moneda y corazón
+
+static func _img_disco(n: int) -> Image:
+	var im := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var r := n * 0.5
+	for y in n:
+		for x in n:
+			var d := Vector2(x + 0.5 - r, y + 0.5 - r).length()
+			im.set_pixel(x, y, Color(1, 1, 1, clampf(r - d, 0.0, 1.0)))
+	return im
+
+func _texturas_lote() -> void:
+	_disco = ImageTexture.create_from_image(_img_disco(64))
+	var n := 32
+	var rombo := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var v := absf(x + 0.5 - n * 0.5) / (n * 0.35) + absf(y + 0.5 - n * 0.5) / (n * 0.5)
+			rombo.set_pixel(x, y, Color(1, 1, 1, clampf((1.0 - v) * n * 0.25, 0.0, 1.0)))
+	var moneda := _img_disco(n)
+	var corazon := _img_disco(n)
+	for y in n:
+		for x in n:
+			var d := Vector2(x + 0.5 - n * 0.5, y + 0.5 - n * 0.5).length()
+			var a: float = moneda.get_pixel(x, y).a
+			moneda.set_pixel(x, y, Color(Color(0.6, 0.4, 0.1) if d > n * 0.5 - 2.5 else Color(1.0, 0.82, 0.25), a))
+			var cruz := (absf(x + 0.5 - n * 0.5) < n * 0.1 and absf(y + 0.5 - n * 0.5) < n * 0.3) or (absf(y + 0.5 - n * 0.5) < n * 0.1 and absf(x + 0.5 - n * 0.5) < n * 0.3)
+			corazon.set_pixel(x, y, Color(Color.WHITE if cruz else Color(1.0, 0.3, 0.35), a))
+	_tex_gema = [ImageTexture.create_from_image(rombo), ImageTexture.create_from_image(moneda), ImageTexture.create_from_image(corazon)]
+
+## Círculo relleno con la textura del disco (se junta con los demás en una llamada)
+func disco(c: CanvasItem, pos: Vector2, r: float, col: Color) -> void:
+	c.draw_texture_rect(_disco, Rect2(pos.x - r, pos.y - r, r * 2.0, r * 2.0), false, col)
+
 func _dibujar() -> void:
 	var c := capa
+	if _disco == null:
+		_texturas_lote()
 	var vis := Rect2(camara.position - Vector2(900, 600), Vector2(1800, 1200))
 	Jefes.dibujar_sala(self, c)   # 0.18
 	# 0.14: el escáner del original (ojo sobre lo que escaneas y el progreso)
@@ -1009,7 +1067,7 @@ func _dibujar() -> void:
 	for z in zonas:
 		var k2: float = z.t / z.dur
 		if z.tipo == "estela":
-			c.draw_circle(z.pos, z.r * (1.0 - k2 * 0.4), Color(z.color, z.color.a * (1.0 - k2)))
+			disco(c, z.pos, z.r * (1.0 - k2 * 0.4), Color(z.color, z.color.a * (1.0 - k2)))
 		elif z.tipo == "barro":   # 0.23
 			var ab := 1.0 - maxf(0.0, (k2 - 0.8) / 0.2)
 			c.draw_set_transform(z.pos, 0.0, Vector2(1.0, 0.6))
@@ -1037,8 +1095,8 @@ func _dibujar() -> void:
 		elif z.tipo == "charco":
 			var a := 1.0 - maxf(0.0, (k2 - 0.7) / 0.3)
 			c.draw_set_transform(z.pos, 0.0, Vector2(1.0, 0.55))
-			c.draw_circle(Vector2.ZERO, z.r, Color(0.35, 0.75, 0.15, 0.35 * a))
-			c.draw_circle(Vector2(z.r * 0.3, -z.r * 0.2), z.r * 0.35, Color(0.6, 0.95, 0.3, 0.3 * a))
+			disco(c, Vector2.ZERO, z.r, Color(0.35, 0.75, 0.15, 0.35 * a))
+			disco(c, Vector2(z.r * 0.3, -z.r * 0.2), z.r * 0.35, Color(0.6, 0.95, 0.3, 0.3 * a))
 			c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		elif z.tipo == "espinas":
 			c.draw_circle(z.pos, z.r, Color(0.2, 0.55, 0.2, 0.32))
@@ -1046,7 +1104,7 @@ func _dibujar() -> void:
 				var p: Vector2 = z.pos + Vector2(z.r * 0.65, 0).rotated(i * 0.9 + float(i))
 				c.draw_colored_polygon(PackedVector2Array([p + Vector2(-6, 4), p + Vector2(0, -16), p + Vector2(6, 4)]), Color(0.35, 0.7, 0.3))
 		else:
-			c.draw_circle(z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
+			disco(c, z.pos, z.r * (0.6 + 0.4 * k2), Color(z.color, z.color.a * (1.0 - k2)))
 	obj.dibujar(c)
 	npc_mapa.dibujar(c)   # 0.20
 	guia.dibujar(c)   # 1.0.4: halo y columna de luz
@@ -1057,20 +1115,19 @@ func _dibujar() -> void:
 			var cm: Color = e.color_mod()
 			c.draw_arc(e.position + Vector2(0, 6), e.radio + 14.0, 0, TAU, 28, Color(cm, 0.85), 4.0)
 			c.draw_arc(e.position + Vector2(0, 6), e.radio + 22.0, 0, TAU, 28, Color(cm, 0.3 + 0.2 * sin(tiempo * 5.0)), 3.0)
-	for g in gemas:
-		if not vis.has_point(g[0]):
-			continue
-		match int(g[2]):
-			0:
-				var t := 5.0 + minf(float(g[1]), 30.0) * 0.25
-				c.draw_colored_polygon(PackedVector2Array([g[0] + Vector2(0, -t), g[0] + Vector2(t * 0.7, 0), g[0] + Vector2(0, t), g[0] + Vector2(-t * 0.7, 0)]), Color(0.55, 0.85, 1.0) if g[1] < 5 else Color(0.85, 0.5, 1.0))
-			1:
-				c.draw_circle(g[0], 6.0, Color(1.0, 0.82, 0.25))
-				c.draw_arc(g[0], 6.0, 0, TAU, 12, Color(0.6, 0.4, 0.1), 1.5)
-			2:
-				c.draw_circle(g[0], 10.0, Color(1.0, 0.3, 0.35))
-				c.draw_rect(Rect2(g[0] - Vector2(2, 6), Vector2(4, 12)), Color.WHITE)
-				c.draw_rect(Rect2(g[0] - Vector2(6, 2), Vector2(12, 4)), Color.WHITE)
+	for tipo in 3:   # 1.0.11: por tipo y con textura, para que cada tipo sea una sola llamada de dibujo
+		var tg: Texture2D = _tex_gema[tipo]
+		for g in gemas:
+			if int(g[2]) != tipo or not vis.has_point(g[0]):
+				continue
+			match tipo:
+				0:
+					var t := 5.0 + minf(float(g[1]), 30.0) * 0.25
+					c.draw_texture_rect(tg, Rect2(g[0].x - t, g[0].y - t, t * 2.0, t * 2.0), false, Color(0.55, 0.85, 1.0) if g[1] < 5 else Color(0.85, 0.5, 1.0))
+				1:
+					c.draw_texture_rect(tg, Rect2(g[0].x - 6.0, g[0].y - 6.0, 12.0, 12.0), false)
+				2:
+					c.draw_texture_rect(tg, Rect2(g[0].x - 10.0, g[0].y - 10.0, 20.0, 20.0), false)
 	var alta := str(Opciones.v.get("calidad", "alta")) == "alta"
 	efx.dibujar_proyectiles(c)   # 0.10.2: proyectiles del original (estilo Original)
 	for b in balas:
@@ -1078,24 +1135,26 @@ func _dibujar() -> void:
 		if efx.tiene_proyectil(b):
 			# 1.0.1: varias partículas del original son casi invisibles (la bala básica es un punto de 6 px):
 			# el cuerpo de la bala va siempre, sin la estela del Remaster (la pone la partícula)
-			c.draw_circle(b.pos, b.radio * 1.5, Color(col, 0.3))
-			c.draw_circle(b.pos, b.radio * 0.85, col)
-			c.draw_circle(b.pos, b.radio * 0.4, Color(1, 1, 1, 0.9))
+			disco(c, b.pos, b.radio * 1.5, Color(col, 0.3))
+			disco(c, b.pos, b.radio * 0.85, col)
+			disco(c, b.pos, b.radio * 0.4, Color(1, 1, 1, 0.9))
 			continue
+		if alta:   # 1.0.11: la estela como dos discos detrás (antes una línea: rompía el lote)
+			var atras: Vector2 = b.vel.normalized() * b.radio
+			disco(c, b.pos - atras * 2.2, b.radio * 0.55, Color(col, 0.25))
+			disco(c, b.pos - atras * 1.2, b.radio * 0.75, Color(col, 0.35))
+			disco(c, b.pos, b.radio * 1.6, Color(col, 0.25))
+		disco(c, b.pos, b.radio, col)
 		if alta:
-			c.draw_line(b.pos - b.vel.normalized() * b.radio * 2.6, b.pos, Color(col, 0.35), b.radio * 1.1)
-			c.draw_circle(b.pos, b.radio * 1.6, Color(col, 0.25))
-		c.draw_circle(b.pos, b.radio, col)
-		if alta:
-			c.draw_circle(b.pos, b.radio * 0.45, Color(1, 1, 1, 0.85))
+			disco(c, b.pos, b.radio * 0.45, Color(1, 1, 1, 0.85))
 	for b in balas_enemigas:
 		if b.bomba:
 			c.draw_circle(b.pos, b.radio, b.color)
 			c.draw_arc(b.pos, b.radio, 0, TAU, 14, Color(0.2, 0.15, 0.1), 2.0)
 		else:
-			c.draw_circle(b.pos, b.radio * 1.6, Color(b.color, 0.3))
-			c.draw_circle(b.pos, b.radio, b.color)
-			c.draw_circle(b.pos, b.radio * 0.4, Color(1, 1, 0.9))
+			disco(c, b.pos, b.radio * 1.6, Color(b.color, 0.3))
+			disco(c, b.pos, b.radio, b.color)
+			disco(c, b.pos, b.radio * 0.4, Color(1, 1, 0.9))
 	efx.dibujar(c)   # 0.10.2: disparos e impactos del original (los aditivos van en su capa)
 	for r in rayos:
 		var pts := PackedVector2Array()
@@ -1115,11 +1174,13 @@ func _dibujar() -> void:
 		for e in enemigos:
 			if not e.vivo or e.quitado or not vis.has_point(e.position):
 				continue
+			if e.quema <= 0 and e.veneno <= 0 and e.frio <= 0.05 and e.congelado <= 0 and e.aceite <= 0 and e.mojado <= 0 and e.miedo <= 0:
+				continue   # 1.0.11: sin estados, sin crear la lista
 			var x := -12.0
 			var y: float = e.position.y - e.radio * 2.6 - 10.0
 			for par in [[e.quema > 0, Color(1, 0.5, 0.1)], [e.veneno > 0, Color(0.5, 0.9, 0.2)], [e.frio > 0.05 or e.congelado > 0, Color(0.6, 0.9, 1)], [e.aceite > 0, Color(0.35, 0.28, 0.15)], [e.mojado > 0, Color(0.3, 0.6, 1)], [e.miedo > 0, Color(0.7, 0.45, 1)]]:
 				if par[0]:
-					c.draw_circle(Vector2(e.position.x + x, y), 4.0, par[1])
+					disco(c, Vector2(e.position.x + x, y), 4.0, par[1])
 					x += 9.0
 	var fuente := ThemeDB.fallback_font
 	for n in numeros:

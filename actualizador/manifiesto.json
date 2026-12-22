@@ -1,9 +1,9 @@
 {
- "version": "1.0.10",
+ "version": "1.0.11",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
- "fecha": "2026-12-17",
- "notas": "1.0.10: Esencia del Caos, niveles abisales, pasivas del Caos y aura",
+ "fecha": "2026-12-22",
+ "notas": "1.0.11: +50 % de dificultad en todo (vida y daño de enemigos y jefes) y más fluidez (suelo más ligero, dibujo por lotes, HUD a 20 Hz, tope de gemas).",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "f62ed04b5993d2f191c2bc6f23d090c7f1455314",
+ "commit": "2a89323070446684bc1c02145c3017daa933b91c",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1505,6 +1505,21 @@
     "res://scripts/juego/jugador.gd",
     "res://scripts/juego/partida.gd",
     "res://scripts/ui/torre_ui.gd"
+   ]
+  },
+  {
+   "version": "1.0.11",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.11.pck",
+   "tam": 126208,
+   "sha256": "97868f84d8294b4d9fe65e47c5e7e96219c596f7e2866fc1ff75d523c3da995f",
+   "solo_datos": false,
+   "archivos": [
+    "res://data/balance.json",
+    "res://scripts/juego/mapa.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/juego/suelo.gdshader",
+    "res://scripts/ui/hud.gd",
+    "res://scripts/ui/hud_piezas.gd"
    ]
   }
  ],

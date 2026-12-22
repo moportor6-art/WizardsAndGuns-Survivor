@@ -1,0 +1,56 @@
+{
+ "_nota": "1.0.12: crossover con MagicCraft Survivors (tools/cruce_1012.py)",
+ "personajes": {
+  "gunmancer": {
+   "nombre": "Gunmancer",
+   "desc": "El de siempre.",
+   "icono": "res://assets/iconos/armas/pistol-1-crafted.png"
+  },
+  "reaper": {
+   "nombre": "Reaper",
+   "origen": "MagicCraft Survivors (Conjunto de Reaper, crossover de «Backpack Battles»)",
+   "desc": "Empieza con la Guadaña de muerte: serpientes espectrales que atraviesan y envenenan. Segadora: el veneno y la quemadura hacen el doble de daño. Vida −10 %.",
+   "icono": "res://assets/iconos/cruce/reaper.png",
+   "sprite": "reaper",
+   "arma": "guadana",
+   "recamaras": [
+    {
+     "bala": "poison-1",
+     "polvoras": [
+      "passthrough-enemy",
+      "wave-1"
+     ]
+    },
+    {
+     "bala": "poison-1",
+     "polvoras": [
+      "passthrough-enemy"
+     ]
+    }
+   ],
+   "dot_mult": 2.0,
+   "vida_mult": 0.9,
+   "reliquia": {
+    "nombre": "Segadora",
+    "icono": "res://assets/iconos/cruce/segadora.png",
+    "desc": "El daño de quemadura y veneno ×2."
+   },
+   "desbloqueo": {
+    "texto": "Vence al Dios exiliado al final del Oculus en ★★★★ o más.",
+    "dificultad": 4,
+    "jefe": "dios"
+   },
+   "alias": {
+    "disparar": "idle",
+    "dano": "idle",
+    "beber": "idle",
+    "cambiar": "idle",
+    "victoria": "idle",
+    "tele_in": "idle",
+    "tele_out": "idle",
+    "esquivar": "mover",
+    "esquivar_atras": "mover_atras"
+   }
+  }
+ }
+}

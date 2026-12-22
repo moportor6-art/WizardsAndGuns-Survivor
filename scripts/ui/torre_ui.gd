@@ -713,6 +713,9 @@ func _ver_armeria(lista: VBoxContainer) -> void:
 		for fam in Datos.familias_armas:
 			if A.base(fam).is_empty():
 				continue
+			var cr := str(Datos.familias_armas[fam].get("cruce", ""))
+			if cr != "" and not load("res://scripts/core/cruce.gd").desbloqueado(cr):   # 1.0.12: el arma de un crossover, cuando lo tienes
+				continue
 			var car: Array = A.carencias(fam)
 			var hechos := 0
 			for st in A.STATS:

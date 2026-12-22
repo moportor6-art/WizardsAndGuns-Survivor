@@ -1,0 +1,66 @@
+{
+ "fps": 12,
+ "anims": {
+  "idle": {
+   "fps": 12,
+   "frames": 12,
+   "cols": 8,
+   "w": 135,
+   "h": 150,
+   "pivot": [
+    82.11071140680389,
+    131.78185424096017
+   ],
+   "loop": true
+  },
+  "idle_atras": {
+   "fps": 12,
+   "frames": 12,
+   "cols": 8,
+   "w": 133,
+   "h": 148,
+   "pivot": [
+    80.6549114434927,
+    131.78185424096017
+   ],
+   "loop": true
+  },
+  "mover": {
+   "fps": 12,
+   "frames": 4,
+   "cols": 4,
+   "w": 142,
+   "h": 153,
+   "pivot": [
+    86.7522696034678,
+    131.665852219928
+   ],
+   "loop": true
+  },
+  "mover_atras": {
+   "fps": 12,
+   "frames": 4,
+   "cols": 4,
+   "w": 137,
+   "h": 152,
+   "pivot": [
+    81.56142548093293,
+    130.9869050497319
+   ],
+   "loop": true
+  },
+  "morir": {
+   "fps": 12,
+   "frames": 24,
+   "cols": 8,
+   "w": 186,
+   "h": 150,
+   "pivot": [
+    82.11071140680389,
+    132.67518530781084
+   ],
+   "loop": false
+  }
+ },
+ "_nota": "Crossover: la Reaper de MagicCraft Survivors (personaje 8), reescalada a la talla del Gunmancer"
+}

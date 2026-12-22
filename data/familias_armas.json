@@ -678,5 +678,17 @@
   "rara": true,
   "jefe": false,
   "pose": "mortar"
+ },
+ "guadana": {
+  "nombre": "Guadaña de muerte",
+  "niveles": [
+   "guadana-muerte-1",
+   "guadana-muerte-2",
+   "guadana-muerte-3",
+   "guadana-muerte-4",
+   "guadana-muerte-5"
+  ],
+  "especial": true,
+  "cruce": "reaper"
  }
 }

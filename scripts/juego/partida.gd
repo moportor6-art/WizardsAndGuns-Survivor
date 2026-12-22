@@ -149,6 +149,7 @@ func _ready() -> void:
 	obj = Objetos.new(self)
 	jugador = Jugador.new()
 	jugador.iniciar(self)
+	mult_dot = float(load("res://scripts/core/cruce.gd").datos(jugador.personaje).get("dot_mult", 1.0))   # 1.0.12
 	entidades.add_child(jugador)
 	if has_meta("continuar"):   # 0.13: continuar una partida guardada
 		Guardado.aplicar_mapa(self, get_meta("continuar"))
@@ -190,6 +191,7 @@ func minuto() -> float:
 	return tiempo / 60.0
 
 var _resolver_par := false
+var mult_dot := 1.0   # 1.0.12: daño de veneno y quemadura (Segadora de la Reaper: ×2)
 func _process(dt: float) -> void:
 	if en_pausa or terminada:
 		if terminada and victoria and jugador.vivo:   # 0.11.2: el Gunmancer celebra (emote del original)
@@ -860,7 +862,7 @@ func opciones_mejora() -> Array:
 	if j.armas.size() < j.MAX_ARMAS:
 		for f in Datos.familias_armas:
 			var fa: Dictionary = Datos.familias_armas[f]
-			if j.tiene_arma(f):
+			if j.tiene_arma(f) or not load("res://scripts/core/cruce.gd").familia_permitida(f, j.personaje):   # 1.0.12
 				continue
 			if bool(fa.get("rara", false)) or bool(fa.get("jefe", false)) and f != "wallace":
 				# 0.23: armas raras y de jefe: solo las que conoces (planos de cofres, pruebas de caza), desde el nivel 12
@@ -1265,6 +1267,8 @@ func _terminar(gano: bool) -> void:
 	if gano and not Datos.sin_guardar:   # 0.10.3: la victoria abre la región siguiente o la dificultad siguiente
 		abierto = Progresion.ganar(Datos.region, Datos.dificultad)
 	var lineas_sf: Array = sinfin.registrar() if sinfin and not Datos.sin_guardar else []   # 0.24: récord y ranking
+	if gano and not Datos.sin_guardar:   # 1.0.12: crossover que se desbloquean al ganar (la Reaper: el Dios exiliado en ★★★★+)
+		lineas_sf.append_array(load("res://scripts/core/cruce.gd").al_ganar(jefe_final_id))
 	Datos.registrar_partida(tiempo, bajas, oro, gano)
 	arcana = int(round((Datos.arcana_partida(tiempo, bajas, jefes_vencidos, gano) + ev_mapa.arcana) * Datos.dificultad_premio()))   # 0.9: eventos y dificultad
 	mult_premio *= caos.premio()   # 0.17: el nivel de Caos da más premio

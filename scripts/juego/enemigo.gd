@@ -713,10 +713,10 @@ func _estados(dt: float) -> void:
 		frio = maxf(0.0, frio - dt * 0.12)
 	if quema > 0:
 		quema -= dt
-		herir(quema_dps * dt, Vector2.ZERO, "quemadura", false)
+		herir(quema_dps * partida.mult_dot * dt, Vector2.ZERO, "quemadura", false)   # 1.0.12: Segadora de la Reaper
 	if veneno > 0:
 		var amp := 1.25 if miedo > 0 and marcas.get("miedo_amp_veneno", false) else 1.0
-		herir(veneno * float(Datos.b("efectos", "veneno_dps_pila", 4.0)) * partida.mult_elemento("veneno") * amp * dt, Vector2.ZERO, "veneno", false)
+		herir(veneno * float(Datos.b("efectos", "veneno_dps_pila", 4.0)) * partida.mult_elemento("veneno") * partida.mult_dot * amp * dt, Vector2.ZERO, "veneno", false)
 		if not (miedo > 0 and marcas.get("miedo_pausa_veneno", false)):
 			veneno_t -= dt
 		if veneno_t <= 0:

@@ -42,6 +42,12 @@ func _initialize() -> void:
 		for i in 30: await process_frame
 		root.get_viewport().get_texture().get_image().save_png(salida)
 		quit(); return
+	for a in args:   # 1.0.12: pj=reaper (crossover)
+		if str(a).begins_with("pj="):
+			var cr: Dictionary = root.get_node("Datos").progreso.get("cruce", {})
+			cr[str(a).substr(3)] = true
+			root.get_node("Datos").progreso["cruce"] = cr
+			root.get_node("Datos").progreso["personaje"] = str(a).substr(3)
 	for a in args:   # 0.25: modo=sinfin | heraldo | oculus
 		if str(a).begins_with("modo="):
 			root.get_node("Datos").progreso["victorias"] = maxi(1, int(root.get_node("Datos").progreso.get("victorias", 0)))

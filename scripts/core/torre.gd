@@ -203,12 +203,13 @@ static func aplicar_inicio(p: Node2D) -> void:
 	var c := carga()
 	var a0 = j.armas[0]
 	var fam := str(c.arma)
-	if fam != "pistol" and fam in conocidas("armas") and Datos.familias_armas.has(fam):
+	var gm: bool = str(j.get("personaje")) in ["gunmancer", "<null>"]   # 1.0.12: los crossover traen su arma y su tambor
+	if gm and fam != "pistol" and fam in conocidas("armas") and Datos.familias_armas.has(fam):
 		var rec: Array = a0.recamaras
 		a0.iniciar(fam, 1)
 		a0.recamaras = rec.slice(0, a0.max_recamaras)
 	var bfam := str(c.bala)
-	if bfam != "" and bfam in conocidas("balas"):
+	if gm and bfam != "" and bfam in conocidas("balas"):
 		var bid := Datos.id_bala(bfam, 1)
 		if Datos.balas.has(bid):
 			a0.recamaras[0].bala = bid

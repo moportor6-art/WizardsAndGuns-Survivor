@@ -237,8 +237,10 @@ func _jugar() -> void:
 	var b_des := Button.new()
 	var b_mis := Button.new()
 	var b_modo := Button.new()   # 0.19: Heraldo del caos invocado y Hacia el Oculus
+	var b_pj := Button.new()   # 1.0.12: personaje (Gunmancer o crossover de MagicCraft)
+	var Cr = load("res://scripts/core/cruce.gd")
 	var J = load("res://scripts/juego/jefes.gd")
-	for bb in [b_des, b_mis, b_modo]:
+	for bb in [b_des, b_mis, b_modo, b_pj]:
 		bb.custom_minimum_size = Vector2(0, 52)
 		bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bb.add_theme_font_size_override("font_size", 20)
@@ -255,6 +257,9 @@ func _jugar() -> void:
 		var mo: String = J.modo_activo()
 		b_modo.text = {"normal": "El Caos", "heraldo": "Heraldo", "oculus": "Oculus", "sinfin": "Sin Fin"}.get(mo, "El Caos")
 		b_modo.modulate = Color.WHITE if mo == "normal" else Color(1.0, 0.6, 0.9)
+		var pj: String = Cr.personaje()
+		b_pj.text = str(Cr.datos(pj).get("nombre", "Gunmancer"))
+		b_pj.modulate = Color.WHITE if pj == "gunmancer" else Color(0.8, 0.65, 1.0)
 		var c: Dictionary = R.contrato()
 		lb_contrato.visible = not c.is_empty() and str(c.region) == sel[0]
 		if lb_contrato.visible:
@@ -320,6 +325,35 @@ func _jugar() -> void:
 		lr.add_theme_font_size_override("font_size", 16)
 		lr.add_theme_color_override("font_color", Color(1, 0.85, 0.6))
 		l.add_child(lr))
+	b_pj.pressed.connect(func():
+		var l := _ventana_simple(capa, "Personaje", "Crossover con MagicCraft Survivors: personajes del otro juego, con sus habilidades.", refrescar_extra)
+		var grupo_p := ButtonGroup.new()
+		for pk in Cr.D().get("personajes", {}):
+			var pd: Dictionary = Cr.datos(pk)
+			var abierto: bool = Cr.desbloqueado(pk)
+			var bp := Button.new()
+			var linea2: String = str(pd.get("desc", "")) if abierto else "Bloqueada: " + str(pd.get("desbloqueo", {}).get("texto", ""))
+			if pd.has("origen"):
+				linea2 = "De " + str(pd.origen) + ".\n" + linea2
+			bp.text = str(pd.get("nombre", pk)) + "\n" + linea2
+			bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			bp.add_theme_font_size_override("font_size", 18)
+			bp.custom_minimum_size = Vector2(0, 96)
+			bp.toggle_mode = true
+			bp.button_group = grupo_p
+			bp.disabled = not abierto
+			if pd.has("icono") and ResourceLoader.exists(str(pd.icono)):
+				bp.icon = load(str(pd.icono))
+				bp.expand_icon = false
+				bp.add_theme_constant_override("icon_max_width", 72)
+			if not abierto:
+				bp.modulate = Color(0.5, 0.5, 0.5)
+			bp.set_pressed_no_signal(Cr.personaje() == pk)
+			bp.pressed.connect(func():
+				Sonido.efecto("clic", -6)
+				Cr.elegir(pk)
+				refrescar.call())
+			l.add_child(bp))
 	refrescar_extra_ref[0] = refrescar_extra
 	var grupo_r := ButtonGroup.new()
 	var horizontal := vp.x > vp.y

@@ -1,5 +1,22 @@
 # Cambios
 
+## 1.0.12 — Crossover con MagicCraft: la Reaper (capa 1.0.12)
+**Llega como capa 1.0.12** desde **Opciones → Actualizador**. Hay que reiniciar.
+
+**La Reaper**, del *Conjunto de Reaper* de MagicCraft Survivors (allí es un crossover de *Backpack Battles*), jugable con todo lo suyo:
+- **Desbloqueo, difícil**: vence al **Dios exiliado** al final del Oculus en **★★★★ o más**. Se elige en la ventana de la región, con el botón nuevo **Personaje**.
+- **Sus sprites** de MagicCraft: quieta y andando, de frente y de espaldas, y su muerte de 24 cuadros. Están a la talla del Gunmancer.
+- **Su varita, la Guadaña de muerte**, como arma propia de 5 niveles: tambor corto (7–11), recarga rápida y balas grandes y lentas.
+- **Su tambor inicial**, que imita la varita: Serpiente espectral y Cristal de veneno. Son balas de veneno con *Traspasaenemigos* y *Serpenteo*.
+- **La Segadora**, su reliquia de personaje: el daño de **veneno y quemadura ×2**.
+- Vida −10 %.
+- **Lo demás**:
+  - en la Armería entrena su Guadaña como una familia más (aparece cuando la tienes);
+  - las mejoras globales del Gunmancer le valen igual;
+  - la Mesa de carga no le cambia el arma ni la bala.
+- **Su arma es solo suya**: al Gunmancer no le sale la Guadaña en las mejoras ni en los premios.
+- Herramientas `tools/cruce_reaper.py` (sprites e iconos desde el repo de MagicCraft) y `tools/cruce_1012.py` (datos). Datos en `data/cruce.json`. Nueva prueba `_test/cruce1012.gd`. La captura admite `pj=reaper`.
+
 ## 1.0.11 — +50 % de dificultad y más fluidez (capa 1.0.11)
 **Llega como capa 1.0.11** desde **Opciones → Actualizador**. Hay que reiniciar.
 

@@ -106,7 +106,7 @@ static func canjear(k: String) -> Array:
 		lineas.append("%d arcana y %s" % [int(c.jefe.arcana) * 2, T.texto_coste(c.jefe.recursos)])
 	elif k == "jefe":
 		region = "imperium"
-		var esp: Array = Datos.familias_armas.keys().filter(func(f): return bool(Datos.familias_armas[f].get("especial", false)) or f in ["minigun", "tommygun"])
+		var esp: Array = Datos.familias_armas.keys().filter(func(f): return (bool(Datos.familias_armas[f].get("especial", false)) or f in ["minigun", "tommygun"]) and str(Datos.familias_armas[f].get("cruce", "")) == "")
 		var arma := _nueva(esp, T.conocidas("armas"))
 		if arma != "":
 			T.conocer("armas", arma)

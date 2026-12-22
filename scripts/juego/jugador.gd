@@ -47,7 +47,17 @@ var _anim_t := 0.0
 ## las animaciones sin variante por arma (esquiva, beber, daño, morir...) son las de siempre.
 const SPRITE_ARMA := {"smg": "gunmancer_smg", "shotgun": "gunmancer_shotgun", "rifle": "gunmancer_rifle", "mortar": "gunmancer_mortar",
 	"minigun": "gunmancer_minigun", "tommygun": "gunmancer_tommy"}
+# 1.0.12: personaje (el Gunmancer o un crossover de MagicCraft, scripts/core/cruce.gd)
+const Cruce := preload("res://scripts/core/cruce.gd")
+var personaje := "gunmancer"
+var base_sprite := "gunmancer"
+
+func _poner_base(nombre: String, reiniciar := false) -> void:
+	spr.poner(base_sprite, Cruce.anim(personaje, nombre) if personaje != "gunmancer" else nombre, reiniciar)
+
 func sprite_actual() -> String:
+	if personaje != "gunmancer":   # 1.0.12: los crossover no tienen poses por arma
+		return base_sprite
 	if armas.is_empty():
 		return "gunmancer"
 	var f := str(armas[0].familia)
@@ -55,7 +65,9 @@ func sprite_actual() -> String:
 
 func _poner_anim(nombre: String, reiniciar := false) -> void:
 	var sp := sprite_actual()
-	if sp != "gunmancer" and spr.tiene_en(sp, nombre):
+	if personaje != "gunmancer":
+		_poner_base(nombre, reiniciar)
+	elif sp != "gunmancer" and spr.tiene_en(sp, nombre):
 		spr.poner(sp, nombre, reiniciar)
 	else:
 		spr.poner("gunmancer", nombre, reiniciar)
@@ -111,7 +123,7 @@ func esquivar(dir: Vector2 = Vector2.ZERO) -> bool:
 	_esq_t = float(Datos.b("jugador", "esquiva_dur", 0.22))
 	_esq_dir = dir.normalized() if dir.length() > 0.1 else (_ultimo_mv.normalized() if _ultimo_mv.length() > 0.1 else mirando)
 	invulnerable = maxf(invulnerable, _esq_t + 0.08)
-	spr.poner("gunmancer", "esquivar_atras" if _esq_dir.y < -0.35 else "esquivar", true)
+	_poner_base("esquivar_atras" if _esq_dir.y < -0.35 else "esquivar", true)
 	Sonido.efecto("esquiva_%d" % randi_range(1, 4), -4, 0.1)
 	vibrar(15, 0.25)
 	return true
@@ -207,11 +219,22 @@ func iniciar(p: Node2D) -> void:
 	vida = vida_max
 	radio = float(Datos.b("jugador", "radio", 18))
 	velocidad = float(Datos.b("jugador", "velocidad", 230))
+	personaje = Cruce.personaje()
+	var cd: Dictionary = Cruce.datos(personaje)
 	var a = Arma.new()
-	a.iniciar("pistol", 1)
-	a.recamaras = [{"bala": str(Datos.b("jugador", "bala_inicio", "damage-1")), "polvoras": []}]
-	for i in int(Datos.b("jugador", "recamaras_inicio", 1)) - 1:
-		a.recamaras.append({"bala": "", "polvoras": []})
+	if personaje != "gunmancer":   # 1.0.12: crossover: su arma, su tambor y su vida
+		base_sprite = str(cd.get("sprite", "gunmancer"))
+		a.iniciar(str(cd.get("arma", "pistol")), 1)
+		a.recamaras = (cd.get("recamaras", []) as Array).duplicate(true)
+		for i in int(Datos.b("jugador", "recamaras_inicio", 1)) - a.recamaras.size():
+			a.recamaras.append({"bala": "", "polvoras": []})
+		vida_max *= float(cd.get("vida_mult", 1.0))
+		vida = vida_max
+	else:
+		a.iniciar("pistol", 1)
+		a.recamaras = [{"bala": str(Datos.b("jugador", "bala_inicio", "damage-1")), "polvoras": []}]
+		for i in int(Datos.b("jugador", "recamaras_inicio", 1)) - 1:
+			a.recamaras.append({"bala": "", "polvoras": []})
 	armas.append(a)
 	# 1.0.8: capa detrás del Gunmancer para las armas que pasan por atrás de su giro y las sombras
 	_armas_atras = Node2D.new()
@@ -221,7 +244,7 @@ func iniciar(p: Node2D) -> void:
 	_aura_caos = load("res://scripts/core/armeria.gd").aura()
 	spr = Animado.new()
 	add_child(spr)
-	spr.poner("gunmancer", "idle")
+	_poner_base("idle")
 
 ## Compatibilidad con la 0.1/0.2: el arma principal y su tambor
 var arma: Dictionary:
@@ -545,7 +568,7 @@ func _elementales(dt: float) -> void:
 	if vida <= 0 and vivo:
 		vida = 0
 		vivo = false   # muere por la quemadura o el veneno
-		spr.poner("gunmancer", "morir")
+		_poner_base("morir")
 
 ## Multiplicador de movimiento por los estados (frío ralentiza, congelado no se mueve)
 func lentitud() -> float:
@@ -726,7 +749,7 @@ func herir(cant: float) -> bool:
 		vida = 0
 		vivo = false
 		vibrar(400, 1.0)
-		spr.poner("gunmancer", "morir")
+		_poner_base("morir")
 	return true
 
 ## 0.23: curación progresiva (pólvora de la bala curativa): cura «total» repartido en «seg»

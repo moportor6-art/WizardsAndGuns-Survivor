@@ -1,9 +1,9 @@
 {
- "version": "1.0.11",
+ "version": "1.0.12",
  "base_apk": "0.1",
  "nativo": "4.3-stable (official)|p1",
  "fecha": "2026-12-22",
- "notas": "1.0.11: +50 % de dificultad en todo (vida y daño de enemigos y jefes) y más fluidez (suelo más ligero, dibujo por lotes, HUD a 20 Hz, tope de gemas).",
+ "notas": "1.0.12: crossover con MagicCraft: la Reaper jugable (sus sprites, la Guadaña de muerte, serpientes espectrales y la Segadora). Se desbloquea venciendo al Dios exiliado en ★★★★ o más.",
  "parche": {
   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/parche-0.10.1.pck",
   "tam": 68013504,
@@ -16,7 +16,7 @@
  "windows": {
   "url": "https://github.com/moportor6-art/WizardsAndGuns-Survivor/tree/builds"
  },
- "commit": "2a89323070446684bc1c02145c3017daa933b91c",
+ "commit": "6a86c4e3a36160d7d3dfd0e87b383afbf2094b5b",
  "capas_base": "0.10.1",
  "capas": [
   {
@@ -1520,6 +1520,40 @@
     "res://scripts/juego/suelo.gdshader",
     "res://scripts/ui/hud.gd",
     "res://scripts/ui/hud_piezas.gd"
+   ]
+  },
+  {
+   "version": "1.0.12",
+   "url": "https://raw.githubusercontent.com/moportor6-art/WizardsAndGuns-Survivor/builds/actualizador/capa-1.0.12.pck",
+   "tam": 1990128,
+   "sha256": "6abc598824127146534326430149320d7a0a665ba15f73ab675815da1c0eabc5",
+   "solo_datos": false,
+   "archivos": [
+    "res://assets/iconos/armas/guadana-muerte-1.png",
+    "res://assets/iconos/armas/guadana-muerte-2.png",
+    "res://assets/iconos/armas/guadana-muerte-3.png",
+    "res://assets/iconos/armas/guadana-muerte-4.png",
+    "res://assets/iconos/armas/guadana-muerte-5.png",
+    "res://assets/iconos/cruce/reaper.png",
+    "res://assets/iconos/cruce/segadora.png",
+    "res://assets/sprites/reaper/idle.png",
+    "res://assets/sprites/reaper/idle_atras.png",
+    "res://assets/sprites/reaper/meta.json",
+    "res://assets/sprites/reaper/morir.png",
+    "res://assets/sprites/reaper/mover.png",
+    "res://assets/sprites/reaper/mover_atras.png",
+    "res://data/armas.json",
+    "res://data/cruce.json",
+    "res://data/familias_armas.json",
+    "res://data/version.json",
+    "res://scripts/core/cruce.gd",
+    "res://scripts/core/recompensas.gd",
+    "res://scripts/core/torre.gd",
+    "res://scripts/juego/enemigo.gd",
+    "res://scripts/juego/jugador.gd",
+    "res://scripts/juego/partida.gd",
+    "res://scripts/ui/menu.gd",
+    "res://scripts/ui/torre_ui.gd"
    ]
   }
  ],
